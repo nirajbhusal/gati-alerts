@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-28T16:35:08+05:45",
+ "checked": "2026-11-29T00:34:48+05:45",
  "reachable": true,
  "source_en": "Airport weather report (METAR), via NOAA Aviation Weather Center",
  "source_ne": "विमानस्थलको मौसम प्रतिवेदन (METAR), NOAA Aviation Weather Center मार्फत",
@@ -22,12 +22,12 @@
  ],
  "stations": {
   "VNKT": {
-   "raw": "METAR VNKT 281030Z 28005KT 240V320 8000 FEW015 20/09 Q1025 NOSIG",
-   "time": "2026-11-28T16:15+05:45",
+   "raw": "METAR VNKT 281830Z VRB02KT 7000 FEW015 SCT250 10/10 Q1027 NOSIG",
+   "time": "2026-11-29T00:15+05:45",
    "url": "https://aviationweather.gov/data/metar/?ids=VNKT",
-   "vis_m": 8000,
-   "wind_dir": 280,
-   "wind_kt": 5,
+   "vis_m": 7000,
+   "wind_dir": null,
+   "wind_kt": 2,
    "gust_kt": null,
    "wx": [],
    "clouds": [
@@ -35,11 +35,16 @@
      "cover": "FEW",
      "base_ft": 1500,
      "type": null
+    },
+    {
+     "cover": "SCT",
+     "base_ft": 25000,
+     "type": null
     }
    ],
    "ceiling_ft": null,
-   "temp_c": 20,
-   "qnh": 1025,
+   "temp_c": 10,
+   "qnh": 1027,
    "cavok": false
   }
  }
