@@ -2838,3 +2838,21 @@ html[data-theme=dark] .rsbox .rsctl button,html[data-theme=dark] .rsbox.sim .rsd
 .hwsecs i,.hwstat i{width:10px;height:10px;border-radius:50%;display:inline-block}.hwsecs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hwsecs em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
 .hwstat i{margin-right:6px}
 @media(max-width:600px){.hwscene,.rdrivec .hwscene{height:auto;aspect-ratio:3/4}.hwtiles{grid-template-columns:1fr 1fr}.hwsecs li{grid-template-columns:auto minmax(0,1fr) auto}.hwsecs em{display:none}.rsbox.d3.sim .rshud{right:8px;top:8px}.rsbox.d3.sim .rsctl{top:auto;bottom:64px}.d3lab{font-size:.66rem}}
+
+/* Roads & fuel: status tiles, network map beside fuel prices, then the road up close */
+.gdgrid .gdfull{grid-column:1/-1}
+body[data-page=roads] #gdash{min-height:1500px}@media(min-width:760px){body[data-page=roads] #gdash{min-height:1250px}}
+.rsts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rst{position:relative;padding:12px 14px 12px 18px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);display:grid;gap:2px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.rst::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}.rst:hover{transform:translateY(-2px);box-shadow:var(--sh1)}
+.rst b{font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums}.rst span{font-weight:700;font-size:var(--fs-5)}.rst small{color:var(--muted);font-size:.74rem;line-height:1.3}
+.rstbar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:10px 0 6px;background:var(--line)}.rstbar i{display:block;height:100%}
+.fpsrc{margin:0 0 8px}.fpts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fpt{padding:12px 14px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);display:grid;gap:2px}.fpt span{font-weight:700;font-size:var(--fs-5);color:var(--muted)}.fpt b{font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums}.fpt small{color:var(--muted);font-size:.72rem}
+.fpwhere{margin:6px 0 8px;font-size:.78rem;color:var(--muted)}
+.fpl{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:4px}.fpl li{display:flex;justify-content:space-between;gap:10px;font-size:var(--fs-5);padding:6px 10px;border-radius:10px;background:var(--surface2)}.fpl span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fpl b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fpact{margin:10px 0 0}
+@media(max-width:600px){.rsts{grid-template-columns:1fr 1fr}.rst b{font-size:1.5rem}}
+.gdfuel{min-width:0}.fpl li{min-width:0}.fpl span{flex:1 1 0}
+body[data-page=roads] #gdash{min-height:1320px}@media(min-width:760px){body[data-page=roads] #gdash{min-height:740px}}
+.rsech{margin:var(--s4) 0 6px;font-size:var(--fs-3,1.15rem)}.rtripc{margin-top:var(--s4)}.hwclose{margin-top:var(--s4)}.hwclose h2{margin-top:0}
