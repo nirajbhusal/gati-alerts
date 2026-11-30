@@ -69,7 +69,10 @@ def load_rel(fn, nodes, edges):
         if "highway" not in t or t["highway"] in ("path", "footway", "steps", "construction", "proposed"): continue
         nd = [x.get("ref") for x in w.iter("nd")]
         fl = "t" if t.get("tunnel") in ("yes", "avalanche_protector") else "b" if t.get("bridge") and t.get("bridge") != "no" else ""
-        nm = (t.get("bridge:name") or t.get("tunnel:name") or t.get("name:en") or t.get("name") or "") if fl else ""
+        nm = ""
+        if fl:                                                                     # "English|Nepali" where OpenStreetMap has both
+            raw = t.get("bridge:name") or t.get("tunnel:name") or t.get("name") or ""; asc = raw.isascii()
+            en = t.get("name:en") or (raw if asc else ""); ne = t.get("name:ne") or ("" if asc else raw); nm = (en + "|" + ne) if en and ne and en != ne else (en or ne)
         e = (fl, nm, "u" if t.get("surface") in UNPAVED else "")
         for a, b in zip(nd, nd[1:]): edges.setdefault(a, {})[b] = e; edges.setdefault(b, {})[a] = e
 
@@ -120,6 +123,7 @@ def find_path(gline, rels, osm):
     step = max(1, len(gline) // 200); pen = {}
     def cost(u, v):
         d = math.dist(P[u], P[v]) * (4 if (u, v) in gap else 1)
+        if edges[u][v][0] == "t" and d > 20: return d * 0.25                         # a road tunnel is the road now, even where Gati's older line goes over the pass
         if v not in pen: pen[v] = dist_to_line(P[v], gline, step)
         return d * (1 if pen[v] < 1500 else 3 if pen[v] < 4000 else 12)
     D, prev, H = {a: 0}, {}, [(0, a)]
@@ -191,7 +195,9 @@ def bake(rid, gcoords, rels, osm, dem, outdir):
             if j > i:
                 a, b = max(0, i - 1), min(n - 1, j + 1)
                 for q in range(a, b + 1): zs[q] = zs[a] + (zs[b] - zs[a]) * (q - a) / max(1, b - a)
-                nm = next((fl[q][1] for q in range(i, j + 1) if fl[q][1]), "")
+                nms = [fl[q][1] for q in range(i, j + 1) if fl[q][1]]; nm = max(nms, key=lambda x: ("|" in x, x.isascii())) if nms else ""
+                if nm and "|" not in nm:                                              # pair an English and a Nepali name found on different pieces
+                    other = next((x for x in nms if x.isascii() != nm.isascii()), ""); nm = (nm + "|" + other if nm.isascii() else other + "|" + nm) if other else nm
                 if (j - i) * 15 >= 30: runs.append([i, j, fl[i][0], nm])
             i = j + 1
         else: i += 1
@@ -202,15 +208,17 @@ def bake(rid, gcoords, rels, osm, dem, outdir):
     while ((x1 - x0) / res) * ((y1 - y0) / res) > 150000: res *= 1.15
     res = round(res); W, H = int((x1 - x0) / res) + 2, int((y1 - y0) / res) + 2
     # distance mask and road burn, from road points every ~60 m
-    near = np.full((H, W), 1e9, dtype=np.float32); rz = np.zeros((H, W), dtype=np.float32); R = int(M / res) + 1
+    near = np.full((H, W), 1e9, dtype=np.float32); nearb = np.full((H, W), 1e9, dtype=np.float32); rz = np.zeros((H, W), dtype=np.float32); R = int(M / res) + 1
     gy, gx = np.mgrid[0:H, 0:W]
     for i in range(0, n, 4):
         cxg, cyg = (pts[i][0] - x0) / res, (pts[i][1] - y0) / res; a0, a1 = max(0, int(cxg) - R), min(W, int(cxg) + R + 2); b0, b1 = max(0, int(cyg) - R), min(H, int(cyg) + R + 2)
         d = np.hypot(gx[b0:b1, a0:a1] - cxg, gy[b0:b1, a0:a1] - cyg) * res; sub = near[b0:b1, a0:a1]; m = d < sub
-        sub[m] = d[m]; rz[b0:b1, a0:a1][m] = zs[i]
+        sub[m] = d[m]
+        if fl[i][0] != "t":                                                        # a tunnel does not cut the hill above it
+            sb = nearb[b0:b1, a0:a1]; mb = d < sb; sb[mb] = d[mb]; rz[b0:b1, a0:a1][mb] = zs[i]
     hgt = np.zeros((H, W), dtype=np.float32); keep = near < M
     for j, i in zip(*np.nonzero(keep)): hgt[j, i] = dem.at(*inv(x0 + i * res, y0 + j * res), 10)
-    w = np.clip(1 - (near - res * 0.6) / (res * 1.6), 0, 1); w = w * w * (3 - 2 * w)      # the road cut into the grid
+    w = np.clip(1 - (nearb - res * 0.6) / (res * 1.6), 0, 1); w = w * w * (3 - 2 * w)      # the road cut into the grid
     hgt = hgt * (1 - w) + rz * w
     v = np.where(keep, np.clip(np.round((hgt + 500) * 8), 1, 65535), 0).astype(np.uint16)
     img = np.zeros((H, W, 3), dtype=np.uint8); img[:, :, 0] = v >> 8; img[:, :, 1] = v & 255

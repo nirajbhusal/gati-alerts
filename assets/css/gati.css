@@ -3030,3 +3030,4 @@ li.brkhero .trust.t-Official,body[data-page=sources] .trust.t-Official,.afsrc .t
 .hndays{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0 0}.hndays u{height:8px;border-radius:4px}
 .homev3.hasnow>#hviz{order:3!important;margin-top:0}
 @media(max-width:700px){.hntop{grid-template-columns:1fr;padding:16px 16px 16px 20px}.hnmap{justify-items:start}.hnmap svg{width:100%;max-width:300px}}
+.hwtunband{fill:color-mix(in srgb,var(--ink) 10%,transparent)}
