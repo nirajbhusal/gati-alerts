@@ -84,14 +84,14 @@
     return `<div class="gdc gdfull rstc"><div class="rsts">${KS.map(t).join("")}</div>
       <div class="rstbar" role="img" aria-label="${E(KS.map((k) => L(...G.ROADST[k]) + " " + N(c[k] || 0)).join(", "))}">${KS.map((k) => (c[k] ? `<i style="width:${(c[k] / tot * 100).toFixed(2)}%;background:${COL[k]}"></i>` : "")).join("")}</div>
       <p class="gdnote">${L(`गतिको सडक तथ्याङ्कका ${N(rs.length)} मार्ग खण्ड। "पुष्टि छैन" भनेको आधिकारिक स्थिति नआएको हो, खुला भनिएको होइन।`, `${rs.length} route sections in Gati's road data. "Not confirmed" means no official status has been published, not that the road is open.`)} · ${L(D.roads.as_of_ne, D.roads.as_of_en)}</p></div>`; };
-  /* Fuel prices as NOC publishes them; the calculator and the full table stay on the fuel page */
+  /* Fuel prices as NOC publishes them; the trip-cost calculator sits lower on the same page */
   B.fuel = (D) => { const F = D.fuel; if (!F || !F.groups) return ""; const g0 = F.groups[0], day = G.npt(F.effective + "T00:00:00" + G.tzIso).split(" · ")[0];
     const big = (k, ne, en) => `<div class="fpt"><span>${L(ne, en)}</span><b>${L("रु.", "Rs")} ${N(g0.price[k].toFixed(g0.price[k] % 1 ? 1 : 0))}</b><small>${L("प्रति लिटर", "per litre")}</small></div>`;
     return card(L("इन्धन मूल्य", "Fuel prices"), `<p class="fpsrc">${G.trustChip("Official")} <span class="meta">${E(L(F.source_ne, F.source_en))} · ${L("लागू", "effective")} ${day}</span></p>
       <div class="fpts">${big("petrol", "पेट्रोल", "Petrol")}${big("diesel", "डिजेल", "Diesel")}</div><p class="fpwhere">${E(g0.depots.map((d) => L(d.ne, d.en)).join(", "))}</p>
       <ul class="fpl">${F.groups.slice(1).map((g) => `<li><span>${E(g.depots.map((d) => L(d.ne, d.en)).join(", "))}</span><b>${N(g.price.petrol)} / ${N(g.price.diesel)}</b></li>`).join("")}</ul>
       <p class="gdnote">${L("NOC ले प्रकाशित गरेअनुसार; पम्पमा थोरै फरक पर्न सक्छ।", "As published by NOC; the pump price can differ slightly.")}${F.reachable ? "" : " " + L("NOC को साइट पछिल्लो पटक खुलेन।", "NOC's site was unreachable at the last check.")}</p>
-      <p class="fpact"><a class="btn" href="${R}fuel/">${L("यात्राको इन्धन खर्च निकाल्नुहोस्", "Work out trip fuel cost")} →</a></p>`,
+      <p class="fpact"><a class="btn" href="#fuel">${L("यात्राको इन्धन खर्च निकाल्नुहोस्", "Work out trip fuel cost")} →</a></p>`,
       [[F.url, L(F.source_ne, F.source_en)]], L("गतिले जाँचेको", "Checked by Gati") + " " + G.npt(F.checked), "gdfuel"); };
   /* Small road network map (SVG, no tiles, no Leaflet): same geometry and palette as the Map page; tap opens the full map. */
   B.roadmap = (D) => { const RD = D.roads, RG = D.rgeo; if (!RG) return ""; const st = Object.fromEntries((RD.routes || []).map((r) => [r.id, r.status]));

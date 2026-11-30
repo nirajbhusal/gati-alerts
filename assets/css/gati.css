@@ -2893,3 +2893,5 @@ body[data-page=roads] #gdash{min-height:1320px}@media(min-width:760px){body[data
 .rsmark{color:#fff;background:#b45309;border-radius:8px;padding:4px 8px;margin-top:4px!important;font-weight:700}
 .rsh3{flex-wrap:wrap}
 @media(max-width:600px){.rsh3{gap:4px}.rsh3 button{min-width:34px;min-height:32px;font-size:.78rem;padding:0 8px}.rsh3 button[data-k=view]{white-space:nowrap}.rsh3 button[data-k=warp]{margin-left:0}}
+.d3lab.d3pin{background:#b45309;color:#fff;font-size:.8rem;padding:5px 11px}.d3lab.d3pin::after{background:#b45309;height:12px}
+.brkhero.hasmap .bhmap.d3{min-height:340px}

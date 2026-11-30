@@ -55,14 +55,14 @@
 
   /* ---- one road or route: short view, then the real view ---- */
   function view(host, legs, places, label) {
-    const packed = legs.every((l) => IX[l.id]), o = { legs: legs.map((l) => ({ id: l.id, from: (RD.nodes[l.a] || {}).ll, to: (RD.nodes[l.b] || {}).ll, status: l.status, name: l.name })), places, label };
+    const packed = legs.every((l) => IX[l.id]), o = { legs: legs.map((l) => ({ id: l.id, from: (RD.nodes[l.a] || {}).ll, to: (RD.nodes[l.b] || {}).ll, status: l.status, name: l.name, slide: /landslide|पहिरो/i.test(((RD.routes.find((r) => r.id === l.id) || {}).note_en || "")) })), places, label };
     host.innerHTML = `<div class="hwshort"></div><h3 class="hwh">${T("वास्तविक दृश्य", "Real view")}</h3><p class="meta hwsub">${T("बाटो आफ्नै पहाडमा: तान्नुहोस्, घुमाउनुहोस्, ठूलो पार्नुहोस्। बाटो हेर्ने र चलाएर हेर्ने दुवै ऐच्छिक हुन्।", "The road on its own hills: drag, turn, zoom. Watching the road and the test drive are both optional.")}</p><div class="hwscene"><p class="hwwait">${T("दृश्य तयार हुँदै…", "Preparing the view…")}</p></div>`;
     const sc = host.querySelector(".hwscene"), sh = host.querySelector(".hwshort");
     const flat = () => js("roadscene.js", "roadscene").then(() => { host.querySelector(".hwsub").textContent = T("सरलीकृत रेखाबाट बनेको सडक दृश्य।", "A road view from the simplified line."); G.roadscene.route(sc, { legs: legs.map((l) => ({ coords: between(l.id, l.a, l.b), status: l.status, name: l.name })).filter((l) => l.coords && l.coords.length > 1), places, label }); });
     if (!packed) { sh.remove(); return flat().catch(() => { sc.innerHTML = ""; }); }
     js("drive3d.js", "drive3d").then(() => {
       G.drive3d.course(o).then((C) => shortView(sh, C)).catch(() => sh.remove());
-      let done = false; const go = () => { if (done) return; done = true; (G.brkMarks ? G.brkMarks() : Promise.resolve([])).then((M) => { o.marks = M.map((m) => ({ a: m.a, b: m.b, stop: m.inside, text: () => { const i = m.alert.info[G.lang] || m.alert.info.ne, hd = String(i.headline || ""), k = hd.indexOf(":"); return (k > 0 ? hd.slice(0, k) : hd) + ": " + (m.win ? T(`दैनिक ${m.from}–${m.to} बन्द (प्रहरी)`, `closed daily ${m.from}–${m.to} (police)`) : T("प्रहरीको सूचना", "police notice")); } })); }).catch(() => {}).then(() => G.drive3d.open(sc, o)).catch(() => flat()).catch(() => { sc.innerHTML = ""; }); };
+      let done = false; const go = () => { if (done) return; done = true; (G.brkMarks ? G.brkMarks() : Promise.resolve([])).then((M) => { o.marks = M.map((m) => ({ a: m.a, b: m.b, stop: m.inside, slide: m.slide, text: () => { const i = m.alert.info[G.lang] || m.alert.info.ne, hd = String(i.headline || ""), k = hd.indexOf(":"); return (k > 0 ? hd.slice(0, k) : hd) + ": " + (m.win ? T(`दैनिक ${m.from}–${m.to} बन्द (प्रहरी)`, `closed daily ${m.from}–${m.to} (police)`) : T("प्रहरीको सूचना", "police notice")); } })); }).catch(() => {}).then(() => G.drive3d.open(sc, o)).catch(() => flat()).catch(() => { sc.innerHTML = ""; }); };
       if (window.IntersectionObserver) { const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "300px" }); io.observe(sc); } else go();
     }).catch(() => flat());
   }

@@ -40,10 +40,10 @@
   const NAV = [
     ["alerts", "alerts/", "सूचना", "Alerts"],
     ["map", "map/", "नक्सा", "Map"],
-    ["weather", "weather/", "मौसम र हावा", "Weather"],
-    ["roads", "roads/", "सडक", "Roads"],
+    ["weather", "weather/", "मौसम र हावा", "Weather & air"],
+    ["roads", "roads/", "सडक र इन्धन", "Roads & fuel"],
     ["route", "route/", "मार्ग जाँच", "Route check"],
-    ["contacts", "contacts/", "आपतकालीन नम्बर", "Emergency"],
+    ["contacts", "contacts/", "आपतकालीन नम्बर", "Emergency numbers"],
     ["ask", "ask/", "सोध्नुहोस्", "Ask"],
   ];
   /* "More" menu (desktop). Pages in the same area also link to each other through the strip under the header (AREAS). */
@@ -53,7 +53,6 @@
     ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes"],
     ["trek", "trek/", "पदमार्ग", "Trekking"],
     ["flights", "flights/", "उडान", "Flights"],
-    ["fuel", "fuel/", "इन्धन मूल्य", "Fuel prices"],
     ["health", "health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood"],
     ["safety", "safety/", "के गर्ने", "What to do"],
     ["patro", "patro/", "पात्रो", "Patro"],
@@ -63,12 +62,12 @@
   ];
   /* Areas: pages that belong together. Used for the phone menu groups, the bottom bar highlight and the strip of sibling links. */
   const AREAS = [
-    ["alerts", "सूचना", "Alerts", [["alerts", "alerts/", "सबै सूचना", "All alerts"], ["stories", "feed/", "सूचना फिड", "Feed"], ["notifications", "notifications/", "मेरा लागि", "For me"], ["affected", "affected/", "के म प्रभावित छु?", "Am I affected?"], ["map", "map/", "नक्सा", "Map"]]],
+    ["alerts", "सूचना", "Alerts", [["alerts", "alerts/", "सबै सूचना", "All alerts"], ["stories", "feed/", "फिड", "Feed"], ["notifications", "notifications/", "मेरा लागि", "For me"], ["affected", "affected/", "के म प्रभावित छु?", "Am I affected?"], ["map", "map/", "नक्सा", "Map"]]],
     ["hazards", "मौसम र जोखिम", "Hazards", [["weather", "weather/", "मौसम र हावा", "Weather & air"], ["rivers", "rivers/", "नदी", "Rivers"], ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes"]]],
-    ["travel", "यात्रा", "Travel", [["roads", "roads/", "सडक र इन्धन", "Roads & fuel"], ["route", "route/", "मार्ग जाँच", "Route check"], ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"], ["fuel", "fuel/", "इन्धन मूल्य", "Fuel prices"]]],
+    ["travel", "यात्रा", "Travel", [["roads", "roads/", "सडक र इन्धन", "Roads & fuel"], ["route", "route/", "मार्ग जाँच", "Route check"], ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"]]],
     ["help", "सहायता", "Help", [["contacts", "contacts/", "आपतकालीन नम्बर", "Emergency numbers"], ["health", "health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood"], ["safety", "safety/", "के गर्ने", "What to do"]]],
     ["reports", "नागरिक रिपोर्ट", "Reports", [["report", "report/", "रिपोर्ट गर्नुहोस्", "Report a hazard"], ["reports", "reports/", "नागरिक रिपोर्ट", "Citizen reports"]]],
-    ["about", "बारेमा र थप", "About and more", [["about", "about/", "गतिको बारेमा", "About Gati"], ["sources", "sources/", "स्रोत", "Sources"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["log", "log/", "परिवर्तन लग", "Change log"], ["contact", "contact/", "सम्पर्क", "Contact"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["patro", "patro/", "पात्रो", "Patro"], ["lite", "lite/", "गति Lite", "Gati Lite"]]],
+    ["about", "बारेमा र थप", "About and more", [["about", "about/", "बारेमा", "About"], ["sources", "sources/", "स्रोत", "Sources"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["log", "log/", "परिवर्तन लग", "Change log"], ["contact", "contact/", "सम्पर्क", "Contact"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["patro", "patro/", "पात्रो", "Patro"], ["lite", "lite/", "गति Lite", "Gati Lite"]]],
   ];
   const areaOf = (id) => AREAS.find((a) => a[3].some((x) => x[0] === id));
   /* shorter English labels for the desktop menu row only */
@@ -80,7 +79,7 @@
   const TABS = [
     ["home", "./", ICON('<path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5.5h4v5.5"/>'), "गृहपृष्ठ", "Home"],
     ["alerts", "alerts/", ICON('<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'), "सूचना", "Alerts"],
-    ["route", "route/", ICON('<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/>'), "मार्ग", "Route"],
+    ["route", "route/", ICON('<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/>'), "मार्ग जाँच", "Route check"],
     ["stories", "feed/", ICON('<rect x="5" y="6" width="14" height="14.5" rx="2.5"/><path d="M8 3.5h8"/><path d="m10.5 10.5 4 2.75-4 2.75z"/>'), "फिड", "Feed"],
     ["map", "map/", ICON('<path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/>'), "नक्सा", "Map"],
     ["weather", "weather/", ICON('<path d="M7.5 16a4 4 0 0 1 .4-7.98A5.5 5.5 0 0 1 18.4 9.6 3.25 3.25 0 0 1 17.5 16z"/><path d="m9 18.5-.8 2M13 18.5l-.8 2M17 18.5l-.8 2"/>'), "जोखिम", "Hazards", "hazards"],
@@ -276,11 +275,13 @@
     const mn = (h, mi, ap) => ((+h % 12) + (/pm/i.test(ap) ? 12 : 0)) * 60 + (+mi || 0), s = mn(m[1], m[2], m[3]), e = mn(m[4], m[5], m[6]); return e > s ? { s, e } : null; };
   const brkClock = (min) => { const h = Math.floor(min / 60), mm = String(min % 60).padStart(2, "0"); return G.lang === "ne" ? G.num(`${h}:${mm}`) : `${h % 12 || 12}${mm === "00" ? "" : ":" + mm} ${h < 12 ? "AM" : "PM"}`; };
   /* notices that have a baked road scene: part of the alert identifier, then the file in data/geo/spots */
-  const BRK_SPOTS = [["ghopte-bhir", "ghopte-bhir"]];
+  const BRK_SPOTS = [["ghopte-bhir", "ghopte-bhir", { road: "prithvi", from: [27.85, 84.56], to: [27.71, 85.32], name: ["पृथ्वी राजमार्ग", "Prithvi Highway"], places: [{ ll: [27.85, 84.56], ne: "मुग्लिङ", en: "Mugling" }, { ll: [27.8724, 84.6228], ne: "कुरिनटार", en: "Kurintar" }] }]];
   /* the same notices as stretches on the road, for the 3D road view: both ends of the stretch, the daily window, and whether it is in force now */
-  G.brkMarks = () => G.breaking().then((L) => Promise.all(L.map((a) => { const sp = (BRK_SPOTS.find((p) => a.identifier.indexOf(p[0]) >= 0) || [])[1]; if (!sp) return null;
+  /* slide: the notice, or an earlier official notice for the same place, says the cause is a landslide */
+  G.brkMarks = () => Promise.all([G.breaking(), G.json("data/alerts.json").catch(() => ({ alerts: [] }))]).then(([L, ALL]) => Promise.all(L.map((a) => { const sp = (BRK_SPOTS.find((p) => a.identifier.indexOf(p[0]) >= 0) || [])[1]; if (!sp) return null;
     return G.json("data/geo/spots/" + sp + ".json").then((D) => { const kx = 111320 * Math.cos(D.centre[0] * Math.PI / 180), ll = (i) => [D.centre[0] + D.road[i * 2 + 1] / 110540, D.centre[1] + D.road[i * 2] / kx], w = brkWin(a), d = new Date(Date.now() + G.tzMs), now = d.getUTCHours() * 60 + d.getUTCMinutes();
-      return { id: a.identifier, a: ll(D.stretch[0]), b: ll(D.stretch[1]), win: w, from: w ? brkClock(w.s) : "", to: w ? brkClock(w.e) : "", inside: !!w && now >= w.s && now < w.e, alert: a }; }).catch(() => null); }))).then((x) => x.filter(Boolean)).catch(() => []);
+      const key = (BRK_SPOTS.find((p) => a.identifier.indexOf(p[0]) >= 0) || [])[0], SL = /landslide|पहिरो/i, txt = (x) => ((x.info.en || {}).headline || "") + " " + ((x.info.en || {}).description || "");
+      return { id: a.identifier, slide: SL.test(txt(a)) || (ALL.alerts || []).some((x) => x.trust === "Official" && x.identifier.indexOf(key) >= 0 && SL.test(txt(x))), a: ll(D.stretch[0]), b: ll(D.stretch[1]), win: w, from: w ? brkClock(w.s) : "", to: w ? brkClock(w.e) : "", inside: !!w && now >= w.s && now < w.e, alert: a }; }).catch(() => null); }))).then((x) => x.filter(Boolean)).catch(() => []);
   const brkHero = (a, x, w) => { const i = a.info[G.lang] || a.info.ne, c = G.SEVCOLOR[a.severity], T = (ne, en) => (G.lang === "ne" ? ne : en), E = G.esc;
     const hd = String(i.headline || ""), k = hd.indexOf(":"), place = k > 0 ? hd.slice(0, k).trim() : hd, rest = k > 0 ? hd.slice(k + 1).trim() : "";
     const d = new Date(Date.now() + G.tzMs), now = d.getUTCHours() * 60 + d.getUTCMinutes(), on = Date.parse((a.info.en || i).onset || (a.info.en || i).effective || a.sent) <= Date.now(), inside = !!w && on && now >= w.s && now < w.e;
@@ -290,7 +291,7 @@
     const close = x ? `<button type="button" class="brkx" data-id="${E(a.identifier)}" aria-label="${T("यो सूचना लुकाउनुहोस्", "Dismiss this alert")}">×</button>` : "";
     /* a road view of the place, where Gati holds real road lines for it (data/geo/spots, assets/js/roadscene.js) */
     const spot = (BRK_SPOTS.find((p) => a.identifier.indexOf(p[0]) >= 0) || [])[1];
-    const view = spot ? `<div class="bhmap" data-spot="${spot}" data-col="${c}" data-now="${inside ? 1 : 0}" data-label="${E(place.split(/[,،]/).pop().trim())}"></div>` : "";
+    const view = spot ? `<div class="bhmap" data-id="${E(a.identifier)}" data-spot="${spot}" data-col="${c}" data-now="${inside ? 1 : 0}" data-label="${E(place.split(/[,،]/).pop().trim())}"></div>` : "";
     if (!w) return `<li class="brkhero nowin${view ? " hasmap" : ""}" style="--sc:${c}">${view}<div class="bhmain"><p class="bhk"><span class="brktag">${tag}</span>${G.sevChip(a.severity)}${i.event ? `<span class="bhkind">${E(i.event)}</span>` : ""}</p>
         <a class="bhh" href="${ROOT}alerts/${a.identifier}/">${E(place)}</a>${rest ? `<p class="bhsub">${E(rest)}</p>` : ""}</div>${side}${close}</li>`;
     const stat = !on ? T(`बन्द समय ${brkClock(w.s)}–${brkClock(w.e)}`, `Closure window ${brkClock(w.s)} to ${brkClock(w.e)}`) : inside ? T(`अहिले बन्द समयभित्र · ${brkClock(w.e)} सम्म`, `Now inside the closure window · until ${brkClock(w.e)}`) : now < w.s ? T(`आजको बन्द ${brkClock(w.s)} बजे सुरु हुन्छ`, `Today's closure starts at ${brkClock(w.s)}`) : T(`आजको बन्द समय सकियो · भोलि ${brkClock(w.s)} बजे फेरि`, `Today's closure window has ended · again at ${brkClock(w.s)} tomorrow`);
@@ -313,8 +314,15 @@
     const list = document.getElementById("breakinglist"); if (list) list.innerHTML = `<h2>${G.lang === "ne" ? "ताजा चेतावनी" : "Breaking"}</h2>` + (L.length ? `<ul class="brklist">${L.map((a) => brkItem(a, false)).join("")}</ul>` : `<p class="meta">${G.lang === "ne" ? "पछिल्लो २४ घण्टामा मध्यम वा सोभन्दा माथिको चालु आधिकारिक चेतावनी छैन।" : "No active official alert of Moderate or higher severity issued in the last 24 hours."}</p>`);
     /* the road view loads only when a banner asks for one; if it cannot be drawn the banner keeps its plain layout */
     const hosts = [...document.querySelectorAll(".bhmap")].filter((h) => !h._on), drop = (h) => { const li = h.closest(".brkhero"); if (li) li.classList.remove("hasmap"); h.remove(); };
-    if (hosts.length) { const go = () => hosts.forEach((h) => { h._on = 1; G.roadscene.mount(h, { spot: h.dataset.spot, color: h.dataset.col, label: h.dataset.label, closedNow: h.dataset.now === "1" }).then((ok) => { if (!ok) drop(h); }).catch(() => drop(h)); });
-      if (G.roadscene) go(); else { const sc = document.createElement("script"); sc.src = ROOT + "assets/js/roadscene.js"; sc.onload = go; sc.onerror = () => hosts.forEach(drop); document.body.appendChild(sc); } }
+    if (hosts.length) { const js = (f, k) => (G[k] ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = ROOT + "assets/js/" + f; sc.onload = ok; sc.onerror = no; document.body.appendChild(sc); }));
+      const flat = (h) => js("roadscene.js", "roadscene").then(() => G.roadscene.mount(h, { spot: h.dataset.spot, color: h.dataset.col, label: h.dataset.label, closedNow: h.dataset.now === "1" })).then((ok) => { if (!ok) drop(h); }).catch(() => drop(h));
+      /* the real view: the highway's true line on its hills, framed on the stretch the notice names; the flat road view if it cannot be drawn */
+      const real = (h) => { const cfg = (BRK_SPOTS.find((p) => p[1] === h.dataset.spot) || [])[2], T2 = (ne, en) => (G.lang === "ne" ? ne : en); if (!cfg || (navigator.connection && navigator.connection.saveData)) return flat(h);
+        return js("drive3d.js", "drive3d").then(() => G.brkMarks()).then((M) => { const k = M.findIndex((m) => m.id === h.dataset.id); if (k < 0) throw new Error("no mark"); const m = M[k], lab = h.dataset.label;
+          return G.drive3d.open(h, { legs: [{ id: cfg.road, from: cfg.from, to: cfg.to, status: "open", name: T2(...cfg.name) }], places: cfg.places, label: lab, focus: 0,
+            marks: [{ a: m.a, b: m.b, stop: m.inside, slide: m.slide, text: () => lab + ": " + (m.win ? T2(`दैनिक ${m.from}–${m.to} बन्द (प्रहरी)`, `closed daily ${m.from}–${m.to} (police)`) : T2("प्रहरीको सूचना", "police notice")) }],
+            note: () => `<b style="color:#f59e0b">▬</b> ${T2("सूचनाले नाम लिएको वडाभित्रको राजमार्ग; ठ्याक्कै बिन्दु सूचनामा छैन।", "The highway inside the ward the notice names; the notice gives no exact point.")} <span>${T2("वास्तविक सडक रेखा, उचाइ र भवन। रूख र गाडी सजावट हुन्।", "Real road line, heights and buildings. Trees and vehicles are decoration.")} © OpenStreetMap · Mapzen</span> <a href="${ROOT}route/?from=mugling&to=ktm">${T2("पूरा बाटो", "The whole road")} →</a>` }); }).catch(() => { h.innerHTML = ""; h.className = "bhmap"; return flat(h); }); };
+      hosts.forEach((h) => { h._on = 1; setTimeout(() => { if (h.isConnected) real(h); }, 500); }); }
     try { const bl = document.getElementById("breakinglist"); localStorage.setItem(BRK_KEY, JSON.stringify({ t: Date.now(), l: G.lang, h: brk.innerHTML, lh: bl ? bl.innerHTML : "" })); } catch (e) {}
   }).catch(() => { brk.hidden = true; }).then(() => document.body.classList.remove("brkwait"));
   if (document.body.dataset.page !== "embed") setTimeout(() => { drawBreaking(); G.onLang(drawBreaking); }, 0);

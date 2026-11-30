@@ -121,7 +121,7 @@
       for (let i = i0; i !== i1 + dir; i += dir) { const p = pt(i); if (R.length) { const a = R[R.length - 1]; const d = i === i0 ? Math.hypot(a.x - p[0], a.y - p[1]) : Math.abs(J.len[i] - J.len[i - dir]); if (i === i0 && d < 2) continue; S += d; }
         let z = hOf(P, p[0], p[1]); if (z !== z) z = p[2]; const run = fl[i]; if (run && run[2] === "b") z = Math.max(z, p[2]);
         R.push({ x: p[0], y: p[1], z, zr: p[2], s: S, leg: li, run }); bx0 = Math.min(bx0, p[0]); bx1 = Math.max(bx1, p[0]); by0 = Math.min(by0, p[1]); by1 = Math.max(by1, p[1]); }
-      const stt = STC[l.status] ? l.status : "none"; zones.push({ s0, s1: S, status: stt, name: l.name, approx: J.approx });
+      const stt = STC[l.status] ? l.status : "none"; zones.push({ s0, s1: S, status: stt, name: l.name, approx: J.approx, slide: l.slide });
       const la = J.len[i0], lo = Math.min(la, J.len[i1]), hi = Math.max(la, J.len[i1]);   /* real things on the road, from OpenStreetMap: crossings, signals, speed breakers, stops; and unpaved stretches */
       (J.feat || []).forEach(([d, k]) => { if (d >= lo && d <= hi) feats.push({ s: s0 + Math.abs(d - la), k }); });
       (J.unpaved || []).forEach(([d0, d1]) => { if (d1 >= lo && d0 <= hi) { const a = s0 + Math.abs(Math.max(lo, Math.min(hi, d0)) - la), b = s0 + Math.abs(Math.max(lo, Math.min(hi, d1)) - la); unp.push({ s0: Math.min(a, b), s1: Math.max(a, b) }); } });
@@ -131,9 +131,10 @@
     const signs = zones.map((z) => ({ s: Math.min(S, z.s0 + 45), status: z.status, text: () => `${z.name || ""} · ${T(...STN[z.status])}` }));
     /* marked stretches: a place on the road that an official notice names, such as a daily timed closure */
     const marks = (o.marks || []).map((m) => { const near = (ll) => { const q = fwd(ll); let b = 0, bd = 1e18; for (let i = 0; i < R.length; i++) { const d = (R[i].x - q[0]) ** 2 + (R[i].y - q[1]) ** 2; if (d < bd) { bd = d; b = i; } } return bd < 600 * 600 ? R[b].s : null; }, a = near(m.a), b = near(m.b);
-      return a == null || b == null || Math.abs(a - b) < 50 ? null : { s0: Math.min(a, b), s1: Math.max(a, b), text: m.text, stop: m.stop }; }).filter(Boolean);
+      return a == null || b == null || Math.abs(a - b) < 50 ? null : { s0: Math.min(a, b), s1: Math.max(a, b), text: m.text, stop: m.stop, slide: m.slide }; }).filter(Boolean);
     marks.forEach((m) => { signs.push({ s: Math.max(0, m.s0 - 30), status: "oneway", stop: m.stop, text: () => m.text() }); signs.push({ s: Math.min(S, m.s1 + 30), status: "open", text: () => T("बन्द हुने खण्ड सकियो", "End of the closure stretch") }); });
     const markAt = (s) => marks.find((m) => s >= m.s0 && s <= m.s1);
+    const slides = [...marks.filter((m) => m.slide).map((m) => ({ s: Math.min(S, m.s0 + 16), full: !!m.stop })), ...zones.filter((z) => z.status === "blocked" && z.slide).map((z) => ({ s: Math.min(S, z.s0 + 110), full: true }))];
     const idx = (s) => { let lo = 0, hi = R.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (R[m].s <= s) lo = m; else hi = m; } return lo; };
     const at = (s) => { s = clamp(s, 0, LEN); const lo = idx(s), hi = Math.min(R.length - 1, lo + 1), a = R[lo], b = R[hi], t = (s - a.s) / ((b.s - a.s) || 1), dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1; return { x: a.x + dx * t, y: a.y + dy * t, z: a.z + (b.z - a.z) * t, zr: a.zr + (b.zr - a.zr) * t, dx: dx / L, dy: dy / L, leg: a.leg }; };
     const zoneAt = (s) => zones.find((z) => s >= z.s0 && s <= z.s1), runAt = (s) => runs.find((r) => s >= r.s0 - 20 && s <= r.s1 + 20);
@@ -178,15 +179,19 @@
       <div class="d3acts"><button type="button" class="rsdrive" data-m="fly"></button><button type="button" class="rsdrive rsalt" data-m="drive"></button></div><div class="rshud" hidden></div><p class="rsnote"></p>`;
     cv.className = "rscv"; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", T(`${o.label} को वास्तविक सडक दृश्य`, `Real road view: ${o.label}`)); cv.tabIndex = 0; el.prepend(cv);
     const labs = el.querySelector(".d3labs"), hud = el.querySelector(".rshud"), note = el.querySelector(".rsnote"), bFly = el.querySelector("[data-m=fly]"), bDrive = el.querySelector("[data-m=drive]");
-    const labEls = pls.map((p) => { const d = document.createElement("span"); d.className = "d3lab"; labs.appendChild(d); return d; });
+    const mkLab = (p) => { const d = document.createElement("span"); d.className = "d3lab" + (p.pin ? " d3pin" : ""); labs.appendChild(d); return d; }, labEls = [];   /* made on first use: the banner adds its own pin to the list later */
     const signEls = signs.map((sg) => { const d = document.createElement("span"); d.className = "d3sign st-" + sg.status; d.style.display = "none"; labs.appendChild(d); return d; });
 
     /* ---------- camera ---------- */
-    const span = Math.max(bx1 - bx0, (by1 - by0) * 1.7, 1500), east = (bx1 - bx0) >= (by1 - by0), midp = at(LEN / 2);
+    const foc = o.focus != null ? marks[o.focus] : null;
+    if (foc) { bx0 = by0 = 1e12; bx1 = by1 = -1e12; R.forEach((p) => { if (p.s < foc.s0 - 400 || p.s > foc.s1 + 400) return; bx0 = Math.min(bx0, p.x); bx1 = Math.max(bx1, p.x); by0 = Math.min(by0, p.y); by1 = Math.max(by1, p.y); });
+      const m = at((foc.s0 + foc.s1) / 2); pls.push({ ne: o.label, en: o.label, s: (foc.s0 + foc.s1) / 2, x: m.x, y: m.y, z: m.z, near: true, pin: true }); }
+    const startS = foc ? Math.max(0, foc.s0 - 900) : 0;
+    const span = Math.max(bx1 - bx0, (by1 - by0) * 1.7, 1500), east = (bx1 - bx0) >= (by1 - by0), midp = at(foc ? (foc.s0 + foc.s1) / 2 : LEN / 2);
     let W = 0, H = 0, dpr = 1, FOV = 46 * RAD;
     const HOME = { tx: (bx0 + bx1) / 2, ty: (by0 + by1) / 2, tz: midp.z, yaw: east ? 0 : 90 * RAD, pitch: 38 * RAD, dist: 0 }, MAXD = Math.max(40000, span * 2.2);
     let touched = false, cam = Object.assign({}, HOME), raf = 0, last = 0, vis = true, dirty = true, sim = null, light = sun(false), forceDay = false, VP = null, eye = [0, 0, 0], Fpx = 1;
-    const fit = () => { const ex = bx1 - bx0 + 3000, ey = by1 - by0 + 3000, wide = W >= H * 0.95, alongX = wide === east;   /* the long side of the road along the long side of the frame */
+    const fit = () => { const ex = bx1 - bx0 + (foc ? 1200 : 3000), ey = by1 - by0 + (foc ? 1200 : 3000), wide = W >= H * 0.95, alongX = wide === east;   /* the long side of the road along the long side of the frame */
       HOME.yaw = alongX ? 0 : 90 * RAD; const across = alongX ? ex : ey, depth = alongX ? ey : ex, th = Math.tan(FOV / 2);
       HOME.dist = clamp(Math.max(across / (2 * th * (W / H)) * 1.22, depth / (2 * th) * 0.8), 900, MAXD); };
     const size = () => { const r = el.getBoundingClientRect(); dpr = Math.min(coarse ? 1.25 : 2, devicePixelRatio || 1); W = Math.max(200, r.width); H = Math.max(160, r.height); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); fit(); if (!touched && !sim) cam = Object.assign({}, HOME); dirty = true; };   /* until the reader moves it, the view follows the frame */
@@ -241,6 +246,18 @@
       signs.forEach((sg) => { if (sg.s < a0 || sg.s > a1) return; const a = at(sg.s), col = STC[sg.status] || [0.17, 0.36, 0.62]; [5.4, 8.6].forEach((off) => box(out, [a.x - a.dy * off, a.y + a.dx * off], a.dx, a.dy, 0.08, 0.08, a.z + 0.4, a.z + 3.2, [0.6, 0.62, 0.64]));
         box(out, [a.x - a.dy * 7, a.y + a.dx * 7], a.dx, a.dy, 0.07, 1.9, a.z + 3.0, a.z + 4.5, col, true); box(out, [a.x - a.dy * 7, a.y + a.dx * 7], a.dx, a.dy, 0.05, 2.0, a.z + 2.92, a.z + 4.58, [0.96, 0.96, 0.94], true);
         if (sg.status === "blocked" || sg.stop) for (let k = -4; k < 4; k++) box(out, [a.x - a.dy * (k + 0.5) * 1.05, a.y + a.dx * (k + 0.5) * 1.05], a.dx, a.dy, 0.12, 0.52, a.z + 1.2, a.z + 1.6, (k + 4) % 2 ? [0.95, 0.95, 0.95] : [0.86, 0.15, 0.15], true); });
+      /* a landslide named by an official notice, drawn as one: a scar up the slope, earth and boulders, cones. The notice gives no exact point, so this is an illustration at the start of the stretch; the note under the view says so. */
+      const fq = (p0, p1, p2, p3, col, leg) => { const zz = (p) => { const g = ground(p[0], p[1], leg); return (g === g ? g : 0) + 0.45; }, v = (p, k) => out.push(p[0] - OX, p[1] - OY, zz(p), col[0] * k, col[1] * k, col[2] * k, 0); v(p0, 1); v(p1, 1); v(p2, 0.9); v(p0, 1); v(p2, 0.9); v(p3, 0.9); };
+      slides.forEach((sl) => { if (sl.s < a0 || sl.s > a1) return; const a = at(sl.s), gl = ground(a.x - a.dy * 24, a.y + a.dx * 24, a.leg), gr = ground(a.x + a.dy * 24, a.y - a.dx * 24, a.leg), up = gl === gl && gr === gr && gr > gl ? -1 : 1, ux = -a.dy * up, uy = a.dx * up, E1 = [0.5, 0.39, 0.28], E2 = [0.42, 0.33, 0.25];
+        for (let k = 0; k < 10; k++) { const d0 = 5 + k * 9, d1 = d0 + 9.5, w0 = 12 - k * 0.95, w1 = 12 - (k + 1) * 0.95, j0 = (hash(k, 7) - 0.5) * 4, j1 = (hash(k + 1, 7) - 0.5) * 4, c0 = [a.x + ux * d0 + a.dx * j0, a.y + uy * d0 + a.dy * j0], c1 = [a.x + ux * d1 + a.dx * j1, a.y + uy * d1 + a.dy * j1];
+          fq([c0[0] - a.dx * w0, c0[1] - a.dy * w0], [c0[0] + a.dx * w0, c0[1] + a.dy * w0], [c1[0] + a.dx * w1, c1[1] + a.dy * w1], [c1[0] - a.dx * w1, c1[1] - a.dy * w1], k % 2 ? E1 : E2, a.leg); }
+        const mc = sl.full ? 0.5 : 6.5, mr = sl.full ? 12 : 7.5, mh = sl.full ? 3.8 : 2.6; ngon(out, [a.x + ux * mc, a.y + uy * mc], mr, 1.4, a.z + 0.2, a.z + mh, E1, 9); ngon(out, [a.x + ux * (mc + 5) + a.dx * 4, a.y + uy * (mc + 5) + a.dy * 4], mr * 0.7, 1, a.z + 0.2, a.z + mh * 1.25, E2, 8);
+        for (let i = 0; i < (sl.full ? 34 : 20); i++) { const t = (hash(i, 3) - 0.5) * 2 * (sl.full ? 13 : 9), lat = sl.full ? 9 - hash(i, 5) * 15 : 3.4 + hash(i, 5) * 8, r = 0.35 + hash(i, 9) * hash(i, 11) * 1.9, x = a.x + ux * lat + a.dx * t, y = a.y + uy * lat + a.dy * t, g2 = hash(i, 13);
+          ngon(out, [x, y], r, r * 0.5, a.z + 0.45, a.z + 0.45 + r * 1.25, g2 > 0.5 ? [0.5, 0.48, 0.45] : [0.4, 0.34, 0.28], 5); if (r > 0.9) shadow(sh, [x, y], 1, 0, r, r, r, a.leg, a.z + 0.68); }
+        [-1, 1].forEach((dd) => { const q = at(clamp(sl.s + dd * (sl.full ? 20 : 16), 0, LEN)); for (let k = -3; k <= 3; k++) { if (!sl.full && k * up > 0) continue; ngon(out, [q.x - q.dy * k * 1.15, q.y + q.dx * k * 1.15], 0.24, 0.04, q.z + 0.6, q.z + 1.35, [1, 0.42, 0.05], 6, 1); } });
+        /* a digger at the edge of the pile (decoration) */
+        { const c = [a.x + ux * (sl.full ? -1.5 : 5.2) - a.dx * 11, a.y + uy * (sl.full ? -1.5 : 5.2) - a.dy * 11], Y = [0.95, 0.72, 0.08], z = a.z + 0.62; box(out, c, a.dx, a.dy, 1.9, 1.15, z, z + 0.7, [0.12, 0.12, 0.13]); box(out, c, a.dx, a.dy, 1.6, 1.1, z + 0.7, z + 1.9, Y); box(out, [c[0] - a.dx * 0.5, c[1] - a.dy * 0.5], a.dx, a.dy, 0.75, 0.8, z + 1.9, z + 3.0, [0.2, 0.26, 0.32]);
+          box(out, [c[0] + a.dx * 2.6, c[1] + a.dy * 2.6], a.dx, a.dy, 1.9, 0.18, z + 2.4, z + 2.85, Y); box(out, [c[0] + a.dx * 4.6, c[1] + a.dy * 4.6], a.dx, a.dy, 0.2, 0.18, z + 0.9, z + 2.6, Y); box(out, [c[0] + a.dx * 4.8, c[1] + a.dy * 4.8], a.dx, a.dy, 0.45, 0.5, z + 0.4, z + 1.0, [0.2, 0.2, 0.22]); shadow(sh, c, a.dx, a.dy, 1.9, 1.15, 2.6, a.leg, a.z + 0.68); } });
       /* what OpenStreetMap marks on the road itself */
       const WH = [0.95, 0.95, 0.92], GY = [0.72, 0.73, 0.75], DK = [0.13, 0.14, 0.17];
       const side = (a, off, along) => [a.x - a.dy * off + a.dx * (along || 0), a.y + a.dx * off + a.dy * (along || 0)];
@@ -280,18 +297,18 @@
     function draw() {
       dirty = false; const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch), sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw), f = [sy * cp, cy * cp, -sp], r = [cy, -sy, 0], u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
       eye = [cam.tx - OX - f[0] * cam.dist, cam.ty - OY - f[1] * cam.dist, cam.tz - f[2] * cam.dist];
-      const g = ground(eye[0] + OX, eye[1] + OY, sim ? at(sim.s).leg : 0); { const lift = sim && sim.mode === "drive" ? 0.9 : 3; if (g === g && eye[2] < g + lift) eye[2] = g + lift; }                       /* never under the hill */
+      const g = ground(eye[0] + OX, eye[1] + OY, sim ? at(sim.s).leg : 0); { const lift = sim ? 0.9 : 3; if (g === g && eye[2] < g + lift) eye[2] = g + lift; }                       /* never under the hill */
       const near = Math.max(1.5, cam.dist * 0.03), far = cam.dist * 14 + 30000, Pm = persp(FOV, W / H, near, far); VP = mul(Pm, look(eye, f, r, u)); Fpx = H / 2 / Math.tan(FOV / 2);
       gl.viewport(0, 0, cv.width, cv.height); gl.disable(gl.DEPTH_TEST); gl.depthMask(false);
       gl.useProgram(PS.p); gl.bindBuffer(gl.ARRAY_BUFFER, SKY); const sa = PS.a("p"); gl.enableVertexAttribArray(sa); gl.vertexAttribPointer(sa, 2, gl.FLOAT, false, 0, 0);
       { const th = Math.tan(FOV / 2); gl.uniform3fv(PS.u.uZen, light.zen); gl.uniform3fv(PS.u.uHor, light.hor); gl.uniform3fv(PS.u.uFw, f); gl.uniform3fv(PS.u.uRt, r); gl.uniform3fv(PS.u.uUp, u); gl.uniform3fv(PS.u.uSun, light.dir); gl.uniform3fv(PS.u.uSunC, light.sunC); gl.uniform2f(PS.u.uTan, th * W / H, th); gl.uniform1f(PS.u.uT, (performance.now() / 1000) % 4000); gl.uniform1f(PS.u.uNight, light.night ? 1 : 0); } gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disableVertexAttribArray(sa);
       gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
-      const fogK = 1 / (sim && sim.mode === "drive" ? 9000 : cam.dist * 5 + 16000);
+      const fogK = 1 / (sim ? 9000 : cam.dist * 5 + 16000);
       const com = (Pg) => { gl.useProgram(Pg.p); gl.uniformMatrix4fv(Pg.u.vp, false, VP); gl.uniform3fv(Pg.u.eye, eye); gl.uniform3fv(Pg.u.uSunC, light.sunC); gl.uniform3fv(Pg.u.uAmb, light.amb); gl.uniform3fv(Pg.u.uHor, light.hor); gl.uniform3fv(Pg.u.uZen, light.zen); gl.uniform1f(Pg.u.uFog, fogK); if (Pg.u.uNight) gl.uniform1f(Pg.u.uNight, light.night ? 1 : 0); };
       com(PT); gl.uniform3fv(PT.u.uSun, light.dir); const tp = PT.a("p"), tn = PT.a("n"), te = PT.a("e"); gl.enableVertexAttribArray(tp); gl.enableVertexAttribArray(tn); gl.enableVertexAttribArray(te);
       meshes.forEach((m) => { gl.bindBuffer(gl.ARRAY_BUFFER, m.v); gl.vertexAttribPointer(tp, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(tn, 3, gl.FLOAT, false, 24, 12); gl.bindBuffer(gl.ARRAY_BUFFER, m.e); gl.vertexAttribPointer(te, 1, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.i); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0); });
       gl.disableVertexAttribArray(tp); gl.disableVertexAttribArray(tn); gl.disableVertexAttribArray(te); gl.disable(gl.CULL_FACE);
-      com(PR); gl.uniform1f(PR.u.uF, Fpx); gl.uniform1f(PR.u.uPx, sim && sim.mode === "drive" ? 0 : 3.2); gl.uniform1f(PR.u.uReal, 4.0); gl.uniform1f(PR.u.uBand, sim && sim.mode === "drive" ? 1.3 : 1.42); gl.uniform1f(PR.u.uOver, sim && sim.mode === "drive" ? 0 : 1);
+      com(PR); gl.uniform1f(PR.u.uF, Fpx); gl.uniform1f(PR.u.uPx, sim ? 0 : 3.2); gl.uniform1f(PR.u.uReal, 4.0); gl.uniform1f(PR.u.uBand, sim ? 1.3 : 1.42); gl.uniform1f(PR.u.uOver, sim ? 0 : 1);
       gl.bindBuffer(gl.ARRAY_BUFFER, RV); const at4 = [["p", 3, 0], ["sd", 2, 12], ["a", 3, 20], ["zc", 4, 32]].map(([k, n2, off]) => { const l = PR.a(k); if (l >= 0) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n2, gl.FLOAT, false, 48, off); } return l; });
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, RI); gl.drawElements(gl.TRIANGLES, RN, gl.UNSIGNED_INT, 0); at4.forEach((l) => l >= 0 && gl.disableVertexAttribArray(l));
       /* boxes: trees, vehicles */
@@ -309,9 +326,9 @@
         if (out.length) { gl.bindBuffer(gl.ARRAY_BUFFER, BOX); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.DYNAMIC_DRAW); gl.vertexAttribPointer(bp, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(bc, 4, gl.FLOAT, false, 28, 12); gl.drawArrays(gl.TRIANGLES, 0, out.length / 7); }
         gl.disableVertexAttribArray(bp); gl.disableVertexAttribArray(bc); }
       /* the words on the status boards, while driving up to them */
-      signs.forEach((sg, i) => { const d = signEls[i]; let show = false; if (sim && sim.mode === "drive" && sg.s > sim.s + 6 && sg.s < sim.s + 260) { const a = at(sg.s), q = proj(a.x - a.dy * 7, a.y + a.dx * 7, a.z + 3.75); if (q && q[0] > 60 && q[0] < W - 60 && q[1] > 150 && q[1] < H - 60) { show = true; const k = clamp(46 / q[2], 0.45, 1.5); d.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-50%) scale(${k.toFixed(2)})`; const t = sg.text(); if (d.textContent !== t) d.textContent = t; } } d.style.display = show ? "" : "none"; });
+      signs.forEach((sg, i) => { const d = signEls[i]; let show = false; if (sim && sg.s > sim.s + 6 && sg.s < sim.s + 260) { const a = at(sg.s), q = proj(a.x - a.dy * 7, a.y + a.dx * 7, a.z + 3.75); if (q && q[0] > 60 && q[0] < W - 60 && q[1] > 150 && q[1] < H - 60) { show = true; const k = clamp(46 / q[2], 0.45, 1.5); d.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-50%) scale(${k.toFixed(2)})`; const t = sg.text(); if (d.textContent !== t) d.textContent = t; } } d.style.display = show ? "" : "none"; });
       /* place names */
-      pls.forEach((p, i) => { const q = proj(p.x, p.y, p.z + 4), d = labEls[i]; const show = q && q[0] > 20 && q[0] < W - 20 && q[1] > 60 && q[1] < H - 46 && (!sim || Math.abs(p.s - sim.s) < 9000); d.style.display = show ? "" : "none"; if (show) { d.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-120%)`; const t = T(p.ne, p.en); if (d.textContent !== t) d.textContent = t; } });
+      pls.forEach((p, i) => { const q = proj(p.x, p.y, p.z + 4), d = labEls[i] || (labEls[i] = mkLab(p)); const show = q && q[0] > 20 && q[0] < W - 20 && q[1] > 60 && q[1] < H - 46 && (!sim || Math.abs(p.s - sim.s) < 9000); d.style.display = show ? "" : "none"; if (show) { d.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-120%)`; const t = T(p.ne, p.en); if (d.textContent !== t) d.textContent = t; } });
     }
 
     /* ---------- watching and driving ---------- */
@@ -322,7 +339,7 @@
       if (!sim) { hud.hidden = true; hudKey = ""; return; } hud.hidden = false;
       const drive = sim.mode === "drive", k = [sim.mode, G.lang, sim.paused, sim.warp, sim.want, sim.view].join("|");
       if (k !== hudKey) { hudKey = k;
-        hud.innerHTML = `<div class="rsh1"><b class="hv"></b><small>${drive ? T("कि.मि./घण्टा", "km/h") : T("मिटर उचाइ", "m elevation")}</small></div>
+        hud.innerHTML = `<div class="rsh1"><b class="hv"></b><small>${T("कि.मि./घण्टा", "km/h")}</small></div>
           <div class="rsh2"><p class="rsprog"><span class="hp1"></span><span class="hp2"></span></p>
             <div class="rsbar"><i></i>${zones.filter((x) => x.status !== "open").map((x) => `<u style="left:${(x.s0 / LEN * 100).toFixed(2)}%;width:${Math.max(0.6, (x.s1 - x.s0) / LEN * 100).toFixed(2)}%;background:${STHEX[x.status]}"></u>`).join("")}</div>
             <p class="rszone"></p><p class="rsfacts"></p><div class="hbits"></div></div>
@@ -330,20 +347,20 @@
         hud.querySelectorAll("button").forEach((b2) => (b2.onclick = () => key(b2.dataset.k))); }
       const z = zoneAt(sim.s), mk = markAt(sim.s), nx = pls.filter((p) => p.s > sim.s + 80)[0], a = at(sim.s), run = runAt(sim.s), gr = z && z.approx ? null : grade(sim.s), b = Math.abs(bend(sim.s + 20, 140)), q = (c) => hud.querySelector(c);
       const set = (c, h) => { const e = q(c); if (e && e._h !== h) { e._h = h; e.innerHTML = h; } };
-      set(".hv", drive ? N(kmh(sim.v)) : N(Math.round(a.zr)));
+      set(".hv", N(kmh(sim.v)));
       set(".hp1", `${N((sim.s / 1000).toFixed(1))} / ${N((LEN / 1000).toFixed(0))} ${T("कि.मि.", "km")}`); set(".hp2", nx ? `→ ${E(T(nx.ne, nx.en))} · ${N(((nx.s - sim.s) / 1000).toFixed(1))} ${T("कि.मि.", "km")}` : "");
       q(".rsbar i").style.width = (sim.s / LEN * 100).toFixed(2) + "%";
       set(".rszone", z ? `<i style="background:${STHEX[z.status]}"></i>${E(z.name || "")} · <b>${T(...STN[z.status])}</b>` : "");
-      set(".rsfacts", `${drive ? `<span>${N(Math.round(a.zr))} ${T("मि.", "m")}</span>` : ""}${gr == null ? "" : `<span>${Math.abs(gr) < 1.5 ? T("समथर", "Level") : (gr > 0 ? "↗ " + T("उकालो", "Uphill") : "↘ " + T("ओरालो", "Downhill")) + " " + T("करिब ", "about ") + N(Math.round(Math.abs(gr))) + "%"}</span>`}`);
+      set(".rsfacts", `<span>${N(Math.round(a.zr))} ${T("मि.", "m")}</span>${gr == null ? "" : `<span>${Math.abs(gr) < 1.5 ? T("समथर", "Level") : (gr > 0 ? "↗ " + T("उकालो", "Uphill") : "↘ " + T("ओरालो", "Downhill")) + " " + T("करिब ", "about ") + N(Math.round(Math.abs(gr))) + "%"}</span>`}`);
       const FN = { x: ["जेब्रा क्रसिङ", "Zebra crossing"], s: ["ट्राफिक बत्ती", "Traffic lights"], b: ["गति अवरोधक", "Speed breaker"], u: ["बस बिसौनी", "Bus stop"], g: ["टोल", "Toll point"], l: ["रेल क्रसिङ", "Level crossing"], p: ["रोक्ने चिह्न", "Stop sign"], r: ["सानो चक्रपथ", "Mini roundabout"] };
       const nf = drive ? feats.filter((ft) => ft.s > sim.s - 5 && ft.s < sim.s + 160).sort((u1, u2) => u1.s - u2.s)[0] : null, dirt = unp.some((u1) => sim.s >= u1.s0 && sim.s <= u1.s1);
       set(".hbits", (run ? `<p class="rsbend">${run.kind === "t" ? T("सुरुङ", "Tunnel") : T("पुल", "Bridge")}${run.name ? ": " + E(run.name) : ""}</p>` : nf && FN[nf.k] ? `<p class="rsbend">${T(...FN[nf.k])} · ${N(Math.max(0, Math.round((nf.s - sim.s) / 10) * 10))} ${T("मि.", "m")}</p>` : drive && b > 60 ? `<p class="rsbend">⚠ ${T("कडा घुम्ती", "Sharp bend")}</p>` : "") + (mk ? `<p class="rsmark">${E(mk.text())}</p>` : "") + (dirt ? `<p class="rsbend">${T("कच्ची सतह (OpenStreetMap अनुसार)", "Unpaved surface (per OpenStreetMap)")}</p>` : "") + (sim.stop ? `<p class="rsstop">${E(sim.stop)}</p>` : ""));
     }
-    const key = (k) => { if (!sim) return; if (k === "end") return end(); if (k === "pause") { sim.paused = !sim.paused; if (!sim.paused && sim.stop && !sim.hard) sim.stop = ""; if (!sim.paused && sim.s >= LEN - 10) { sim.s = 0; sim.stop = ""; sim.hard = false; } } else if (k === "slow") sim.want = Math.max(10, sim.want - 10); else if (k === "fast") sim.want = Math.min(80, sim.want + 10); else if (k === "view") sim.view = sim.view === "seat" ? "chase" : "seat"; else if (k === "warp") { const L = sim.mode === "drive" ? [1, 5, 20] : [1, 2, 4]; sim.warp = L[(L.indexOf(sim.warp) + 1) % L.length]; } hudDraw(); kick(); };
+    const key = (k) => { if (!sim) return; if (k === "end") return end(); if (k === "pause") { sim.paused = !sim.paused; if (!sim.paused && sim.stop && !sim.hard) sim.stop = ""; if (!sim.paused && sim.s >= LEN - 10) { sim.s = startS; sim.stop = ""; sim.hard = false; } } else if (k === "slow") sim.want = Math.max(10, sim.want - 10); else if (k === "fast") sim.want = Math.min(80, sim.want + 10); else if (k === "view") sim.view = sim.view === "seat" ? "chase" : "seat"; else if (k === "warp") { const L = sim.mode === "drive" ? [1, 5, 20] : [1, 3, 10]; sim.warp = L[(L.indexOf(sim.warp) + 1) % L.length]; } hudDraw(); kick(); };
     const text = () => {
       bFly.innerHTML = `▶ ${T("बाटो हेर्नुहोस्", "Watch the road")}`; bDrive.innerHTML = `${T("चलाएर हेर्नुहोस्", "Test drive")}`; el.classList.toggle("sim", !!sim);
       note.innerHTML = sim && sim.mode === "drive" ? T("अभ्यास मात्र: वास्तविक बाटो, उचाइ र आधिकारिक अवस्था देखिन्छ, तर सडकको सतह, मौसम र वास्तविक सवारी देखिँदैन। रूख र गाडी सजावट हुन्।", "A simulation: the real line, heights, buildings and official status, but not the road surface, weather or live traffic. Trees and vehicles are decoration.")
-        : `${[...new Set(zones.map((z) => z.status))].map((k) => `<b style="color:${STHEX[k]}">▬</b> ${T(...STN[k])}`).join(" &nbsp;")} <span>${approx ? T("केही खण्डको रेखा सरलीकृत छ। ", "Some sections use a simplified line. ") : T("वास्तविक सडक रेखा र उचाइ। ", "Real road line and heights. ")}${T("भवन OpenStreetMap का वास्तविक आकार हुन् (तला नलेखिएकामा दुई तला मानिएको)। रूख र गाडी सजावट हुन्।", "Buildings are real OpenStreetMap footprints (two storeys assumed where floors are not mapped). Trees and vehicles are decoration.")} © OpenStreetMap · Mapzen</span>`;
+        : o.note ? o.note() : `${[...new Set(zones.map((z) => z.status))].map((k) => `<b style="color:${STHEX[k]}">▬</b> ${T(...STN[k])}`).join(" &nbsp;")} <span>${slides.length ? T("पहिरो चित्रण मात्र हो: सूचनाले ठ्याक्कै बिन्दु दिएको छैन। ", "The landslide is an illustration: the notice gives no exact point. ") : ""}${approx ? T("केही खण्डको रेखा सरलीकृत छ। ", "Some sections use a simplified line. ") : T("वास्तविक सडक रेखा र उचाइ। ", "Real road line and heights. ")}${T("भवन OpenStreetMap का वास्तविक आकार हुन् (तला नलेखिएकामा दुई तला मानिएको)। रूख र गाडी सजावट हुन्।", "Buildings are real OpenStreetMap footprints (two storeys assumed where floors are not mapped). Trees and vehicles are decoration.")} © OpenStreetMap · Mapzen</span>`;
     };
     let hudT = 0;
     function frame(t) {
@@ -357,25 +374,25 @@
             if (feats.some((ft) => ft.s > sim.s && ft.s < sim.s + 30 && "xsbl".indexOf(ft.k) >= 0)) target = Math.min(target, 18 / 3.6);
             if (z && z.status === "blocked" && !sim.hard) { sim.hard = true; sim.stop = T("यो खण्ड आधिकारिक सूचना अनुसार बन्द छ। यात्रा अघि प्रहरी (१००) मा बुझ्नुहोस्।", "This section is blocked by official notice. Check with police (100) before you travel."); sim.paused = true; sim.v = 0; }
             sim.v += clamp(target - sim.v, -5.5 * dt, 2.4 * dt); sim.s += sim.v * dt * sim.warp; cars.forEach((c) => { c.s += c.dir * 12 * c.k * dt * Math.min(sim.warp, 4); if (c.s > LEN) c.s -= LEN; if (c.s < 0) c.s += LEN; }); }
-          else sim.s += Math.max(140, LEN / 70) * dt * sim.warp;
+          else { const bw = Math.abs(bend(sim.s + 10, 110)), tv = Math.max(9, 22 * (1 - Math.min(0.6, bw / 120))); sim.v += clamp(tv - sim.v, -8 * dt, 5 * dt); sim.s += sim.v * dt * sim.warp; }   /* about 80 km/h on the straight, slower through bends */
           if (sim.s >= LEN - 6) { sim.s = LEN - 6; sim.paused = true; sim.v = 0; sim.stop = T("पुगियो।", "You have arrived."); }
         }
-        const a = at(sim.s), ah = at(sim.s + (drive ? 30 : 700)), want = Math.atan2(ah.x - a.x, ah.y - a.y); let d = want - cam.yaw; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
-        const e = Math.min(1, dt * (drive ? (sim.view === "seat" ? 9 : 2.6) + sim.warp * 0.8 : 1.4)), k = Math.min(1, dt * (drive ? 6 : 3));
+        const a = at(sim.s), ah = at(sim.s + (drive ? 30 : 45)), want = Math.atan2(ah.x - a.x, ah.y - a.y); let d = want - cam.yaw; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+        const e = Math.min(1, dt * ((drive ? (sim.view === "seat" ? 9 : 2.6) : 2.2) + sim.warp * 0.8)), k = Math.min(1, dt * (drive ? 6 : 3));
         { const seat = drive && sim.view === "seat";
           if (seat) { /* the driver's eye sits in the car, in the left lane; the view point is set from the eye, not the other way round */
             const a2 = at(sim.s + 14), hy = Math.atan2(a2.x - a.x, a2.y - a.y); let dd = hy - cam.yaw; while (dd > Math.PI) dd -= 2 * Math.PI; while (dd < -Math.PI) dd += 2 * Math.PI; cam.yaw += dd * Math.min(1, dt * 6);
             const kk = Math.min(1, dt * 8), cp2 = Math.cos(cam.pitch), ex = a.x - a.dy * 1.8, ey = a.y + a.dx * 1.8, ez = a.z + 2.05;
             cam.tx += (ex + Math.sin(cam.yaw) * cp2 * cam.dist - cam.tx) * kk; cam.ty += (ey + Math.cos(cam.yaw) * cp2 * cam.dist - cam.ty) * kk; cam.tz += (ez - Math.sin(cam.pitch) * cam.dist - cam.tz) * kk; }
-          else { cam.yaw += d * e; const ah2 = drive ? 6 : 350; cam.tx += (a.x + a.dx * ah2 - cam.tx) * k; cam.ty += (a.y + a.dy * ah2 - cam.ty) * k; cam.tz += (a.z + (drive ? 1.6 : 0) - cam.tz) * k; } }
-        { const seat = drive && sim.view === "seat"; cam.dist += ((seat ? 22 : drive ? 19 : 1000) - cam.dist) * Math.min(1, dt * (seat ? 4 : 1.6)); cam.pitch += ((seat ? 2.2 : drive ? 12 : 21) * RAD - cam.pitch) * Math.min(1, dt * (seat ? 4 : 1.6)); }
+          else { cam.yaw += d * e; const ah2 = drive ? 6 : 12; cam.tx += (a.x + a.dx * ah2 - cam.tx) * k; cam.ty += (a.y + a.dy * ah2 - cam.ty) * k; cam.tz += (a.z + (drive ? 1.6 : 2.2) - cam.tz) * k; } }
+        { const seat = drive && sim.view === "seat"; cam.dist += ((seat ? 22 : drive ? 19 : 34) - cam.dist) * Math.min(1, dt * (seat ? 4 : 1.6)); cam.pitch += ((seat ? 2.2 : drive ? 12 : 13) * RAD - cam.pitch) * Math.min(1, dt * (seat ? 4 : 1.6)); }
         dirty = true; if (t - hudT > 220) { hudT = t; hudDraw(); }
       }
       if (dirty) draw();
       if (vis && sim) raf = requestAnimationFrame(frame);
     }
     const kick = () => { dirty = true; if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
-    const start = (mode) => { sim = { mode, view: "chase", s: 0, v: 0, want: 40, warp: mode === "drive" ? (LEN > 30000 ? 5 : 1) : 1, paused: false, stop: "", hard: false }; text(); hudDraw(); if (G.pulse && G.pulse.track) G.pulse.track("drive3d-" + mode); kick(); };
+    const start = (mode) => { sim = { mode, view: "chase", s: startS, v: 0, want: 40, warp: 1, paused: false, stop: "", hard: false }; text(); hudDraw(); if (G.pulse && G.pulse.track) G.pulse.track("drive3d-" + mode); kick(); };
     const end = () => { if (!sim) return; sim = null; touched = false; cam = Object.assign({}, HOME); text(); hudDraw(); kick(); };
     bFly.onclick = () => start("fly"); bDrive.onclick = () => start("drive");
     el.querySelectorAll(".rsctl button").forEach((b) => (b.onclick = () => { const a = b.dataset.a; if (a === "sun") { forceDay = !forceDay; light = sun(forceDay); b.classList.toggle("on", forceDay); return kick(); } if (sim) return end();
