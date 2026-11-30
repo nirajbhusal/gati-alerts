@@ -131,7 +131,7 @@
   <div class="bar">
     <div class="hl">
     <button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="मेनु / Menu">☰</button>
-    <button class="langbtn" type="button" id="langbtn" aria-label="Switch language / भाषा बदल्नुहोस्"><span class="lfull">${b("English", "नेपाली")}</span><span class="lshort" aria-hidden="true">${b("EN", "ने")}</span></button>
+    <button class="langbtn" type="button" id="langbtn" aria-haspopup="menu" aria-expanded="false" aria-label="भाषा · Language"><span class="lglobe" aria-hidden="true">🌐</span><span class="lfull">${b("नेपाली", "English")}</span><span class="lcar" aria-hidden="true">▾</span></button>
     </div>
     <a class="brand" href="${ROOT}" aria-label="गति Gati"><span class="logo logo-l lgw" aria-hidden="true"><img class="lgb" src="${ROOT}assets/img/brand/logo-h-base.png" alt="" width="88" height="40"><img class="lga a1" src="${ROOT}assets/img/brand/logo-h-arc1.png" alt="" width="88" height="40"><img class="lga a2" src="${ROOT}assets/img/brand/logo-h-arc2.png" alt="" width="88" height="40"><img class="lga a3" src="${ROOT}assets/img/brand/logo-h-arc3.png" alt="" width="88" height="40"></span><span class="logo logo-d lgw" aria-hidden="true"><img class="lgb" src="${ROOT}assets/img/brand/logo-h-white-base.png" alt="" width="88" height="40"><img class="lga a1" src="${ROOT}assets/img/brand/logo-h-white-arc1.png" alt="" width="88" height="40"><img class="lga a2" src="${ROOT}assets/img/brand/logo-h-white-arc2.png" alt="" width="88" height="40"><img class="lga a3" src="${ROOT}assets/img/brand/logo-h-white-arc3.png" alt="" width="88" height="40"></span><small class="tagline">${b("सही सूचना, सही समयमा ।", "The right alert, right on time.")}</small></a>
     <div class="hr">
@@ -355,10 +355,12 @@
   const closeNav = (f) => { if (!nav.classList.contains("open")) return; nav.classList.remove("open"); mb.setAttribute("aria-expanded", false); if (f) mb.focus(); };
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeNav(true); });
   nav.addEventListener("click", (e) => { const a = e.target.closest("a[href]"); if (a && a.hash && a.pathname === location.pathname) closeNav(false); });
-  header.querySelector("#langbtn").onclick = () => G.setLang(G.lang === "ne" ? "en" : "ne");
+  /* the globe opens the language menu (assets/js/locale.js, loaded on first use); if it cannot load, it flips Nepali and English */
+  lb.onclick = () => { if (G.localeMenu) return G.localeMenu(lb); addEventListener("gati:locale-ready", () => G.localeMenu(lb), { once: true });
+    if (G.localeReady || document.querySelector("script[data-locale]")) return; const s = document.createElement("script"); s.src = ROOT + "assets/js/locale.js"; s.dataset.locale = "1"; s.onerror = () => G.setLang(G.lang === "ne" ? "en" : "ne"); document.body.appendChild(s); };
   G.setLang = (l) => { G.lang = l; localStorage.setItem("gati-lang", l); document.documentElement.lang = l; G.listeners.forEach((f) => f(l)); };
   /* Regional interface language (Maithili, Bhojpuri, ...): loaded only when chosen, or on the settings page to offer it. */
-  try { if (localStorage.getItem("gati-locale") || PAGE === "me" || PAGE === "home") addEventListener("DOMContentLoaded", () => { const s = document.createElement("script"); s.src = ROOT + "assets/js/locale.js"; document.body.appendChild(s); }); } catch (e) {}
+  try { if (localStorage.getItem("gati-locale") || PAGE === "me") addEventListener("DOMContentLoaded", () => { const s = document.createElement("script"); s.src = ROOT + "assets/js/locale.js"; s.dataset.locale = "1"; document.body.appendChild(s); }); } catch (e) {}
   const save = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
   G.toggleNum = () => {}; /* retired: numerals follow the language */
   G.setNum = () => {}; /* retired */
