@@ -277,6 +277,10 @@
   const brkClock = (min) => { const h = Math.floor(min / 60), mm = String(min % 60).padStart(2, "0"); return G.lang === "ne" ? G.num(`${h}:${mm}`) : `${h % 12 || 12}${mm === "00" ? "" : ":" + mm} ${h < 12 ? "AM" : "PM"}`; };
   /* notices that have a baked road scene: part of the alert identifier, then the file in data/geo/spots */
   const BRK_SPOTS = [["ghopte-bhir", "ghopte-bhir"]];
+  /* the same notices as stretches on the road, for the 3D road view: both ends of the stretch, the daily window, and whether it is in force now */
+  G.brkMarks = () => G.breaking().then((L) => Promise.all(L.map((a) => { const sp = (BRK_SPOTS.find((p) => a.identifier.indexOf(p[0]) >= 0) || [])[1]; if (!sp) return null;
+    return G.json("data/geo/spots/" + sp + ".json").then((D) => { const kx = 111320 * Math.cos(D.centre[0] * Math.PI / 180), ll = (i) => [D.centre[0] + D.road[i * 2 + 1] / 110540, D.centre[1] + D.road[i * 2] / kx], w = brkWin(a), d = new Date(Date.now() + G.tzMs), now = d.getUTCHours() * 60 + d.getUTCMinutes();
+      return { id: a.identifier, a: ll(D.stretch[0]), b: ll(D.stretch[1]), win: w, from: w ? brkClock(w.s) : "", to: w ? brkClock(w.e) : "", inside: !!w && now >= w.s && now < w.e, alert: a }; }).catch(() => null); }))).then((x) => x.filter(Boolean)).catch(() => []);
   const brkHero = (a, x, w) => { const i = a.info[G.lang] || a.info.ne, c = G.SEVCOLOR[a.severity], T = (ne, en) => (G.lang === "ne" ? ne : en), E = G.esc;
     const hd = String(i.headline || ""), k = hd.indexOf(":"), place = k > 0 ? hd.slice(0, k).trim() : hd, rest = k > 0 ? hd.slice(k + 1).trim() : "";
     const d = new Date(Date.now() + G.tzMs), now = d.getUTCHours() * 60 + d.getUTCMinutes(), on = Date.parse((a.info.en || i).onset || (a.info.en || i).effective || a.sent) <= Date.now(), inside = !!w && on && now >= w.s && now < w.e;
