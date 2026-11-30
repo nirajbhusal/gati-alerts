@@ -203,8 +203,8 @@
       /* 2D: straight down, north up, the whole road in the frame */
       Object.assign(HOME2, { tx: HOME.tx, ty: HOME.ty, tz: HOME.tz, yaw: 0, pitch: 88 * RAD, dist: clamp(Math.max(ex / (2 * th * (W / H)), ey / (2 * th)) * 1.3, 900, MAXD) });
       /* a view opened for one place starts close on that place, at an angle along the road, not on the whole stretch */
-      if (air) { const a = at(air.thr + air.length / 2); Object.assign(HOME, { tx: a.x, ty: a.y, tz: a.z, yaw: Math.atan2(a.dx, a.dy) + 0.75, pitch: 24 * RAD, dist: Math.max(1100, air.length * 0.95) }); }
-      if (foc || (o.zoom && !air)) { const a = at(foc ? spotS : zoomS); Object.assign(HOME, { tx: a.x, ty: a.y, tz: a.z, yaw: Math.atan2(a.dx, a.dy) + 0.55, pitch: 24 * RAD, dist: W < 500 ? 260 : 200 }); } };
+      if (air) { const a = at(air.thr + air.length * 0.3); Object.assign(HOME, { tx: a.x, ty: a.y, tz: a.z, yaw: Math.atan2(a.dx, a.dy) + 0.6, pitch: 20 * RAD, dist: Math.max(480, air.length * 0.4) }); }
+      if (foc || !air) { const a = at(foc ? spotS : zoomS); Object.assign(HOME, { tx: a.x, ty: a.y, tz: a.z, yaw: Math.atan2(a.dx, a.dy) + 0.55, pitch: 24 * RAD, dist: trail ? (W < 500 ? 150 : 110) : (W < 500 ? 260 : 200) }); } };   /* every view opens close on a spot; 2D shows the whole line */
     const home = () => Object.assign({}, flat ? HOME2 : HOME);
     const size = () => { const r = el.getBoundingClientRect(); dpr = Math.min(coarse ? 1.25 : 2, devicePixelRatio || 1); W = Math.max(200, r.width); H = Math.max(160, r.height); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); fit(); if (!touched && !sim) cam = home(); dirty = true; };   /* until the reader moves it, the view follows the frame */
     const proj = (x, y, z) => { const a = x - OX, b = y - OY, w = VP[3] * a + VP[7] * b + VP[11] * z + VP[15]; if (w < 1) return null; return [(VP[0] * a + VP[4] * b + VP[8] * z + VP[12]) / w * W / 2 + W / 2, H / 2 - (VP[1] * a + VP[5] * b + VP[9] * z + VP[13]) / w * H / 2, w]; };
