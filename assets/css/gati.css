@@ -2939,3 +2939,24 @@ li.brkhero .trust.t-Official,body[data-page=sources] .trust.t-Official,.afsrc .t
 .flbtn{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink)!important;font-weight:700;font-size:var(--fs-5);text-decoration:none!important;transition:transform .15s ease,box-shadow .15s ease}
 .flbtn:hover{transform:translateY(-1px);box-shadow:var(--sh1)}.flbtn.main{background:#0B1424;color:#fff!important;border-color:#0B1424}.flbtns{display:flex;flex-wrap:wrap;gap:6px}
 @media(max-width:900px){.flask{grid-template-columns:1fr}}
+
+/* ---------- Home, redesigned: my place beside the quick actions, the map beside Right now, alerts as a grid ---------- */
+.homev3>#hme{order:1;margin:0 0 16px}.homev3>#hinfo{order:1!important}
+.hme .affacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hme .afhact .afcall{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:99px;font-weight:700;text-decoration:none!important;border:1px solid var(--line);background:var(--surface);color:var(--ink)!important;cursor:pointer;font:inherit;font-weight:700}
+.hme .afhact .afcall.key{background:#0B1424;color:#fff!important;border-color:#0B1424}
+.homev3 .hcols{display:block!important}.homev3 .hleft,.homev3 .hright{display:block!important;max-width:none!important;width:auto!important}
+.homev3 #active{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:start}.homev3 #active>*{margin:0}
+.homev3 .hright>#watch{margin-top:16px}
+@media(min-width:1000px){
+  .homev3{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:18px;align-items:start}
+  .homev3>*{grid-column:1/-1;min-width:0}
+  .homev3>#hme{grid-column:1/8;align-self:stretch}.homev3>#hinfo{grid-column:8/-1;align-self:stretch}
+  .homev3>#hinfo .hgsteps{grid-template-columns:1fr!important;gap:8px}.homev3>#hinfo .hgsteps a{min-height:0}
+  #hmap .hmgrid{grid-template-columns:minmax(0,1fr) 280px!important;gap:18px!important;align-items:start}
+  #hmap .hmside .hmnow{grid-template-columns:1fr!important}
+  .homev3:has(#hme) #hmap .hmnear{display:none}
+}
+.homev3 #active>.empty{grid-column:1/-1}
+.homev3:has(#hme) #hmap .hmnear{display:none}
+@media(min-width:1000px){#hmap .hmmain{position:sticky;top:120px}}
