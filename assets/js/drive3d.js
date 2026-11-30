@@ -186,7 +186,8 @@
     /* ---------- camera ---------- */
     const foc = o.focus != null ? marks[o.focus] : null;
     if (foc) { bx0 = by0 = 1e12; bx1 = by1 = -1e12; R.forEach((p) => { if (p.s < foc.s0 - 400 || p.s > foc.s1 + 400) return; bx0 = Math.min(bx0, p.x); bx1 = Math.max(bx1, p.x); by0 = Math.min(by0, p.y); by1 = Math.max(by1, p.y); });
-      const m = at((foc.s0 + foc.s1) / 2); pls.push({ ne: o.label, en: o.label, s: (foc.s0 + foc.s1) / 2, x: m.x, y: m.y, z: m.z, near: true, pin: true }); }
+      const m = at(Math.min(S, foc.s0 + 16)); pls.push({ ne: o.label, en: o.label, s: Math.min(S, foc.s0 + 16), x: m.x, y: m.y, z: m.z, near: true, pin: true }); }
+    const spotS = foc ? Math.min(S, foc.s0 + 16) : 0;
     const startS = foc ? Math.max(0, foc.s0 - 900) : 0;
     const span = Math.max(bx1 - bx0, (by1 - by0) * 1.7, 1500), east = (bx1 - bx0) >= (by1 - by0), midp = at(foc ? (foc.s0 + foc.s1) / 2 : LEN / 2);
     let W = 0, H = 0, dpr = 1, FOV = 46 * RAD;
@@ -196,7 +197,9 @@
       HOME.yaw = alongX ? 0 : 90 * RAD; const across = alongX ? ex : ey, depth = alongX ? ey : ex, th = Math.tan(FOV / 2);
       HOME.dist = clamp(Math.max(across / (2 * th * (W / H)) * 1.22, depth / (2 * th) * 0.8), 900, MAXD);
       /* 2D: straight down, north up, the whole road in the frame */
-      Object.assign(HOME2, { tx: HOME.tx, ty: HOME.ty, tz: HOME.tz, yaw: 0, pitch: 88 * RAD, dist: clamp(Math.max(ex / (2 * th * (W / H)), ey / (2 * th)) * 1.3, 900, MAXD) }); };
+      Object.assign(HOME2, { tx: HOME.tx, ty: HOME.ty, tz: HOME.tz, yaw: 0, pitch: 88 * RAD, dist: clamp(Math.max(ex / (2 * th * (W / H)), ey / (2 * th)) * 1.3, 900, MAXD) });
+      /* a view opened for one place starts close on that place, at an angle along the road, not on the whole stretch */
+      if (foc) { const a = at(spotS); Object.assign(HOME, { tx: a.x, ty: a.y, tz: a.z, yaw: Math.atan2(a.dx, a.dy) + 0.55, pitch: 24 * RAD, dist: W < 500 ? 260 : 200 }); } };
     const home = () => Object.assign({}, flat ? HOME2 : HOME);
     const size = () => { const r = el.getBoundingClientRect(); dpr = Math.min(coarse ? 1.25 : 2, devicePixelRatio || 1); W = Math.max(200, r.width); H = Math.max(160, r.height); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); fit(); if (!touched && !sim) cam = home(); dirty = true; };   /* until the reader moves it, the view follows the frame */
     const proj = (x, y, z) => { const a = x - OX, b = y - OY, w = VP[3] * a + VP[7] * b + VP[11] * z + VP[15]; if (w < 1) return null; return [(VP[0] * a + VP[4] * b + VP[8] * z + VP[12]) / w * W / 2 + W / 2, H / 2 - (VP[1] * a + VP[5] * b + VP[9] * z + VP[13]) / w * H / 2, w]; };
