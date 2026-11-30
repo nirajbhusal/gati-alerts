@@ -3035,3 +3035,18 @@ li.brkhero .trust.t-Official,body[data-page=sources] .trust.t-Official,.afsrc .t
 @media(max-width:600px){.brkhero.hasmap .bhmap,.brkhero.hasmap .bhmap.d3{aspect-ratio:auto;width:100%;justify-self:stretch;height:clamp(300px,86vw,380px);min-height:0}
 .brkhero.hasmap .bhmap .d3acts{right:52px}.brkhero.hasmap:has(.brkx) .bhmap .rsctl{top:54px}
 .brkhero.hasmap .brkx{top:calc(clamp(14px,2vw,20px) + 8px);right:calc(clamp(14px,2.4vw,26px) + 8px);width:36px;min-width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.18)}}
+/* places passed on the way */
+.d3lab.d3way{font-weight:600;font-size:.68rem;padding:3px 8px;background:rgba(20,32,43,.82);color:#fff}.d3lab.d3way::after{background:rgba(20,32,43,.82)}
+.rshud .hhere::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#F28C1E;margin-right:.4em;vertical-align:.1em}
+/* the drive panel on a phone: three short lines and one row of controls, so the road stays in view */
+@media(max-width:600px){.rsbox.d3.sim .rshud{font-size:.7rem;line-height:1.3;gap:3px 8px;padding:6px 8px;left:6px;right:6px;top:6px;border-radius:12px}
+.rsbox.d3.sim .rsh3{flex-wrap:nowrap;gap:4px;margin-top:2px}.rsbox.d3.sim .rsh3 button{min-width:30px;min-height:30px;font-size:.72rem;padding:0 7px;border-radius:8px}.rsbox.d3.sim .rsh3 span{min-width:1.8em}
+.rsbox.d3.sim .rsh3 button[data-k=warp]{margin-left:auto}.rsbox.d3.sim .rsh3 button[data-k=end]{padding:0 8px;font-size:.72rem}
+.rsbox.d3.sim .rsfacts{gap:8px;font-size:.68rem}.rsbox.d3.sim .rszone{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* on a phone the view's buttons sit under the action row, never behind it */
+@media(max-width:600px){.rsbox.d3:not(.sim) .rsctl{top:52px}.rsbox.d3 .d3acts{right:10px}.brkhero.hasmap .bhmap .rsbox.d3:not(.sim) .rsctl,.brkhero.hasmap:has(.brkx) .bhmap .rsctl{top:54px}}
+/* the place being passed, as a road sign over the view */
+.d3now{position:absolute;left:50%;bottom:36%;transform:translateX(-50%);margin:0;z-index:2;padding:6px 14px;border-radius:8px;background:#0B6B3A;color:#fff;border:2px solid #fff;outline:2px solid #0B6B3A;font:800 1rem/1.2 Inter,Mukta,sans-serif;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:none}
+.d3now[hidden],.rsbox:not(.sim) .d3now{display:none}
+@media(prefers-reduced-motion:no-preference){.d3now{animation:d3now .35s ease-out}@keyframes d3now{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}}
+@media(max-width:600px){.d3now{font-size:.86rem;padding:5px 11px;bottom:34%}}
