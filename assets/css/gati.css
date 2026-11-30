@@ -3050,3 +3050,4 @@ li.brkhero .trust.t-Official,body[data-page=sources] .trust.t-Official,.afsrc .t
 .d3now[hidden],.rsbox:not(.sim) .d3now{display:none}
 @media(prefers-reduced-motion:no-preference){.d3now{animation:d3now .35s ease-out}@keyframes d3now{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}}
 @media(max-width:600px){.d3now{font-size:.86rem;padding:5px 11px;bottom:34%}}
+.rtimed .tag.rs-open{background:color-mix(in srgb,#16a34a 16%,var(--surface));color:#166534;border:1px solid color-mix(in srgb,#16a34a 40%,transparent)}html[data-theme=dark] .rtimed .tag.rs-open{color:#86efac}
