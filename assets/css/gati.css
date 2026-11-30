@@ -2773,3 +2773,20 @@ html:not([data-theme=dark]) .brkhero .brkx{color:var(--ink)!important;background
 .breaking li.brkhero+li.brkhero{border-top:0}
 .bhheld{margin-top:6px!important;font-size:.8rem;line-height:1.35;color:rgba(255,255,255,.82);border-left:3px solid var(--sc);padding-left:8px}
 html:not([data-theme=dark]) .bhheld{color:var(--slate)}
+/* Breaking banner with a real map of the place: the map on the left, the notice on the right; stacked on phones */
+.bhmap{display:none}
+.brkhero.hasmap .bhmap{display:block;position:relative;min-height:300px;height:100%;border-radius:14px;overflow:hidden;background:#D8C49C;border:1px solid var(--line);z-index:0}
+.bhmap .rscv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;user-select:none}.bhmap .rscv:active{cursor:grabbing}
+.bhmap .rsctl{position:absolute;top:10px;right:10px;display:grid;gap:6px}
+.bhmap .rsctl button,.bhmap .rsdrive{font:700 1rem/1 Inter,Mukta,sans-serif;color:#14202B;background:rgba(255,255,255,.94);border:1px solid rgba(11,20,36,.18);border-radius:10px;min-width:36px;min-height:36px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .15s ease,background .15s ease}
+.bhmap .rsctl button:hover,.bhmap .rsdrive:hover{background:#fff;transform:translateY(-1px)}
+.bhmap .rsdrive{position:absolute;top:10px;left:10px;font-size:.84rem;padding:0 14px;border-radius:99px}
+.bhmap .rsnote{position:absolute;left:8px;right:8px;bottom:8px;margin:0;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.92);color:#14202B;font:600 .72rem/1.4 Inter,Mukta,sans-serif;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.bhmap .rsnote span{opacity:.7;font-weight:500}.bhmap .rsnote a{color:#0F7C86!important;font-weight:700;text-decoration:none!important;white-space:nowrap}
+html[data-theme=dark] .brkhero.hasmap .bhmap{background:#172029}html[data-theme=dark] .bhmap .rsctl button,html[data-theme=dark] .bhmap .rsdrive,html[data-theme=dark] .bhmap .rsnote{background:rgba(11,20,36,.9);color:#EAF0F6;border-color:rgba(255,255,255,.18)}html[data-theme=dark] .bhmap .rsnote a{color:#6FD0DA!important}
+@media(max-width:1020px){.brkhero.hasmap .bhmap{min-height:0;height:auto;aspect-ratio:16/10}}
+@media(max-width:600px){.brkhero.hasmap .bhmap{aspect-ratio:1/1}.bhmap .rsnote{font-size:.68rem;padding:5px 8px}.bhmap .rsnote span{display:none}.bhmap .rsctl{gap:4px}.bhmap .rsctl button{min-width:32px;min-height:32px}.bhmap .rsdrive{min-height:32px;font-size:.8rem}}
+.breaking li.brkhero.hasmap,.brklist li.brkhero.hasmap{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"view main" "view time" "view side";align-items:start;row-gap:12px}
+.breaking li.brkhero.hasmap.nowin,.brklist li.brkhero.hasmap.nowin{grid-template-areas:"view main" "view side"}
+.brkhero.hasmap .bhmap{grid-area:view}.brkhero.hasmap .bhmain{grid-area:main}.brkhero.hasmap .bhtime{grid-area:time}.brkhero.hasmap .bhside{grid-area:side}
+@media(max-width:1020px){.breaking li.brkhero.hasmap,.brklist li.brkhero.hasmap{grid-template-columns:minmax(0,1fr);grid-template-areas:"view" "main" "time" "side"}.breaking li.brkhero.hasmap.nowin,.brklist li.brkhero.hasmap.nowin{grid-template-areas:"view" "main" "side"}.brkhero.hasmap .bhmap{height:240px;min-height:0}.brkhero.hasmap .bhside{grid-column:auto}.brkhero.hasmap .brkx{z-index:3;background:rgba(255,255,255,.92)!important;color:#14202B!important}.brkhero.hasmap .bhmain{padding-right:0}}
