@@ -73,7 +73,7 @@
     "va=vec2(a.x*1.42,hw);vw=q.xy;vs=a.y;vf=a.z;vz=zc;vd=distance(q,eye);gl_Position=vec4(o.xy,o2.z/o2.w*o.w,o.w);}";
   /* road: grained asphalt with wheel tracks and worn paint; gravel shoulders in a drive, the status colour as the edge band from afar */
   const FS_R = "precision highp float;varying vec2 va,vw;varying float vs,vd,vf;varying vec4 vz;uniform vec3 uSunC,uAmb;uniform float uBand,uOver,uTrail,uThr,uEnd;" + FOG + NOISE +
-    "void main(){if(vf>4.5)discard;float x=abs(va.x),hw=va.y;if(vf>3.5){if(x>1.)discard;float gr=fbm(vw/2.3);vec3 rc=vec3(.22,.22,.24)+(gr-.5)*.07;float d0=vs-uThr,d1=uEnd-vs;" +
+    "void main(){float x=abs(va.x),hw=va.y;if(vf>5.5){if(x>1.||fract(vs/70.)<.45)discard;gl_FragColor=vec4(fog(vec3(.16,.17,.2)*(uAmb+uSunC*.7),vd),1.);return;}if(vf>4.5)discard;if(vf>3.5){if(x>1.)discard;float gr=fbm(vw/2.3);vec3 rc=vec3(.22,.22,.24)+(gr-.5)*.07;float d0=vs-uThr,d1=uEnd-vs;" +
     "if(x<.035&&fract(vs/60.)<.5&&d0>70.&&d1>70.)rc=vec3(.93);if(x>.9&&x<.95)rc=vec3(.9);if(((d0>6.&&d0<36.)||(d1>6.&&d1<36.))&&x<.82&&fract(x*5.5)<.55)rc=vec3(.93);" +
     "if(((d0>150.&&d0<172.)||(d1>150.&&d1<172.))&&x>.3&&x<.6)rc=vec3(.93);gl_FragColor=vec4(fog(rc*(uAmb+uSunC*.75),vd),1.);return;}float g=fbm(vw/1.7),g2=vnz(vw/.33),nearv=1.-smoothstep(40.,260.,vd);vec3 c=vec3(.25,.25,.27)+((g-.5)*.08+(g2-.5)*.05)*nearv;" +
     "c*=1.-.09*exp(-pow((x-.5)/.17,2.))*nearv;if(vf>2.5)c=mix(vec3(.50,.42,.31),vec3(.61,.53,.41),g)+(g2-.5)*.09*nearv;else if(vf>1.5)c*=.62;else if(vf>.5)c=vec3(.41,.41,.43)+(g-.5)*.05;" +
@@ -121,14 +121,14 @@
       const dir = i1 > i0 ? 1 : -1, s0 = S; approx = approx || J.approx;
       const fl = new Array(n).fill(null); J.runs.forEach((r) => { for (let i = r[0]; i <= r[1]; i++) fl[i] = r; });
       for (let i = i0; i !== i1 + dir; i += dir) { const p = pt(i); if (R.length) { const a = R[R.length - 1]; const d = i === i0 ? Math.hypot(a.x - p[0], a.y - p[1]) : Math.abs(J.len[i] - J.len[i - dir]); if (i === i0 && d < 2) continue; S += d; }
-        let z = hOf(P, p[0], p[1]); if (z !== z) z = p[2]; const run = fl[i]; if (run && run[2] === "b") z = Math.max(z, p[2]);
-        R.push({ x: p[0], y: p[1], z, zr: p[2], s: S, leg: li, run }); bx0 = Math.min(bx0, p[0]); bx1 = Math.max(bx1, p[0]); by0 = Math.min(by0, p[1]); by1 = Math.max(by1, p[1]); }
+        let z = hOf(P, p[0], p[1]); if (z !== z) z = p[2]; const run = fl[i], deep = !!run && run[2] === "t" && Math.abs(J.len[run[1]] - J.len[run[0]]) >= 150; if (run && run[2] === "b") z = Math.max(z, p[2]); else if (deep) z = p[2];   /* a tunnel of 150 m or more runs at its own height under the hill; a short underpass stays on the surface */
+        R.push({ x: p[0], y: p[1], z, zr: p[2], s: S, leg: li, run, deep }); bx0 = Math.min(bx0, p[0]); bx1 = Math.max(bx1, p[0]); by0 = Math.min(by0, p[1]); by1 = Math.max(by1, p[1]); }
       const stt = STC[l.status] ? l.status : "none"; zones.push({ s0, s1: S, status: stt, name: l.name, approx: J.approx, slide: l.slide });
       const la = J.len[i0], lo = Math.min(la, J.len[i1]), hi = Math.max(la, J.len[i1]);   /* real things on the road, from OpenStreetMap: crossings, signals, speed breakers, stops; and unpaved stretches */
       (J.feat || []).forEach(([d, k]) => { if (d >= lo && d <= hi) feats.push({ s: s0 + Math.abs(d - la), k }); });
       (J.unpaved || []).forEach(([d0, d1]) => { if (d1 >= lo && d0 <= hi) { const a = s0 + Math.abs(Math.max(lo, Math.min(hi, d0)) - la), b = s0 + Math.abs(Math.max(lo, Math.min(hi, d1)) - la); unp.push({ s0: Math.min(a, b), s1: Math.max(a, b) }); } });
     });
-    R.forEach((p, i) => { if (p.run && (!i || R[i - 1].run !== p.run)) { let j = i; while (j + 1 < R.length && R[j + 1].run === p.run) j++; runs.push({ s0: p.s, s1: R[j].s, kind: p.run[2], name: p.run[3] }); } });
+    R.forEach((p, i) => { if (p.run && (!i || R[i - 1].run !== p.run)) { let j = i; while (j + 1 < R.length && R[j + 1].run === p.run) j++; runs.push({ s0: p.s, s1: R[j].s, kind: p.run[2], name: String(p.run[3] || "").split("|")[G.lang === "ne" ? 1 : 0] || String(p.run[3] || "").split("|")[0], deep: p.deep }); } });
     const LEN = S, OX = (bx0 + bx1) / 2, OY = (by0 + by1) / 2, trail = !!o.trail, air = packs.length === 1 && packs[0].air ? packs[0].air : null;   /* a trekking route: a footpath, walked, with no traffic or road furniture */
     const signs = (o.trail || air ? [] : zones).map((z) => ({ s: Math.min(S, z.s0 + 45), status: z.status, text: () => `${z.name || ""} · ${T(...STN[z.status])}` }));
     /* marked stretches: a place on the road that an official notice names, such as a daily timed closure */
@@ -171,7 +171,10 @@
       let tx = b.x - p0.x, ty = b.y - p0.y; const L = Math.hypot(tx, ty) || 1; tx /= L; ty /= L; push(a.x, a.y, a.z, -ty, tx, a.s, f, zc);
       if (i < R.length - 1) { const d = Math.hypot(b.x - a.x, b.y - a.y), k = Math.floor(d / 25); const ex = (b.x - a.x) / (d || 1), ey = (b.y - a.y) / (d || 1);
         for (let q = 1; q <= k; q++) { const t = q / (k + 1), x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t; let zz = ground(x, y, a.leg); const lin = a.z + (b.z - a.z) * t; if (zz !== zz || a.run) zz = lin; push(x, y, Math.max(zz, a.run && a.run[2] === "b" ? lin : zz), -ey, ex, a.s + (b.s - a.s) * t, f, zc); } } }
-    const RV = buf(new Float32Array(rv)), RI = buf(new Uint32Array(ri), gl.ELEMENT_ARRAY_BUFFER), RN = ri.length;
+    /* where a tunnel runs, its line is also laid on the surface as a dashed trace, for the far and 2D views */
+    const ri2 = []; { let first = true; for (let i = 0; i < R.length; i++) { const a = R[i]; if (!a.deep) { first = true; continue; } const b = R[Math.min(R.length - 1, i + 1)], p0 = R[Math.max(0, i - 1)]; let tx = b.x - p0.x, ty = b.y - p0.y; const L = Math.hypot(tx, ty) || 1; tx /= L; ty /= L;
+        const g2 = ground(a.x, a.y, a.leg); for (const sd of [-1, 1]) rv.push(a.x - OX, a.y - OY, g2 === g2 ? g2 : a.z, -ty, tx, sd, a.s, 6, 0.2, 0.2, 0.24, 1); vn += 2; if (!first) ri2.push(vn - 4, vn - 3, vn - 2, vn - 3, vn - 1, vn - 2); first = false; } }
+    const RV = buf(new Float32Array(rv)), RI = buf(new Uint32Array(ri.concat(ri2)), gl.ELEMENT_ARRAY_BUFFER), RN = ri.length, RN2 = ri2.length;
     const SKY = buf(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1])), BOX = gl.createBuffer(), TREE = gl.createBuffer(), SHB = gl.createBuffer(), SHD = gl.createBuffer(); let treeN = 0, shN = 0, treeAt = -1e9;
 
     /* ---------- page furniture ---------- */
@@ -285,6 +288,13 @@
         else if (ft.k === "g") { [5.4, -5.4].forEach((off) => box(out, side(a, off), a.dx, a.dy, 0.2, 0.2, z, z + 5.4, GY)); box(out, [a.x, a.y], a.dx, a.dy, 0.25, 5.6, z + 5.1, z + 5.6, [0.17, 0.36, 0.62]); }
         else if (ft.k === "l") { [5, -5].forEach((off) => { const c = side(a, off); box(out, c, a.dx, a.dy, 0.08, 0.08, z, z + 2.6, WH); box(out, c, a.dx, a.dy, 0.05, 0.6, z + 2.2, z + 2.5, [0.9, 0.15, 0.15], true); }); box(out, [a.x, a.y], -a.dy, a.dx, 60, 0.1, a.z + 0.66, a.z + 0.74, [0.4, 0.4, 0.42]); box(out, side(a, 0, 1.4), -a.dy, a.dx, 60, 0.1, a.z + 0.66, a.z + 0.74, [0.4, 0.4, 0.42]); }
         else if (ft.k === "p") { const c = side(a, 5); box(out, c, a.dx, a.dy, 0.06, 0.06, z, z + 2.3, GY); box(out, c, a.dx, a.dy, 0.04, 0.38, z + 1.9, z + 2.65, [0.85, 0.12, 0.12], true); } });
+      /* tunnels: the lined tube with its lamps, and a concrete portal at each mouth */
+      runs.forEach((r) => { if (!r.deep || r.s1 < a0 || r.s0 > a1) return; const CON = [0.66, 0.66, 0.68];
+        for (let q = Math.max(r.s0, a0); q < Math.min(r.s1, a1); q += 12) { const a = at(q + 6), k = Math.round(q / 12);
+          [5.3, -5.3].forEach((off) => { box(out, side(a, off), a.dx, a.dy, 6.1, 0.2, a.z + 0.4, a.z + 5.4, [0.4, 0.4, 0.42]); box(out, side(a, off * 0.955), a.dx, a.dy, 6.1, 0.03, a.z + 1.5, a.z + 1.75, [0.93, 0.93, 0.9], true); });
+          box(out, [a.x, a.y], a.dx, a.dy, 6.1, 5.5, a.z + 5.4, a.z + 5.8, [0.24, 0.24, 0.26]);
+          if (k % 2 === 0) [2.2, -2.2].forEach((off) => box(out, side(a, off), a.dx, a.dy, 1.4, 0.22, a.z + 5.28, a.z + 5.4, [1, 0.92, 0.68], true)); }
+        [r.s0, r.s1].forEach((q) => { if (q < a0 || q > a1) return; const a = at(q); [6.1, -6.1].forEach((off) => box(out, side(a, off), a.dx, a.dy, 0.8, 0.7, a.z - 1, a.z + 6.6, CON)); box(out, [a.x, a.y], a.dx, a.dy, 0.8, 6.8, a.z + 5.6, a.z + 7.4, CON); box(out, [a.x, a.y], a.dx, a.dy, 0.82, 3.2, a.z + 6.2, a.z + 6.9, [0.17, 0.36, 0.62], true); }); });
       /* bridges: railings, and piers down to the ground below */
       runs.forEach((r) => { if (r.kind !== "b" || r.s1 < a0 || r.s0 > a1) return; for (let q = Math.max(r.s0, a0); q <= Math.min(r.s1, a1); q += 5) { const a = at(q), nx = at(Math.min(r.s1, q + 5));
           [4.4, -4.4].forEach((off) => { box(out, side(a, off), a.dx, a.dy, 0.1, 0.1, a.z + 0.5, a.z + 1.7, GY); box(out, side(a, off, 2.5), a.dx, a.dy, 2.5, 0.06, (a.z + nx.z) / 2 + 1.5, (a.z + nx.z) / 2 + 1.66, GY); });
@@ -292,6 +302,7 @@
       gl.bindBuffer(gl.ARRAY_BUFFER, TREE); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.STATIC_DRAW); treeN = out.length / 7;
       gl.bindBuffer(gl.ARRAY_BUFFER, SHB); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(sh), gl.STATIC_DRAW); shN = sh.length / 7;
     }
+    const TUNL = { dir: [0, 0, 1], night: true, sunC: [0.1, 0.09, 0.07], amb: [0.62, 0.58, 0.5], zen: [0.03, 0.03, 0.04], hor: [0.05, 0.05, 0.06] };
     const CARCOL = [[0.95, 0.55, 0.12], [0.06, 0.49, 0.53], [0.96, 0.95, 0.91], [0.17, 0.36, 0.62], [0.78, 0.81, 0.84], [0.88, 0.7, 0.29], [0.72, 0.12, 0.14], [0.2, 0.22, 0.26]];
     const KIND = ["car", "bus", "car", "truck", "bike", "jeep", "car", "micro", "bike", "truck"];
     const cars = []; for (let i = 0, n = trail || air ? 0 : clamp(Math.round(LEN / 700), 14, 180); i < n; i++) cars.push({ s: (i + 0.5) / n * LEN, dir: i % 2 ? 1 : -1, c: CARCOL[(i * 5) % CARCOL.length], k: 0.8 + (i * 37 % 10) / 25, kind: KIND[i % KIND.length] });
@@ -309,28 +320,31 @@
 
     /* ---------- draw ---------- */
     function draw() {
+      const tun = sim ? runs.find((r) => r.deep && sim.s > r.s0 - 30 && sim.s < r.s1 + 30) : null, day = light; if (tun) light = TUNL;   /* in a tunnel: no sky, no hill, the tube's own light */
       dirty = false; const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch), sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw), f = [sy * cp, cy * cp, -sp], r = [cy, -sy, 0], u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
       eye = [cam.tx - OX - f[0] * cam.dist, cam.ty - OY - f[1] * cam.dist, cam.tz - f[2] * cam.dist];
-      const g = ground(eye[0] + OX, eye[1] + OY, sim ? at(sim.s).leg : 0); { const lift = sim ? 0.9 : 3; if (g === g && eye[2] < g + lift) eye[2] = g + lift; }                       /* never under the hill */
+      const g = ground(eye[0] + OX, eye[1] + OY, sim ? at(sim.s).leg : 0); { const lift = sim ? 0.9 : 3; if (!tun && g === g && eye[2] < g + lift) eye[2] = g + lift; }                       /* never under the hill */
       const near = Math.max(1.5, cam.dist * 0.03), far = cam.dist * 14 + 30000, Pm = persp(FOV, W / H, near, far); VP = mul(Pm, look(eye, f, r, u)); Fpx = H / 2 / Math.tan(FOV / 2);
       gl.viewport(0, 0, cv.width, cv.height); gl.disable(gl.DEPTH_TEST); gl.depthMask(false);
+      if (tun) { gl.clearColor(0.03, 0.03, 0.04, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
       gl.useProgram(PS.p); gl.bindBuffer(gl.ARRAY_BUFFER, SKY); const sa = PS.a("p"); gl.enableVertexAttribArray(sa); gl.vertexAttribPointer(sa, 2, gl.FLOAT, false, 0, 0);
-      { const th = Math.tan(FOV / 2); gl.uniform3fv(PS.u.uZen, light.zen); gl.uniform3fv(PS.u.uHor, light.hor); gl.uniform3fv(PS.u.uFw, f); gl.uniform3fv(PS.u.uRt, r); gl.uniform3fv(PS.u.uUp, u); gl.uniform3fv(PS.u.uSun, light.dir); gl.uniform3fv(PS.u.uSunC, light.sunC); gl.uniform2f(PS.u.uTan, th * W / H, th); gl.uniform1f(PS.u.uT, (performance.now() / 1000) % 4000); gl.uniform1f(PS.u.uNight, light.night ? 1 : 0); } gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disableVertexAttribArray(sa);
+      { const th = Math.tan(FOV / 2); gl.uniform3fv(PS.u.uZen, light.zen); gl.uniform3fv(PS.u.uHor, light.hor); gl.uniform3fv(PS.u.uFw, f); gl.uniform3fv(PS.u.uRt, r); gl.uniform3fv(PS.u.uUp, u); gl.uniform3fv(PS.u.uSun, light.dir); gl.uniform3fv(PS.u.uSunC, light.sunC); gl.uniform2f(PS.u.uTan, th * W / H, th); gl.uniform1f(PS.u.uT, (performance.now() / 1000) % 4000); gl.uniform1f(PS.u.uNight, light.night ? 1 : 0); } if (!tun) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disableVertexAttribArray(sa);
       gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
-      const fogK = 1 / (sim ? 9000 : cam.dist * 5 + 16000);
+      const fogK = 1 / (tun ? 420 : sim ? 9000 : cam.dist * 5 + 16000);
       const com = (Pg) => { gl.useProgram(Pg.p); gl.uniformMatrix4fv(Pg.u.vp, false, VP); gl.uniform3fv(Pg.u.eye, eye); gl.uniform3fv(Pg.u.uSunC, light.sunC); gl.uniform3fv(Pg.u.uAmb, light.amb); gl.uniform3fv(Pg.u.uHor, light.hor); gl.uniform3fv(Pg.u.uZen, light.zen); gl.uniform1f(Pg.u.uFog, fogK); if (Pg.u.uNight) gl.uniform1f(Pg.u.uNight, light.night ? 1 : 0); };
       com(PT); gl.uniform3fv(PT.u.uSun, light.dir); const tp = PT.a("p"), tn = PT.a("n"), te = PT.a("e"); gl.enableVertexAttribArray(tp); gl.enableVertexAttribArray(tn); gl.enableVertexAttribArray(te);
-      meshes.forEach((m) => { gl.bindBuffer(gl.ARRAY_BUFFER, m.v); gl.vertexAttribPointer(tp, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(tn, 3, gl.FLOAT, false, 24, 12); gl.bindBuffer(gl.ARRAY_BUFFER, m.e); gl.vertexAttribPointer(te, 1, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.i); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0); });
+      if (!tun) meshes.forEach((m) => { gl.bindBuffer(gl.ARRAY_BUFFER, m.v); gl.vertexAttribPointer(tp, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(tn, 3, gl.FLOAT, false, 24, 12); gl.bindBuffer(gl.ARRAY_BUFFER, m.e); gl.vertexAttribPointer(te, 1, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.i); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0); });
       gl.disableVertexAttribArray(tp); gl.disableVertexAttribArray(tn); gl.disableVertexAttribArray(te); gl.disable(gl.CULL_FACE);
       com(PR); gl.uniform1f(PR.u.uF, Fpx); gl.uniform1f(PR.u.uPx, sim ? 0 : 3.2); gl.uniform1f(PR.u.uReal, air ? air.width / 2 : trail ? 0.9 : 4.0); gl.uniform1f(PR.u.uThr, air ? air.thr : 0); gl.uniform1f(PR.u.uEnd, LEN); gl.uniform1f(PR.u.uTrail, trail ? 1 : 0); gl.uniform1f(PR.u.uBand, sim ? 1.3 : 1.42); gl.uniform1f(PR.u.uOver, sim ? 0 : 1);
       gl.bindBuffer(gl.ARRAY_BUFFER, RV); const at4 = [["p", 3, 0], ["sd", 2, 12], ["a", 3, 20], ["zc", 4, 32]].map(([k, n2, off]) => { const l = PR.a(k); if (l >= 0) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n2, gl.FLOAT, false, 48, off); } return l; });
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, RI); gl.drawElements(gl.TRIANGLES, RN, gl.UNSIGNED_INT, 0); at4.forEach((l) => l >= 0 && gl.disableVertexAttribArray(l));
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, RI); gl.drawElements(gl.TRIANGLES, RN, gl.UNSIGNED_INT, 0); if (RN2 && !sim) gl.drawElements(gl.TRIANGLES, RN2, gl.UNSIGNED_INT, RN * 4); at4.forEach((l) => l >= 0 && gl.disableVertexAttribArray(l));
       /* boxes: trees, vehicles */
       const close = sim || cam.dist < 2600, focus = sim ? sim.s : null;
       if (close) { com(PB); const bp = PB.a("p"), bc = PB.a("c"); gl.enableVertexAttribArray(bp); gl.enableVertexAttribArray(bc);
         let fs = focus; if (fs == null) { let b = 0, bd = 1e18; for (let i = 0; i < R.length; i += 3) { const d = (R[i].x - cam.tx) ** 2 + (R[i].y - cam.ty) ** 2; if (d < bd) { bd = d; b = i; } } fs = R[b].s; }
         if (Math.abs(fs - treeAt) > 700) trees(fs);
-        const out = [], dsh = []; cars.forEach((c) => { if (c.s < fs - 600 || c.s > fs + 2600) return; carBox(out, dsh, c.s, c.dir, c.dir * (c.kind === "bike" ? 2.6 : 1.8), c.c, false, c.kind); }); if (sim && sim.mode === "drive" && trail) { if (sim.view !== "seat") { const a = at(sim.s), c = [a.x, a.y], z = a.z + 0.6, sw = Math.sin(sim.s * 2.2) * 0.18; box(out, [c[0] + a.dx * sw, c[1] + a.dy * sw], a.dx, a.dy, 0.1, 0.09, z, z + 0.85, [0.2, 0.22, 0.3]); box(out, [c[0] - a.dx * sw, c[1] - a.dy * sw], a.dx, a.dy, 0.1, 0.09, z, z + 0.85, [0.2, 0.22, 0.3]); box(out, c, a.dx, a.dy, 0.16, 0.24, z + 0.85, z + 1.5, [0.86, 0.08, 0.24]); box(out, [c[0] - a.dx * 0.2, c[1] - a.dy * 0.2], a.dx, a.dy, 0.13, 0.2, z + 0.9, z + 1.45, [0.06, 0.49, 0.53]); box(out, c, a.dx, a.dy, 0.11, 0.11, z + 1.5, z + 1.75, [0.85, 0.68, 0.52]); shadow(dsh, c, a.dx, a.dy, 0.2, 0.25, 1.7, a.leg, a.z + 0.66); } }
+        const out = [], dsh = []; if (tun) { const e = at(Math.min(LEN, tun.s1 + 4)), b0 = at(Math.max(0, tun.s0 - 4)); box(out, [e.x, e.y], e.dx, e.dy, 0.1, 5.1, e.z + 0.6, e.z + 5.3, day.hor, true); box(out, [b0.x, b0.y], b0.dx, b0.dy, 0.1, 5.1, b0.z + 0.6, b0.z + 5.3, day.hor, true); }   /* daylight at both mouths */
+        cars.forEach((c) => { if (c.s < fs - 600 || c.s > fs + 2600) return; carBox(out, dsh, c.s, c.dir, c.dir * (c.kind === "bike" ? 2.6 : 1.8), c.c, false, c.kind); }); if (sim && sim.mode === "drive" && trail) { if (sim.view !== "seat") { const a = at(sim.s), c = [a.x, a.y], z = a.z + 0.6, sw = Math.sin(sim.s * 2.2) * 0.18; box(out, [c[0] + a.dx * sw, c[1] + a.dy * sw], a.dx, a.dy, 0.1, 0.09, z, z + 0.85, [0.2, 0.22, 0.3]); box(out, [c[0] - a.dx * sw, c[1] - a.dy * sw], a.dx, a.dy, 0.1, 0.09, z, z + 0.85, [0.2, 0.22, 0.3]); box(out, c, a.dx, a.dy, 0.16, 0.24, z + 0.85, z + 1.5, [0.86, 0.08, 0.24]); box(out, [c[0] - a.dx * 0.2, c[1] - a.dy * 0.2], a.dx, a.dy, 0.13, 0.2, z + 0.9, z + 1.45, [0.06, 0.49, 0.53]); box(out, c, a.dx, a.dy, 0.11, 0.11, z + 1.5, z + 1.75, [0.85, 0.68, 0.52]); shadow(dsh, c, a.dx, a.dy, 0.2, 0.25, 1.7, a.leg, a.z + 0.66); } }
         else if (sim && sim.mode === "drive") carBox(out, dsh, sim.s, 1, 1.8, [0.86, 0.08, 0.24], true, "car", sim.view === "seat");
         /* shadows first, blended onto the ground and the road */
         gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -340,6 +354,7 @@
         if (treeN) { gl.bindBuffer(gl.ARRAY_BUFFER, TREE); gl.vertexAttribPointer(bp, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(bc, 4, gl.FLOAT, false, 28, 12); gl.drawArrays(gl.TRIANGLES, 0, treeN); }
         if (out.length) { gl.bindBuffer(gl.ARRAY_BUFFER, BOX); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.DYNAMIC_DRAW); gl.vertexAttribPointer(bp, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(bc, 4, gl.FLOAT, false, 28, 12); gl.drawArrays(gl.TRIANGLES, 0, out.length / 7); }
         gl.disableVertexAttribArray(bp); gl.disableVertexAttribArray(bc); }
+      if (tun) light = day;
       /* the words on the status boards, while driving up to them */
       signs.forEach((sg, i) => { const d = signEls[i]; let show = false; if (sim && sg.s > sim.s + 6 && sg.s < sim.s + 260) { const a = at(sg.s), q = proj(a.x - a.dy * 7, a.y + a.dx * 7, a.z + 3.75); if (q && q[0] > 60 && q[0] < W - 60 && q[1] > 150 && q[1] < H - 60) { show = true; const k = clamp(46 / q[2], 0.45, 1.5); d.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-50%) scale(${k.toFixed(2)})`; const t = sg.text(); if (d._t !== t) { d._t = t; d.innerHTML = MARK + `<span>${E(t)}</span>`; } } } d.style.display = show ? "" : "none"; });
       /* place names */
@@ -386,6 +401,7 @@
         if (!sim.paused) {
           if (drive) { const z = zoneAt(sim.s + 12), b = Math.abs(bend(sim.s + 8, 90)), gr = grade(sim.s); let target = sim.want / 3.6; if (trail) { target = sim.want / 3.6 * (gr > 8 ? 0.6 : gr > 3 ? 0.8 : 1); } if (b > 18) target = Math.min(target, Math.max(4, target * (1 - (b - 18) / 85))); if (gr > 6) target *= 0.85;
             if (z && z.status === "oneway") target = Math.min(target, 20 / 3.6);
+            if (runs.some((r) => r.deep && sim.s > r.s0 - 60 && sim.s < r.s1)) target = Math.min(target, 40 / 3.6);   /* tunnels are driven slowly; Nagdhunga is signed 40 km/h in OpenStreetMap */
             { const m = marks.find((q) => q.stop && !q.done && sim.s < q.s0 && sim.s + 22 >= q.s0); if (m) { m.done = true; sim.stop = T("अहिले बन्दको समयभित्र: प्रहरीको सूचना अनुसार यहाँ सवारी रोकिन्छ।", "Inside the closure window now: by police notice, vehicles are stopped here."); sim.paused = true; sim.v = 0; } }
             if (feats.some((ft) => ft.s > sim.s && ft.s < sim.s + 30 && "xsbl".indexOf(ft.k) >= 0)) target = Math.min(target, 18 / 3.6);
             if (z && z.status === "blocked" && !sim.hard) { sim.hard = true; sim.stop = T("यो खण्ड आधिकारिक सूचना अनुसार बन्द छ। यात्रा अघि प्रहरी (१००) मा बुझ्नुहोस्।", "This section is blocked by official notice. Check with police (100) before you travel."); sim.paused = true; sim.v = 0; }
@@ -441,6 +457,7 @@
     if (window.IntersectionObserver) new IntersectionObserver((en) => { vis = en[0].isIntersecting; if (vis) kick(); }).observe(el);
     G.onLang(() => { if (!el.isConnected) return; text(); hudDraw(); kick(); });
     size(); text(); kick();
+    el._seek = (q) => { if (sim) { sim.s = clamp(q, 0, LEN - 10); kick(); } };   /* move the ride along the road (used by the checks) */
     return { end, len: LEN, approx, snap: () => { draw(); const c2 = document.createElement("canvas"); c2.width = cv.width; c2.height = cv.height; c2.getContext("2d").drawImage(cv, 0, 0); return c2; } };   /* snap: the view as it stands, drawn this instant so it can be copied */
   }
   /* the same road as numbers, for the short route view: distance and height along it, sections, bridges and tunnels */
