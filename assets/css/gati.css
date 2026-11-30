@@ -2810,3 +2810,31 @@ html[data-theme=dark] .rsbox .rsctl button,html[data-theme=dark] .rsbox.sim .rsd
 .hwpick{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:10px 0;font-weight:600;font-size:var(--fs-5)}.hwpick select{width:100%;min-width:0;text-overflow:ellipsis;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 10px;max-width:100%}
 .hwstat{margin:10px 0 0;font-size:var(--fs-5);color:var(--muted)}.hwstat b{color:var(--ink);margin-right:4px}
 @media(max-width:600px){.hwscene,.rdrivec .hwscene{height:auto;aspect-ratio:4/5}.rsbox .rsnote{font-size:.68rem;padding:5px 8px}.rsbox .rsnote span{display:none}.rsbox .rsctl{gap:4px}.rsbox .rsctl button{min-width:32px;min-height:32px}.rsbox .rsdrive{min-height:32px;font-size:.8rem}.rsh1 b{font-size:1.5rem}.rshud{top:48px;padding:6px 10px}}
+
+/* real 3D road view and the short route view */
+.rsbox.d3{background:#BFD9E6}.rsbox.d3 .rscv{touch-action:pan-y}
+.d3labs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.d3lab{position:absolute;left:0;top:0;white-space:nowrap;font:700 .72rem/1 Inter,Mukta,sans-serif;color:#14202B;background:rgba(255,255,255,.9);border-radius:99px;padding:4px 9px;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+.d3lab::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:8px;background:rgba(255,255,255,.9);transform:translateX(-50%)}
+.d3acts{position:absolute;top:10px;left:10px;display:flex;gap:6px;z-index:2;flex-wrap:wrap}.rsbox .d3acts .rsdrive{position:relative;top:auto;left:auto}
+.rsbox .rsdrive.rsalt,.rsbox:not(.sim) .rsdrive.rsalt{background:rgba(255,255,255,.94);color:#14202B;border-color:rgba(11,20,36,.18)}
+.rsbox.d3.sim .d3acts{display:none}.rsbox.d3.sim .rshud{top:10px;right:54px}.rsbox.d3.sim .rsctl button:not([data-a=sun]){display:none}
+.rsbox .rsctl button.on{background:#F28C1E;color:#fff}
+.rsfacts{display:flex;gap:12px;flex-wrap:wrap;font-weight:500;opacity:.92}.rsh3 button[data-k=end]{font-size:.8rem;padding:0 12px}
+.hwwait{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#14202B;font-weight:600;font-size:var(--fs-5)}
+.hwh{margin:18px 0 2px;font-size:var(--fs-3,1.15rem)}.hwsub{margin:0 0 8px}
+.hwscene{height:420px}.rdrivec .hwscene{height:520px}
+.hwtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.hwt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.hwt b{font-size:1.2rem;line-height:1.15;font-variant-numeric:tabular-nums}.hwt span{font-size:var(--fs-6,.8rem);color:var(--muted);font-weight:600}.hwt small{font-size:.72rem;color:var(--muted)}
+.hwprof{margin:8px 0 0}.hwprof svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}
+.hwg{stroke:var(--line);stroke-width:1}.hwax{font:500 10px Inter,Mukta,sans-serif;fill:var(--muted)}
+.hwarea{fill:color-mix(in srgb,#0F7C86 16%,transparent)}.hwline{fill:none;stroke:#0F7C86;stroke-width:2.2;stroke-linejoin:round}
+.hwpl{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3;opacity:.6}.hwdot{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}.hwpn{font:700 10.5px Inter,Mukta,sans-serif;fill:var(--ink)}
+.hwbr{stroke:#2B5C9E;stroke-width:1.6}.hwtun{stroke:var(--ink);stroke-width:3}
+.hwcur line{stroke:#DC143C;stroke-width:1.2}.hwcur circle{fill:#DC143C;stroke:#fff;stroke-width:1.5}
+.hwprof figcaption{font-size:.74rem;color:var(--muted);margin-top:4px;min-height:1.4em}.hwread{font-weight:600;color:var(--ink)}
+.hwsecs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}.hwsecs li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:var(--fs-5);padding:6px 10px;border-radius:10px;background:var(--surface2)}
+.hwsecs i,.hwstat i{width:10px;height:10px;border-radius:50%;display:inline-block}.hwsecs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hwsecs em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.hwstat i{margin-right:6px}
+@media(max-width:600px){.hwscene,.rdrivec .hwscene{height:auto;aspect-ratio:3/4}.hwtiles{grid-template-columns:1fr 1fr}.hwsecs li{grid-template-columns:auto minmax(0,1fr) auto}.hwsecs em{display:none}.rsbox.d3.sim .rshud{right:8px;top:8px}.rsbox.d3.sim .rsctl{top:auto;bottom:64px}.d3lab{font-size:.66rem}}

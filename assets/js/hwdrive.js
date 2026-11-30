@@ -1,36 +1,85 @@
-/* Roads and Route check: the highway shown as a road you can look along and drive (assets/js/roadscene.js).
-   Roads page: pick any highway in Gati's road data. Route check: the route just checked, section by section.
-   Status colours are the same official status the page lists (data/roads.json); lines are data/geo/roads.geojson. */
+/* Roads and Route check: the road as it lies on the ground.
+   Two parts, both from the same baked packs (data/geo/drive, see assets/js/drive3d.js):
+   - the short route view: distance, heights, climbs, bridges and tunnels, and the official status of each section,
+     on one elevation profile;
+   - the real view: the road on its hills in 3D. Watching it and the test drive are optional.
+   Roads page: any highway in Gati's road data. Route check: the route just checked.
+   Status is the official status the page already lists (data/roads.json). A road with no pack, or a browser
+   without WebGL, gets the flat road view (assets/js/roadscene.js) from Gati's simplified lines instead. */
 (function () {
   const G = window.Gati; if (!G) return;
-  const T = (ne, en) => (G.lang === "ne" ? ne : en), E = G.esc;
-  let RD = null, RG = null, ready = null;
-  const load = () => ready || (ready = Promise.all([G.json("data/roads.json"), G.json("data/geo/roads.geojson")]).then(([a, b]) => { RD = a; RG = b; }));
-  const scene = () => (G.roadscene ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = G.root + "assets/js/roadscene.js"; s.onload = ok; s.onerror = no; document.body.appendChild(s); }));
+  const T = (ne, en) => (G.lang === "ne" ? ne : en), E = G.esc, N = (v) => G.num(String(v));
+  let RD = null, RG = null, IX = null, ready = null;
+  const load = () => ready || (ready = Promise.all([G.json("data/roads.json"), G.json("data/geo/roads.geojson"), G.json("data/geo/drive/index.json").catch(() => ({}))]).then(([a, b, c]) => { RD = a; RG = b; IX = c; }));
+  const js = (f, k) => (G[k] ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = G.root + "assets/js/" + f; s.onload = ok; s.onerror = no; document.body.appendChild(s); }));
   const line = (id) => { const f = RG.features.find((x) => x.properties.id === id); return f ? (f.geometry.type === "LineString" ? f.geometry.coordinates : f.geometry.coordinates.flat()) : null; };
   const d2 = (c, ll) => (c[0] - ll[1]) ** 2 + (c[1] - ll[0]) ** 2;
-  /* the line of a road section, turned so it starts nearest the `from` place */
-  const oriented = (id, from) => { const c = line(id); if (!c) return null; const n = RD.nodes[from]; return n && d2(c[c.length - 1], n.ll) < d2(c[0], n.ll) ? c.slice().reverse() : c; };
-  /* only the part of a road between two places on it, in travel order */
   const nearest = (c, ll) => { let b = 0, bd = 1e9; c.forEach((q, i) => { const d = d2(q, ll); if (d < bd) { bd = d; b = i; } }); return b; };
-  const between = (id, from, to) => { const c = line(id), A = RD.nodes[from], B = RD.nodes[to]; if (!c || !A || !B) return c; const i = nearest(c, A.ll), j = nearest(c, B.ll); if (i === j) return null; return i < j ? c.slice(i, j + 1) : c.slice(j, i + 1).reverse(); };
+  const between = (id, from, to) => { const c = line(id), A = RD.nodes[from], B = RD.nodes[to]; if (!c || !A || !B) return c; const i = nearest(c, A.ll), j = nearest(c, B.ll); if (i === j) return c; return i < j ? c.slice(i, j + 1) : c.slice(j, i + 1).reverse(); };
   const ST = { open: ["खुला", "Open"], oneway: ["एकतर्फी / आंशिक", "Partly open"], blocked: ["बन्द", "Blocked"], none: ["पुष्टि छैन", "Not confirmed"] };
-  const ORD = { blocked: 0, oneway: 1, open: 2, none: 3 };
+  const ORD = { blocked: 0, oneway: 1, open: 2, none: 3 }, HEX = { open: "#16a34a", oneway: "#f59e0b", blocked: "#dc2626", none: "#86D8A0" };
+  const km = (m) => N((m / 1000).toFixed(m < 20000 ? 1 : 0)), mt = (v) => N(Math.round(v).toLocaleString("en-US"));
+
+  /* ---- the short route view ---- */
+  function shortView(box, C) {
+    const W = (box.clientWidth || 720) < 520 ? 400 : 720, H = 190, L = 44, Rr = 10, Tp = 16, B = 34, zs = C.pts.map((p) => p[1]), z0 = Math.floor((Math.min(...zs) - 40) / 100) * 100, z1 = Math.ceil((Math.max(...zs) + 60) / 100) * 100;
+    const X = (s) => L + (s / C.len) * (W - L - Rr), Y = (z) => Tp + (1 - (z - z0) / (z1 - z0)) * (H - Tp - B);
+    const stepN = Math.max(1, Math.floor(C.pts.length / 700)), P = C.pts.filter((_, i) => i % stepN === 0 || i === C.pts.length - 1);
+    const path = P.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
+    const ticks = []; const dz = (z1 - z0) / 3; for (let i = 0; i <= 3; i++) ticks.push(z0 + dz * i);
+    const real = !C.approx, br = C.runs.filter((r) => r.kind === "b"), tn = C.runs.filter((r) => r.kind === "t"), hiPl = C.places.slice().sort((a, b) => Math.abs(a.s - C.hi[0]) - Math.abs(b.s - C.hi[0]))[0];
+    const cnt = (k) => C.feats.filter((f) => f.k === k).length;
+    const tile = (v, l, s) => `<div class="hwt"><b>${v}</b><span>${l}</span>${s ? `<small>${s}</small>` : ""}</div>`;
+    const steps = C.zones.map((z) => `<li><i style="background:${HEX[z.status]}"></i><span>${E(z.name || "")}</span><b>${T(...ST[z.status])}</b><em>${km(z.s1 - z.s0)} ${T("कि.मि.", "km")}</em></li>`).join("");
+    box.innerHTML = `<div class="hwtiles">${tile(km(C.len) + " " + T("कि.मि.", "km"), T("दूरी", "Distance"))}
+      ${tile(mt(C.hi[1]) + " " + T("मि.", "m"), T("सबैभन्दा अग्लो ठाउँ", "Highest point"), `${T("कि.मि.", "km")} ${km(C.hi[0])}${hiPl && Math.abs(hiPl.s - C.hi[0]) < 4000 ? " · " + E(T(hiPl.ne, hiPl.en)) : ""}`)}
+      ${real ? tile("↗ " + mt(C.climb) + " " + T("मि.", "m"), T("जम्मा उकालो", "Total climb"), "↘ " + mt(C.drop) + " " + T("मि.", "m") + " " + T("ओरालो", "descent")) : ""}
+      ${real ? tile(N(br.length) + (tn.length ? " + " + N(tn.length) : ""), tn.length ? T("पुल + सुरुङ", "Bridges + tunnels") : T("पुल", "Bridges"), br.length ? T("सबैभन्दा लामो ", "longest ") + mt(Math.max(...br.map((r) => r.s1 - r.s0))) + " " + T("मि.", "m") : "") : ""}
+      ${real && (cnt("x") + cnt("s") + cnt("b")) ? tile(N(cnt("x") + cnt("s")) + " · " + N(cnt("s")), T("क्रसिङ · ट्राफिक बत्ती", "Crossings · traffic lights"), cnt("b") ? N(cnt("b")) + " " + T("गति अवरोधक", "speed breakers") : "") : ""}
+      ${real && C.unpaved > 500 ? tile(km(C.unpaved) + " " + T("कि.मि.", "km"), T("कच्ची सतह", "Unpaved"), T("OpenStreetMap अनुसार", "per OpenStreetMap")) : ""}</div>
+      <figure class="hwprof"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T("बाटोको उचाइ", "Height along the road")}">
+        ${ticks.map((z) => `<line x1="${L}" x2="${W - Rr}" y1="${Y(z).toFixed(1)}" y2="${Y(z).toFixed(1)}" class="hwg"/><text x="${L - 6}" y="${(Y(z) + 4).toFixed(1)}" text-anchor="end" class="hwax">${mt(z)}</text>`).join("")}
+        <path d="${path}L${X(C.len).toFixed(1)} ${H - B}L${L} ${H - B}Z" class="hwarea"/><path d="${path}" class="hwline"/>
+        ${C.zones.map((z) => `<rect x="${X(z.s0).toFixed(1)}" y="${H - B + 3}" width="${Math.max(1.5, X(z.s1) - X(z.s0) - 1).toFixed(1)}" height="6" rx="3" fill="${HEX[z.status]}"><title>${E((z.name || "") + ": " + T(...ST[z.status]))}</title></rect>`).join("")}
+        ${C.runs.map((r) => `<line x1="${X((r.s0 + r.s1) / 2).toFixed(1)}" x2="${X((r.s0 + r.s1) / 2).toFixed(1)}" y1="${H - B - 7}" y2="${H - B}" class="${r.kind === "t" ? "hwtun" : "hwbr"}"><title>${E((r.kind === "t" ? T("सुरुङ", "Tunnel") : T("पुल", "Bridge")) + (r.name ? ": " + r.name : ""))}</title></line>`).join("")}
+        ${C.places.map((p, i) => { const x = X(p.s), an = x < L + 40 ? "start" : x > W - 60 ? "end" : "middle"; return `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${Y(p.z).toFixed(1)}" y2="${H - B}" class="hwpl"/><circle cx="${x.toFixed(1)}" cy="${Y(p.z).toFixed(1)}" r="3.2" class="hwdot"/><text x="${x.toFixed(1)}" y="${H - (i % 2 ? 4 : 15)}" text-anchor="${an}" class="hwpn">${E(T(p.ne, p.en))}</text>`; }).join("")}
+        <g class="hwcur" hidden><line y1="${Tp}" y2="${H - B}"/><circle r="4"/></g></svg>
+        <figcaption><span class="hwread">${T("उचाइ मिटरमा; तलको पट्टी हरेक खण्डको आधिकारिक अवस्था हो।", "Heights in metres; the strip below is each section's official status.")}</span>${real ? "" : ` <span>${T("केही खण्डको रेखा सरलीकृत छ, त्यसैले उकालो-ओरालोको जोड देखाइएको छैन।", "Some sections use a simplified line, so climb totals are not shown.")}</span>`}</figcaption></figure>
+      ${C.zones.length > 1 ? `<ol class="hwsecs">${steps}</ol>` : ""}`;
+    const svg = box.querySelector("svg"), cur = box.querySelector(".hwcur"), rd = box.querySelector(".hwread"), base = rd.textContent;
+    const move = (e) => { const r = svg.getBoundingClientRect(), s = Math.max(0, Math.min(C.len, ((e.clientX - r.left) / r.width * W - L) / (W - L - Rr) * C.len)); let lo = 0, hi = C.pts.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (C.pts[m][0] <= s) lo = m; else hi = m; }
+      const p = C.pts[lo], z = C.zones.find((q) => s >= q.s0 && s <= q.s1); cur.hidden = false; cur.querySelector("line").setAttribute("x1", X(s)); cur.querySelector("line").setAttribute("x2", X(s)); cur.querySelector("circle").setAttribute("cx", X(s)); cur.querySelector("circle").setAttribute("cy", Y(p[1]));
+      rd.textContent = `${T("कि.मि.", "km")} ${km(s)} · ${mt(p[1])} ${T("मि.", "m")}${z ? " · " + (z.name || "") + ": " + T(...ST[z.status]) : ""}`; };
+    svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move); svg.addEventListener("pointerleave", () => { cur.hidden = true; rd.textContent = base; });
+  }
+
+  /* ---- one road or route: short view, then the real view ---- */
+  function view(host, legs, places, label) {
+    const packed = legs.every((l) => IX[l.id]), o = { legs: legs.map((l) => ({ id: l.id, from: (RD.nodes[l.a] || {}).ll, to: (RD.nodes[l.b] || {}).ll, status: l.status, name: l.name })), places, label };
+    host.innerHTML = `<div class="hwshort"></div><h3 class="hwh">${T("वास्तविक दृश्य", "Real view")}</h3><p class="meta hwsub">${T("बाटो आफ्नै पहाडमा: तान्नुहोस्, घुमाउनुहोस्, ठूलो पार्नुहोस्। बाटो हेर्ने र चलाएर हेर्ने दुवै ऐच्छिक हुन्।", "The road on its own hills: drag, turn, zoom. Watching the road and the test drive are both optional.")}</p><div class="hwscene"><p class="hwwait">${T("दृश्य तयार हुँदै…", "Preparing the view…")}</p></div>`;
+    const sc = host.querySelector(".hwscene"), sh = host.querySelector(".hwshort");
+    const flat = () => js("roadscene.js", "roadscene").then(() => { host.querySelector(".hwsub").textContent = T("सरलीकृत रेखाबाट बनेको सडक दृश्य।", "A road view from the simplified line."); G.roadscene.route(sc, { legs: legs.map((l) => ({ coords: between(l.id, l.a, l.b), status: l.status, name: l.name })).filter((l) => l.coords && l.coords.length > 1), places, label }); });
+    if (!packed) { sh.remove(); return flat().catch(() => { sc.innerHTML = ""; }); }
+    js("drive3d.js", "drive3d").then(() => {
+      G.drive3d.course(o).then((C) => shortView(sh, C)).catch(() => sh.remove());
+      let done = false; const go = () => { if (done) return; done = true; G.drive3d.open(sc, o).catch(() => flat()).catch(() => { sc.innerHTML = ""; }); };
+      if (window.IntersectionObserver) { const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "300px" }); io.observe(sc); } else go();
+    }).catch(() => flat());
+  }
 
   /* ---- Roads page: pick a highway ---- */
   function picker(host) {
     host._on = 1;
-    load().then(scene).then(() => {
+    load().then(() => {
       const rs = RD.routes.filter((r) => line(r.id)).sort((a, b) => (/^hq-/.test(a.id) - /^hq-/.test(b.id)) || (ORD[a.status] ?? 3) - (ORD[b.status] ?? 3));
-      let cur = (rs.find((r) => r.id === (location.hash.match(/drive=([\w-]+)/) || [])[1]) || rs[0]).id;
+      let cur = (rs.find((r) => r.id === (location.hash.match(/drive=([\w-]+)/) || [])[1]) || rs.find((r) => r.id === "prithvi") || rs[0]).id;
       const draw = () => {
-        const r = rs.find((x) => x.id === cur), first = r.segs[0][0], last = r.segs[r.segs.length - 1][1];
+        const r = rs.find((x) => x.id === cur), note = T(r.note_ne, r.note_en) || "";
         host.innerHTML = `<label class="hwpick"><span>${T("राजमार्ग छान्नुहोस्", "Choose a highway")}</span><select aria-label="${T("राजमार्ग", "Highway")}">${rs.map((x) => `<option value="${x.id}"${x.id === cur ? " selected" : ""}>${E(T(x.name_ne, x.name_en))} · ${T(...(ST[x.status] || ST.none))}</option>`).join("")}</select></label>
-          <div class="hwscene"></div><p class="hwstat rs-${E(r.status)}"><b>${T(...(ST[r.status] || ST.none))}</b> ${E(T(r.note_ne, r.note_en)).slice(0, 220)}${T(r.note_ne, r.note_en).length > 220 ? "…" : ""}</p>`;
+          <p class="hwstat"><i style="background:${HEX[r.status] || HEX.none}"></i><b>${T(...(ST[r.status] || ST.none))}</b> ${E(note.slice(0, 200))}${note.length > 200 ? "…" : ""}</p><div class="hwview"></div>`;
         host.querySelector("select").onchange = (e) => { cur = e.target.value; draw(); };
-        const names = new Set(); r.segs.forEach((s) => s.forEach((k) => names.add(k)));
-        G.roadscene.route(host.querySelector(".hwscene"), { legs: [{ coords: oriented(r.id, first), status: r.status, name: T(r.name_ne, r.name_en) }], places: [...names].map((k) => RD.nodes[k]).filter(Boolean), label: T(r.name_ne, r.name_en) });
-        void last;
+        const names = []; r.segs.forEach((s) => s.forEach((k) => { if (!names.includes(k)) names.push(k); }));
+        view(host.querySelector(".hwview"), [{ id: r.id, a: r.segs[0][0], b: r.segs[r.segs.length - 1][1], status: r.status, name: T(r.name_ne, r.name_en) }], names.map((k) => RD.nodes[k]).filter(Boolean), T(r.name_ne, r.name_en));
       };
       draw(); G.onLang(() => { if (host.isConnected) draw(); });
     }).catch(() => { host.innerHTML = ""; });
@@ -42,15 +91,12 @@
   let lastP = null;
   function drawRoute() {
     const box = document.getElementById("rdrive"); if (!box || !lastP) return;
-    load().then(scene).then(() => {
-      const runs = []; lastP.forEach(([a, b, r]) => { const k = runs[runs.length - 1]; if (k && k.r.id === r.id) k.b = b; else runs.push({ a, b, r }); });   /* one leg per road, however many sections of it are used */
-      const legs = runs.map((k) => ({ coords: between(k.r.id, k.a, k.b), status: k.r.status, name: T(k.r.name_ne, k.r.name_en) })).filter((l) => l.coords && l.coords.length > 1);
-      if (!legs.length) { box.hidden = true; return; }
+    load().then(() => {
+      const runs = []; lastP.forEach(([a, b, r]) => { const k = runs[runs.length - 1]; if (k && k.id === r.id) k.b = b; else runs.push({ id: r.id, a, b, status: r.status, name: T(r.name_ne, r.name_en) }); });   /* one leg per road, however many sections of it are used */
       const keys = []; lastP.forEach(([a, b]) => { if (!keys.includes(a)) keys.push(a); if (!keys.includes(b)) keys.push(b); });
       const A = RD.nodes[lastP[0][0]], B = RD.nodes[lastP[lastP.length - 1][1]], nm = `${T(A.ne, A.en)} → ${T(B.ne, B.en)}`;
-      box.hidden = false;
-      box.innerHTML = `<h2>${T("बाटो चलाएर हेर्नुहोस्", "Drive your route")}</h2><p class="meta">${E(nm)}: ${T("पहिलो पटक जाँदै हुनुहुन्छ भने बाटो कस्तो घुम्छ, कुन ठाउँ कहिले आउँछ र कुन खण्डको आधिकारिक अवस्था के छ, पहिल्यै हेर्नुहोस्।", "if it is your first time on this road, see beforehand how it winds, which place comes when, and the official status of each section.")}</p><div class="hwscene"></div>`;
-      G.roadscene.route(box.querySelector(".hwscene"), { legs, places: keys.map((k) => RD.nodes[k]).filter(Boolean), label: nm });
+      box.hidden = false; box.innerHTML = `<h2>${T("बाटो कस्तो छ", "The road ahead")}</h2><p class="meta">${E(nm)}: ${T("पहिलो पटक जाँदै हुनुहुन्छ भने बाटो कति उकालो चढ्छ, कुन ठाउँ कहिले आउँछ र कुन खण्डको आधिकारिक अवस्था के छ, पहिल्यै हेर्नुहोस्।", "if it is your first time on this road, see beforehand how high it climbs, which place comes when, and the official status of each section.")}</p><div class="hwview"></div>`;
+      view(box.querySelector(".hwview"), runs, keys.map((k) => RD.nodes[k]).filter(Boolean), nm);
     }).catch(() => { box.hidden = true; });
   }
   addEventListener("gati:route", (e) => { lastP = e.detail; drawRoute(); });
