@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29T09:08:44+05:45",
+ "checked": "2026-11-30T09:09:53+05:45",
  "official": {
   "name_ne": "जल तथा मौसम विज्ञान विभाग, मौसम पूर्वानुमान महाशाखा",
   "name_en": "DHM Meteorological Forecasting Division",
@@ -7,40 +7,19 @@
   "warningUrl": "https://dhm.gov.np/mfd/#/weather/pages/weather-warning",
   "reachable": true
  },
- "note_ne": "DHM मौसम पूर्वानुमान महाशाखाको साइट dhm.gov.np/mfd खुल्यो; मंसिर १२ बिहान ८ बजे जारी ५ दिने मौसम चेतावनी (१२४६१) सबैभन्दा पछिल्लो हो। नक्साका रङ १२४५९ बाट बदलिएका छैनन्। नक्साका रङ १२४५६ बाट बदलिएका छैनन्। नक्सा पढियो: मंसिर १२ देखि मंसिर १६ सम्म पाँचै दिन देशभर हरियो; रातो, सुन्तला वा पहेँलो चेतावनी छैन। नदीको तह यस पटक पुनः जाँचिएको छैन; पछिल्लो अवस्था नदी पृष्ठमा हेर्नुहोस्।",
- "note_en": "DHM's forecasting site dhm.gov.np/mfd loaded; the 5-day weather warning issued at 8 AM Mangsir 12 (12461) is the latest. Map colours are unchanged from 12459. Map colours are unchanged from 12456. Maps read: green across the country on all five days, Mangsir 12 to Mangsir 16 (28 Nov to 2 Dec); no red, orange or yellow. River levels were not re-checked in this pass; see the Rivers page for the latest.",
+ "note_ne": "DHM मौसम पूर्वानुमान महाशाखाको साइट dhm.gov.np/mfd खुल्यो; मंसिर १४ बिहान ८ बजे जारी ५ दिने मौसम चेतावनी (१२४६३) सबैभन्दा पछिल्लो हो। मंसिर १४ देखि १६ सम्म देशभर हरियो; मंसिर १७ र १८ (३ र ४ डिसेम्बर) मा कर्णाली र सुदूरपश्चिमका उत्तरी हिमाली भाग पहेँलो (अद्यावधिक रहनुहोस्; हिमपात), सतर्क/रातो छैन। नदीको तह यस पटक पुनः जाँचिएको छैन; पछिल्लो अवस्था नदी पृष्ठमा हेर्नुहोस्।",
+ "note_en": "DHM's forecasting site dhm.gov.np/mfd loaded; the 5-day weather warning issued at 8 AM Mangsir 14 (12463) is the latest. Green across the country on Mangsir 14 to 16 (30 Nov to 2 Dec); yellow (be updated; snow) for parts of the northern mountain areas of Karnali and Sudurpashchim on Mangsir 17 and 18 (3 and 4 Dec); no orange or red. River levels were not re-checked in this pass; see the Rivers page for the latest.",
  "rainfall": null,
  "rainfall_note_ne": "२४ घण्टाको स्टेसन वर्षा: उपलब्ध छैन।",
  "rainfall_note_en": "24 h station rainfall: not available.",
  "rainfallUrl": "https://www.dhm.gov.np/hydrology/rainfall-watch",
  "bulletin5": {
-  "id": "np.gati.dhm-5day-bulletin-2026-11-27-0800",
-  "issued": "2026-11-29T08:00:00+05:45",
-  "posted": "2026-11-29T07:10:07+05:45",
-  "url": "https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12461",
+  "id": "np.gati.dhm-5day-bulletin-2026-11-30-0800",
+  "issued": "2026-11-30T08:00:00+05:45",
+  "posted": "2026-11-30T07:58:48+05:45",
+  "url": "https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12463",
   "trust": "Official",
   "days": [
-   {
-    "bs": "मंसिर ११",
-    "ad": "2026-11-27",
-    "level": "green",
-    "ne": "DHM को ५ दिने नक्सामा चेतावनी छैन (हरियो)",
-    "en": "No warning on DHM's 5-day map (green)"
-   },
-   {
-    "bs": "मंसिर १२",
-    "ad": "2026-11-28",
-    "level": "green",
-    "ne": "DHM को ५ दिने नक्सामा चेतावनी छैन (हरियो)",
-    "en": "No warning on DHM's 5-day map (green)"
-   },
-   {
-    "bs": "मंसिर १३",
-    "ad": "2026-11-29",
-    "level": "green",
-    "ne": "DHM को ५ दिने नक्सामा चेतावनी छैन (हरियो)",
-    "en": "No warning on DHM's 5-day map (green)"
-   },
    {
     "bs": "मंसिर १४",
     "ad": "2026-11-30",
@@ -54,14 +33,35 @@
     "level": "green",
     "ne": "DHM को ५ दिने नक्सामा चेतावनी छैन (हरियो)",
     "en": "No warning on DHM's 5-day map (green)"
+   },
+   {
+    "bs": "मंसिर १६",
+    "ad": "2026-12-02",
+    "level": "green",
+    "ne": "DHM को ५ दिने नक्सामा चेतावनी छैन (हरियो)",
+    "en": "No warning on DHM's 5-day map (green)"
+   },
+   {
+    "bs": "मंसिर १७",
+    "ad": "2026-12-03",
+    "level": "yellow",
+    "ne": "DHM को ५ दिने नक्सामा कर्णाली र सुदूरपश्चिमका उत्तरी हिमाली भाग पहेँलो (अद्यावधिक रहनुहोस्; हिमपात)",
+    "en": "Parts of the northern mountains of Karnali and Sudurpashchim are yellow on DHM's 5-day map (be updated; snow)"
+   },
+   {
+    "bs": "मंसिर १८",
+    "ad": "2026-12-04",
+    "level": "yellow",
+    "ne": "DHM को ५ दिने नक्सामा कर्णाली र सुदूरपश्चिमका उत्तरी हिमाली भाग पहेँलो (अद्यावधिक रहनुहोस्; हिमपात)",
+    "en": "Parts of the northern mountains of Karnali and Sudurpashchim are yellow on DHM's 5-day map (be updated; snow)"
    }
   ],
-  "advisory_ne": "मंसिर १२ देखि मंसिर १६ सम्म पाँचै दिन देशभर कुनै मौसम चेतावनी छैन; सबै हरियो।",
-  "advisory_en": "No weather warning anywhere for all five days, Mangsir 12 to Mangsir 16 (28 Nov to 2 Dec); all green.",
-  "map_note_ne": "DHM को ५ दिने चेतावनी नक्सामा मंसिर १२ देखि मंसिर १६ सम्म पाँचै दिन देशभर हरियो (चेतावनी छैन)।",
-  "map_note_en": "DHM's 5-day warning maps are green (no warning) across the country on all five days, Mangsir 11 to Mangsir 15.",
-  "url_map": "https://dhm.gov.np/mfd/api/image/weather-map/2026/11/27/warning-map-day-1-1795744552837.png",
-  "mfd_id": "12461"
+  "advisory_ne": "मंसिर १७ र १८ (३ र ४ डिसेम्बर) मा कर्णाली र सुदूरपश्चिमका उत्तरी हिमाली जिल्लाका केही भागमा पहेँलो (अद्यावधिक रहनुहोस्; हिमपात), बाँकी तीन दिन देशभर कुनै मौसम चेतावनी छैन।",
+  "advisory_en": "Yellow (be updated; snow) in parts of the northern mountain districts of Karnali and Sudurpashchim on Mangsir 17 and 18 (3 and 4 Dec); no weather warning anywhere on the other three days.",
+  "map_note_ne": "DHM को ५ दिने चेतावनी नक्सामा मंसिर १४ देखि १६ सम्म हरियो, मंसिर १७ र १८ मा कर्णाली र सुदूरपश्चिमका उत्तरी हिमाली भाग (पूरा प्रदेश होइन) पहेँलो। नक्साका रङ जिल्लास्तरमा स्पष्ट पढ्न सकिँदैन, त्यसैले प्रदेश देखाइएको छ।",
+  "map_note_en": "DHM's 5-day warning maps are green from Mangsir 14 to 16, except Mangsir 17 and 18, when the northern mountain areas of Karnali and Sudurpashchim (not the whole provinces) are yellow. The map colours cannot be read clearly at district level, so provinces are shown.",
+  "url_map": "https://dhm.gov.np/mfd/api/image/weather-map/2026/11/30/warning-map-day-1-1796005198800.png",
+  "mfd_id": "12463"
  },
  "observed": {
   "time": "2026-11-03T18:20:00+05:45",
@@ -70,44 +70,44 @@
  },
  "forecast24": {
   "country": {
-   "id": "1505",
-   "issued": "2026-11-29T08:00:00+05:45",
+   "id": "1507",
+   "issued": "2026-11-30T08:00:00+05:45",
    "url": "https://dhm.gov.np/mfd/#/weather/country",
    "api": "https://dhm.gov.np/mfd/api/country-forecast",
    "analysis_ne": "हाल नेपालमा पश्चिमी वायूको आंशिक प्रभाव रहेको छ ।",
-   "analysis_en": "Currently, Nepal is under the partial influence of westerly winds.",
-   "day_ne": "देशको हिमाली क्षेत्रमा साथै कोशी ,बागमती, गण्डकी, लुम्बिनी र कर्णाली प्रदेशका पहाडी क्षेत्रमा आंशिक बादल लाग्नेछ, बाँकी क्षेत्रमा मौसम मूख्यतया सफा रहनेछ। देशको हिमाली भू-भागको एक-दुई स्थानमा हल्का वर्षा/हिमपातको सम्भावना छ।",
-   "day_en": "Partly cloudy conditions will prevail in the Himalayan regions of the country, as well as in the Hilly regions of Koshi, Bagmati, Gandaki, Lumbini and Karnali Provinces, while the weather will remain mainly fair in the remaining areas. Light rain/snowfall is likely at one or two places in the Himalayan regions of the country.",
-   "night_ne": "कोशी, बागमती र गण्डकी प्रदेशको हिमाली क्षेत्रमा आंशिक बादल लाग्नेछ । बाँकी क्षेत्रमा मौसम मूख्यतया सफा रहनेछ। कोशी, बागमती र गण्डकी प्रदेशको हिमाली भू-भागका एक-दुई स्थानमा हल्का वर्षा/हिमपातको सम्भावना छ। बिहानपख उपत्यका र खोँचहरूका साथै तराई भू-भागका थोरै स्थानमा हुस्सु/कुहिरो लाग्नेछ ।",
-   "night_en": "Partly cloudy conditions will prevail in the Himalayan regions of Koshi, Bagmati and Gandaki Provinces, while the weather will remain mainly fair in the remaining areas. Light rain/snowfall is likely at one or two places in the Himalayan regions of Koshi, Bagmati and Gandaki Provinces. Mist/fog is likely at a few places in valleys and river basins, as well as in the Terai regions, during the early morning."
+   "analysis_en": "The country is currently under the partial influence of westerly winds.",
+   "day_ne": "देशको हिमाली क्षेत्रमा साथै कोशी, बागमती, लुम्बिनी र कर्णाली प्रदेशको पहाडी क्षेत्रमा आंशिक बादल लाग्नेछ। बाँकी क्षेत्रमा मौसम मूख्यतया सफा रहनेछ। कोशी, बागमती, लुम्बिनी र कर्णाली प्रदेशको हिमाली भू-भागका एक-दुई स्थानमा हल्का वर्षा/हिमपातको सम्भावना छ।",
+   "day_en": "Partly cloudy conditions will prevail in the Himalayan areas of the country, as well as in the Hilly areas of Koshi, Bagmati, Lumbini and Karnali Provinces. The weather will remain mainly fair in the rest of the country. Light rain/snowfall is likely at one or two places in the Himalayan areas of Koshi, Bagmati, Lumbini and Karnali Provinces.",
+   "night_ne": "देशको हिमाली क्षेत्र तथा कर्णाली र सुदूरपश्चिम प्रदेशको पहाडी क्षेत्रमा आंशिक बादल लाग्नेछ, बाँकी क्षेत्रमा मौसम मूख्यतया सफा रहनेछ। बिहानपख उपत्यका र खोँचहरूका साथै तराई भू-भागका थोरै स्थानमा हुस्सु/कुहिरो लाग्नेछ ।कोशी र बागमती प्रदेशको हिमाली भू-भागका एक-दुई स्थानमा हल्का वर्षा/हिमपातको सम्भावना छ।",
+   "night_en": "Partly cloudy conditions will prevail in the Himalayan areas of the country and the Hilly areas of Karnali and Sudurpashchim Provinces, while the weather will remain mainly fair in the rest of the country. Mist/fog is likely at a few places in valleys and gorges , as well as in the Terai areas, during the early morning. Light rain/snowfall is likely at one or two places in the Himalayan areas of Koshi and Bagmati Provinces."
   },
   "kathmandu": {
-   "id": "1965",
-   "issued": "2026-11-29T08:00:00+05:45",
+   "id": "1967",
+   "issued": "2026-11-30T08:00:00+05:45",
    "url": "https://dhm.gov.np/mfd/#/weather/city",
    "api": "https://dhm.gov.np/mfd/api/weather",
    "name_ne": "काठमाडौँ",
    "name_en": "Kathmandu",
    "day_ne": "आंशिक बादल",
    "day_en": "Partly Cloudy",
-   "night_ne": "मुख्यतया सफा",
-   "night_en": "Mainly fair weather",
+   "night_ne": "बिहानीपख हुस्सु",
+   "night_en": "Morning mist",
    "day_from_c": 20,
    "day_to_c": null,
-   "night_from_c": 8,
+   "night_from_c": 7,
    "night_to_c": null,
    "day_rain_pct": 0
   }
  },
  "dhm_ids": {
-  "recent": "12461",
+  "recent": "12463",
   "special": "12405",
-  "warning": "12461",
+  "warning": "12463",
   "nowcast": "12429",
-  "country_forecast": "1505"
+  "country_forecast": "1507"
  },
  "station_obs": {
-  "issued": "2026-11-29T08:45:00+05:45",
+  "issued": "2026-11-30T08:45:00+05:45",
   "url": "https://dhm.gov.np/mfd/#/weather/observation",
   "api": "https://dhm.gov.np/mfd/api/manual-observation",
   "stations": [
@@ -119,8 +119,8 @@
      80.5833
     ],
     "rain_mm": 0,
-    "tmin_c": 7.2,
-    "tmax_c": 19
+    "tmin_c": 7.7,
+    "tmax_c": 19.9
    },
    {
     "en": "Dipayal",
@@ -130,7 +130,7 @@
      80.9333
     ],
     "rain_mm": 0,
-    "tmin_c": 10.4,
+    "tmin_c": 9.4,
     "tmax_c": 25.5
    },
    {
@@ -141,8 +141,8 @@
      80.6
     ],
     "rain_mm": 0,
-    "tmin_c": 12.6,
-    "tmax_c": 28
+    "tmin_c": 12,
+    "tmax_c": 27.3
    },
    {
     "en": "Birendranagar",
@@ -152,8 +152,8 @@
      81.6333
     ],
     "rain_mm": 0,
-    "tmin_c": 9.4,
-    "tmax_c": 22.5
+    "tmin_c": 10.4,
+    "tmax_c": 24.2
    },
    {
     "en": "Nepalgunj",
@@ -163,8 +163,8 @@
      81.6167
     ],
     "rain_mm": 0,
-    "tmin_c": 15,
-    "tmax_c": 27.4
+    "tmin_c": 14,
+    "tmax_c": 26.7
    },
    {
     "en": "Jumla",
@@ -174,7 +174,7 @@
      82.1833
     ],
     "rain_mm": 0,
-    "tmin_c": -2.5,
+    "tmin_c": -2.2,
     "tmax_c": 20.6
    },
    {
@@ -185,8 +185,8 @@
      82.2667
     ],
     "rain_mm": 0,
-    "tmin_c": 11,
-    "tmax_c": 24.9
+    "tmin_c": 10.2,
+    "tmax_c": 25
    },
    {
     "en": "Pokhara",
@@ -196,8 +196,8 @@
      84.0169252
     ],
     "rain_mm": 0,
-    "tmin_c": 11.5,
-    "tmax_c": 23.5
+    "tmin_c": 10,
+    "tmax_c": 23
    },
    {
     "en": "Bhairahawa",
@@ -207,8 +207,8 @@
      83.45
     ],
     "rain_mm": 0,
-    "tmin_c": 13.8,
-    "tmax_c": 28.8
+    "tmin_c": 12.8,
+    "tmax_c": 29.7
    },
    {
     "en": "Simara",
@@ -218,8 +218,8 @@
      84.98
     ],
     "rain_mm": 0,
-    "tmin_c": 15,
-    "tmax_c": null
+    "tmin_c": 13.5,
+    "tmax_c": 28.6
    },
    {
     "en": "Kathmandu",
@@ -229,8 +229,8 @@
      85.37
     ],
     "rain_mm": 0,
-    "tmin_c": 8.5,
-    "tmax_c": 21.4
+    "tmin_c": 7.6,
+    "tmax_c": 21.6
    },
    {
     "en": "Okhaldhunga",
@@ -240,8 +240,8 @@
      86.5
     ],
     "rain_mm": 0,
-    "tmin_c": 11.3,
-    "tmax_c": 15
+    "tmin_c": 10.6,
+    "tmax_c": 20.4
    },
    {
     "en": "Dhankuta",
@@ -251,8 +251,8 @@
      87.3333
     ],
     "rain_mm": 0,
-    "tmin_c": 10.8,
-    "tmax_c": 24.8
+    "tmin_c": 10,
+    "tmax_c": 26
    },
    {
     "en": "Biratnagar",
@@ -262,8 +262,8 @@
      87.2797
     ],
     "rain_mm": 0,
-    "tmin_c": 11.5,
-    "tmax_c": 30
+    "tmin_c": 11,
+    "tmax_c": 30.9
    },
    {
     "en": "Jomsom",
@@ -295,8 +295,8 @@
      85.9
     ],
     "rain_mm": 0,
-    "tmin_c": 14.6,
-    "tmax_c": 29.5
+    "tmin_c": 13.4,
+    "tmax_c": 31.5
    },
    {
     "en": "Jiri",
@@ -317,8 +317,8 @@
      87.67
     ],
     "rain_mm": 0,
-    "tmin_c": 8.8,
-    "tmax_c": 20.4
+    "tmin_c": 8.5,
+    "tmax_c": 20
    },
    {
     "en": "Chandragadi Airport",
@@ -328,8 +328,8 @@
      88.075144
     ],
     "rain_mm": 0,
-    "tmin_c": 12,
-    "tmax_c": 29.3
+    "tmin_c": 13.4,
+    "tmax_c": 31.4
    },
    {
     "en": "Lumle",

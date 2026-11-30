@@ -3,12 +3,25 @@
   <id>https://gatialerts.com/atom.xml</id>
   <title>गति (Gati) — relayed CAP 1.2 alerts (not official warnings)</title>
   <subtitle>सही सूचना, सही समयमा । / The right alert, right on time. Gati relays and verifies; it does not issue official warnings.</subtitle>
-  <updated>2026-11-29T03:24:48+00:00</updated>
+  <updated>2026-11-30T03:27:43+00:00</updated>
   <link href="https://gatialerts.com/atom.xml" rel="self"/>
   <link href="https://gatialerts.com/" rel="alternate"/>
   <author>
     <name>Gati (Niraj Bhusal, maintainer)</name>
   </author>
+  <entry>
+    <id>np.gati.dhm-5day-bulletin-2026-11-30-0800</id>
+    <title>DHM: parts of the northern mountain districts of Karnali and Sudurpashchim yellow (be updated) on Mangsir 17 and 18 (3 and 4 Dec); no warning elsewhere or on other days</title>
+    <updated>2026-11-30T09:30:00+05:45</updated>
+    <published>2026-11-30T09:30:00+05:45</published>
+    <summary>[Official] Minor · Department of Hydrology and Meteorology (DHM), Meteorological Forecasting Division · relayed by Gati · expires 2026-12-04T23:59:00+05:45</summary>
+    <link href="https://gatialerts.com/cap/np.gati.dhm-5day-bulletin-2026-11-30-0800.xml" rel="alternate" type="application/cap+xml"/>
+    <link href="https://gatialerts.com/alerts/np.gati.dhm-5day-bulletin-2026-11-30-0800/" rel="related" type="text/html"/>
+    <link href="https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12463" rel="via"/>
+    <author>
+      <name>hydrology.gov.np</name>
+    </author>
+  </entry>
   <entry>
     <id>np.gati.dhm-5day-bulletin-2026-11-29-0800</id>
     <title>DHM: no weather warning anywhere in Nepal for all five days, Mangsir 13 to Mangsir 17 (29 Nov to 3 Dec)</title>
