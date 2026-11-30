@@ -3007,3 +3007,26 @@ li.brkhero .trust.t-Official,body[data-page=sources] .trust.t-Official,.afsrc .t
 @media(min-width:1000px){.homev3>#hinfo .hgsteps2{grid-template-columns:1fr!important}.homev3>#hme{align-self:start}}
 @media(max-width:600px){.hgsteps2{grid-template-columns:1fr}}
 .hgsteps2 .hgico svg,.hgsteps2 a:hover .hgico svg{color:#fff!important;stroke:#fff!important;background:none!important;width:26px;height:26px;padding:0!important;border-radius:0!important}
+
+/* ---------- Home: Nepal Now, one sentence + a small map + what is in force; Nepal at a glance follows as its numbers ---------- */
+.homev3.hasnow>.hhead,.homev3.hasnow>#hmap,.homev3.hasnow>#hstat{display:none!important}
+.homev3>#hnow{order:2;margin:6px 0 14px}
+.hnhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 10px}.hnhead h2{margin:0;font-size:var(--fs-2)}
+.hntop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px 22px;border-radius:22px;position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--vc) 35%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--vc) 14%,var(--surface)),var(--surface) 65%);box-shadow:var(--sh1)}
+.hntop::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--vc)}
+.hnk{margin:0;font-size:var(--fs-6);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}html[lang=ne] .hnk{letter-spacing:0}
+.hnline{margin:4px 0 6px;font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.hnsub{margin:0;font-size:var(--fs-5);color:var(--slate)}.hnsub span{white-space:nowrap}
+.hnmap{display:grid;justify-items:end;gap:4px;text-decoration:none!important;color:var(--teal,#0F7C86)!important;font-weight:700;font-size:.8rem}
+.hnmap svg{width:240px;height:auto;display:block}.hnmap path{fill:color-mix(in srgb,var(--ink) 9%,var(--surface));stroke:var(--surface);stroke-width:.6;transition:fill .2s ease}.hnmap path.on{stroke:#fff;stroke-width:.8}
+.hnmap .dot{stroke:#fff;stroke-width:1.5}.hnmap .ping{fill:none;stroke-width:2;opacity:.7}.hnmap:hover path:not(.on){fill:color-mix(in srgb,var(--ink) 14%,var(--surface))}
+@media(prefers-reduced-motion:no-preference){.hnmap .ping{animation:hnping 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes hnping{from{transform:scale(1);opacity:.8}to{transform:scale(3.2);opacity:0}}}
+.hncards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:10px}
+.hnc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:16px 16px 16px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none!important;color:var(--ink)!important;position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.hnc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}.hnc:hover,.hnc:focus-visible{transform:translateY(-2px);box-shadow:0 10px 26px rgba(11,20,36,.14)}
+.hnico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.hnc b{display:block;font-size:var(--fs-4);line-height:1.25;margin:2px 0}.hnc span{display:block;font-size:var(--fs-5);color:var(--slate);line-height:1.35}.hnc small{display:block;margin-top:6px;font-size:.74rem;color:var(--slate)}
+.hnbar{display:block;position:relative;height:8px;border-radius:4px;background:var(--line);margin:8px 0 0;overflow:hidden}.hnbar u{position:absolute;top:0;bottom:0;background:var(--c);border-radius:4px}
+.hndays{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0 0}.hndays u{height:8px;border-radius:4px}
+.homev3.hasnow>#hviz{order:3!important;margin-top:0}
+@media(max-width:700px){.hntop{grid-template-columns:1fr;padding:16px 16px 16px 20px}.hnmap{justify-items:start}.hnmap svg{width:100%;max-width:300px}}

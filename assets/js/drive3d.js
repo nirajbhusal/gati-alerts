@@ -441,7 +441,7 @@
     if (window.IntersectionObserver) new IntersectionObserver((en) => { vis = en[0].isIntersecting; if (vis) kick(); }).observe(el);
     G.onLang(() => { if (!el.isConnected) return; text(); hudDraw(); kick(); });
     size(); text(); kick();
-    return { end, len: LEN, approx };
+    return { end, len: LEN, approx, snap: () => { draw(); const c2 = document.createElement("canvas"); c2.width = cv.width; c2.height = cv.height; c2.getContext("2d").drawImage(cv, 0, 0); return c2; } };   /* snap: the view as it stands, drawn this instant so it can be copied */
   }
   /* the same road as numbers, for the short route view: distance and height along it, sections, bridges and tunnels */
   function course(o) {
