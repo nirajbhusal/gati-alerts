@@ -11,10 +11,15 @@
     route: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H16"/>',
     trek: '<path d="M2.5 19.5 9 8l4 6 2.5-3.5 6 9z"/><path d="M14.5 6.5l1-2 1 2"/>' };
   const sic = (k) => `<svg class="mic mic-${k === "pin" ? "affected" : k}" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STEP[k]}</svg>`;
-  B.quick = () => `<section class="hgtrav" aria-label="${E(T("यात्रा अघि", "Before you travel"))}"><h2 class="hgt0">${T("यात्रा अघि", "Before you travel")}</h2><ol class="hgsteps">
-    <li><a href="${R}affected/"><span class="hgn">${N(1)}</span>${sic("pin")}<b>${T("के म प्रभावित छु?", "Am I affected?")}</b><small>${T("चालु आधिकारिक सूचना", "Active official alerts")}</small></a></li>
-    <li><a href="${R}route/"><span class="hgn">${N(2)}</span>${sic("route")}<b>${T("सडक मार्ग जाँच्नुहोस्", "Check a road route")}</b><small>${T("प्रहरीको सडक अवस्था", "Police road status")}</small></a></li>
-    <li><a href="${R}trek/"><span class="hgn">${N(3)}</span>${sic("trek")}<b>${T("पदमार्ग जाँच्नुहोस्", "Check a trek")}</b><small>${T("मौसम, अनुमति, सम्पर्क", "Weather, permits, contacts")}</small></a></li></ol></section>`;
+  /* Before you travel: four actions, each a card with a filled icon tile, a title, a line of what it gives, and an arrow */
+  const STEP2 = { plan: '<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4M8 14h3M8 17h6"/>' };
+  const stile = (k, col) => `<span class="hgico" style="--c:${col}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STEP[k] || STEP2[k]}</svg></span>`;
+  const step = (href, k, col, t, d) => `<li><a href="${href}">${stile(k, col)}<span class="hgtx"><b>${t}</b><small>${d}</small></span><span class="hgarr" aria-hidden="true">→</span></a></li>`;
+  B.quick = () => `<section class="hgtrav" aria-label="${E(T("यात्रा अघि", "Before you travel"))}"><h2 class="hgt0">${T("यात्रा अघि", "Before you travel")}</h2><p class="hgsub">${T("निस्कनु अघि यी चार कुरा हेर्नुहोस्।", "Four things to check before you set out.")}</p><ol class="hgsteps hgsteps2">
+    ${step(R + "affected/", "pin", "#DC143C", T("के म प्रभावित छु?", "Am I affected?"), T("मेरो जिल्लाका चालु आधिकारिक सूचना", "Active official alerts for my district"))}
+    ${step(R + "route/", "route", "#F28C1E", T("सडक मार्ग जाँच्नुहोस्", "Check a road route"), T("हरेक खण्डको प्रहरीको सडक अवस्था", "Police road status, section by section"))}
+    ${step(R + "trek/", "trek", "#0F7C86", T("पदमार्ग जाँच्नुहोस्", "Check a trek"), T("मौसम, अनुमति, सम्पर्क", "Weather, permits, contacts"))}
+    ${step(R + "route/", "plan", "#14202B", T("मेरो यात्रा योजना", "Plan my trip"), T("दिन, समय र सवारी राखेर कार्ड बनाउनुहोस्", "Set the day, time and vehicle, and make a card"))}</ol></section>`;
   /* what Gati holds from each agency and how old it is, read from the data files themselves */
   B.fresh = (D) => { const out = [], last = (f) => D.al.filter(f).reduce((m, a) => (a.sent > m ? a.sent : m), "");
     if (D.wx && D.wx.bulletin5) out.push(`DHM ${T("मौसम", "weather")}: ${tm(D.wx.bulletin5.issued)}`);

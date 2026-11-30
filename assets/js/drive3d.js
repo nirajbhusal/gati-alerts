@@ -182,6 +182,8 @@
     cv.className = "rscv"; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", T(`${o.label} को वास्तविक सडक दृश्य`, `Real road view: ${o.label}`)); cv.tabIndex = 0; el.prepend(cv);
     const cock = el.querySelector(".d3cock"), whl = el.querySelector(".d3cock .whl"), ndl = el.querySelector(".d3cock .ndl"), dkm = el.querySelector(".d3cock .dkm"); let steer = 0;
     const labs = el.querySelector(".d3labs"), hud = el.querySelector(".rshud"), note = el.querySelector(".rsnote"), bFly = el.querySelector("[data-m=fly]"), bDrive = el.querySelector("[data-m=drive]");
+    /* the Gati mark on the scene's own markers: the pin on a place a notice names, and the boards on the road */
+    const MARK = `<img class="d3mark" src="${G.root}assets/img/brand/mark-192.png" width="22" height="22" alt="Gati">`;
     const mkLab = (p) => { const d = document.createElement("span"); d.className = "d3lab" + (p.pin ? " d3pin" : ""); labs.appendChild(d); return d; }, labEls = [];   /* made on first use: the banner adds its own pin to the list later */
     const signEls = signs.map((sg) => { const d = document.createElement("span"); d.className = "d3sign st-" + sg.status; d.style.display = "none"; labs.appendChild(d); return d; });
 
@@ -339,9 +341,9 @@
         if (out.length) { gl.bindBuffer(gl.ARRAY_BUFFER, BOX); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.DYNAMIC_DRAW); gl.vertexAttribPointer(bp, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(bc, 4, gl.FLOAT, false, 28, 12); gl.drawArrays(gl.TRIANGLES, 0, out.length / 7); }
         gl.disableVertexAttribArray(bp); gl.disableVertexAttribArray(bc); }
       /* the words on the status boards, while driving up to them */
-      signs.forEach((sg, i) => { const d = signEls[i]; let show = false; if (sim && sg.s > sim.s + 6 && sg.s < sim.s + 260) { const a = at(sg.s), q = proj(a.x - a.dy * 7, a.y + a.dx * 7, a.z + 3.75); if (q && q[0] > 60 && q[0] < W - 60 && q[1] > 150 && q[1] < H - 60) { show = true; const k = clamp(46 / q[2], 0.45, 1.5); d.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-50%) scale(${k.toFixed(2)})`; const t = sg.text(); if (d.textContent !== t) d.textContent = t; } } d.style.display = show ? "" : "none"; });
+      signs.forEach((sg, i) => { const d = signEls[i]; let show = false; if (sim && sg.s > sim.s + 6 && sg.s < sim.s + 260) { const a = at(sg.s), q = proj(a.x - a.dy * 7, a.y + a.dx * 7, a.z + 3.75); if (q && q[0] > 60 && q[0] < W - 60 && q[1] > 150 && q[1] < H - 60) { show = true; const k = clamp(46 / q[2], 0.45, 1.5); d.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-50%) scale(${k.toFixed(2)})`; const t = sg.text(); if (d._t !== t) { d._t = t; d.innerHTML = MARK + `<span>${E(t)}</span>`; } } } d.style.display = show ? "" : "none"; });
       /* place names */
-      pls.forEach((p, i) => { const q = proj(p.x, p.y, p.z + 4), d = labEls[i] || (labEls[i] = mkLab(p)); const show = q && q[0] > 20 && q[0] < W - 20 && q[1] > 60 && q[1] < H - 46 && (!sim || Math.abs(p.s - sim.s) < 9000); d.style.display = show ? "" : "none"; if (show) { d.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-120%)`; const t = T(p.ne, p.en); if (d.textContent !== t) d.textContent = t; } });
+      pls.forEach((p, i) => { const q = proj(p.x, p.y, p.z + 4), d = labEls[i] || (labEls[i] = mkLab(p)); const show = q && q[0] > 20 && q[0] < W - 20 && q[1] > 60 && q[1] < H - 46 && (!sim || Math.abs(p.s - sim.s) < 9000); d.style.display = show ? "" : "none"; if (show) { d.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-120%)`; const t = T(p.ne, p.en); if (d._t !== t) { d._t = t; if (p.pin) d.innerHTML = MARK + `<span>${E(t)}</span>`; else d.textContent = t; } } });
     }
 
     /* ---------- watching and driving ---------- */
