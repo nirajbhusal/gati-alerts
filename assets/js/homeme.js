@@ -9,11 +9,12 @@
   const ring = (i) => `<div class="afring" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${i}</svg></div>`;
   const calls = `<a class="afcall key" href="tel:1234">☎ ${T("१२३४ विपद्", "1234 Disaster")}</a><a class="afcall" href="tel:100">☎ ${T("१०० प्रहरी", "100 Police")}</a>`;
   const pick = () => G.district.open(draw);
+  const HEAD = () => `<div class="hmehd"><h2>${T("के म प्रभावित छु?", "Am I affected?")}</h2><p>${T("हजुरको जिल्लाका लागि आधिकारिक निकायले अहिले के भनेका छन्।", "What official agencies say for your district, right now.")}</p></div>`;
   function draw() {
     const code = G.district.get();
     if (!code) {
       box.style.setProperty("--vc", "#0F7C86");
-      box.innerHTML = `<div class="afhmain">${ring('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>')}<div><p class="afk">${T("मेरो ठाउँ, आज", "My place, today")}</p><p class="afv"><b>${T("आफ्नो जिल्ला छान्नुहोस्", "Choose your district")}</b></p>
+      box.innerHTML = HEAD() + `<div class="afhmain">${ring('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>')}<div><p class="afk">${T("मेरो ठाउँ, आज", "My place, today")}</p><p class="afv"><b>${T("आफ्नो जिल्ला छान्नुहोस्", "Choose your district")}</b></p>
         <p class="afvsub">${T("त्यसपछि यहाँ हजुरको जिल्लाका लागि आधिकारिक निकायले के भनेका छन्, त्यही देखिन्छ। जिल्ला यही उपकरणमा मात्र रहन्छ।", "This card then shows what official agencies say for your district. The district stays on this device only.")}</p></div></div>
         <div class="afhact"><button type="button" class="afcall key" id="hmepick">📍 ${T("जिल्ला छान्नुहोस्", "Choose district")}</button>${calls}</div>`;
       box.querySelector("#hmepick").onclick = pick; return;
@@ -26,7 +27,7 @@
         T("आधिकारिक निकायले यहाँका मानिसलाई अद्यावधिक रहन भनेका छन्।", "Official agencies ask people here to stay updated."), T("आधिकारिक निकायले यहाँका मानिसलाई तयार रहन भनेका छन्।", "Official agencies ask people here to be prepared."), T("आधिकारिक निकायले यहाँका मानिसलाई तुरुन्तै कदम चाल्न भनेका छन्।", "Official agencies ask people here to act now.")][v.lv];
       const fact = (col, big, small, href) => `<li><a href="${href}" style="--c:${col}"><i></i><b>${big}</b><span>${small}</span></a></li>`, to = `${R}affected/#d=${encodeURIComponent(code)}`;
       box.style.setProperty("--vc", V.c);
-      box.innerHTML = `<div class="afhtop"><p class="afwhere"><span aria-hidden="true">📍</span> ${E(nm)} · ${T("आज", "today")}</p><button type="button" class="afbtn" id="hmepick">${T("जिल्ला बदल्नुहोस्", "Change district")}</button></div>
+      box.innerHTML = HEAD() + `<div class="afhtop"><p class="afwhere"><span aria-hidden="true">📍</span> ${E(nm)} · ${T("आज", "today")}</p><button type="button" class="afbtn" id="hmepick">${T("जिल्ला बदल्नुहोस्", "Change district")}</button></div>
         <div class="afhmain">${ring(VICON[v.lv])}<div><p class="afk">${T("आधिकारिक स्रोतअनुसार", "Per official sources")}</p><p class="afv"><b>${E(T(V.ne, V.en))}</b></p><p class="afvsub">${E(lead)}</p></div></div>
         <ul class="affacts">${fact(loud.length ? V.c : "#5f6670", N(loud.length), T("चालु आधिकारिक सूचना", loud.length === 1 ? "active official notice" : "active official notices"), to + "")}${v.b5 ? fact(worst ? WLN[worst][2] : "#16a34a", worst ? T(WLN[worst][0], WLN[worst][1]) : T("हरियो", "Green"), T("DHM मौसम चेतावनी, ५ दिन", "DHM weather warning, 5 days"), to) : ""}</ul>
         <div class="afhact"><a class="afcall key" href="${to}">${T("मेरो जिल्लाको सबै कुरा", "Everything for my district")} →</a>${calls}</div>
