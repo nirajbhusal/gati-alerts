@@ -1756,11 +1756,6 @@ a.wxsrc{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 
 .wxmore{margin:4px 0 8px}
 .wxmore summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:var(--r-label);font-weight:600}
 /* ===== Home language row ===== */
-.hlang{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:10px 0 2px;min-height:40px}
-.hlang-l{font-size:1rem;margin-right:2px}
-.hlang button{min-height:40px;padding:6px 11px;font:inherit;font-size:var(--fs-5);font-weight:600;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
-.hlang button[aria-pressed=true]{border-color:var(--crimson);box-shadow:inset 0 0 0 1px var(--crimson);background:var(--surface2)}
-.hlang button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 /* ===== Paper theme: paper with a very light crimson warmth. Cards stay near white so alert text and severity colours keep their contrast. ===== */
 html[data-theme=paper]{--snow:#FCF6F4;--surface:#FFFCFB;--surface2:#F8EFEC;--line:#EFE4E0;--ink:#2A2321;--slate:#6B5E5B}
 
@@ -1788,7 +1783,7 @@ html[data-theme=paper]{--snow:#FCF6F4;--surface:#FFFCFB;--surface2:#F8EFEC;--lin
 .homev3 #active.hclip>article:nth-of-type(n+4){display:none}
 .homev3{display:flex;flex-direction:column}
 .homev3>*{order:3}
-.homev3>#home-lang{order:0}.homev3>#services{order:1}.homev3>.hhead,.homev3>#hmap{order:2}
+.homev3>#services{order:1}.homev3>.hhead,.homev3>#hmap{order:2}
 .homev3>#hinfo{order:5}.homev3>#gdash{order:6}.homev3>.sdgstrip{order:8}.homev3>.pgshare{order:9}
 
 /* ===== Small fixes from the layout review ===== */
@@ -2070,8 +2065,6 @@ html[data-theme=dark] .vzdn>div{background:#2A2413}html[data-theme=dark] .vzdn>d
 .vzdn em{font-style:normal;font-weight:600;font-size:.9rem}.vzdn i{font-style:normal;font-size:var(--fs-6);color:var(--slate)}
 @media(min-width:900px){.vzwide2{grid-column:span 2}}
 /* home has its own language row (Nepali, English and the regional languages), so the header switch is not repeated there */
-body[data-page=home] .langbtn{display:none}
-@media(max-width:600px){.hlang{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.hlang::-webkit-scrollbar{display:none}.hlang button{flex:none}}
 /* phones: search lives in the floating button's menu, so the header icon is not repeated; desktop keeps it */
 @media(max-width:720px){header.top .bar .hr .srchbtn,header.top .bar .hl .srchbtn{display:none!important}}
 
@@ -2790,3 +2783,12 @@ html[data-theme=dark] .brkhero.hasmap .bhmap{background:#172029}html[data-theme=
 .breaking li.brkhero.hasmap.nowin,.brklist li.brkhero.hasmap.nowin{grid-template-areas:"view main" "view side"}
 .brkhero.hasmap .bhmap{grid-area:view}.brkhero.hasmap .bhmain{grid-area:main}.brkhero.hasmap .bhtime{grid-area:time}.brkhero.hasmap .bhside{grid-area:side}
 @media(max-width:1020px){.breaking li.brkhero.hasmap,.brklist li.brkhero.hasmap{grid-template-columns:minmax(0,1fr);grid-template-areas:"view" "main" "time" "side"}.breaking li.brkhero.hasmap.nowin,.brklist li.brkhero.hasmap.nowin{grid-template-areas:"view" "main" "side"}.brkhero.hasmap .bhmap{height:240px;min-height:0}.brkhero.hasmap .bhside{grid-column:auto}.brkhero.hasmap .brkx{z-index:3;background:rgba(255,255,255,.92)!important;color:#14202B!important}.brkhero.hasmap .bhmain{padding-right:0}}
+
+/* language menu under the globe in the header */
+.langbtn{display:inline-flex;align-items:center;gap:6px}.langbtn .lglobe{font-size:1rem;line-height:1}.langbtn .lcar{font-size:.7rem;opacity:.7}
+.langmenu{position:fixed;z-index:1200;min-width:190px;padding:6px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 12px 32px rgba(11,20,36,.22);display:grid;gap:2px}
+.langmenu button{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:42px;padding:6px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:600 var(--fs-5)/1.2 Inter,Mukta,sans-serif;text-align:left;cursor:pointer}
+.langmenu button:hover,.langmenu button:focus-visible{background:var(--surface2);outline:none}.langmenu button[aria-checked=true]{color:var(--crimson)}
+.langmenu small{margin-left:4px;font-size:.72em;font-weight:700;color:var(--teal)}.langmenu i{font-style:normal;font-weight:800}
+@media(max-width:720px){.langbtn .lfull,.langbtn .lcar{display:none}.langbtn .lshort{display:none}}
+@media(prefers-reduced-motion:no-preference){.langmenu{animation:lgm .14s ease-out}@keyframes lgm{from{opacity:0;transform:translateY(-4px)}}}

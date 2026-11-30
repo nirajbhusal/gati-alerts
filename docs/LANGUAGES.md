@@ -5,7 +5,7 @@ Gati can show short interface words in a regional language on top of Nepali.
 
 ## How it works
 
-- The choice is on the Profile and Settings page, under Language. It is stored in the browser only.
+- The choice is in the language menu under the globe in the header, on every page, and on the Profile and Settings page. It is stored in the browser only.
 - The page stays in Nepali. `assets/js/locale.js` swaps short interface strings (menus, buttons, headings) that have
   a translation in `data/i18n/<code>.json`. Anything without a translation stays in Nepali.
 - **Official alert text is never translated.** A warning is shown in the agency's own words. Translating it could
