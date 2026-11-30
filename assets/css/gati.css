@@ -2960,3 +2960,8 @@ li.brkhero .trust.t-Official,body[data-page=sources] .trust.t-Official,.afsrc .t
 .homev3 #active>.empty{grid-column:1/-1}
 .homev3:has(#hme) #hmap .hmnear{display:none}
 @media(min-width:1000px){#hmap .hmmain{position:sticky;top:120px}}
+/* the Gati mark on notices */
+.gmark{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin-right:2px}.gmark img{width:22px;height:22px;border-radius:6px;display:block}
+.gmark b{font:800 .72rem/1 Inter,Mukta,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}html[lang=ne] .gmark b{letter-spacing:0;font-size:.8rem}
+.bhk .gmark{padding:3px 9px 3px 3px;border-radius:99px;background:var(--surface);border:1px solid var(--line)}
+.atrust .gmark img{width:18px;height:18px;border-radius:5px}

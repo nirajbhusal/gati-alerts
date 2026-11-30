@@ -275,6 +275,8 @@
     const mn = (h, mi, ap) => ((+h % 12) + (/pm/i.test(ap) ? 12 : 0)) * 60 + (+mi || 0), s = mn(m[1], m[2], m[3]), e = mn(m[4], m[5], m[6]); return e > s ? { s, e } : null; };
   const brkClock = (min) => { const h = Math.floor(min / 60), mm = String(min % 60).padStart(2, "0"); return G.lang === "ne" ? G.num(`${h}:${mm}`) : `${h % 12 || 12}${mm === "00" ? "" : ":" + mm} ${h < 12 ? "AM" : "PM"}`; };
   /* notices that have a baked road scene: part of the alert identifier, then the file in data/geo/spots */
+  /* the Gati mark on a notice: it says Gati relayed this, never that Gati issued it; the issuing agency is named beside it */
+  G.mark = (word) => `<span class="gmark" title="${G.lang === "ne" ? "गतिले फैलाएको; जारी गर्ने निकाय छेउमा छ" : "Relayed by Gati; the issuing agency is named alongside"}"><img src="${ROOT}assets/img/brand/mark-192.png" width="22" height="22" alt="">${word ? `<b>${G.lang === "ne" ? "गति सूचना" : "Gati Alerts"}</b>` : ""}</span>`;
   const BRK_SPOTS = [["ghopte-bhir", "ghopte-bhir", { road: "prithvi", from: [27.85, 84.56], to: [27.71, 85.32], name: ["पृथ्वी राजमार्ग", "Prithvi Highway"], places: [{ ll: [27.85, 84.56], ne: "मुग्लिङ", en: "Mugling" }, { ll: [27.8724, 84.6228], ne: "कुरिनटार", en: "Kurintar" }] }]];
   /* the same notices as stretches on the road, for the 3D road view: both ends of the stretch, the daily window, and whether it is in force now */
   /* slide: the notice, or an earlier official notice for the same place, says the cause is a landslide */
@@ -292,10 +294,10 @@
     /* a road view of the place, where Gati holds real road lines for it (data/geo/spots, assets/js/roadscene.js) */
     const spot = (BRK_SPOTS.find((p) => a.identifier.indexOf(p[0]) >= 0) || [])[1];
     const view = spot ? `<div class="bhmap" data-id="${E(a.identifier)}" data-spot="${spot}" data-col="${c}" data-now="${inside ? 1 : 0}" data-label="${E(place.split(/[,،]/).pop().trim())}"></div>` : "";
-    if (!w) return `<li class="brkhero nowin${view ? " hasmap" : ""}" style="--sc:${c}">${view}<div class="bhmain"><p class="bhk"><span class="brktag">${tag}</span>${G.sevChip(a.severity)}${i.event ? `<span class="bhkind">${E(i.event)}</span>` : ""}</p>
+    if (!w) return `<li class="brkhero nowin${view ? " hasmap" : ""}" style="--sc:${c}">${view}<div class="bhmain"><p class="bhk">${G.mark(true)}<span class="brktag">${tag}</span>${G.sevChip(a.severity)}${i.event ? `<span class="bhkind">${E(i.event)}</span>` : ""}</p>
         <a class="bhh" href="${ROOT}alerts/${a.identifier}/">${E(place)}</a>${rest ? `<p class="bhsub">${E(rest)}</p>` : ""}</div>${side}${close}</li>`;
     const stat = !on ? T(`बन्द समय ${brkClock(w.s)}–${brkClock(w.e)}`, `Closure window ${brkClock(w.s)} to ${brkClock(w.e)}`) : inside ? T(`अहिले बन्द समयभित्र · ${brkClock(w.e)} सम्म`, `Now inside the closure window · until ${brkClock(w.e)}`) : now < w.s ? T(`आजको बन्द ${brkClock(w.s)} बजे सुरु हुन्छ`, `Today's closure starts at ${brkClock(w.s)}`) : T(`आजको बन्द समय सकियो · भोलि ${brkClock(w.s)} बजे फेरि`, `Today's closure window has ended · again at ${brkClock(w.s)} tomorrow`);
-    return `<li class="brkhero${inside ? " in" : ""}${view ? " hasmap" : ""}" style="--sc:${c}">${view}<div class="bhmain"><p class="bhk"><span class="brktag">${tag}</span>${G.sevChip(a.severity)}<span class="bhkind">${T("समय तोकिएको सडक बन्द", "Timed road closure")}</span></p>
+    return `<li class="brkhero${inside ? " in" : ""}${view ? " hasmap" : ""}" style="--sc:${c}">${view}<div class="bhmain"><p class="bhk">${G.mark(true)}<span class="brktag">${tag}</span>${G.sevChip(a.severity)}<span class="bhkind">${T("समय तोकिएको सडक बन्द", "Timed road closure")}</span></p>
         <a class="bhh" href="${ROOT}alerts/${a.identifier}/">${E(place)}</a>${rest ? `<p class="bhsub">${E(rest)}</p>` : ""}</div>
       <div class="bhtime" role="img" aria-label="${E(T(`हरेक दिन ${brkClock(w.s)} देखि ${brkClock(w.e)} सम्म बन्द`, `Closed every day from ${brkClock(w.s)} to ${brkClock(w.e)}`))}"><p class="bhnow"><i></i>${E(stat)}</p>
         <div class="bhbar"><span class="bhwin" style="left:${pc(w.s)}%;width:${pc(w.e - w.s)}%"><b>${brkClock(w.s)}–${brkClock(w.e)}</b></span><span class="bhpin" style="left:${pc(now)}%"><em>${T("अहिले", "Now")}</em></span></div>
