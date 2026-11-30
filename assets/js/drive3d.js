@@ -11,9 +11,9 @@
   const G = window.Gati; if (!G) return;
   const T = (ne, en) => (G.lang === "ne" ? ne : en), N = (v) => G.num(String(v)), E = (s) => G.esc(s);
   const RAD = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
-  const STC = { open: [0.09, 0.64, 0.29], oneway: [0.96, 0.62, 0.04], blocked: [0.86, 0.15, 0.15], none: [0.53, 0.85, 0.63] };
-  const STHEX = { open: "#16a34a", oneway: "#f59e0b", blocked: "#dc2626", none: "#86D8A0" };
-  const STN = { open: ["खुला", "Open"], oneway: ["एकतर्फी / आंशिक", "One-way / partly open"], blocked: ["बन्द", "Blocked"], none: ["आधिकारिक स्थिति छैन", "No official status"] };
+  const STC = { open: [0.09, 0.64, 0.29], oneway: [0.96, 0.62, 0.04], blocked: [0.86, 0.15, 0.15], none: [0.53, 0.85, 0.63], trail: [0.95, 0.55, 0.12] };
+  const STHEX = { open: "#16a34a", oneway: "#f59e0b", blocked: "#dc2626", none: "#86D8A0", trail: "#F28C1E" };
+  const STN = { open: ["खुला", "Open"], oneway: ["एकतर्फी / आंशिक", "One-way / partly open"], blocked: ["बन्द", "Blocked"], none: ["आधिकारिक स्थिति छैन", "No official status"], trail: ["पदमार्ग", "Trail"] };
   const coarse = matchMedia("(pointer:coarse)").matches || innerWidth < 700;
 
   /* ---------- packs ---------- */
@@ -72,11 +72,13 @@
     "void main(){vec4 c=vp*vec4(p,1.);float hw=max(uReal,uPx*c.w/uF);vec3 q=p+vec3(sd*a.x*hw*1.42,.6+hw*.02);vec3 tc=normalize(eye-q);vec4 o=vp*vec4(q,1.);vec4 o2=vp*vec4(q+tc*min(max(0.,hw-4.)*2.5+1.2,distance(q,eye)*.3),1.);" +
     "va=vec2(a.x*1.42,hw);vw=q.xy;vs=a.y;vf=a.z;vz=zc;vd=distance(q,eye);gl_Position=vec4(o.xy,o2.z/o2.w*o.w,o.w);}";
   /* road: grained asphalt with wheel tracks and worn paint; gravel shoulders in a drive, the status colour as the edge band from afar */
-  const FS_R = "precision highp float;varying vec2 va,vw;varying float vs,vd,vf;varying vec4 vz;uniform vec3 uSunC,uAmb;uniform float uBand,uOver;" + FOG + NOISE +
-    "void main(){float x=abs(va.x),hw=va.y;float g=fbm(vw/1.7),g2=vnz(vw/.33),nearv=1.-smoothstep(40.,260.,vd);vec3 c=vec3(.25,.25,.27)+((g-.5)*.08+(g2-.5)*.05)*nearv;" +
+  const FS_R = "precision highp float;varying vec2 va,vw;varying float vs,vd,vf;varying vec4 vz;uniform vec3 uSunC,uAmb;uniform float uBand,uOver,uTrail,uThr,uEnd;" + FOG + NOISE +
+    "void main(){if(vf>4.5)discard;float x=abs(va.x),hw=va.y;if(vf>3.5){if(x>1.)discard;float gr=fbm(vw/2.3);vec3 rc=vec3(.22,.22,.24)+(gr-.5)*.07;float d0=vs-uThr,d1=uEnd-vs;" +
+    "if(x<.035&&fract(vs/60.)<.5&&d0>70.&&d1>70.)rc=vec3(.93);if(x>.9&&x<.95)rc=vec3(.9);if(((d0>6.&&d0<36.)||(d1>6.&&d1<36.))&&x<.82&&fract(x*5.5)<.55)rc=vec3(.93);" +
+    "if(((d0>150.&&d0<172.)||(d1>150.&&d1<172.))&&x>.3&&x<.6)rc=vec3(.93);gl_FragColor=vec4(fog(rc*(uAmb+uSunC*.75),vd),1.);return;}float g=fbm(vw/1.7),g2=vnz(vw/.33),nearv=1.-smoothstep(40.,260.,vd);vec3 c=vec3(.25,.25,.27)+((g-.5)*.08+(g2-.5)*.05)*nearv;" +
     "c*=1.-.09*exp(-pow((x-.5)/.17,2.))*nearv;if(vf>2.5)c=mix(vec3(.50,.42,.31),vec3(.61,.53,.41),g)+(g2-.5)*.09*nearv;else if(vf>1.5)c*=.62;else if(vf>.5)c=vec3(.41,.41,.43)+(g-.5)*.05;" +
-    "float per=max(18.,hw*4.),w=mix(1.,.72+.28*vnz(vw/.8),nearv);if(vf<2.5){if(x<.042&&fract(vs/per)<.45)c=mix(c,vec3(.93,.91,.84),w);if(x>.87&&x<.92)c=mix(c,vec3(.9,.9,.86),w*.92);}" +
-    "vec3 l=uAmb+uSunC*.75;if(x>1.){if(uOver>.5){c=vec3(.17,.17,.2);if(x>1.1){c=vz.rgb;l=max(l,vec3(.8));}}else{if(x>uBand)discard;c=mix(vec3(.44,.40,.34),vec3(.56,.52,.45),g2);if(vf>.5&&vf<1.5)c=vec3(.76,.76,.78);}}" +
+    "if(uTrail>.5)c=mix(vec3(.50,.42,.31),vec3(.63,.55,.43),g)+(g2-.5)*.1*nearv;float per=max(18.,hw*4.),w=mix(1.,.72+.28*vnz(vw/.8),nearv);if(vf<2.5&&uTrail<.5){if(x<.042&&fract(vs/per)<.45)c=mix(c,vec3(.93,.91,.84),w);if(x>.87&&x<.92)c=mix(c,vec3(.9,.9,.86),w*.92);}" +
+    "vec3 l=uAmb+uSunC*.75;if(x>1.){if(uOver>.5){c=vec3(.17,.17,.2);if(x>1.1){c=vz.rgb;l=max(l,vec3(.8));}}else{if(x>uBand||uTrail>.5)discard;c=mix(vec3(.44,.40,.34),vec3(.56,.52,.45),g2);if(vf>.5&&vf<1.5)c=vec3(.76,.76,.78);}}" +
     "gl_FragColor=vec4(fog(c*l,vd),1.);}";
   const VS_B = "attribute vec3 p;attribute vec4 c;uniform mat4 vp;uniform vec3 eye;varying vec4 vc;varying vec3 vw;varying float vd;void main(){vc=c;vw=p;vd=distance(p,eye);vec4 o=vp*vec4(p,1.);vec4 o2=vp*vec4(p+normalize(eye-p)*min(2.6,vd*.3),1.);gl_Position=vec4(o.xy,o2.z/o2.w*o.w,o.w);}";
   /* solids: flag 0 lit, 1 glows (lamps, paint), .25 a building wall (windows drawn in), .6 a shadow */
@@ -115,7 +117,7 @@
     o.legs.forEach((l, li) => {
       const P = PK[li], J = P.J, n = J.road.length / 3, pt = (i) => [J.road[i * 3], J.road[i * 3 + 1], J.road[i * 3 + 2] / 10];
       const nearI = (ll) => { if (!ll) return -1; const q = fwd(ll); let b = 0, bd = 1e18; for (let i = 0; i < n; i++) { const d = (J.road[i * 3] - q[0]) ** 2 + (J.road[i * 3 + 1] - q[1]) ** 2; if (d < bd) { bd = d; b = i; } } return b; };
-      let i0 = nearI(l.from), i1 = nearI(l.to); if (i0 < 0) i0 = 0; if (i1 < 0) i1 = n - 1; if (i0 === i1) { i0 = 0; i1 = n - 1; }
+      let i0 = nearI(l.from), i1 = nearI(l.to); if (i0 < 0) i0 = 0; if (i1 < 0) i1 = n - 1; if (i0 === i1) { i0 = 0; i1 = n - 1; } if (l.up && J.road[i0 * 3 + 2] > J.road[i1 * 3 + 2]) { const t0 = i0; i0 = i1; i1 = t0; }
       const dir = i1 > i0 ? 1 : -1, s0 = S; approx = approx || J.approx;
       const fl = new Array(n).fill(null); J.runs.forEach((r) => { for (let i = r[0]; i <= r[1]; i++) fl[i] = r; });
       for (let i = i0; i !== i1 + dir; i += dir) { const p = pt(i); if (R.length) { const a = R[R.length - 1]; const d = i === i0 ? Math.hypot(a.x - p[0], a.y - p[1]) : Math.abs(J.len[i] - J.len[i - dir]); if (i === i0 && d < 2) continue; S += d; }
@@ -127,8 +129,8 @@
       (J.unpaved || []).forEach(([d0, d1]) => { if (d1 >= lo && d0 <= hi) { const a = s0 + Math.abs(Math.max(lo, Math.min(hi, d0)) - la), b = s0 + Math.abs(Math.max(lo, Math.min(hi, d1)) - la); unp.push({ s0: Math.min(a, b), s1: Math.max(a, b) }); } });
     });
     R.forEach((p, i) => { if (p.run && (!i || R[i - 1].run !== p.run)) { let j = i; while (j + 1 < R.length && R[j + 1].run === p.run) j++; runs.push({ s0: p.s, s1: R[j].s, kind: p.run[2], name: p.run[3] }); } });
-    const LEN = S, OX = (bx0 + bx1) / 2, OY = (by0 + by1) / 2;
-    const signs = zones.map((z) => ({ s: Math.min(S, z.s0 + 45), status: z.status, text: () => `${z.name || ""} · ${T(...STN[z.status])}` }));
+    const LEN = S, OX = (bx0 + bx1) / 2, OY = (by0 + by1) / 2, trail = !!o.trail, air = packs.length === 1 && packs[0].air ? packs[0].air : null;   /* a trekking route: a footpath, walked, with no traffic or road furniture */
+    const signs = (o.trail || air ? [] : zones).map((z) => ({ s: Math.min(S, z.s0 + 45), status: z.status, text: () => `${z.name || ""} · ${T(...STN[z.status])}` }));
     /* marked stretches: a place on the road that an official notice names, such as a daily timed closure */
     const marks = (o.marks || []).map((m) => { const near = (ll) => { const q = fwd(ll); let b = 0, bd = 1e18; for (let i = 0; i < R.length; i++) { const d = (R[i].x - q[0]) ** 2 + (R[i].y - q[1]) ** 2; if (d < bd) { bd = d; b = i; } } return bd < 600 * 600 ? R[b].s : null; }, a = near(m.a), b = near(m.b);
       return a == null || b == null || Math.abs(a - b) < 50 ? null : { s0: Math.min(a, b), s1: Math.max(a, b), text: m.text, stop: m.stop, slide: m.slide }; }).filter(Boolean);
@@ -165,7 +167,7 @@
     /* road ribbon: a point at least every 25 m, two vertices each */
     const rv = [], ri = []; let vn = 0;
     const push = (x, y, z, sx, sy, s, f, zc) => { for (const sd of [-1, 1]) rv.push(x - OX, y - OY, z, sx, sy, sd, s, f, zc[0], zc[1], zc[2], 1); vn += 2; if (vn >= 4) ri.push(vn - 4, vn - 3, vn - 2, vn - 3, vn - 1, vn - 2); };
-    for (let i = 0; i < R.length; i++) { const a = R[i], b = R[Math.min(R.length - 1, i + 1)], p0 = R[Math.max(0, i - 1)]; const z = zoneAt(a.s) || zones[0], zc = marks.some((m) => a.s >= m.s0 && a.s <= m.s1) ? STC.oneway : STC[z.status], f = a.run ? (a.run[2] === "t" ? 2 : 1) : unp.some((q) => a.s >= q.s0 && a.s <= q.s1) ? 3 : 0;
+    for (let i = 0; i < R.length; i++) { const a = R[i], b = R[Math.min(R.length - 1, i + 1)], p0 = R[Math.max(0, i - 1)]; const z = zoneAt(a.s) || zones[0], zc = marks.some((m) => a.s >= m.s0 && a.s <= m.s1) ? STC.oneway : STC[z.status], f = air ? (a.s < air.thr - 1 ? 5 : 4) : a.run ? (a.run[2] === "t" ? 2 : 1) : unp.some((q) => a.s >= q.s0 && a.s <= q.s1) ? 3 : 0;
       let tx = b.x - p0.x, ty = b.y - p0.y; const L = Math.hypot(tx, ty) || 1; tx /= L; ty /= L; push(a.x, a.y, a.z, -ty, tx, a.s, f, zc);
       if (i < R.length - 1) { const d = Math.hypot(b.x - a.x, b.y - a.y), k = Math.floor(d / 25); const ex = (b.x - a.x) / (d || 1), ey = (b.y - a.y) / (d || 1);
         for (let q = 1; q <= k; q++) { const t = q / (k + 1), x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t; let zz = ground(x, y, a.leg); const lin = a.z + (b.z - a.z) * t; if (zz !== zz || a.run) zz = lin; push(x, y, Math.max(zz, a.run && a.run[2] === "b" ? lin : zz), -ey, ex, a.s + (b.s - a.s) * t, f, zc); } } }
@@ -199,6 +201,7 @@
       /* 2D: straight down, north up, the whole road in the frame */
       Object.assign(HOME2, { tx: HOME.tx, ty: HOME.ty, tz: HOME.tz, yaw: 0, pitch: 88 * RAD, dist: clamp(Math.max(ex / (2 * th * (W / H)), ey / (2 * th)) * 1.3, 900, MAXD) });
       /* a view opened for one place starts close on that place, at an angle along the road, not on the whole stretch */
+      if (air) { const a = at(air.thr + air.length / 2); Object.assign(HOME, { tx: a.x, ty: a.y, tz: a.z, yaw: Math.atan2(a.dx, a.dy) + 0.75, pitch: 24 * RAD, dist: Math.max(1100, air.length * 0.95) }); }
       if (foc) { const a = at(spotS); Object.assign(HOME, { tx: a.x, ty: a.y, tz: a.z, yaw: Math.atan2(a.dx, a.dy) + 0.55, pitch: 24 * RAD, dist: W < 500 ? 260 : 200 }); } };
     const home = () => Object.assign({}, flat ? HOME2 : HOME);
     const size = () => { const r = el.getBoundingClientRect(); dpr = Math.min(coarse ? 1.25 : 2, devicePixelRatio || 1); W = Math.max(200, r.width); H = Math.max(160, r.height); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); fit(); if (!touched && !sim) cam = home(); dirty = true; };   /* until the reader moves it, the view follows the frame */
@@ -235,7 +238,7 @@
         near.sort((u1, u2) => u1[0] - u2[0]); near.slice(0, coarse ? 1400 : 3200).forEach(([, i]) => { const x = BLD[i], y = BLD[i + 1], g = ground(x, y, f0.leg); if (g !== g) return;
           const ca = Math.cos(BLD[i + 4]), sa = Math.sin(BLD[i + 4]), ht = (BLD[i + 5] || 2) * 3.1, c = BCOL[Math.floor(hash(Math.round(x), Math.round(y)) * BCOL.length) % BCOL.length];
           box(out, [x, y], ca, sa, BLD[i + 2], BLD[i + 3], g - 1, g + ht, c, 0.25); box(out, [x, y], ca, sa, BLD[i + 2] + 0.3, BLD[i + 3] + 0.3, g + ht, g + ht + 0.35, [c[0] * 0.62, c[1] * 0.55, c[2] * 0.52]); if (dxy(i) < 700 * 700) shadow(sh, [x, y], ca, sa, BLD[i + 2], BLD[i + 3], ht, f0.leg); }); }
-      for (let q = a0; q < a1; q += 28) { const p = at(q), ci = Math.round(p.x / 34), cj = Math.round(p.y / 34), town = feats.some((ft) => Math.abs(ft.s - q) < 350);   /* no invented trees where the road is marked as a built-up street */
+      for (let q = a0; q < a1; q += 28) { const p = at(q), ci = Math.round(p.x / 34), cj = Math.round(p.y / 34), town = !!air || feats.some((ft) => Math.abs(ft.s - q) < 350);   /* no invented trees where the road is marked as a built-up street */
         for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) { const k = (ci + i) + ":" + (cj + j); if (done.has(k)) continue; done.add(k); const r = hash(ci + i, cj + j); if (r > 0.16 || town) continue;
           const x = (ci + i) * 34 + (hash(cj + j, ci + i) - 0.5) * 26, y = (cj + j) * 34 + (hash(ci + i + 7, cj + j) - 0.5) * 26;
           let dmin = 1e9; for (let t = Math.max(a0, q - 220); t <= Math.min(a1, q + 220); t += 22) { const w = at(t); dmin = Math.min(dmin, Math.hypot(w.x - x, w.y - y)); } if (dmin < 13) continue;
@@ -245,11 +248,11 @@
           else { ngon(out, [x, y], wd * 0.75, wd * 1.25, z + hgt * 0.3, z + hgt * 0.55, [g[0] * 0.9, g[1] * 0.9, g[2] * 0.9], 7); ngon(out, [x, y], wd * 1.25, wd * 1.05, z + hgt * 0.55, z + hgt * 0.8, g, 7); ngon(out, [x, y], wd * 1.05, wd * 0.4, z + hgt * 0.8, z + hgt, [g[0] * 1.12, g[1] * 1.12, g[2]], 7); }
           shadow(sh, [x + SV()[0] * hgt * 0.3, y + SV()[1] * hgt * 0.3], 1, 0, wd, wd, hgt * 0.35, p.leg); } }
       /* roadside furniture a driver would see: delineator posts, a guard rail where the ground drops away, kilometre stones, and a board where the official status changes */
-      for (let q = Math.ceil(Math.max(0, s - 150) / 25) * 25; q < Math.min(LEN, s + 1500); q += 25) { const a = at(q), run = runAt(q); if (run) continue;
+      if (!trail && !air) for (let q = Math.ceil(Math.max(0, s - 150) / 25) * 25; q < Math.min(LEN, s + 1500); q += 25) { const a = at(q), run = runAt(q); if (run) continue;
         [5.1, -5.1].forEach((off) => { const c = [a.x - a.dy * off, a.y + a.dx * off], g1 = ground(a.x - a.dy * off * 3.2, a.y + a.dx * off * 3.2, a.leg), drop = g1 === g1 && a.z - g1 > 4.5;
           box(out, c, a.dx, a.dy, 0.06, 0.06, a.z + 0.4, a.z + 1.45, [0.93, 0.93, 0.9]); box(out, c, a.dx, a.dy, 0.07, 0.07, a.z + 1.15, a.z + 1.35, off > 0 ? [0.9, 0.15, 0.12] : [0.95, 0.95, 0.95], true);
           if (drop) { const b = at(Math.min(LEN, q + 25)), c2 = [b.x - b.dy * off, b.y + b.dx * off], mx = (c[0] + c2[0]) / 2, my = (c[1] + c2[1]) / 2, L = Math.hypot(c2[0] - c[0], c2[1] - c[1]) || 1; box(out, [mx, my], (c2[0] - c[0]) / L, (c2[1] - c[1]) / L, L / 2, 0.05, (a.z + b.z) / 2 + 0.95, (a.z + b.z) / 2 + 1.25, [0.72, 0.74, 0.76]); } }); }
-      for (let q = Math.ceil(Math.max(0, s - 300) / 1000) * 1000; q < Math.min(LEN, s + 2600); q += 1000) { if (!q) continue; const a = at(q), c = [a.x - a.dy * 5.9, a.y + a.dx * 5.9]; box(out, c, a.dx, a.dy, 0.16, 0.3, a.z + 0.3, a.z + 1.0, [0.95, 0.95, 0.93]); box(out, c, a.dx, a.dy, 0.17, 0.31, a.z + 1.0, a.z + 1.22, [0.96, 0.78, 0.1], true); }
+      for (let q = Math.ceil(Math.max(0, s - 300) / 1000) * 1000; q < Math.min(LEN, s + 2600); q += 1000) { if (!q || trail || air) continue; const a = at(q), c = [a.x - a.dy * 5.9, a.y + a.dx * 5.9]; box(out, c, a.dx, a.dy, 0.16, 0.3, a.z + 0.3, a.z + 1.0, [0.95, 0.95, 0.93]); box(out, c, a.dx, a.dy, 0.17, 0.31, a.z + 1.0, a.z + 1.22, [0.96, 0.78, 0.1], true); }
       signs.forEach((sg) => { if (sg.s < a0 || sg.s > a1) return; const a = at(sg.s), col = STC[sg.status] || [0.17, 0.36, 0.62]; [5.4, 8.6].forEach((off) => box(out, [a.x - a.dy * off, a.y + a.dx * off], a.dx, a.dy, 0.08, 0.08, a.z + 0.4, a.z + 3.2, [0.6, 0.62, 0.64]));
         box(out, [a.x - a.dy * 7, a.y + a.dx * 7], a.dx, a.dy, 0.07, 1.9, a.z + 3.0, a.z + 4.5, col, true); box(out, [a.x - a.dy * 7, a.y + a.dx * 7], a.dx, a.dy, 0.05, 2.0, a.z + 2.92, a.z + 4.58, [0.96, 0.96, 0.94], true);
         if (sg.status === "blocked" || sg.stop) for (let k = -4; k < 4; k++) box(out, [a.x - a.dy * (k + 0.5) * 1.05, a.y + a.dx * (k + 0.5) * 1.05], a.dx, a.dy, 0.12, 0.52, a.z + 1.2, a.z + 1.6, (k + 4) % 2 ? [0.95, 0.95, 0.95] : [0.86, 0.15, 0.15], true); });
@@ -287,7 +290,7 @@
     }
     const CARCOL = [[0.95, 0.55, 0.12], [0.06, 0.49, 0.53], [0.96, 0.95, 0.91], [0.17, 0.36, 0.62], [0.78, 0.81, 0.84], [0.88, 0.7, 0.29], [0.72, 0.12, 0.14], [0.2, 0.22, 0.26]];
     const KIND = ["car", "bus", "car", "truck", "bike", "jeep", "car", "micro", "bike", "truck"];
-    const cars = []; for (let i = 0, n = clamp(Math.round(LEN / 700), 14, 180); i < n; i++) cars.push({ s: (i + 0.5) / n * LEN, dir: i % 2 ? 1 : -1, c: CARCOL[(i * 5) % CARCOL.length], k: 0.8 + (i * 37 % 10) / 25, kind: KIND[i % KIND.length] });
+    const cars = []; for (let i = 0, n = trail || air ? 0 : clamp(Math.round(LEN / 700), 14, 180); i < n; i++) cars.push({ s: (i + 0.5) / n * LEN, dir: i % 2 ? 1 : -1, c: CARCOL[(i * 5) % CARCOL.length], k: 0.8 + (i * 37 % 10) / 25, kind: KIND[i % KIND.length] });
     /* a vehicle from a few solids: body, tapered cabin with dark glass, wheels, lamps; and its shadow */
     const carBox = (out, sh, s, dir, off, col, own, kind, hoodOnly) => { const a = at(s), dx = a.dx * dir, dy = a.dy * dir, c = [a.x - a.dy * off, a.y + a.dx * off], z = a.z + 0.62, GL = [0.1, 0.13, 0.17], DK = [0.07, 0.07, 0.08];
       const D = { car: [2.1, 0.86, 0.72, 1.32], jeep: [2.2, 0.92, 0.9, 1.75], micro: [2.6, 0.95, 1.0, 2.1], bus: [5.6, 1.22, 1.3, 3.15], truck: [4.2, 1.2, 1.3, 2.9], bike: [1.0, 0.22, 0.6, 1.0] }[kind] || [2.1, 0.86, 0.72, 1.32], L = D[0], Wd = D[1];
@@ -315,7 +318,7 @@
       com(PT); gl.uniform3fv(PT.u.uSun, light.dir); const tp = PT.a("p"), tn = PT.a("n"), te = PT.a("e"); gl.enableVertexAttribArray(tp); gl.enableVertexAttribArray(tn); gl.enableVertexAttribArray(te);
       meshes.forEach((m) => { gl.bindBuffer(gl.ARRAY_BUFFER, m.v); gl.vertexAttribPointer(tp, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(tn, 3, gl.FLOAT, false, 24, 12); gl.bindBuffer(gl.ARRAY_BUFFER, m.e); gl.vertexAttribPointer(te, 1, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.i); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0); });
       gl.disableVertexAttribArray(tp); gl.disableVertexAttribArray(tn); gl.disableVertexAttribArray(te); gl.disable(gl.CULL_FACE);
-      com(PR); gl.uniform1f(PR.u.uF, Fpx); gl.uniform1f(PR.u.uPx, sim ? 0 : 3.2); gl.uniform1f(PR.u.uReal, 4.0); gl.uniform1f(PR.u.uBand, sim ? 1.3 : 1.42); gl.uniform1f(PR.u.uOver, sim ? 0 : 1);
+      com(PR); gl.uniform1f(PR.u.uF, Fpx); gl.uniform1f(PR.u.uPx, sim ? 0 : 3.2); gl.uniform1f(PR.u.uReal, air ? air.width / 2 : trail ? 0.9 : 4.0); gl.uniform1f(PR.u.uThr, air ? air.thr : 0); gl.uniform1f(PR.u.uEnd, LEN); gl.uniform1f(PR.u.uTrail, trail ? 1 : 0); gl.uniform1f(PR.u.uBand, sim ? 1.3 : 1.42); gl.uniform1f(PR.u.uOver, sim ? 0 : 1);
       gl.bindBuffer(gl.ARRAY_BUFFER, RV); const at4 = [["p", 3, 0], ["sd", 2, 12], ["a", 3, 20], ["zc", 4, 32]].map(([k, n2, off]) => { const l = PR.a(k); if (l >= 0) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n2, gl.FLOAT, false, 48, off); } return l; });
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, RI); gl.drawElements(gl.TRIANGLES, RN, gl.UNSIGNED_INT, 0); at4.forEach((l) => l >= 0 && gl.disableVertexAttribArray(l));
       /* boxes: trees, vehicles */
@@ -323,7 +326,8 @@
       if (close) { com(PB); const bp = PB.a("p"), bc = PB.a("c"); gl.enableVertexAttribArray(bp); gl.enableVertexAttribArray(bc);
         let fs = focus; if (fs == null) { let b = 0, bd = 1e18; for (let i = 0; i < R.length; i += 3) { const d = (R[i].x - cam.tx) ** 2 + (R[i].y - cam.ty) ** 2; if (d < bd) { bd = d; b = i; } } fs = R[b].s; }
         if (Math.abs(fs - treeAt) > 700) trees(fs);
-        const out = [], dsh = []; cars.forEach((c) => { if (c.s < fs - 600 || c.s > fs + 2600) return; carBox(out, dsh, c.s, c.dir, c.dir * (c.kind === "bike" ? 2.6 : 1.8), c.c, false, c.kind); }); if (sim && sim.mode === "drive") carBox(out, dsh, sim.s, 1, 1.8, [0.86, 0.08, 0.24], true, "car", sim.view === "seat");
+        const out = [], dsh = []; cars.forEach((c) => { if (c.s < fs - 600 || c.s > fs + 2600) return; carBox(out, dsh, c.s, c.dir, c.dir * (c.kind === "bike" ? 2.6 : 1.8), c.c, false, c.kind); }); if (sim && sim.mode === "drive" && trail) { if (sim.view !== "seat") { const a = at(sim.s), c = [a.x, a.y], z = a.z + 0.6, sw = Math.sin(sim.s * 2.2) * 0.18; box(out, [c[0] + a.dx * sw, c[1] + a.dy * sw], a.dx, a.dy, 0.1, 0.09, z, z + 0.85, [0.2, 0.22, 0.3]); box(out, [c[0] - a.dx * sw, c[1] - a.dy * sw], a.dx, a.dy, 0.1, 0.09, z, z + 0.85, [0.2, 0.22, 0.3]); box(out, c, a.dx, a.dy, 0.16, 0.24, z + 0.85, z + 1.5, [0.86, 0.08, 0.24]); box(out, [c[0] - a.dx * 0.2, c[1] - a.dy * 0.2], a.dx, a.dy, 0.13, 0.2, z + 0.9, z + 1.45, [0.06, 0.49, 0.53]); box(out, c, a.dx, a.dy, 0.11, 0.11, z + 1.5, z + 1.75, [0.85, 0.68, 0.52]); shadow(dsh, c, a.dx, a.dy, 0.2, 0.25, 1.7, a.leg, a.z + 0.66); } }
+        else if (sim && sim.mode === "drive") carBox(out, dsh, sim.s, 1, 1.8, [0.86, 0.08, 0.24], true, "car", sim.view === "seat");
         /* shadows first, blended onto the ground and the road */
         gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
         if (shN && !light.night) { gl.bindBuffer(gl.ARRAY_BUFFER, SHB); gl.vertexAttribPointer(bp, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(bc, 4, gl.FLOAT, false, 28, 12); gl.drawArrays(gl.TRIANGLES, 0, shN); }
@@ -343,7 +347,7 @@
     /* the panel is built once per change of mode or language; the numbers are then updated in place, so its buttons stay put */
     let hudKey = "";
     function hudDraw() {
-      { const ck = !!sim && sim.mode === "drive" && sim.view === "seat"; cock.hidden = !ck; el.classList.toggle("cockpit", ck); }   /* the driver's cockpit: dashboard, wheel on the right, speedometer */
+      { const ck = !!sim && !trail && sim.mode === "drive" && sim.view === "seat"; cock.hidden = !ck; el.classList.toggle("cockpit", ck); }   /* the driver's cockpit: dashboard, wheel on the right, speedometer */
       if (!sim) { hud.hidden = true; hudKey = ""; return; } hud.hidden = false;
       const drive = sim.mode === "drive", k = [sim.mode, G.lang, sim.paused, sim.warp, sim.want, sim.view].join("|");
       if (k !== hudKey) { hudKey = k;
@@ -351,23 +355,23 @@
           <div class="rsh2"><p class="rsprog"><span class="hp1"></span><span class="hp2"></span></p>
             <div class="rsbar"><i></i>${zones.filter((x) => x.status !== "open").map((x) => `<u style="left:${(x.s0 / LEN * 100).toFixed(2)}%;width:${Math.max(0.6, (x.s1 - x.s0) / LEN * 100).toFixed(2)}%;background:${STHEX[x.status]}"></u>`).join("")}</div>
             <p class="rszone"></p><p class="rsfacts"></p><div class="hbits"></div></div>
-          <div class="rsh3"><button type="button" data-k="pause" aria-label="${sim.paused ? T("चलाउनुहोस्", "Resume") : T("रोक्नुहोस्", "Pause")}">${sim.paused ? "▶" : "❚❚"}</button>${drive ? `<button type="button" data-k="slow" aria-label="${T("बिस्तारै", "Slower")}">−</button><span>${N(sim.want)}</span><button type="button" data-k="fast" aria-label="${T("छिटो", "Faster")}">+</button>` : ""}${drive ? `<button type="button" data-k="view">${sim.view === "seat" ? T("पछाडिबाट", "From behind") : T("चालकको सिट", "Cockpit")}</button>` : ""}<button type="button" data-k="warp" aria-label="${T("समय छिटो", "Time speed")}">${N(sim.warp)}×</button><button type="button" data-k="end">${T("अन्त्य", "End")}</button></div>`;
+          <div class="rsh3"><button type="button" data-k="pause" aria-label="${sim.paused ? T("चलाउनुहोस्", "Resume") : T("रोक्नुहोस्", "Pause")}">${sim.paused ? "▶" : "❚❚"}</button>${drive ? `<button type="button" data-k="slow" aria-label="${T("बिस्तारै", "Slower")}">−</button><span>${N(sim.want)}</span><button type="button" data-k="fast" aria-label="${T("छिटो", "Faster")}">+</button>` : ""}${drive ? `<button type="button" data-k="view">${sim.view === "seat" ? T("पछाडिबाट", "From behind") : trail ? T("आँखाबाट", "Eye level") : T("चालकको सिट", "Cockpit")}</button>` : ""}<button type="button" data-k="warp" aria-label="${T("समय छिटो", "Time speed")}">${N(sim.warp)}×</button><button type="button" data-k="end">${T("अन्त्य", "End")}</button></div>`;
         hud.querySelectorAll("button").forEach((b2) => (b2.onclick = () => key(b2.dataset.k))); }
       const z = zoneAt(sim.s), mk = markAt(sim.s), nx = pls.filter((p) => p.s > sim.s + 80)[0], a = at(sim.s), run = runAt(sim.s), gr = z && z.approx ? null : grade(sim.s), b = Math.abs(bend(sim.s + 20, 140)), q = (c) => hud.querySelector(c);
       const set = (c, h) => { const e = q(c); if (e && e._h !== h) { e._h = h; e.innerHTML = h; } };
       set(".hv", N(kmh(sim.v)));
       set(".hp1", `${N((sim.s / 1000).toFixed(1))} / ${N((LEN / 1000).toFixed(0))} ${T("कि.मि.", "km")}`); set(".hp2", nx ? `→ ${E(T(nx.ne, nx.en))} · ${N(((nx.s - sim.s) / 1000).toFixed(1))} ${T("कि.मि.", "km")}` : "");
       q(".rsbar i").style.width = (sim.s / LEN * 100).toFixed(2) + "%";
-      set(".rszone", z ? `<i style="background:${STHEX[z.status]}"></i>${E(z.name || "")} · <b>${T(...STN[z.status])}</b>` : "");
-      set(".rsfacts", `<span>${N(Math.round(a.zr))} ${T("मि.", "m")}</span>${gr == null ? "" : `<span>${Math.abs(gr) < 1.5 ? T("समथर", "Level") : (gr > 0 ? "↗ " + T("उकालो", "Uphill") : "↘ " + T("ओरालो", "Downhill")) + " " + T("करिब ", "about ") + N(Math.round(Math.abs(gr))) + "%"}</span>`}`);
+      set(".rszone", air ? `<b>${E(o.label || "")}</b>${air.ref ? " · " + T("धावनमार्ग ", "Runway ") + E(air.ref) : ""}` : z ? `<i style="background:${STHEX[z.status]}"></i>${E(z.name || "")} · <b>${T(...STN[z.status])}</b>` : "");
+      set(".rsfacts", air ? `<span>${sim.s < air.thr ? T("धावनमार्गसम्म ", "to the runway ") + N(((air.thr - sim.s) / 1000).toFixed(1)) + " " + T("कि.मि.", "km") + " · " + N(Math.round(Math.max(0, air.thr - sim.s) * Math.tan(3.2 * RAD))) + " " + T("मि. माथि", "m above it") : T("धावनमार्गमा", "on the runway")}</span>` : `<span>${N(Math.round(a.zr))} ${T("मि.", "m")}</span>${gr == null ? "" : `<span>${Math.abs(gr) < 1.5 ? T("समथर", "Level") : (gr > 0 ? "↗ " + T("उकालो", "Uphill") : "↘ " + T("ओरालो", "Downhill")) + " " + T("करिब ", "about ") + N(Math.round(Math.abs(gr))) + "%"}</span>`}`);
       const FN = { x: ["जेब्रा क्रसिङ", "Zebra crossing"], s: ["ट्राफिक बत्ती", "Traffic lights"], b: ["गति अवरोधक", "Speed breaker"], u: ["बस बिसौनी", "Bus stop"], g: ["टोल", "Toll point"], l: ["रेल क्रसिङ", "Level crossing"], p: ["रोक्ने चिह्न", "Stop sign"], r: ["सानो चक्रपथ", "Mini roundabout"] };
       const nf = drive ? feats.filter((ft) => ft.s > sim.s - 5 && ft.s < sim.s + 160).sort((u1, u2) => u1.s - u2.s)[0] : null, dirt = unp.some((u1) => sim.s >= u1.s0 && sim.s <= u1.s1);
       set(".hbits", (run ? `<p class="rsbend">${run.kind === "t" ? T("सुरुङ", "Tunnel") : T("पुल", "Bridge")}${run.name ? ": " + E(run.name) : ""}</p>` : nf && FN[nf.k] ? `<p class="rsbend">${T(...FN[nf.k])} · ${N(Math.max(0, Math.round((nf.s - sim.s) / 10) * 10))} ${T("मि.", "m")}</p>` : drive && b > 60 ? `<p class="rsbend">⚠ ${T("कडा घुम्ती", "Sharp bend")}</p>` : "") + (mk ? `<p class="rsmark">${E(mk.text())}</p>` : "") + (dirt ? `<p class="rsbend">${T("कच्ची सतह (OpenStreetMap अनुसार)", "Unpaved surface (per OpenStreetMap)")}</p>` : "") + (sim.stop ? `<p class="rsstop">${E(sim.stop)}</p>` : ""));
     }
-    const key = (k) => { if (!sim) return; if (k === "end") return end(); if (k === "pause") { sim.paused = !sim.paused; if (!sim.paused && sim.stop && !sim.hard) sim.stop = ""; if (!sim.paused && sim.s >= LEN - 10) { sim.s = startS; sim.stop = ""; sim.hard = false; } } else if (k === "slow") sim.want = Math.max(10, sim.want - 10); else if (k === "fast") sim.want = Math.min(80, sim.want + 10); else if (k === "view") sim.view = sim.view === "seat" ? "chase" : "seat"; else if (k === "warp") { const L = sim.mode === "drive" ? [1, 5, 20] : [1, 3, 10]; sim.warp = L[(L.indexOf(sim.warp) + 1) % L.length]; } hudDraw(); kick(); };
+    const key = (k) => { if (!sim) return; if (k === "end") return end(); if (k === "pause") { sim.paused = !sim.paused; if (!sim.paused && sim.stop && !sim.hard) sim.stop = ""; if (!sim.paused && sim.s >= LEN - 10) { sim.s = startS; sim.stop = ""; sim.hard = false; } } else if (k === "slow") sim.want = trail ? Math.max(2, sim.want - 1) : Math.max(10, sim.want - 10); else if (k === "fast") sim.want = trail ? Math.min(8, sim.want + 1) : Math.min(80, sim.want + 10); else if (k === "view") sim.view = sim.view === "seat" ? "chase" : "seat"; else if (k === "warp") { const L = trail ? (sim.mode === "drive" ? [1, 20, 100] : [1, 3, 10]) : sim.mode === "drive" ? [1, 5, 20] : [1, 3, 10]; sim.warp = L[(L.indexOf(sim.warp) + 1) % L.length]; } hudDraw(); kick(); };
     const text = () => {
-      bFly.innerHTML = `▶ ${T("बाटो हेर्नुहोस्", "Watch the road")}`; bDrive.innerHTML = `${T("चलाएर हेर्नुहोस्", "Test drive")}`; el.classList.toggle("sim", !!sim);
-      note.innerHTML = sim && sim.mode === "drive" ? T("अभ्यास मात्र: वास्तविक बाटो, उचाइ र आधिकारिक अवस्था देखिन्छ, तर सडकको सतह, मौसम र वास्तविक सवारी देखिँदैन। रूख र गाडी सजावट हुन्।", "A simulation: the real line, heights, buildings and official status, but not the road surface, weather or live traffic. Trees and vehicles are decoration.")
+      bDrive.hidden = !!air; bFly.innerHTML = air ? `▶ ${T("धावनमार्गतिर हेर्नुहोस्", "Look along the approach")}` : `▶ ${trail ? T("पदमार्ग हेर्नुहोस्", "Watch the trail") : T("बाटो हेर्नुहोस्", "Watch the road")}`; bDrive.innerHTML = `${trail ? T("हिँडेर हेर्नुहोस्", "Walk it") : T("चलाएर हेर्नुहोस्", "Test drive")}`; el.classList.toggle("sim", !!sim);
+      note.innerHTML = air ? T("धावनमार्गतिर सिधा रेखा, वरपर हेर्नका लागि। यो उडान प्रक्रिया होइन; उडान, मौसम र ट्राफिक देखिँदैन।", "A straight line in toward the runway, to look at the surroundings. It is not a flight procedure; flights, weather and traffic are not shown.") + (air.clear < 0 ? " " + T("यो सिधा रेखामा जमिन ३.२° को बाटोभन्दा माथि आउँछ; यहाँ वास्तविक अवतरण घुमेर हुन्छ।", "On this straight line the ground rises above a 3.2° path; real approaches here curve.") : "") + " <span>© OpenStreetMap · Mapzen</span>" : trail ? `<b style="color:${STHEX.trail}">▬</b> ${T("पदमार्ग", "Trail")} ` + T("पदमार्गको रेखा देखाउनका लागि सरलीकृत छ, बाटो पत्ता लगाउन होइन। उचाइ वास्तविक हो; रूख सजावट हुन्। हिउँ, मौसम र बाटोको अवस्था देखिँदैन।", "The trail line is simplified for display, not for navigation. Heights are real; trees are decoration. Snow, weather and trail conditions are not shown.") + " <span>© OpenStreetMap · Mapzen</span>" : sim && sim.mode === "drive" ? T("अभ्यास मात्र: वास्तविक बाटो, उचाइ र आधिकारिक अवस्था देखिन्छ, तर सडकको सतह, मौसम र वास्तविक सवारी देखिँदैन। रूख र गाडी सजावट हुन्।", "A simulation: the real line, heights, buildings and official status, but not the road surface, weather or live traffic. Trees and vehicles are decoration.")
         : o.note ? o.note() : `${[...new Set(zones.map((z) => z.status))].map((k) => `<b style="color:${STHEX[k]}">▬</b> ${T(...STN[k])}`).join(" &nbsp;")} <span>${slides.length ? T("पहिरो चित्रण मात्र हो: सूचनाले ठ्याक्कै बिन्दु दिएको छैन। ", "The landslide is an illustration: the notice gives no exact point. ") : ""}${approx ? T("केही खण्डको रेखा सरलीकृत छ। ", "Some sections use a simplified line. ") : T("वास्तविक सडक रेखा र उचाइ। ", "Real road line and heights. ")}${T("भवन OpenStreetMap का वास्तविक आकार हुन् (तला नलेखिएकामा दुई तला मानिएको)। रूख र गाडी सजावट हुन्।", "Buildings are real OpenStreetMap footprints (two storeys assumed where floors are not mapped). Trees and vehicles are decoration.")} © OpenStreetMap · Mapzen</span>`;
     };
     let hudT = 0;
@@ -376,25 +380,30 @@
       if (sim) {
         const drive = sim.mode === "drive";
         if (!sim.paused) {
-          if (drive) { const z = zoneAt(sim.s + 12), b = Math.abs(bend(sim.s + 8, 90)), gr = grade(sim.s); let target = sim.want / 3.6; if (b > 18) target = Math.min(target, Math.max(4, target * (1 - (b - 18) / 85))); if (gr > 6) target *= 0.85;
+          if (drive) { const z = zoneAt(sim.s + 12), b = Math.abs(bend(sim.s + 8, 90)), gr = grade(sim.s); let target = sim.want / 3.6; if (trail) { target = sim.want / 3.6 * (gr > 8 ? 0.6 : gr > 3 ? 0.8 : 1); } if (b > 18) target = Math.min(target, Math.max(4, target * (1 - (b - 18) / 85))); if (gr > 6) target *= 0.85;
             if (z && z.status === "oneway") target = Math.min(target, 20 / 3.6);
             { const m = marks.find((q) => q.stop && !q.done && sim.s < q.s0 && sim.s + 22 >= q.s0); if (m) { m.done = true; sim.stop = T("अहिले बन्दको समयभित्र: प्रहरीको सूचना अनुसार यहाँ सवारी रोकिन्छ।", "Inside the closure window now: by police notice, vehicles are stopped here."); sim.paused = true; sim.v = 0; } }
             if (feats.some((ft) => ft.s > sim.s && ft.s < sim.s + 30 && "xsbl".indexOf(ft.k) >= 0)) target = Math.min(target, 18 / 3.6);
             if (z && z.status === "blocked" && !sim.hard) { sim.hard = true; sim.stop = T("यो खण्ड आधिकारिक सूचना अनुसार बन्द छ। यात्रा अघि प्रहरी (१००) मा बुझ्नुहोस्।", "This section is blocked by official notice. Check with police (100) before you travel."); sim.paused = true; sim.v = 0; }
             sim.v += clamp(target - sim.v, -5.5 * dt, 2.4 * dt); sim.s += sim.v * dt * sim.warp; cars.forEach((c) => { c.s += c.dir * 12 * c.k * dt * Math.min(sim.warp, 4); if (c.s > LEN) c.s -= LEN; if (c.s < 0) c.s += LEN; }); }
-          else { const bw = Math.abs(bend(sim.s + 10, 110)), tv = Math.max(9, 22 * (1 - Math.min(0.6, bw / 120))); sim.v += clamp(tv - sim.v, -8 * dt, 5 * dt); sim.s += sim.v * dt * sim.warp; }   /* about 80 km/h on the straight, slower through bends */
+          else { const bw = Math.abs(bend(sim.s + 10, 110)), tv = air ? Math.min(62, Math.sqrt(Math.max(0, 2 * 2.4 * (LEN - 140 - sim.s)))) : trail ? 9 : Math.max(9, 22 * (1 - Math.min(0.6, bw / 120))); sim.v += clamp(tv - sim.v, -8 * dt, 5 * dt); sim.s += sim.v * dt * sim.warp; }   /* about 80 km/h on the straight, slower through bends */
+          if (air && sim.s > air.thr && sim.v < 0.6 && !sim.paused) { sim.paused = true; sim.v = 0; sim.stop = T("धावनमार्गमा।", "On the runway."); }
           if (sim.s >= LEN - 6) { sim.s = LEN - 6; sim.paused = true; sim.v = 0; sim.stop = T("पुगियो।", "You have arrived."); }
         }
         const a = at(sim.s), ah = at(sim.s + (drive ? 30 : 45)), want = Math.atan2(ah.x - a.x, ah.y - a.y); let d = want - cam.yaw; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
         const e = Math.min(1, dt * ((drive ? (sim.view === "seat" ? 9 : 2.6) : 2.2) + sim.warp * 0.8)), k = Math.min(1, dt * (drive ? 6 : 3));
-        { const seat = drive && sim.view === "seat";
+        if (air) { /* the eye rides a 3.2 degree line down to the runway, then along it */
+          const th = at(air.thr), hy = Math.atan2(th.dx, th.dy), before = sim.s < air.thr, ez = th.z + Math.max(0, air.thr - sim.s) * Math.tan(3.2 * RAD) + (before ? 14 : 3.4), pw = (before ? 5.5 : 2.4) * RAD, kk = Math.min(1, dt * 5);
+          let dd = hy - cam.yaw; while (dd > Math.PI) dd -= 2 * Math.PI; while (dd < -Math.PI) dd += 2 * Math.PI; cam.yaw += dd * kk; cam.pitch += (pw - cam.pitch) * kk; cam.dist += (22 - cam.dist) * kk;
+          const cp2 = Math.cos(cam.pitch); cam.tx += (a.x + Math.sin(cam.yaw) * cp2 * cam.dist - cam.tx) * kk; cam.ty += (a.y + Math.cos(cam.yaw) * cp2 * cam.dist - cam.ty) * kk; cam.tz += (ez - Math.sin(cam.pitch) * cam.dist - cam.tz) * kk; }
+        else { const seat = drive && sim.view === "seat";
           if (seat) { /* the driver's eye sits in the car, in the left lane; the view point is set from the eye, not the other way round */
             const a2 = at(sim.s + 14), hy = Math.atan2(a2.x - a.x, a2.y - a.y); let dd = hy - cam.yaw; while (dd > Math.PI) dd -= 2 * Math.PI; while (dd < -Math.PI) dd += 2 * Math.PI; cam.yaw += dd * Math.min(1, dt * 6);
-            const kk = Math.min(1, dt * 8), cp2 = Math.cos(cam.pitch), ex = a.x - a.dy * 1.42, ey = a.y + a.dx * 1.42, ez = a.z + 2.05;   /* left lane, and the driver sits on the right of the car, as in Nepal */
+            const kk = Math.min(1, dt * 8), cp2 = Math.cos(cam.pitch), ex = a.x - a.dy * (trail ? 0 : 1.42), ey = a.y + a.dx * (trail ? 0 : 1.42), ez = a.z + (trail ? 2.3 : 2.05);   /* left lane, and the driver sits on the right of the car, as in Nepal */
             cam.tx += (ex + Math.sin(cam.yaw) * cp2 * cam.dist - cam.tx) * kk; cam.ty += (ey + Math.cos(cam.yaw) * cp2 * cam.dist - cam.ty) * kk; cam.tz += (ez - Math.sin(cam.pitch) * cam.dist - cam.tz) * kk; }
-          else { cam.yaw += d * e; const ah2 = drive ? 6 : 12, lo = drive ? 0 : 1.8;   /* Nepal keeps left: the ride looks along the left lane, not down the middle */
+          else { cam.yaw += d * e; const ah2 = drive ? (trail ? 2 : 6) : 12, lo = drive || trail ? 0 : 1.8;   /* Nepal keeps left: the ride looks along the left lane, not down the middle */
             cam.tx += (a.x + a.dx * ah2 - a.dy * lo - cam.tx) * k; cam.ty += (a.y + a.dy * ah2 + a.dx * lo - cam.ty) * k; cam.tz += (a.z + (drive ? 1.6 : 2.2) - cam.tz) * k; } }
-        { const seat = drive && sim.view === "seat"; cam.dist += ((seat ? 22 : drive ? 19 : 34) - cam.dist) * Math.min(1, dt * (seat ? 4 : 1.6)); cam.pitch += ((seat ? 2.2 : drive ? 12 : 13) * RAD - cam.pitch) * Math.min(1, dt * (seat ? 4 : 1.6)); }
+        if (!air) { const seat = drive && sim.view === "seat"; cam.dist += ((seat ? 22 : drive ? (trail ? 8 : 19) : (trail ? 26 : 34)) - cam.dist) * Math.min(1, dt * (seat ? 4 : 1.6)); cam.pitch += ((seat ? 2.2 : drive ? 12 : 13) * RAD - cam.pitch) * Math.min(1, dt * (seat ? 4 : 1.6)); }
         if (!cock.hidden) { const st = clamp(bend(sim.s, 22) * 2.4, -120, 120); steer += (st - steer) * Math.min(1, dt * 5); whl.style.transform = `rotate(${steer.toFixed(1)}deg)`; ndl.setAttribute("transform", `rotate(${(-120 + Math.min(100, kmh(sim.v)) * 2.4).toFixed(1)} 60 60)`); const kk2 = N(kmh(sim.v)); if (dkm.textContent !== kk2) dkm.textContent = kk2; }
         dirty = true; if (t - hudT > 220) { hudT = t; hudDraw(); }
       }
@@ -402,7 +411,7 @@
       if (vis && sim) raf = requestAnimationFrame(frame);
     }
     const kick = () => { dirty = true; if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
-    const start = (mode) => { if (flat) { flat = false; el.classList.remove("flat2d"); el.querySelectorAll(".d3mode button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === "3d" ? "true" : "false")); } sim = { mode, view: mode === "drive" ? "seat" : "chase", s: startS, v: 0, want: 40, warp: 1, paused: false, stop: "", hard: false }; text(); hudDraw(); if (G.pulse && G.pulse.track) G.pulse.track("drive3d-" + mode); kick(); };
+    const start = (mode) => { if (flat) { flat = false; el.classList.remove("flat2d"); el.querySelectorAll(".d3mode button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === "3d" ? "true" : "false")); } sim = { mode, view: mode === "drive" ? "seat" : "chase", s: startS, v: 0, want: trail ? 5 : 40, warp: trail && mode === "drive" ? 20 : 1, paused: false, stop: "", hard: false }; text(); hudDraw(); if (G.pulse && G.pulse.track) G.pulse.track("drive3d-" + mode); kick(); };
     const end = () => { if (!sim) return; sim = null; touched = false; cam = home(); text(); hudDraw(); kick(); };
     bFly.onclick = () => start("fly"); bDrive.onclick = () => start("drive");
     el.querySelectorAll(".rsctl button").forEach((b) => (b.onclick = () => { const a = b.dataset.a; if (a === "sun") { forceDay = !forceDay; light = sun(forceDay); b.classList.toggle("on", forceDay); return kick(); } if (sim) return end();
@@ -436,7 +445,7 @@
       const fr = packs[0].frame, fwd = (ll) => [(ll[1] - fr[0]) * fr[2], (ll[0] - fr[1]) * fr[3]], pts = [], zones = [], runs = [], feats = []; let S = 0, approx = false, unpaved = 0;
       o.legs.forEach((l, li) => { const J = packs[li], n = J.road.length / 3; approx = approx || J.approx;
         const nearI = (ll) => { if (!ll) return -1; const q = fwd(ll); let b = 0, bd = 1e18; for (let i = 0; i < n; i++) { const d = (J.road[i * 3] - q[0]) ** 2 + (J.road[i * 3 + 1] - q[1]) ** 2; if (d < bd) { bd = d; b = i; } } return b; };
-        let i0 = nearI(l.from), i1 = nearI(l.to); if (i0 < 0) i0 = 0; if (i1 < 0) i1 = n - 1; if (i0 === i1) { i0 = 0; i1 = n - 1; } const dir = i1 > i0 ? 1 : -1, s0 = S, at = {};
+        let i0 = nearI(l.from), i1 = nearI(l.to); if (i0 < 0) i0 = 0; if (i1 < 0) i1 = n - 1; if (i0 === i1) { i0 = 0; i1 = n - 1; } if (l.up && J.road[i0 * 3 + 2] > J.road[i1 * 3 + 2]) { const t0 = i0; i0 = i1; i1 = t0; } const dir = i1 > i0 ? 1 : -1, s0 = S, at = {};
         for (let i = i0; i !== i1 + dir; i += dir) { if (i !== i0) S += Math.abs(J.len[i] - J.len[i - dir]); at[i] = S; pts.push([S, J.road[i * 3 + 2] / 10, J.road[i * 3], J.road[i * 3 + 1]]); }
         zones.push({ s0, s1: S, status: STC[l.status] ? l.status : "none", name: l.name, approx: J.approx });
         const la = J.len[i0], lo2 = Math.min(la, J.len[i1]), hi2 = Math.max(la, J.len[i1]); (J.feat || []).forEach(([d, k]) => { if (d >= lo2 && d <= hi2) feats.push({ s: s0 + Math.abs(d - la), k }); }); (J.unpaved || []).forEach(([d0, d1]) => { const c0 = Math.max(lo2, d0), c1 = Math.min(hi2, d1); if (c1 > c0) unpaved += c1 - c0; });
