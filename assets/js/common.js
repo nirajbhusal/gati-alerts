@@ -55,7 +55,7 @@
     ["flights", "flights/", "उडान", "Flights"],
     ["health", "health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood"],
     ["safety", "safety/", "के गर्ने", "What to do"],
-    ["patro", "patro/", "पात्रो", "Patro"],
+    ["patro", "map/?view=patro", "पात्रो", "Patro"],
     ["sources", "sources/", "स्रोत", "Sources"],
     ["log", "log/", "परिवर्तन लग", "Change log"],
     ["about", "about/", "बारेमा", "About"],
@@ -67,7 +67,7 @@
     ["travel", "यात्रा", "Travel", [["roads", "roads/", "सडक", "Roads"], ["route", "route/", "मार्ग जाँच", "Route check"], ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"]]],
     ["help", "सहायता", "Help", [["contacts", "contacts/", "आपतकालीन नम्बर", "Emergency numbers"], ["health", "health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood"], ["safety", "safety/", "के गर्ने", "What to do"]]],
     ["reports", "नागरिक रिपोर्ट", "Reports", [["report", "report/", "रिपोर्ट गर्नुहोस्", "Report a hazard"], ["reports", "reports/", "नागरिक रिपोर्ट", "Citizen reports"]]],
-    ["about", "बारेमा र थप", "About and more", [["about", "about/", "बारेमा", "About"], ["sources", "sources/", "स्रोत", "Sources"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["log", "log/", "परिवर्तन लग", "Change log"], ["contact", "contact/", "सम्पर्क", "Contact"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["patro", "patro/", "पात्रो", "Patro"], ["lite", "lite/", "गति Lite", "Gati Lite"]]],
+    ["about", "बारेमा र थप", "About and more", [["about", "about/", "बारेमा", "About"], ["sources", "sources/", "स्रोत", "Sources"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["log", "log/", "परिवर्तन लग", "Change log"], ["contact", "contact/", "सम्पर्क", "Contact"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["patro", "map/?view=patro", "पात्रो", "Patro"], ["lite", "lite/", "गति Lite", "Gati Lite"]]],
   ];
   const areaOf = (id) => AREAS.find((a) => a[3].some((x) => x[0] === id));
   /* shorter English labels for the desktop menu row only */

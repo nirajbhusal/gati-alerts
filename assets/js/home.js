@@ -425,7 +425,7 @@
     const rows = act.map((a) => `<li><span class="wd">${T("अहिले चालु", "Active now")}</span><span class="wt">${G.sevChip(a.severity)} <a href="${RT}alerts/${G.esc(a.identifier)}/">${G.esc(a.info[G.lang].headline)}</a> <span class="meta">${G.esc(agency(a))} · ${T("म्याद", "until")} ${G.npt(a.expires)}</span></span></li>`)
       .concat(ev.map((e) => `<li><span class="wd">${dlabel(e.date_ad)}</span><span class="wt">${e.type === "closure" ? "🚧" : "🗓"} ${G.esc(T(e.title_ne, e.title_en))} ${G.trustChip(e.trust || "Official")} <a class="meta" href="${G.esc(e.sourceUrl)}" target="_blank" rel="noopener">${T("स्रोत", "Source")} ↗</a></span></li>`));
     box.innerHTML = `<h3 style="margin-top:0">${T("यो हप्ता", "This week")}</h3>` + (rows.length ? `<ul class="week">${rows.join("")}</ul>` : `<p class="meta">${T("यो हप्ता गतिमा केही छैन; खतरा छैन भन्ने होइन।", "Nothing in Gati this week; that does not mean no risk.")}</p>`) +
-      `<p class="meta">${G.esc(T(cal.note_ne || "", cal.note_en || ""))} ${T("तोकिएको सडक बन्दको आधिकारिक सूचना भेटिएन, त्यसैले राखिएको छैन।", "No officially announced planned closure was found, so none is listed.")} <a href="${RT}patro/">${T("पूरा पात्रो", "Full calendar")}</a></p>`;
+      `<p class="meta">${G.esc(T(cal.note_ne || "", cal.note_en || ""))} ${T("तोकिएको सडक बन्दको आधिकारिक सूचना भेटिएन, त्यसैले राखिएको छैन।", "No officially announced planned closure was found, so none is listed.")} <a href="${RT}map/?view=patro">${T("पूरा पात्रो", "Full calendar")}</a></p>`;
   }
   /* District search in Nepali and English */
   function dsearch() {
