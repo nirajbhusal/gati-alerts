@@ -49,6 +49,14 @@
     el.addEventListener("input", () => { const r = +el.value; show(null); count(r).then((n) => { if (+el.value === r) show(n); }); });
     el.addEventListener("change", () => { const had = document.activeElement === el; setR(+el.value); cb && cb(+el.value); if (had) setTimeout(() => { const n = root.querySelector(".afrange"); if (n && n !== document.activeElement) n.focus({ preventScroll: true }); }, 60); }); });
   const isAct = (a) => !a.expired && !a.supersededBy && Date.parse(a.expires) > Date.now();
+  /* A national notice that names provinces but lists no districts does not cover every district.
+     The provinces are read from the notice's own English wording; a notice that names none is treated as nationwide. */
+  const PROVRX = [["NP01", /\bKoshi\b|Province\s*(No\.?\s*)?1\b/i], ["NP02", /\bMadhesh?\b/i], ["NP03", /\bBagmati\b/i], ["NP04", /\bGandaki\b/i], ["NP05", /\bLumbini\b/i], ["NP06", /\bKarnali\b/i], ["NP07", /Sudurpas(h)?chim|Far[- ]?west/i]];
+  const PROVN = { NP01: ["कोशी", "Koshi"], NP02: ["मधेश", "Madhesh"], NP03: ["बागमती", "Bagmati"], NP04: ["गण्डकी", "Gandaki"], NP05: ["लुम्बिनी", "Lumbini"], NP06: ["कर्णाली", "Karnali"], NP07: ["सुदूरपश्चिम", "Sudurpashchim"] };
+  const provsIn = (txt) => { const t = String(txt || ""); const hit = PROVRX.filter(([, rx]) => rx.test(t)).map(([k]) => k); return hit.length ? hit : null; };
+  const alertProvs = (a) => { const i = a.info.en || {}; return provsIn([i.headline, i.description, ...(a.areas || []).map((x) => x.en)].join(" ")); };
+  const dayProvs = (x) => x.provinces || provsIn(x.en);
+  const dayHit = (x, prov) => x.level !== "green" && (!dayProvs(x) || dayProvs(x).some((p) => prov.includes(p)));
   /* codes: district codes (NP0330); returns the verdict and the official alerts behind it */
   function verdict(codes0, d, r) {
     if (r === undefined) r = getR();
@@ -57,15 +65,20 @@
     /* an alert matches when its districts overlap the area, or (with a radius) its circle centre lies within r km of the chosen district */
     const circleHit = (a) => r && A.base && (a.areas || []).some((ar) => (ar.circles || []).some((c) => { const [ll, rad] = c.split(" "); const [la, lo] = ll.split(",").map(Number); return A.base.some((f) => kmTo(la, lo, f.geometry) <= r + (+rad || 0)); }));
     const alerts = (d.AL ? d.AL.alerts : []).filter((a) => a.trust === "Official" && isAct(a) && (a.districts.length ? a.districts.some((x) => codes.includes(x)) || circleHit(a) : true) && a.hazard !== "earthquake");
+    /* of the notices with no district list: those that name other provinces only are about elsewhere; those that name this province cover part of it */
+    const elsewhere = [], partial = new Set();
+    for (let k = alerts.length - 1; k >= 0; k--) { const a = alerts[k]; if (a.districts.length) continue; const ps = alertProvs(a); if (!ps) continue; if (ps.some((x) => prov.includes(x))) partial.add(a.identifier); else { elsewhere.push(a); alerts.splice(k, 1); } }
     let lv = 0, why = [];
     const b5 = d.WX && d.WX.bulletin5;
     /* DHM's 5-day bulletin is listed, but its level comes from the day colours below: an all-green bulletin raises nothing */
     alerts.forEach((a) => { why.push(a); if (b5 && a.identifier === b5.id) return; const l = SV[a.severity] || 1; if (l > lv) lv = l; });
-    const wxd = b5 ? b5.days.filter((x) => x.level !== "green" && (!x.provinces || x.provinces.some((p) => prov.includes(p)))) : [];
+    const wxd = b5 ? b5.days.filter((x) => dayHit(x, prov)) : [];
+    /* the bulletin itself is still shown when it was set aside as being about other provinces: it then reads as "no warning here" */
+    if (b5 && !why.some((a) => a.identifier === b5.id)) { const k = elsewhere.findIndex((a) => a.identifier === b5.id); if (k >= 0) { why.push(elsewhere[k]); elsewhere.splice(k, 1); } }
     wxd.forEach((x) => { const l = WL[x.level] || 1; if (l > lv) lv = l; });
     /* an official notice that ended in the last 24 hours and has no newer one after it: shown as ended, never as active */
     const now = Date.now(), ended = (d.AL ? d.AL.alerts : []).filter((a) => a.trust === "Official" && !a.supersededBy && a.hazard !== "earthquake" && a.districts.some((x) => codes.includes(x)) && Date.parse(a.expires) <= now && now - Date.parse(a.expires) < 864e5);
-    return { lv, ...LV[lv], label: T(LV[lv].ne, LV[lv].en), alerts: why, ended, wx: wxd, b5, r, mode: A.mode, area: codes, base: codes0 };
+    return { lv, ...LV[lv], label: T(LV[lv].ne, LV[lv].en), alerts: why, ended, wx: wxd, b5, r, mode: A.mode, area: codes, base: codes0, elsewhere, partial, prov };
   }
   const phrase = (v) => T("आधिकारिक स्रोतअनुसार: ", "Per official sources: ") + v.label;
   /* Feature 1: one sentence per active official alert ("Yes, ... affects your district") or a single "No active alerts for ..." */
@@ -76,6 +89,8 @@
     const calm = (a) => v.b5 && a.identifier === v.b5.id && !v.wx.length;
     return v.alerts.slice().sort((a, b) => calm(a) - calm(b)).map((a) => { const i = a.info[G.lang] || a.info.ne;
       if (calm(a)) return { a, calm: true, text: T(`${place}: DHM को ५ दिने चेतावनीमा पाँचै दिन मौसम चेतावनी छैन।`, `No DHM weather warning for ${place} on any of the next five days.`), agency: G.agencyOf(a), sent: a.sent, web: i.web, perma: G.root + "alerts/" + a.identifier + "/" };
+      if (v.partial && v.partial.has(a.identifier)) { const pn = (alertProvs(a) || []).filter((x) => v.prov.includes(x)).map((x) => T(...PROVN[x])).join(", ");
+        return { a, partial: true, text: T(`"${i.headline}" ले ${pn} प्रदेशका केही भाग भनेको छ, जिल्लाको नाम दिएको छैन। ${place} पर्छ कि पर्दैन, मूल सूचना हेर्नुहोस्।`, `"${i.headline}" names parts of ${pn} Province but lists no districts. See the original notice for whether ${place} is included.`), agency: G.agencyOf(a), sent: a.sent, web: i.web, perma: G.root + "alerts/" + a.identifier + "/" }; }
       if (v.r && v.base && !a.districts.some((x) => v.base.includes(x))) return { a, text: T(`"${i.headline}" हजुरको जिल्ला ${place}बाट ${G.num(String(v.r))} किमीभित्र छ।`, `"${i.headline}" is within ${v.r} km of your district, ${place}.`), agency: G.agencyOf(a), sent: a.sent, web: i.web, perma: G.root + "alerts/" + a.identifier + "/" };
       return { a, text: (SV[a.severity] || 1) >= 2 ? T(`हो, "${i.headline}" ले हजुरको जिल्ला ${place}लाई असर गर्छ।`, `Yes, "${i.headline}" affects your district, ${place}.`) : T(`हो, "${i.headline}" मा हजुरको जिल्ला ${place} पनि समेटिएको छ।`, `Yes, "${i.headline}" covers your district, ${place}.`), agency: G.agencyOf(a), sent: a.sent, web: i.web, perma: G.root + "alerts/" + a.identifier + "/" }; }).concat(past).sort((x, y) => (x.calm ? 1 : 0) - (y.calm ? 1 : 0));
   }
@@ -89,5 +104,5 @@
     document.body.append(t); const tm = setTimeout(() => t.remove(), 8000);
     t.querySelector("button").onclick = () => { clearTimeout(tm); K.forEach((k) => { try { if (old[k] != null) localStorage.setItem(k, old[k]); } catch (e) {} }); t.remove(); after && after(true); };
   }
-  G.affect = { reset, load, verdict, phrase, LV, isAct, sentences, getR, setR, RADII, area, label, note, radiusUI, bindRadius };
+  G.affect = { reset, load, verdict, phrase, LV, isAct, sentences, getR, setR, RADII, area, label, note, radiusUI, bindRadius, dayHit, dayProvs, PROVN };
 })();

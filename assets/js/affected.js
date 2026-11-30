@@ -45,6 +45,7 @@
   buildInput();
   function go(q) { history.replaceState(null, "", "#" + new URLSearchParams(Object.entries(q).filter(([, v]) => v)).toString()); render(q); }
   /* ---- result ---- */
+  const N = (x) => G.num(String(x));
   const line = (icon, title, body, src, time, trust) => `<li class="afl"><span class="afi" aria-hidden="true">${icon}</span><div><h3>${title}</h3>${body}<p class="afsrc">${T("स्रोत", "Source")}: ${src}${time ? ` · ${time}` : ""} ${trust || ""}</p></div></li>`;
   async function render(q) {
     try { if (q && q.d) localStorage.setItem("gati-aff-last", q.d); } catch (e) {}
@@ -68,7 +69,7 @@
     const checked = G.npt(new Date().toISOString()), gen = AL ? G.npt(AL.generated) : "";
     /* weather */
     const b5 = WX && WX.bulletin5, prov = [...new Set(codes.map((c) => c.slice(0, 4)))];
-    const wxBody = b5 ? `<ol class="afwx">${b5.days.map((d) => { const hit = d.level !== "green" && (!d.provinces || d.provinces.some((p) => prov.includes(p))); const lvl = hit ? d.level : "green";
+    const wxBody = b5 ? `<ol class="afwx">${b5.days.map((d) => { const hit = G.affect.dayHit(d, prov); const lvl = hit ? d.level : "green";
       return `<li class="lv-${lvl}"><i></i><b>${E(G.lang === "ne" ? d.bs : new Date(d.ad + "T12:00:00" + G.tzIso).toLocaleDateString("en-GB", { day: "numeric", month: "short" }))}</b><span>${T(lvl === "green" ? "हरियो" : lvl === "yellow" ? "पहेँलो" : lvl === "orange" ? "सुन्तले" : lvl === "red" ? "रातो" : lvl, lvl === "green" ? "Green" : lvl[0].toUpperCase() + lvl.slice(1))}</span></li>`; }).join("")}</ol>${v.wx.length ? `<p>${E(T(v.wx[0].ne, v.wx[0].en))}</p>` : `<p>${T("यो क्षेत्रका लागि ५ दिनमा DHM चेतावनी छैन।", "No DHM warning for this area in the 5 days.")}</p>`}` : `<p>${T("DHM बुलेटिन अहिले उपलब्ध छैन।", "DHM bulletin not available right now.")}</p>`;
     /* rivers near */
     const cs = codes.map((c) => distF[c] && centre(distF[c].geometry)).filter(Boolean);
@@ -81,38 +82,59 @@
     const qs = (AL ? AL.alerts : []).filter((a) => a.hazard === "earthquake" && now - Date.parse(a.sent) < 2592e6).map((a) => { const c = (a.areas[0] && a.areas[0].circles[0] || "").split(" ")[0].split(",").map(Number); return { a, km: c.length === 2 ? Math.min(...cs.map((x) => hav(x[0], x[1], c[0], c[1]))) : Infinity, c }; }).filter((x) => x.km <= 150).sort((a, b) => b.a.sent.localeCompare(a.a.sent));
     const eqBody = qs.length ? `<ul class="afrows">${qs.slice(0, 4).map(({ a, km }) => `<li><span><a href="${R}alerts/${a.identifier}/">${E((a.info[G.lang] || a.info.ne).headline)}</a> <small>${G.num(String(Math.round(km)))} km</small></span><span class="meta">${E(G.agencyOf(a))} · ${G.npt(a.sent)} ${G.trustChip(a.trust)}</span></li>`).join("")}</ul>` : `<p>${T("पछिल्लो ३० दिनमा १५० किमीभित्र गतिमा भूकम्प सूचना छैन।", "No earthquake notice in Gati within 150 km in the last 30 days.")}</p>`;
     /* official alerts per agency (never summed) */
-    const byAg = {}; v.alerts.forEach((a) => (byAg[G.agencyOf(a)] = byAg[G.agencyOf(a)] || []).push(a));
-    const alBody = v.alerts.length ? Object.entries(byAg).map(([k, L]) => `<p class="afag"><b>${E(k)}</b>: ${L.map((a) => `${G.sevChip(a.severity)} <a href="${R}alerts/${a.identifier}/">${E((a.info[G.lang] || a.info.ne).headline)}</a> <span class="meta">${G.npt(a.sent)}</span>`).join("<br>")}</p>`).join("") : `<p>${T("यो क्षेत्रमा चालु आधिकारिक सूचना गतिमा छैन। खतरा छैन भन्ने होइन; स्थानीय प्रशासनको सूचना पनि हेर्नुहोस्।", "No active official notice for this area in Gati. This does not mean there is no risk; also follow your local administration.")}</p>`;
+    const quiet = (a) => v.b5 && a.identifier === v.b5.id && !v.wx.length, loud = v.alerts.filter((a) => !quiet(a));   /* a bulletin with no warning for this area is not a notice for it */
+    const byAg = {}; loud.forEach((a) => (byAg[G.agencyOf(a)] = byAg[G.agencyOf(a)] || []).push(a));
+    const alBody = loud.length ? Object.entries(byAg).map(([k, L]) => `<p class="afag"><b>${E(k)}</b>: ${L.map((a) => `${G.sevChip(a.severity)} <a href="${R}alerts/${a.identifier}/">${E((a.info[G.lang] || a.info.ne).headline)}</a> <span class="meta">${G.npt(a.sent)}</span>`).join("<br>")}</p>`).join("") : `<p>${T("यो क्षेत्रमा चालु आधिकारिक सूचना गतिमा छैन। खतरा छैन भन्ने होइन; स्थानीय प्रशासनको सूचना पनि हेर्नुहोस्।", "No active official notice for this area in Gati. This does not mean there is no risk; also follow your local administration.")}</p>`;
     /* safety actions */
-    const hz = new Set(); v.alerts.forEach((a) => (HZS[a.hazard] || []).forEach((h) => hz.add(h))); if (v.wx.length) HZS.weather.forEach((h) => hz.add(h)); if (qs.length) hz.add("earthquake");
+    const hz = new Set(); loud.forEach((a) => (HZS[a.hazard] || []).forEach((h) => hz.add(h))); if (v.wx.length) HZS.weather.forEach((h) => hz.add(h)); if (qs.length) hz.add("earthquake");
     const doc = await safety();
     const acts = doc ? [...hz].map((h) => { const c = doc.getElementById(h); if (!c) return ""; const items = [...c.querySelectorAll("li")].slice(0, 3).map((li) => (li.querySelector(G.lang === "ne" ? ".ne-only" : ".en-only") || li).textContent);
       return `<div class="afdo"><h3>${E((c.querySelector("h2 " + (G.lang === "ne" ? ".ne-only" : ".en-only")) || {}).textContent || h)}</h3><ul>${items.map((t) => `<li>${E(t)}</li>`).join("")}</ul><a href="${R}safety/#${h}">${T("पूरा निर्देशन", "Full guidance")} →</a></div>`; }).join("") : "";
     const share = `${T("आधिकारिक स्रोतअनुसार", "Per official sources")}, ${title}${unit ? ` (${unit})` : ""}: ${label}. ${T("जाँचेको", "Checked")} ${checked}. ${location.href}`;
     const SENT = G.affect.sentences(v, place);
+    /* ---- the answer first, then why, then each signal as a card ---- */
+    const VICON = ['<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>', '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>', '<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>', '<path d="M12 3L2 20h20z"/><path d="M12 10v5M12 17.5v.5"/>'][lv];
+    const calmB = (a) => v.b5 && a.identifier === v.b5.id && !v.wx.length, nAct = v.alerts.filter((a) => !calmB(a)).length;
+    const lead = [T(`गतिमा अहिले ${place} लाई नाम लिएको कुनै चालु आधिकारिक चेतावनी छैन। यसको अर्थ खतरा छैन भन्ने होइन।`, `No active official alert in Gati names ${place} right now. This is not an all clear.`),
+      T("आधिकारिक निकायले यहाँका मानिसलाई अद्यावधिक रहन भनेका छन्।", "Official agencies ask people here to stay updated."),
+      T("आधिकारिक निकायले यहाँका मानिसलाई तयार रहन भनेका छन्।", "Official agencies ask people here to be prepared."),
+      T("आधिकारिक निकायले यहाँका मानिसलाई तुरुन्तै कदम चाल्न भनेका छन्।", "Official agencies ask people here to act now.")][lv];
+    const WLN = { green: ["हरियो", "Green", "#16a34a"], yellow: ["पहेँलो", "Yellow", "#d4a100"], orange: ["सुन्तले", "Orange", "#f28c1e"], red: ["रातो", "Red", "#dc2626"] }, worstWx = ["red", "orange", "yellow"].find((k) => v.wx.some((x) => x.level === k));
+    const gW = gs.map(({ g }) => gst(g)), gWorst = gW.find((x) => x[2] === "#D93025") || gW.find((x) => x[2] === "#F28C1E") || gW[0];
+    const rc = { open: 0, oneway: 0, blocked: 0, none: 0 }; rts.forEach((r) => (rc[r.status in rc ? r.status : "none"]++));
+    const fact = (to, col, big, small) => `<li><a href="#afc-${to}" style="--c:${col}"><i></i><b>${big}</b><span>${small}</span></a></li>`;
+    const facts = fact("al", nAct ? V.c : "#5f6670", N(nAct), T("चालु आधिकारिक सूचना", nAct === 1 ? "active official notice" : "active official notices")) +
+      (b5 ? fact("wx", worstWx ? WLN[worstWx][2] : WLN.green[2], worstWx ? T(WLN[worstWx][0], WLN[worstWx][1]) : T("हरियो", "Green"), T("DHM मौसम चेतावनी, ५ दिन", "DHM weather warning, 5 days")) : "") +
+      fact("rv", gWorst ? gWorst[2] : "#5f6670", gWorst ? T(gWorst[0], gWorst[1]) : "–", gs.length ? T(`नजिकका ${N(gs.length)} नदी मापन केन्द्र`, `${gs.length} river gauge${gs.length === 1 ? "" : "s"} nearby`) : T("नजिक मापन केन्द्रको तथ्याङ्क छैन", "no river gauge data nearby")) +
+      fact("rd", rc.blocked ? RS.blocked[2] : rc.oneway ? RS.oneway[2] : rc.open ? RS.open[2] : "#5f6670", rts.length ? (rc.blocked ? `${N(rc.blocked)} ${T("अवरुद्ध", "blocked")}` : rc.oneway ? `${N(rc.oneway)} ${T("एकतर्फी", "one-way")}` : `${N(rc.open)}/${N(rts.length)} ${T("खुला", "open")}`) : "–", route ? T("यो मार्ग", "this route") : T("भित्र र बाहिर जाने सडक", "roads in and out"));
+    const chip = (col, txt) => `<span class="afchip" style="--c:${col}"><i></i>${txt}</span>`;
+    const card = (id, mic, col, title, ch, body, src, time, trust) => `<section class="afc" id="afc-${id}" style="--ic:${col}"><header><span class="afci" aria-hidden="true">${G.MIC ? G.MIC(mic, 22) : ""}</span><h3>${title}</h3>${ch || ""}</header><div class="afcb">${body}</div><p class="afsrc">${T("स्रोत", "Source")}: ${src}${time ? ` · ${time}` : ""} ${trust || ""}</p></section>`;
+    const other = [...(v.elsewhere || []), ...v.alerts.filter(quiet)], elseBody = other.length ? `<p class="afelse"><b>${T("नेपालका अन्य भागमा", "Elsewhere in Nepal")}:</b> ${other.map((a) => `<a href="${R}alerts/${a.identifier}/">${E((a.info[G.lang] || a.info.ne).headline)}</a>`).join("; ")}</p>` : "";
     box.innerHTML = `
-      <section class="afverdict" style="--vc:${V.c}"><p class="afwhere">${E(title)}${unit ? ` · ${E(unit)}` : ""}</p>${v.r ? `<p class="meta afnote">${E(G.affect.note(v))}</p>` : ""}<button type="button" class="afbtn afreset" id="afreset">↺ ${T("रिसेट", "Reset")}</button>
-        <p class="afv"><i></i>${T("आधिकारिक स्रोतअनुसार", "Per official sources")}: <b>${label}</b></p>
-        <p class="meta">${T("यो गतिको आफ्नै निर्णय होइन; आधिकारिक निकायका सूचनामा आधारित।", "This is not Gati's own judgement; it is based on notices from official agencies.")} ${T("पछिल्लो जाँच", "Last checked")}: ${checked}${gen ? ` · ${T("डेटा", "data")} ${gen}` : ""}</p></section>
-      <section class="afsent" aria-label="${T("हजुरको जिल्लाका लागि", "For your district")}"><ul>${SENT.map((x, k) => `<li class="${x.none ? "none" : x.calm ? "calm" : x.ended ? "ended" : "yes"}"${x.a && !x.calm && !x.ended ? ` style="--vc:${G.SEVCOLOR[x.a.severity] || G.SEVCOLOR.Unknown}"` : ""}><p class="afst1">${E(x.text)}</p>
+      <section class="afhero" style="--vc:${V.c}">
+        <div class="afhtop"><p class="afwhere"><span aria-hidden="true">📍</span> ${E(title)}${unit ? ` · ${E(unit)}` : ""}</p><button type="button" class="afbtn afreset" id="afreset">↺ ${T("रिसेट", "Reset")}</button></div>
+        <div class="afhmain"><div class="afring" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${VICON}</svg></div>
+          <div><p class="afk">${T("आधिकारिक स्रोतअनुसार", "Per official sources")}</p><p class="afv"><b>${label}</b></p><p class="afvsub">${lead}</p></div></div>
+        ${v.r ? `<p class="meta afnote">${E(G.affect.note(v))}</p>` : ""}
+        <ul class="affacts">${facts}</ul>
+        <div class="afhact"><a class="afcall key" href="tel:1234">☎ ${T("१२३४ विपद्", "1234 Disaster")}</a><a class="afcall" href="tel:100">☎ ${T("१०० प्रहरी", "100 Police")}</a><button type="button" class="afbtn" id="afshare">${G.SHAREICON || ""}${T("मेरो अवस्था सेयर", "Share my status")}</button><button type="button" class="afbtn" id="afwatch">☆ ${T("निगरानी सूचीमा राख्नुहोस्", "Save to watchlist")}</button>${G.push && G.push.on() ? `<button type="button" class="afbtn" id="afpush" data-d="${E(codes[0] || "")}">${T("यो जिल्लाका सूचना पाउनुहोस्", "Notify me for this district")}</button>` : ""}</div>
+        <p class="meta afhnote">${T("यो गतिको आफ्नै निर्णय होइन; आधिकारिक निकायका सूचनामा आधारित।", "This is not Gati's own judgement; it is based on notices from official agencies.")} ${T("पछिल्लो जाँच", "Last checked")}: ${checked}${gen ? ` · ${T("डेटा", "data")} ${gen}` : ""}</p></section>
+      <section class="afsent" aria-label="${T("हजुरको जिल्लाका लागि", "For your district")}"><h2 class="afh2">${T("किन", "Why")}</h2><ul>${SENT.map((x, k) => `<li class="${x.none ? "none" : x.calm ? "calm" : x.ended ? "ended" : x.partial ? "partial" : "yes"}"${x.a && !x.calm && !x.ended ? ` style="--vc:${G.SEVCOLOR[x.a.severity] || G.SEVCOLOR.Unknown}"` : ""}><p class="afst1">${E(x.text)}</p>
         ${x.a ? `<p class="meta">${T("स्रोत", "Source")}: ${E(x.agency)} · ${G.npt(x.sent)} · <a href="${E(x.web)}" target="_blank" rel="noopener">${T("मूल सूचना", "Original notice")} ↗</a> ${G.trustChip(x.a.trust)}</p>` : `<p class="meta">${T("पछिल्लो जाँच", "Last checked")}: ${checked}</p>`}
         <button type="button" class="afbtn afsh" data-s="${k}">${G.SHAREICON || ""}${T("सेयर", "Share")}</button></li>`).join("")}</ul></section>
-      <div class="afgrid"><div>
-        <ul class="aflist">
-          ${line("⚠", T("आधिकारिक सूचना (निकायअनुसार)", "Official notices (by agency)"), alBody, T("आधिकारिक निकाय, गतिमार्फत", "Official agencies, relayed by Gati"), gen, G.trustChip("Official"))}
-          ${line("☁", T("मौसम: आज र ५ दिन", "Weather: today and 5 days"), wxBody, b5 ? `<a href="${E(b5.url)}" target="_blank" rel="noopener">DHM</a>` : "DHM", b5 ? `${T("जारी", "issued")} ${G.npt(b5.issued)}` : "", G.trustChip("Official"))}
-          ${line("≋", T("नजिकका नदी", "Rivers nearby"), rvBody, RV ? E(T(RV.source_ne, RV.source_en)) : "DHM", RV ? E(T(RV.as_of_ne, RV.as_of_en)) : "", G.trustChip("Official"))}
-          ${line("⇄", route ? T("यो मार्ग", "This route") : T("भित्र र बाहिर जाने सडक", "Roads in and out"), rdBody, RD ? E(T(RD.sources.pol.ne, RD.sources.pol.en)) : T("नेपाल प्रहरी", "Nepal Police"), RD ? E(T(RD.as_of_ne, RD.as_of_en)) : "", G.trustChip("Official"))}
-          ${line("∿", T("नजिकका भूकम्प", "Earthquakes nearby"), eqBody, "NSC / USGS", "", "")}
-          ${line("◌", T("हावाको गुणस्तर", "Air quality"), `<div id="afair">${T("लोड हुँदै…", "Loading…")}</div>`, `<a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo</a> (CAMS)`, `<span id="afairt"></span>`, G.trustChip("Model"))}
-        </ul></div>
-        <aside class="afside">
-          <div class="afmap">${miniMap(codes, v, gs, qs, rts)}</div>
-          <div class="afnow"><h2>${T("अहिले के गर्ने", "What to do now")}</h2>${acts || `<p>${T("आपतकालीन झोला तयार राख्नुहोस् र आधिकारिक सूचना हेरिरहनुहोस्।", "Keep an emergency bag ready and keep following official notices.")} <a href="${R}safety/">${T("के गर्ने", "What to do")} →</a></p>`}
-            <div class="afcalls"><a class="afcall key" href="tel:1234">☎ ${T("१२३४ विपद्", "1234 Disaster")}</a><a class="afcall" href="tel:100">☎ ${T("१०० प्रहरी", "100 Police")}</a></div>
-            <div class="afacts"><button type="button" class="afbtn" id="afwatch">☆ ${T("निगरानी सूचीमा राख्नुहोस्", "Save to watchlist")}</button>${G.push && G.push.on() ? `<button type="button" class="afbtn" id="afpush" data-d="${E(codes[0] || "")}">${T("यो जिल्लाका सूचना पाउनुहोस्", "Notify me for this district")}</button>` : `<button type="button" class="afbtn" disabled>${T("सूचना पाउनुहोस्", "Notify me")} <small>${T("छिट्टै", "coming soon")}</small></button>`}</div></div>
-          <div class="afshare"><h2>${T("मेरो अवस्था सेयर गर्नुहोस्", "Share my status")}</h2><p class="afsharecard" style="--vc:${V.c}">${E(share)}</p><button type="button" class="afbtn" id="afshare">${T("सेयर / कपी", "Share / copy")}</button></div>
-        </aside></div>`;
+      <h2 class="afh2">${T("यहाँको अवस्था, एक-एक गरी", "The picture here, piece by piece")}</h2>
+      <div class="afcards">
+        ${card("al", "alerts", "#DC143C", T("आधिकारिक सूचना", "Official notices"), chip(nAct ? V.c : "#5f6670", nAct ? N(nAct) + " " + T("चालु", "active") : T("चालु छैन", "None active")), alBody + elseBody, T("आधिकारिक निकाय, गतिमार्फत", "Official agencies, relayed by Gati"), gen, G.trustChip("Official"))}
+        ${card("wx", "weather", "#0F7C86", T("मौसम चेतावनी: ५ दिन", "Weather warning: 5 days"), b5 ? chip(worstWx ? WLN[worstWx][2] : WLN.green[2], worstWx ? T(WLN[worstWx][0], WLN[worstWx][1]) : T("हरियो", "Green")) : "", wxBody, b5 ? `<a href="${E(b5.url)}" target="_blank" rel="noopener">DHM</a>` : "DHM", b5 ? `${T("जारी", "issued")} ${G.npt(b5.issued)}` : "", G.trustChip("Official"))}
+        ${card("rv", "rivers", "#0F7C86", T("नजिकका नदी", "Rivers nearby"), gWorst ? chip(gWorst[2], T(gWorst[0], gWorst[1])) : "", rvBody, RV ? E(T(RV.source_ne, RV.source_en)) : "DHM", RV ? E(T(RV.as_of_ne, RV.as_of_en)) : "", G.trustChip("Official"))}
+        ${card("rd", "roads", "#F28C1E", route ? T("यो मार्ग", "This route") : T("भित्र र बाहिर जाने सडक", "Roads in and out"), rts.length ? chip(rc.blocked ? RS.blocked[2] : rc.oneway ? RS.oneway[2] : rc.open ? RS.open[2] : "#5f6670", rc.blocked ? `${N(rc.blocked)} ${T("अवरुद्ध", "blocked")}` : rc.oneway ? `${N(rc.oneway)} ${T("एकतर्फी", "one-way")}` : `${N(rc.open)}/${N(rts.length)} ${T("खुला", "open")}`) : "", rdBody + `<p class="afmore"><a href="${R}route/">${T("मार्ग जाँच", "Route check")} →</a></p>`, RD ? E(T(RD.sources.pol.ne, RD.sources.pol.en)) : T("नेपाल प्रहरी", "Nepal Police"), RD ? E(T(RD.as_of_ne, RD.as_of_en)) : "", G.trustChip("Official"))}
+        ${card("eq", "earthquakes", "#5f6670", T("नजिकका भूकम्प", "Earthquakes nearby"), chip("#5f6670", qs.length ? N(qs.length) + " · " + T("३० दिन", "30 days") : T("३० दिनमा छैन", "None in 30 days")), eqBody, "NSC / USGS", "", "")}
+        ${card("air", "air", "#5f6670", T("हावाको गुणस्तर", "Air quality"), "", `<div id="afair">${T("लोड हुँदै…", "Loading…")}</div>`, `<a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo</a> (CAMS)`, `<span id="afairt"></span>`, G.trustChip("Model"))}
+      </div>
+      <div class="afbelow">
+        <div class="afmap">${miniMap(codes, v, gs, qs, rts)}</div>
+        <div class="afnow"><h2>${T("अहिले के गर्ने", "What to do now")}</h2>${acts || `<p>${T("आपतकालीन झोला तयार राख्नुहोस् र आधिकारिक सूचना हेरिरहनुहोस्।", "Keep an emergency bag ready and keep following official notices.")} <a href="${R}safety/">${T("के गर्ने", "What to do")} →</a></p>`}</div>
+      </div>`;
     box.querySelector("#afreset").onclick = () => G.affect.reset((undo) => { if (undo) { const d = G.district.get() || localStorage.getItem("gati-aff-last"); buildInput(); if (d) go({ d }); return; } history.replaceState(null, "", location.pathname); box.innerHTML = ""; buildInput(); const s = inp.querySelector("#afd"); if (s) s.focus(); });
     const w = box.querySelector("#afwatch"); if (codes.length) w.onclick = () => { let s = {}; try { s = JSON.parse(localStorage.getItem("gati-watch") || "{}"); } catch (e) {} s.d = [...new Set([...(s.d || []), ...codes])]; s.r = s.r || []; localStorage.setItem("gati-watch", JSON.stringify(s)); w.textContent = "★ " + T("निगरानी सूचीमा राखियो", "Saved to watchlist"); };
     const pb = box.querySelector("#afpush"); if (pb) pb.onclick = async () => { const r = await G.push.subscribe(pb.dataset.d); pb.textContent = r.msg; };

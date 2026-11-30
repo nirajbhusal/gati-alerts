@@ -171,8 +171,19 @@
     const box = (out, c, ax, ay, hl, hw, z0, z1, col, flat) => { const nx = -ay, ny = ax, P = [[c[0] - ax * hl + nx * hw, c[1] - ay * hl + ny * hw], [c[0] + ax * hl + nx * hw, c[1] + ay * hl + ny * hw], [c[0] + ax * hl - nx * hw, c[1] + ay * hl - ny * hw], [c[0] - ax * hl - nx * hw, c[1] - ay * hl - ny * hw]];
       const v = (p, z, k) => out.push(p[0] - OX, p[1] - OY, z, col[0] * k, col[1] * k, col[2] * k, flat ? 1 : 0), quad = (a, za, b, zb, c2, zc, d, zd, k) => { v(a, za, k); v(b, zb, k); v(c2, zc, k); v(a, za, k); v(c2, zc, k); v(d, zd, k); };
       quad(P[0], z1, P[1], z1, P[2], z1, P[3], z1, 1); for (let i = 0; i < 4; i++) { const a = P[i], b = P[(i + 1) % 4]; quad(a, z0, b, z0, b, z1, a, z1, i % 2 ? 0.78 : 0.62); } };
+    /* real building footprints beside the road (OpenStreetMap), fetched the first time the view comes close */
+    let BLD = null, bldReq = null;
+    const BCOL = [[0.82, 0.6, 0.48], [0.9, 0.86, 0.77], [0.76, 0.78, 0.8], [0.87, 0.79, 0.6], [0.72, 0.8, 0.84], [0.8, 0.7, 0.62]];
+    const loadBld = () => bldReq || (bldReq = Promise.all([...new Set(o.legs.map((l) => l.id))].map((id) => G.json("data/geo/drive/" + id + ".b.json").catch(() => null))).then((arr) => {
+      const L = []; arr.forEach((J) => { if (!J || !J.b) return; const b = J.b; for (let i = 0; i < b.length; i += 6) L.push(b[i], b[i + 1], b[i + 2] / 10, b[i + 3] / 10, b[i + 4] * RAD, b[i + 5]); });
+      BLD = new Float32Array(L); treeAt = -1e9; kick(); }));
     function trees(s) {
+      loadBld();
       treeAt = s; const out = [], a0 = Math.max(0, s - 500), a1 = Math.min(LEN, s + 2600), done = new Set();
+      if (BLD) { const f0 = at(s + 700), near = []; for (let i = 0; i < BLD.length; i += 6) { const dx = BLD[i] - f0.x, dy = BLD[i + 1] - f0.y; if (dx > -1900 && dx < 1900 && dy > -1900 && dy < 1900) near.push([dx * dx + dy * dy, i]); }
+        near.sort((u1, u2) => u1[0] - u2[0]); near.slice(0, coarse ? 1400 : 3200).forEach(([, i]) => { const x = BLD[i], y = BLD[i + 1], g = ground(x, y, f0.leg); if (g !== g) return;
+          const ca = Math.cos(BLD[i + 4]), sa = Math.sin(BLD[i + 4]), ht = (BLD[i + 5] || 2) * 3.1, c = BCOL[Math.floor(hash(Math.round(x), Math.round(y)) * BCOL.length) % BCOL.length];
+          box(out, [x, y], ca, sa, BLD[i + 2], BLD[i + 3], g - 1, g + ht, c); box(out, [x, y], ca, sa, BLD[i + 2] + 0.3, BLD[i + 3] + 0.3, g + ht, g + ht + 0.35, [c[0] * 0.62, c[1] * 0.55, c[2] * 0.52]); }); }
       for (let q = a0; q < a1; q += 28) { const p = at(q), ci = Math.round(p.x / 34), cj = Math.round(p.y / 34), town = feats.some((ft) => Math.abs(ft.s - q) < 350);   /* no invented trees where the road is marked as a built-up street */
         for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) { const k = (ci + i) + ":" + (cj + j); if (done.has(k)) continue; done.add(k); const r = hash(ci + i, cj + j); if (r > 0.16 || town) continue;
           const x = (ci + i) * 34 + (hash(cj + j, ci + i) - 0.5) * 26, y = (cj + j) * 34 + (hash(ci + i + 7, cj + j) - 0.5) * 26;
@@ -263,8 +274,8 @@
     const key = (k) => { if (!sim) return; if (k === "end") return end(); if (k === "pause") { sim.paused = !sim.paused; if (!sim.paused && sim.stop && !sim.hard) sim.stop = ""; if (!sim.paused && sim.s >= LEN - 10) { sim.s = 0; sim.stop = ""; sim.hard = false; } } else if (k === "slow") sim.want = Math.max(10, sim.want - 10); else if (k === "fast") sim.want = Math.min(80, sim.want + 10); else if (k === "warp") { const L = sim.mode === "drive" ? [1, 5, 20] : [1, 2, 4]; sim.warp = L[(L.indexOf(sim.warp) + 1) % L.length]; } hudDraw(); kick(); };
     const text = () => {
       bFly.innerHTML = `▶ ${T("बाटो हेर्नुहोस्", "Watch the road")}`; bDrive.innerHTML = `${T("चलाएर हेर्नुहोस्", "Test drive")}`; el.classList.toggle("sim", !!sim);
-      note.innerHTML = sim && sim.mode === "drive" ? T("अभ्यास मात्र: वास्तविक बाटो, उचाइ र आधिकारिक अवस्था देखिन्छ, तर सडकको सतह, मौसम र वास्तविक सवारी देखिँदैन। रूख र गाडी सजावट हुन्।", "A simulation: the real line, heights and official status, but not the road surface, weather or live traffic. Trees and vehicles are decoration.")
-        : `${[...new Set(zones.map((z) => z.status))].map((k) => `<b style="color:${STHEX[k]}">▬</b> ${T(...STN[k])}`).join(" &nbsp;")} <span>${approx ? T("केही खण्डको रेखा सरलीकृत छ। ", "Some sections use a simplified line. ") : T("वास्तविक सडक रेखा र उचाइ। ", "Real road line and heights. ")}${T("रूख र गाडी सजावट हुन्।", "Trees and vehicles are decoration.")} © OpenStreetMap · Mapzen</span>`;
+      note.innerHTML = sim && sim.mode === "drive" ? T("अभ्यास मात्र: वास्तविक बाटो, उचाइ र आधिकारिक अवस्था देखिन्छ, तर सडकको सतह, मौसम र वास्तविक सवारी देखिँदैन। रूख र गाडी सजावट हुन्।", "A simulation: the real line, heights, buildings and official status, but not the road surface, weather or live traffic. Trees and vehicles are decoration.")
+        : `${[...new Set(zones.map((z) => z.status))].map((k) => `<b style="color:${STHEX[k]}">▬</b> ${T(...STN[k])}`).join(" &nbsp;")} <span>${approx ? T("केही खण्डको रेखा सरलीकृत छ। ", "Some sections use a simplified line. ") : T("वास्तविक सडक रेखा र उचाइ। ", "Real road line and heights. ")}${T("भवन OpenStreetMap का वास्तविक आकार हुन् (तला नलेखिएकामा दुई तला मानिएको)। रूख र गाडी सजावट हुन्।", "Buildings are real OpenStreetMap footprints (two storeys assumed where floors are not mapped). Trees and vehicles are decoration.")} © OpenStreetMap · Mapzen</span>`;
     };
     let hudT = 0;
     function frame(t) {
