@@ -3055,3 +3055,7 @@ li.brkhero .trust.t-Official,body[data-page=sources] .trust.t-Official,.afsrc .t
 .mxpage.vp .mxwrap,.mxpage.vp .mxsum,.mxpage.vp .mxsheetbtn,.mxpage.vp .mxtop .hm,.mxpage:not(.vp) #vpatro,.mxpage:not(.vp) .mxtop .hp{display:none!important}
 .mxtop{flex-wrap:wrap}.mpsw{margin-left:auto}.mpsw button{white-space:nowrap}.mxtop .mxsheetbtn{margin-left:0}
 @media(max-width:600px){.mpsw{order:3;width:100%;display:grid;grid-template-columns:1fr 1fr;margin-left:0}.mxtop .mxsheetbtn{margin-left:auto}}
+/* Nepal Now on its own page: the day's sentence and what is in force, above the map */
+.mxpage>#hnowslot{margin:0 0 14px}.mxpage>#hnowslot:empty{display:none}.mxpage .hntop{grid-template-columns:minmax(0,1fr);padding:16px 20px}.mxpage .hnline{font-size:clamp(1.1rem,2.2vw,1.45rem)}
+.homev3 .hntop{grid-template-columns:minmax(0,1fr)}.hnow .hnsub a.hngo{display:block;margin:2px 0 6px;font-weight:700;color:var(--teal,#0F7C86)!important;text-decoration:none!important}
+@media(max-width:700px){.mxpage .hncards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(250px,82%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.mxpage .hnc{scroll-snap-align:start}}
