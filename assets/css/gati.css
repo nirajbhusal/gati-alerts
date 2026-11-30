@@ -2888,3 +2888,8 @@ body[data-page=roads] #gdash{min-height:1320px}@media(min-width:760px){body[data
 .afinput.afhas:not(.afopen)>*:not(.afchg){display:none!important}
 .afinput.afhas .afchg{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink)!important;text-decoration:none!important;font-weight:700;min-height:40px}
 .afpage:has(.afinput.afhas) .lead{display:none}
+.d3sign{position:absolute;left:0;top:0;white-space:nowrap;max-width:none;font:800 .8rem/1.15 Inter,Mukta,sans-serif;color:#fff;background:#2B5C9E;border:2px solid #fff;border-radius:6px;padding:5px 10px;box-shadow:0 2px 8px rgba(0,0,0,.35);transform-origin:center}
+.d3sign.st-open{background:#15803d}.d3sign.st-oneway{background:#b45309}.d3sign.st-blocked{background:#b91c1c}.d3sign.st-none{background:#2B5C9E}
+.rsmark{color:#fff;background:#b45309;border-radius:8px;padding:4px 8px;margin-top:4px!important;font-weight:700}
+.rsh3{flex-wrap:wrap}
+@media(max-width:600px){.rsh3{gap:4px}.rsh3 button{min-width:34px;min-height:32px;font-size:.78rem;padding:0 8px}.rsh3 button[data-k=view]{white-space:nowrap}.rsh3 button[data-k=warp]{margin-left:0}}

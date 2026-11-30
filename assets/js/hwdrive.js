@@ -62,7 +62,7 @@
     if (!packed) { sh.remove(); return flat().catch(() => { sc.innerHTML = ""; }); }
     js("drive3d.js", "drive3d").then(() => {
       G.drive3d.course(o).then((C) => shortView(sh, C)).catch(() => sh.remove());
-      let done = false; const go = () => { if (done) return; done = true; G.drive3d.open(sc, o).catch(() => flat()).catch(() => { sc.innerHTML = ""; }); };
+      let done = false; const go = () => { if (done) return; done = true; (G.brkMarks ? G.brkMarks() : Promise.resolve([])).then((M) => { o.marks = M.map((m) => ({ a: m.a, b: m.b, stop: m.inside, text: () => { const i = m.alert.info[G.lang] || m.alert.info.ne, hd = String(i.headline || ""), k = hd.indexOf(":"); return (k > 0 ? hd.slice(0, k) : hd) + ": " + (m.win ? T(`दैनिक ${m.from}–${m.to} बन्द (प्रहरी)`, `closed daily ${m.from}–${m.to} (police)`) : T("प्रहरीको सूचना", "police notice")); } })); }).catch(() => {}).then(() => G.drive3d.open(sc, o)).catch(() => flat()).catch(() => { sc.innerHTML = ""; }); };
       if (window.IntersectionObserver) { const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "300px" }); io.observe(sc); } else go();
     }).catch(() => flat());
   }
