@@ -382,9 +382,10 @@
         { const seat = drive && sim.view === "seat";
           if (seat) { /* the driver's eye sits in the car, in the left lane; the view point is set from the eye, not the other way round */
             const a2 = at(sim.s + 14), hy = Math.atan2(a2.x - a.x, a2.y - a.y); let dd = hy - cam.yaw; while (dd > Math.PI) dd -= 2 * Math.PI; while (dd < -Math.PI) dd += 2 * Math.PI; cam.yaw += dd * Math.min(1, dt * 6);
-            const kk = Math.min(1, dt * 8), cp2 = Math.cos(cam.pitch), ex = a.x - a.dy * 1.8, ey = a.y + a.dx * 1.8, ez = a.z + 2.05;
+            const kk = Math.min(1, dt * 8), cp2 = Math.cos(cam.pitch), ex = a.x - a.dy * 1.42, ey = a.y + a.dx * 1.42, ez = a.z + 2.05;   /* left lane, and the driver sits on the right of the car, as in Nepal */
             cam.tx += (ex + Math.sin(cam.yaw) * cp2 * cam.dist - cam.tx) * kk; cam.ty += (ey + Math.cos(cam.yaw) * cp2 * cam.dist - cam.ty) * kk; cam.tz += (ez - Math.sin(cam.pitch) * cam.dist - cam.tz) * kk; }
-          else { cam.yaw += d * e; const ah2 = drive ? 6 : 12; cam.tx += (a.x + a.dx * ah2 - cam.tx) * k; cam.ty += (a.y + a.dy * ah2 - cam.ty) * k; cam.tz += (a.z + (drive ? 1.6 : 2.2) - cam.tz) * k; } }
+          else { cam.yaw += d * e; const ah2 = drive ? 6 : 12, lo = drive ? 0 : 1.8;   /* Nepal keeps left: the ride looks along the left lane, not down the middle */
+            cam.tx += (a.x + a.dx * ah2 - a.dy * lo - cam.tx) * k; cam.ty += (a.y + a.dy * ah2 + a.dx * lo - cam.ty) * k; cam.tz += (a.z + (drive ? 1.6 : 2.2) - cam.tz) * k; } }
         { const seat = drive && sim.view === "seat"; cam.dist += ((seat ? 22 : drive ? 19 : 34) - cam.dist) * Math.min(1, dt * (seat ? 4 : 1.6)); cam.pitch += ((seat ? 2.2 : drive ? 12 : 13) * RAD - cam.pitch) * Math.min(1, dt * (seat ? 4 : 1.6)); }
         dirty = true; if (t - hudT > 220) { hudT = t; hudDraw(); }
       }
