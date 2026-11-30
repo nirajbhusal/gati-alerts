@@ -14,7 +14,7 @@
   const CFG = {
     alerts: { h: [330, 200], b: ["trust"] } /* the 7-day agency grid above replaces the agency bars */,
     earthquakes: { h: [498, 302], b: ["quakes"] },
-    roads: { h: null, b: ["roadmap", "roads"] } /* reserved in gati.css per width and language */,
+    roads: { h: null, b: ["roadstat", "roadmap", "fuel"] } /* reserved in gati.css per width and language */,
     sources: { h: [285, 206], b: ["health"] },
     contacts: { h: [169, 155], b: ["contacts"] },
     map: { h: [467, 313], b: ["agency"] },
@@ -74,9 +74,25 @@
       return `<li class="rdrow"><span class="rdname">${nh ? `<b class="rdnh">${E(N(k))}</b>` : ""}<span>${E(name)}</span></span>${G.roadStrip(segs, aria, i)}<span class="rdn">${N(list.length)}</span></li>`; }).join("");
     const c = {}; rs.forEach((r) => (c[r.status] = (c[r.status] || 0) + 1));
     const srcs = Object.values(RD.sources || {}).map((s) => [s.u, L(s.ne, s.en)]);
-    void rows;
-    return card(L("राजमार्ग चलाएर हेर्नुहोस्", "Drive a highway"), G.roadLegend(c) + `<div class="hwdrive" data-hwdrive></div>`,
-      srcs, L(RD.as_of_ne, RD.as_of_en), "gdroads"); };
+    void rows; void c;
+    return card(L("राजमार्ग नजिकबाट हेर्नुहोस्", "See a highway up close"), `<div class="hwdrive" data-hwdrive></div>`,
+      srcs, L(RD.as_of_ne, RD.as_of_en), "gdroads gdfull"); };
+  /* Road status at a glance: how many route sections are in each official state */
+  B.roadstat = (D) => { const rs = D.roads.routes || [], c = {}; rs.forEach((r) => { const k = r.status in G.ROADST ? r.status : "none"; c[k] = (c[k] || 0) + 1; });
+    const COL = { open: "#16a34a", oneway: "#f59e0b", blocked: "#dc2626", none: "#86D8A0" }, tot = rs.length || 1, names = (k) => rs.filter((r) => r.status === k).map((r) => L(r.name_ne, r.name_en)), KS = ["blocked", "oneway", "open", "none"];
+    const t = (k) => `<div class="rst rst-${k}" style="--c:${COL[k]}"><b>${N(c[k] || 0)}</b><span>${L(...G.ROADST[k])}</span>${(k === "blocked" || k === "oneway") && c[k] ? `<small>${E(names(k).slice(0, 2).join("; "))}${c[k] > 2 ? " +" + N(c[k] - 2) : ""}</small>` : ""}</div>`;
+    return `<div class="gdc gdfull rstc"><div class="rsts">${KS.map(t).join("")}</div>
+      <div class="rstbar" role="img" aria-label="${E(KS.map((k) => L(...G.ROADST[k]) + " " + N(c[k] || 0)).join(", "))}">${KS.map((k) => (c[k] ? `<i style="width:${(c[k] / tot * 100).toFixed(2)}%;background:${COL[k]}"></i>` : "")).join("")}</div>
+      <p class="gdnote">${L(`गतिको सडक तथ्याङ्कका ${N(rs.length)} मार्ग खण्ड। "पुष्टि छैन" भनेको आधिकारिक स्थिति नआएको हो, खुला भनिएको होइन।`, `${rs.length} route sections in Gati's road data. "Not confirmed" means no official status has been published, not that the road is open.`)} · ${L(D.roads.as_of_ne, D.roads.as_of_en)}</p></div>`; };
+  /* Fuel prices as NOC publishes them; the calculator and the full table stay on the fuel page */
+  B.fuel = (D) => { const F = D.fuel; if (!F || !F.groups) return ""; const g0 = F.groups[0], day = G.npt(F.effective + "T00:00:00" + G.tzIso).split(" · ")[0];
+    const big = (k, ne, en) => `<div class="fpt"><span>${L(ne, en)}</span><b>${L("रु.", "Rs")} ${N(g0.price[k].toFixed(g0.price[k] % 1 ? 1 : 0))}</b><small>${L("प्रति लिटर", "per litre")}</small></div>`;
+    return card(L("इन्धन मूल्य", "Fuel prices"), `<p class="fpsrc">${G.trustChip("Official")} <span class="meta">${E(L(F.source_ne, F.source_en))} · ${L("लागू", "effective")} ${day}</span></p>
+      <div class="fpts">${big("petrol", "पेट्रोल", "Petrol")}${big("diesel", "डिजेल", "Diesel")}</div><p class="fpwhere">${E(g0.depots.map((d) => L(d.ne, d.en)).join(", "))}</p>
+      <ul class="fpl">${F.groups.slice(1).map((g) => `<li><span>${E(g.depots.map((d) => L(d.ne, d.en)).join(", "))}</span><b>${N(g.price.petrol)} / ${N(g.price.diesel)}</b></li>`).join("")}</ul>
+      <p class="gdnote">${L("NOC ले प्रकाशित गरेअनुसार; पम्पमा थोरै फरक पर्न सक्छ।", "As published by NOC; the pump price can differ slightly.")}${F.reachable ? "" : " " + L("NOC को साइट पछिल्लो पटक खुलेन।", "NOC's site was unreachable at the last check.")}</p>
+      <p class="fpact"><a class="btn" href="${R}fuel/">${L("यात्राको इन्धन खर्च निकाल्नुहोस्", "Work out trip fuel cost")} →</a></p>`,
+      [[F.url, L(F.source_ne, F.source_en)]], L("गतिले जाँचेको", "Checked by Gati") + " " + G.npt(F.checked), "gdfuel"); };
   /* Small road network map (SVG, no tiles, no Leaflet): same geometry and palette as the Map page; tap opens the full map. */
   B.roadmap = (D) => { const RD = D.roads, RG = D.rgeo; if (!RG) return ""; const st = Object.fromEntries((RD.routes || []).map((r) => [r.id, r.status]));
     const X0 = 80.0, X1 = 88.25, Y0 = 26.3, Y1 = 30.5, K = Math.cos((28.2 * Math.PI) / 180), W = 600, H = Math.round((W * (Y1 - Y0)) / ((X1 - X0) * K));
@@ -113,8 +129,8 @@
       [[R + "data/alerts.json", "alerts.json"]], L("अद्यावधिक", "Updated") + " " + G.npt(D.alerts.generated), "gdwide"); };
 
   /* ---------- load, draw, animate ---------- */
-  const need = new Set(); C.b.forEach((b) => ({ agency: ["alerts"], trust: ["alerts"], quakes: ["alerts"], log: ["alerts"], roads: ["roads"], roadmap: ["roads", "rgeo", "prov"], rivers: ["rivers"], wx5: ["weather"], air: ["health"], health: ["sources", "health"], contacts: ["contacts"] }[b] || []).forEach((x) => need.add(x)));
-  const FILE = { alerts: "data/alerts.json", roads: "data/roads.json", rivers: "data/rivers.json", weather: "data/weather.json", sources: "data/sources.json", health: "data/source-health.json", contacts: "data/contacts.json", rgeo: "data/geo/roads.geojson", prov: "data/geo/provinces.geojson" };
+  const need = new Set(); C.b.forEach((b) => ({ agency: ["alerts"], trust: ["alerts"], quakes: ["alerts"], log: ["alerts"], roads: ["roads"], roadstat: ["roads"], fuel: ["fuel"], roadmap: ["roads", "rgeo", "prov"], rivers: ["rivers"], wx5: ["weather"], air: ["health"], health: ["sources", "health"], contacts: ["contacts"] }[b] || []).forEach((x) => need.add(x)));
+  const FILE = { alerts: "data/alerts.json", roads: "data/roads.json", rivers: "data/rivers.json", weather: "data/weather.json", sources: "data/sources.json", health: "data/source-health.json", contacts: "data/contacts.json", rgeo: "data/geo/roads.geojson", fuel: "data/fuel.json", prov: "data/geo/provinces.geojson" };
   const D = {};
   let io = null, drawn = false;
   function anim() { if (drawn || reduce || !("IntersectionObserver" in window)) { box.classList.add("gdin"); return; }

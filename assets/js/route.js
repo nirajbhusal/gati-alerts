@@ -76,14 +76,15 @@
     out.innerHTML = `<section class="card rsum r-${RTS[0].st}"><div class="rverd">${G.verdictBadge(VK[RTS[0].st])}</div>
       <p class="rod"><b>${esc(T(N[f.value].ne, N[f.value].en))}</b> → <b>${esc(T(N[t.value].ne, N[t.value].en))}</b></p><p class="bigmsg">${head(RTS[0])}</p><p class="rtally">${tally}</p>
       ${better >= 0 ? `<p class="rbetter">${T(`विकल्प ${G.num(better + 1)} मा अवरुद्ध खण्ड छैन; तल हेर्नुहोस्।`, `Option ${better + 1} has no blocked corridor; see below.`)}</p>` : ""}${etaLine(RTS[0])}<p class="meta">${esc(T(RD.as_of_ne, RD.as_of_en))} · ${T("मानिएको गति: तराई ४०–५५, पहाडी २५–३५, हिमाली/कच्ची १२–२० कि.मि./घण्टा मानेर; प्रत्यक्ष ट्राफिक होइन।", "Speeds assumed: Terai 40–55, hill 25–35, mountain/earthen 12–20 km/h; not live traffic.")}</p>
-      <aside class="rcheck" id="rcheck"></aside>
-      <div id="rcard"></div><div id="revbox" hidden></div>
-      <p><a class="more" href="${R}map/?route=${encodeURIComponent(f.value + "," + t.value)}">${T("नक्सामा हेर्नुहोस् →", "View on map →")}</a></p></section>
-      <section class="card rdrivec" id="rdrive" hidden></section>
+      <aside class="rcheck" id="rcheck"></aside></section>
+      <h2 class="rsech">${T("बाटोका खण्ड, एक-एक गरी", "The way, section by section")}</h2>
       ${steps(RTS[0])}
       <section class="card ralts"><h2>${T("वैकल्पिक मार्ग", "Alternative routes")}</h2>${alts.length ? alts.map((r, k) => `<details class="ralt r-${r.st}"><summary><b>${T(`विकल्प ${G.num(k + 1)}`, `Option ${k + 1}`)}</b>: ${via(r)}<br>${etaLine(r)}<span class="tag rs-${r.st === "ok" ? "open" : r.st === "bad" ? "blocked" : r.st === "unk" ? "oneway" : "none"}">${head(r)}</span></summary>${steps(r)}</details>`).join("")
         : `<p class="meta">${T("गतिको सडक तथ्याङ्कमा फरक वैकल्पिक मार्ग छैन।", "No distinct alternative route in Gati's road data.")}</p>`}</section>
-      <p><a class="btn" href="${R}roads/">${T("सबै सडक र स्रोत हेर्नुहोस् →", "See all roads and sources →")}</a></p>`;
+      <section class="card rdrivec" id="rdrive" hidden></section>
+      <section class="card rtripc"><h2>${T("आफ्नो यात्राको कार्ड", "Your trip card")}</h2><div id="rcard"></div><div id="revbox" hidden></div>
+      <p><a class="more" href="${R}map/?route=${encodeURIComponent(f.value + "," + t.value)}">${T("नक्सामा हेर्नुहोस् →", "View on map →")}</a></p></section>
+      <p><a class="btn" href="${R}roads/">${T("सबै सडक, इन्धन मूल्य र स्रोत हेर्नुहोस् →", "See all roads, fuel prices and sources →")}</a></p>`;
     drawMap(P, alts.map((r) => r.P));
     dispatchEvent(new CustomEvent("gati:route", { detail: P }));   /* the drive view (assets/js/hwdrive.js) */
     try { const u = new URL(location.href); u.searchParams.set("from", f.value); u.searchParams.set("to", t.value); history.replaceState(null, "", u); } catch (e) {}

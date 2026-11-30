@@ -65,7 +65,7 @@
   const AREAS = [
     ["alerts", "सूचना", "Alerts", [["alerts", "alerts/", "सबै सूचना", "All alerts"], ["stories", "feed/", "सूचना फिड", "Feed"], ["notifications", "notifications/", "मेरा लागि", "For me"], ["affected", "affected/", "के म प्रभावित छु?", "Am I affected?"], ["map", "map/", "नक्सा", "Map"]]],
     ["hazards", "मौसम र जोखिम", "Hazards", [["weather", "weather/", "मौसम र हावा", "Weather & air"], ["rivers", "rivers/", "नदी", "Rivers"], ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes"]]],
-    ["travel", "यात्रा", "Travel", [["roads", "roads/", "सडक", "Roads"], ["route", "route/", "मार्ग जाँच", "Route check"], ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"], ["fuel", "fuel/", "इन्धन मूल्य", "Fuel prices"]]],
+    ["travel", "यात्रा", "Travel", [["roads", "roads/", "सडक र इन्धन", "Roads & fuel"], ["route", "route/", "मार्ग जाँच", "Route check"], ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"], ["fuel", "fuel/", "इन्धन मूल्य", "Fuel prices"]]],
     ["help", "सहायता", "Help", [["contacts", "contacts/", "आपतकालीन नम्बर", "Emergency numbers"], ["health", "health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood"], ["safety", "safety/", "के गर्ने", "What to do"]]],
     ["reports", "नागरिक रिपोर्ट", "Reports", [["report", "report/", "रिपोर्ट गर्नुहोस्", "Report a hazard"], ["reports", "reports/", "नागरिक रिपोर्ट", "Citizen reports"]]],
     ["about", "बारेमा र थप", "About and more", [["about", "about/", "गतिको बारेमा", "About Gati"], ["sources", "sources/", "स्रोत", "Sources"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["log", "log/", "परिवर्तन लग", "Change log"], ["contact", "contact/", "सम्पर्क", "Contact"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["patro", "patro/", "पात्रो", "Patro"], ["lite", "lite/", "गति Lite", "Gati Lite"]]],
@@ -161,7 +161,7 @@
   /* Strip of sibling links at the top of a page, so pages in one area work like tabs of one section. */
   (() => { const ar = areaOf(PAGE), main = document.getElementById("main"); if (!ar || !main || ar[3].length < 2 || PAGE === "map" || PAGE === "stories") return;   /* the map and the full-screen Feed keep their own top bar */
     const nav = document.createElement("nav"); nav.className = "sibs"; nav.setAttribute("aria-label", ar[1] + " / " + ar[2]);
-    nav.innerHTML = `<span class="sibs-t">${b(ar[1], ar[2])}</span>` + ar[3].map(([id, href, ne, en]) => `<a href="${ROOT}${href}"${id === PAGE ? ' aria-current="page"' : ""}>${b(ne, en)}</a>`).join("");
+    nav.innerHTML = `<span class="sibs-t">${b(ar[1], ar[2])}</span>` + ar[3].filter((x) => x[0] !== "fuel" || PAGE === "fuel").map(([id, href, ne, en]) => `<a href="${ROOT}${href}"${id === PAGE ? ' aria-current="page"' : ""}>${b(ne, en)}</a>`).join("");
     main.prepend(nav); const cur = nav.querySelector("[aria-current]"); if (cur && cur.offsetLeft + cur.offsetWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - 60; })();
   /* Long lists show their first items with a "Show all" button. Any search or filter on the page, or a link to an
      item further down, opens the full list, so nothing can be hidden from a search. */
