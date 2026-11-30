@@ -3059,3 +3059,36 @@ li.brkhero .trust.t-Official,body[data-page=sources] .trust.t-Official,.afsrc .t
 .mxpage>#hnowslot{margin:0 0 14px}.mxpage>#hnowslot:empty{display:none}.mxpage .hntop{grid-template-columns:minmax(0,1fr);padding:16px 20px}.mxpage .hnline{font-size:clamp(1.1rem,2.2vw,1.45rem)}
 .homev3 .hntop{grid-template-columns:minmax(0,1fr)}.hnow .hnsub a.hngo{display:block;margin:2px 0 6px;font-weight:700;color:var(--teal,#0F7C86)!important;text-decoration:none!important}
 @media(max-width:700px){.mxpage .hncards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(250px,82%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.mxpage .hnc{scroll-snap-align:start}}
+/* the notice pin says whether the road is closed or open now */
+.d3lab.d3pin .pst{font-style:normal;font-weight:800;font-size:.7rem;padding:3px 8px;border-radius:99px;color:#fff;background:#16a34a;white-space:nowrap}.d3lab.d3pin .pst.c{background:#DC2626}
+/* What to do, as pictures */
+.svstage{margin:14px 0 20px}.svtabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
+.svtabs button{flex:none;width:118px;display:grid;gap:6px;padding:6px 6px 8px;border-radius:16px;border:2px solid transparent;background:var(--surface);color:var(--ink);font:700 .8rem/1.2 Inter,Mukta,sans-serif;cursor:pointer;scroll-snap-align:center;transition:transform .15s ease,border-color .15s ease}
+.svtabs button:hover{transform:translateY(-2px)}.svtabs button[aria-selected=true]{border-color:var(--ink);box-shadow:0 6px 18px rgba(11,20,36,.14)}.svtabs button span>span[aria-hidden]{display:none}
+.svth{display:block;width:100%;border-radius:10px;aspect-ratio:16/10}.svtabs .svth *,.svstrip .svth *{animation:none!important}
+.svmain{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:center;padding:14px;border-radius:24px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--k)}
+.svpic{position:relative}.svbig{display:block;width:100%;border-radius:18px;aspect-ratio:16/10}
+.svbadge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:99px;background:#fff;color:#14202B;font:800 .95rem/1 Inter,Mukta,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.svk{display:inline-grid;place-items:center;border-radius:50%;background:var(--k);padding:5px}
+.svnav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#14202B;font:700 1.5rem/1 Inter,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}.svnav.p{left:10px}.svnav.n{right:10px}
+.svn{margin:0;font:700 .8rem/1 Inter,Mukta,sans-serif;color:var(--slate);letter-spacing:.04em}.svtxt{margin:8px 0 14px;font-size:clamp(1.1rem,2vw,1.4rem);font-weight:700;line-height:1.4}
+.svplay{font:700 .85rem/1 Inter,Mukta,sans-serif;padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface2,var(--surface));color:var(--ink);cursor:pointer}
+.svstrip{display:flex;gap:8px;margin:10px 0 0;overflow-x:auto;padding:2px}.svstrip button{position:relative;flex:none;width:96px;padding:0;border-radius:12px;border:3px solid transparent;background:none;cursor:pointer;opacity:.7}
+.svstrip button[aria-current=true]{border-color:var(--k);opacity:1}.svstrip .svk{position:absolute;right:5px;bottom:5px;padding:3px}
+.svsrc{margin-top:10px}.svsrc .meta{margin:2px 0}
+@media(max-width:760px){.svmain{grid-template-columns:minmax(0,1fr);gap:10px;padding:10px;border-radius:20px}.svtabs button{width:100px}.svstrip button{width:76px}}
+@media(prefers-reduced-motion:no-preference){
+.sv-flow{animation:svflow 3.2s linear infinite}@keyframes svflow{to{transform:translateX(40px)}}
+.sv-flash{animation:svflash 1.6s steps(1) infinite}@keyframes svflash{0%,62%,70%,100%{opacity:1}64%,68%{opacity:.15}}
+.sv-rain{animation:svrain .7s linear infinite}@keyframes svrain{to{transform:translate(-4px,10px);opacity:.3}}
+.sv-nudge{animation:svnudge 1.2s ease-in-out infinite}@keyframes svnudge{50%{transform:translate(3px,-2px)}}
+.sv-flick{animation:svflick .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes svflick{to{transform:scale(1.07,1.14)}}
+.sv-pulse{animation:svpulse 1s ease-in-out infinite}@keyframes svpulse{50%{opacity:.25}}
+.sv-fall{animation:svfall 1.5s ease-in infinite}@keyframes svfall{0%{transform:translate(-8px,-16px);opacity:0}20%{opacity:1}100%{transform:translate(8px,14px)}}
+.sv-shake{animation:svshake .28s linear infinite}@keyframes svshake{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.sv-run{animation:svrun 1.4s ease-in-out infinite}@keyframes svrun{50%{transform:translateX(8px) rotate(6deg)}}
+.sv-bob{animation:svbob 1.8s ease-in-out infinite}@keyframes svbob{50%{transform:translateY(-4px)}}
+.sv-spin{animation:svspin 3s linear infinite;transform-origin:0 0}@keyframes svspin{to{transform:rotate(360deg)}}
+.sv-steam{animation:svsteam 2s ease-in-out infinite}@keyframes svsteam{0%{transform:translateY(4px);opacity:0}40%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
+.sv-snow{animation:svsnow 3s linear infinite}@keyframes svsnow{to{transform:translateY(26px);opacity:.2}}
+.sv-flowd{stroke-dasharray:10 8;animation:svflowd 1s linear infinite}@keyframes svflowd{to{stroke-dashoffset:-18}}}

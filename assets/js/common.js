@@ -55,7 +55,6 @@
     ["flights", "flights/", "उडान", "Flights"],
     ["health", "health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood"],
     ["safety", "safety/", "के गर्ने", "What to do"],
-    ["patro", "map/?view=patro", "पात्रो", "Patro"],
     ["sources", "sources/", "स्रोत", "Sources"],
     ["log", "log/", "परिवर्तन लग", "Change log"],
     ["about", "about/", "बारेमा", "About"],
@@ -67,7 +66,7 @@
     ["travel", "यात्रा", "Travel", [["roads", "roads/", "सडक", "Roads"], ["route", "route/", "मार्ग जाँच", "Route check"], ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"]]],
     ["help", "सहायता", "Help", [["contacts", "contacts/", "आपतकालीन नम्बर", "Emergency numbers"], ["health", "health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood"], ["safety", "safety/", "के गर्ने", "What to do"]]],
     ["reports", "नागरिक रिपोर्ट", "Reports", [["report", "report/", "रिपोर्ट गर्नुहोस्", "Report a hazard"], ["reports", "reports/", "नागरिक रिपोर्ट", "Citizen reports"]]],
-    ["about", "बारेमा र थप", "About and more", [["about", "about/", "बारेमा", "About"], ["sources", "sources/", "स्रोत", "Sources"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["log", "log/", "परिवर्तन लग", "Change log"], ["contact", "contact/", "सम्पर्क", "Contact"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["patro", "map/?view=patro", "पात्रो", "Patro"], ["lite", "lite/", "गति Lite", "Gati Lite"]]],
+    ["about", "बारेमा र थप", "About and more", [["about", "about/", "बारेमा", "About"], ["sources", "sources/", "स्रोत", "Sources"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["log", "log/", "परिवर्तन लग", "Change log"], ["contact", "contact/", "सम्पर्क", "Contact"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["lite", "lite/", "गति Lite", "Gati Lite"]]],
   ];
   const areaOf = (id) => AREAS.find((a) => a[3].some((x) => x[0] === id));
   /* shorter English labels for the desktop menu row only */
@@ -326,7 +325,7 @@
       const real = (h) => { const cfg = (BRK_SPOTS.find((p) => p[1] === h.dataset.spot) || [])[2], T2 = (ne, en) => (G.lang === "ne" ? ne : en); if (!cfg || (navigator.connection && navigator.connection.saveData)) return flat(h);
         return js("drive3d.js", "drive3d").then(() => G.brkMarks()).then((M) => { const k = M.findIndex((m) => m.id === h.dataset.id); if (k < 0) throw new Error("no mark"); const m = M[k], lab = h.dataset.label;
           return Promise.resolve(G.drive3d.open(h, { legs: [{ id: cfg.road, from: cfg.from, to: cfg.to, status: "open", name: T2(...cfg.name) }], places: cfg.places, label: lab, focus: 0,
-            marks: [{ a: m.a, b: m.b, stop: m.inside, slide: m.slide, text: () => lab + ": " + (m.win ? T2(`दैनिक ${m.from}–${m.to} बन्द (प्रहरी)`, `closed daily ${m.from}–${m.to} (police)`) : T2("प्रहरीको सूचना", "police notice")) }],
+            marks: [{ a: m.a, b: m.b, stop: m.inside, win: !!m.win, slide: m.slide, text: () => lab + ": " + (m.win ? T2(`दैनिक ${m.from}–${m.to} बन्द (प्रहरी)`, `closed daily ${m.from}–${m.to} (police)`) : T2("प्रहरीको सूचना", "police notice")) }],
             note: () => `<b style="color:#f59e0b">▬</b> ${T2("सूचनाले नाम लिएको वडाभित्रको राजमार्ग; ठ्याक्कै बिन्दु सूचनामा छैन।", "The highway inside the ward the notice names; the notice gives no exact point.")} <span>${T2("वास्तविक सडक रेखा, उचाइ र भवन। रूख र गाडी सजावट हुन्।", "Real road line, heights and buildings. Trees and vehicles are decoration.")} © OpenStreetMap · Mapzen</span> <a href="${ROOT}route/?from=mugling&to=ktm">${T2("पूरा बाटो", "The whole road")} →</a>` })).then((d3) => { h._d3 = d3; return d3; }); }).catch(() => { h.innerHTML = ""; h.className = "bhmap"; return flat(h); }); };
       hosts.forEach((h) => { h._on = 1; setTimeout(() => { if (h.isConnected) real(h); }, 500); }); }
     try { const bl = document.getElementById("breakinglist"); localStorage.setItem(BRK_KEY, JSON.stringify({ t: Date.now(), l: G.lang, h: brk.innerHTML, lh: bl ? bl.innerHTML : "" })); } catch (e) {}
