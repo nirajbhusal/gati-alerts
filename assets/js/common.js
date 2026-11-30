@@ -41,7 +41,7 @@
     ["alerts", "alerts/", "सूचना", "Alerts"],
     ["map", "map/", "नक्सा", "Map"],
     ["weather", "weather/", "मौसम र हावा", "Weather & air"],
-    ["roads", "roads/", "सडक र इन्धन", "Roads & fuel"],
+    ["roads", "roads/", "सडक", "Roads"],
     ["route", "route/", "मार्ग जाँच", "Route check"],
     ["contacts", "contacts/", "आपतकालीन नम्बर", "Emergency numbers"],
     ["ask", "ask/", "सोध्नुहोस्", "Ask"],
@@ -64,7 +64,7 @@
   const AREAS = [
     ["alerts", "सूचना", "Alerts", [["alerts", "alerts/", "सबै सूचना", "All alerts"], ["stories", "feed/", "फिड", "Feed"], ["notifications", "notifications/", "मेरा लागि", "For me"], ["affected", "affected/", "के म प्रभावित छु?", "Am I affected?"], ["map", "map/", "नक्सा", "Map"]]],
     ["hazards", "मौसम र जोखिम", "Hazards", [["weather", "weather/", "मौसम र हावा", "Weather & air"], ["rivers", "rivers/", "नदी", "Rivers"], ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes"]]],
-    ["travel", "यात्रा", "Travel", [["roads", "roads/", "सडक र इन्धन", "Roads & fuel"], ["route", "route/", "मार्ग जाँच", "Route check"], ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"]]],
+    ["travel", "यात्रा", "Travel", [["roads", "roads/", "सडक", "Roads"], ["route", "route/", "मार्ग जाँच", "Route check"], ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"]]],
     ["help", "सहायता", "Help", [["contacts", "contacts/", "आपतकालीन नम्बर", "Emergency numbers"], ["health", "health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood"], ["safety", "safety/", "के गर्ने", "What to do"]]],
     ["reports", "नागरिक रिपोर्ट", "Reports", [["report", "report/", "रिपोर्ट गर्नुहोस्", "Report a hazard"], ["reports", "reports/", "नागरिक रिपोर्ट", "Citizen reports"]]],
     ["about", "बारेमा र थप", "About and more", [["about", "about/", "बारेमा", "About"], ["sources", "sources/", "स्रोत", "Sources"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["log", "log/", "परिवर्तन लग", "Change log"], ["contact", "contact/", "सम्पर्क", "Contact"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["patro", "patro/", "पात्रो", "Patro"], ["lite", "lite/", "गति Lite", "Gati Lite"]]],
