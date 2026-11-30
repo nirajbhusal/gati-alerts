@@ -176,7 +176,7 @@
     el.classList.add("rsbox", "d3");
     el.innerHTML = `<div class="d3labs" aria-hidden="true"></div>
       <div class="rsctl"><button type="button" data-a="in" aria-label="${T("ठूलो", "Zoom in")}">+</button><button type="button" data-a="out" aria-label="${T("सानो", "Zoom out")}">−</button><button type="button" data-a="rot" aria-label="${T("घुमाउनुहोस्", "Rotate")}">⟳</button><button type="button" data-a="home" aria-label="${T("सुरुको दृश्य", "Reset view")}">⌂</button><button type="button" data-a="sun" aria-label="${T("दिनको उज्यालो", "Daylight")}">☀</button></div>
-      <div class="d3acts"><button type="button" class="rsdrive" data-m="fly"></button><button type="button" class="rsdrive rsalt" data-m="drive"></button></div><div class="rshud" hidden></div><p class="rsnote"></p>`;
+      <div class="d3acts"><button type="button" class="rsdrive" data-m="fly"></button><button type="button" class="rsdrive rsalt" data-m="drive"></button><span class="d3mode" role="group" aria-label="3D / 2D"><button type="button" data-v="3d" aria-pressed="true">3D</button><button type="button" data-v="2d" aria-pressed="false">2D</button></span></div><div class="rshud" hidden></div><p class="rsnote"></p>`;
     cv.className = "rscv"; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", T(`${o.label} को वास्तविक सडक दृश्य`, `Real road view: ${o.label}`)); cv.tabIndex = 0; el.prepend(cv);
     const labs = el.querySelector(".d3labs"), hud = el.querySelector(".rshud"), note = el.querySelector(".rsnote"), bFly = el.querySelector("[data-m=fly]"), bDrive = el.querySelector("[data-m=drive]");
     const mkLab = (p) => { const d = document.createElement("span"); d.className = "d3lab" + (p.pin ? " d3pin" : ""); labs.appendChild(d); return d; }, labEls = [];   /* made on first use: the banner adds its own pin to the list later */
@@ -190,11 +190,14 @@
     const span = Math.max(bx1 - bx0, (by1 - by0) * 1.7, 1500), east = (bx1 - bx0) >= (by1 - by0), midp = at(foc ? (foc.s0 + foc.s1) / 2 : LEN / 2);
     let W = 0, H = 0, dpr = 1, FOV = 46 * RAD;
     const HOME = { tx: (bx0 + bx1) / 2, ty: (by0 + by1) / 2, tz: midp.z, yaw: east ? 0 : 90 * RAD, pitch: 38 * RAD, dist: 0 }, MAXD = Math.max(40000, span * 2.2);
-    let touched = false, cam = Object.assign({}, HOME), raf = 0, last = 0, vis = true, dirty = true, sim = null, light = sun(false), forceDay = false, VP = null, eye = [0, 0, 0], Fpx = 1;
+    const HOME2 = {}; let flat = false, touched = false, cam = Object.assign({}, HOME), raf = 0, last = 0, vis = true, dirty = true, sim = null, light = sun(false), forceDay = false, VP = null, eye = [0, 0, 0], Fpx = 1;
     const fit = () => { const ex = bx1 - bx0 + (foc ? 1200 : 3000), ey = by1 - by0 + (foc ? 1200 : 3000), wide = W >= H * 0.95, alongX = wide === east;   /* the long side of the road along the long side of the frame */
       HOME.yaw = alongX ? 0 : 90 * RAD; const across = alongX ? ex : ey, depth = alongX ? ey : ex, th = Math.tan(FOV / 2);
-      HOME.dist = clamp(Math.max(across / (2 * th * (W / H)) * 1.22, depth / (2 * th) * 0.8), 900, MAXD); };
-    const size = () => { const r = el.getBoundingClientRect(); dpr = Math.min(coarse ? 1.25 : 2, devicePixelRatio || 1); W = Math.max(200, r.width); H = Math.max(160, r.height); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); fit(); if (!touched && !sim) cam = Object.assign({}, HOME); dirty = true; };   /* until the reader moves it, the view follows the frame */
+      HOME.dist = clamp(Math.max(across / (2 * th * (W / H)) * 1.22, depth / (2 * th) * 0.8), 900, MAXD);
+      /* 2D: straight down, north up, the whole road in the frame */
+      Object.assign(HOME2, { tx: HOME.tx, ty: HOME.ty, tz: HOME.tz, yaw: 0, pitch: 88 * RAD, dist: clamp(Math.max(ex / (2 * th * (W / H)), ey / (2 * th)) * 1.3, 900, MAXD) }); };
+    const home = () => Object.assign({}, flat ? HOME2 : HOME);
+    const size = () => { const r = el.getBoundingClientRect(); dpr = Math.min(coarse ? 1.25 : 2, devicePixelRatio || 1); W = Math.max(200, r.width); H = Math.max(160, r.height); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); fit(); if (!touched && !sim) cam = home(); dirty = true; };   /* until the reader moves it, the view follows the frame */
     const proj = (x, y, z) => { const a = x - OX, b = y - OY, w = VP[3] * a + VP[7] * b + VP[11] * z + VP[15]; if (w < 1) return null; return [(VP[0] * a + VP[4] * b + VP[8] * z + VP[12]) / w * W / 2 + W / 2, H / 2 - (VP[1] * a + VP[5] * b + VP[9] * z + VP[13]) / w * H / 2, w]; };
 
     /* ---------- decoration: trees near the road, other vehicles ---------- */
@@ -393,18 +396,21 @@
       if (vis && sim) raf = requestAnimationFrame(frame);
     }
     const kick = () => { dirty = true; if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
-    const start = (mode) => { sim = { mode, view: "chase", s: startS, v: 0, want: 40, warp: 1, paused: false, stop: "", hard: false }; text(); hudDraw(); if (G.pulse && G.pulse.track) G.pulse.track("drive3d-" + mode); kick(); };
-    const end = () => { if (!sim) return; sim = null; touched = false; cam = Object.assign({}, HOME); text(); hudDraw(); kick(); };
+    const start = (mode) => { if (flat) { flat = false; el.classList.remove("flat2d"); el.querySelectorAll(".d3mode button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === "3d" ? "true" : "false")); } sim = { mode, view: "chase", s: startS, v: 0, want: 40, warp: 1, paused: false, stop: "", hard: false }; text(); hudDraw(); if (G.pulse && G.pulse.track) G.pulse.track("drive3d-" + mode); kick(); };
+    const end = () => { if (!sim) return; sim = null; touched = false; cam = home(); text(); hudDraw(); kick(); };
     bFly.onclick = () => start("fly"); bDrive.onclick = () => start("drive");
     el.querySelectorAll(".rsctl button").forEach((b) => (b.onclick = () => { const a = b.dataset.a; if (a === "sun") { forceDay = !forceDay; light = sun(forceDay); b.classList.toggle("on", forceDay); return kick(); } if (sim) return end();
-      touched = a !== "home"; if (a === "in") cam.dist = Math.max(60, cam.dist / 1.5); else if (a === "out") cam.dist = Math.min(MAXD, cam.dist * 1.5); else if (a === "rot") cam.yaw += 30 * RAD; else cam = Object.assign({}, HOME); kick(); }));
+      touched = a !== "home"; if (a === "in") cam.dist = Math.max(60, cam.dist / 1.5); else if (a === "out") cam.dist = Math.min(MAXD, cam.dist * 1.5); else if (a === "rot") { if (!flat) cam.yaw += 30 * RAD; } else cam = home(); kick(); }));
+    /* 3D or 2D: 3D is the default; watching or driving always happens in 3D */
+    const mode = (m) => { flat = m === "2d"; el.classList.toggle("flat2d", flat); el.querySelectorAll(".d3mode button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === m ? "true" : "false")); };
+    el.querySelectorAll(".d3mode button").forEach((b) => (b.onclick = () => { if (sim) return; mode(b.dataset.v); touched = false; cam = home(); kick(); }));
     cv.addEventListener("keydown", (e) => { if (!sim) return; const k = { ArrowUp: "fast", ArrowDown: "slow", " ": "pause", Escape: "end" }[e.key]; if (k) { e.preventDefault(); key(k); } });
     const pts = new Map(); let pinch = 0;
     cv.addEventListener("pointerdown", (e) => { pts.set(e.pointerId, [e.clientX, e.clientY]); try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
     cv.addEventListener("pointermove", (e) => {
       const p = pts.get(e.pointerId); if (!p || sim) return; touched = true; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
       if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) cam.dist = clamp(cam.dist * pinch / d, 60, MAXD); pinch = d; }
-      else if (e.pointerType === "touch" || e.shiftKey || e.buttons === 2) { cam.yaw += dx * 0.006; if (e.pointerType !== "touch") cam.pitch = clamp(cam.pitch + dy * 0.004, 8 * RAD, 82 * RAD); }
+      else if (!flat && (e.pointerType === "touch" || e.shiftKey || e.buttons === 2)) { cam.yaw += dx * 0.006; if (e.pointerType !== "touch") cam.pitch = clamp(cam.pitch + dy * 0.004, 8 * RAD, 82 * RAD); }
       else { const k = cam.dist / Fpx, sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw), fy = dy / Math.max(0.35, Math.sin(cam.pitch)); cam.tx = clamp(cam.tx + (-dx * cy + fy * sy) * k, bx0 - 6000, bx1 + 6000); cam.ty = clamp(cam.ty + (dx * sy + fy * cy) * k, by0 - 6000, by1 + 6000); const z = ground(cam.tx, cam.ty, 0); if (z === z) cam.tz = z; }
       kick();
     });
