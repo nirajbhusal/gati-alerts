@@ -22,14 +22,17 @@ def main():
         b = os.path.basename(f)
         if b == "index.json" or b.endswith(".b.json"): continue
         J = json.load(open(f)); frame = J["frame"]; rid = J["id"]; r = J["road"]; px = py = None
+        air = J.get("air"); reach = 14 if air else REACH                       # around an airport, everything within about 850 m of the runway
+        if J.get("trail"): continue                                            # trails carry no buildings
         for i in range(0, len(r), 3):
+            if air and J["len"][i // 3] < air["thr"] - 400: px, py = r[i], r[i + 1]; continue
             x, y = r[i], r[i + 1]
             if px is not None:
                 n = max(1, int(math.hypot(x - px, y - py) / 30))
                 for k in range(1, n + 1):
                     qx, qy = px + (x - px) * k / n, py + (y - py) * k / n; cx, cy = int(qx // CELL), int(qy // CELL)
-                    for i2 in range(-REACH, REACH + 1):
-                        for j2 in range(-REACH, REACH + 1): cells.setdefault((cx + i2, cy + j2), set()).add(rid)
+                    for i2 in range(-reach, reach + 1):
+                        for j2 in range(-reach, reach + 1): cells.setdefault((cx + i2, cy + j2), set()).add(rid)
             px, py = x, y
     LON0, LAT0, KX, KY = frame
     first = re.compile(r'"coordinates": \[ \[ \[ ([-0-9.]+), ([-0-9.]+)')
