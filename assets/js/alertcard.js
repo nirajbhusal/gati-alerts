@@ -18,8 +18,8 @@
     const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#0B1424"); g.addColorStop(1, "#16304A"); c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.fillStyle = sev; c.fillRect(0, 0, 18, H);
     if (mark) { c.save(); rr(c, P, P, 104, 104, 26); c.clip(); c.drawImage(mark, P, P, 104, 104); c.restore(); }
-    c.fillStyle = "#fff"; c.textBaseline = "alphabetic"; c.font = F(800, 44); c.fillText(T("गति सूचना", "GATI ALERTS"), P + 128, P + 52);
-    c.fillStyle = "#9FB3C8"; c.font = F(500, 26); c.fillText(T("आधिकारिक सूचना, गतिले फैलाएको", "An official notice, relayed by Gati"), P + 128, P + 92);
+    c.fillStyle = "#fff"; c.textBaseline = "alphabetic"; c.font = F(800, 44); c.fillText(T("गति", "GATI"), P + 128, P + 52);
+    c.fillStyle = "#9FB3C8"; c.font = F(500, 26); c.fillText(T("सही सूचना, सही समयमा ।", "The right alert, right on time."), P + 128, P + 92);
     let y = P + 190;
     const chip = (txt, bg, fg, x) => { c.font = F(800, 28); const w = c.measureText(txt).width + 44; c.fillStyle = bg; rr(c, x, y - 40, w, 56, 28); c.fill(); c.fillStyle = fg; c.fillText(txt, x + 22, y - 2); return x + w + 14; };
     let x = chip(a._ongoing ? T("आज लागू", "IN FORCE TODAY") : T("ताजा चेतावनी", "BREAKING"), "#fff", "#B3261E", P); chip(T(...(G.SEV[a.severity] || G.SEV.Unknown)), sev, "#14202B", x);
@@ -66,12 +66,13 @@
     const src = (i.params && i.params["gati:sourceTime"]) || a.sent; y += 44; c.font = F(700, 24); c.fillStyle = ink; const off = T(...(G.TRUST[a.trust] || ["", a.trust]).slice(0, 2)), ow = c.measureText(off).width + 40; rr(c, TX, y - 30, ow, 42, 21); c.strokeStyle = ink; c.lineWidth = 2; c.stroke(); c.fillText(off, TX + 20, y); c.fillStyle = sub; c.font = F(500, 24); c.fillText(`${G.agencyOf(a)} · ${G.npt(src)}`, TX + ow + 14, y);
     /* foot: the Gati mark and what it means */
     if (mark) { c.save(); rr(c, X + 8, H - 96, 64, 64, 16); c.clip(); c.drawImage(mark, X + 8, H - 96, 64, 64); c.restore(); }
-    c.fillStyle = ink; c.font = F(800, 30); c.fillText(T("गति सूचना", "GATI ALERTS"), X + 90, H - 62); c.fillStyle = sub; c.font = F(500, 22); c.fillText("gatialerts.com", X + 90, H - 32);
-    c.textAlign = "right"; c.fillText(T("गतिले चेतावनी जारी गर्दैन; आधिकारिक सूचना फैलाउँछ।", "Gati does not issue warnings; it relays official notices."), W - X - 8, H - 62); c.fillText(T("दृश्य: वास्तविक सडक रेखा र उचाइ; पहिरो चित्रण मात्र।", "View: real road line and heights; the landslide is an illustration."), W - X - 8, H - 32); c.textAlign = "left";
+    c.fillStyle = ink; c.font = F(800, 30); const bn = T("गति", "GATI"); c.fillText(bn, X + 90, H - 62); const bw = c.measureText(bn).width; c.fillStyle = sub; c.font = F(600, 22); c.fillText(T("सही सूचना, सही समयमा ।", "The right alert, right on time."), X + 90 + bw + 14, H - 64); c.fillStyle = "#B3261E"; c.font = F(700, 22); c.fillText("gatialerts.com", X + 90, H - 32);
+    c.fillStyle = sub; c.font = F(500, 22); c.textAlign = "right"; c.fillText(T("गतिले चेतावनी जारी गर्दैन; आधिकारिक सूचना फैलाउँछ।", "Gati does not issue warnings; it relays official notices."), W - X - 8, H - 62); c.fillText(T("दृश्य: वास्तविक सडक रेखा र उचाइ; पहिरो चित्रण मात्र।", "View: real road line and heights; the landslide is an illustration."), W - X - 8, H - 32); c.textAlign = "left";
     return new Promise((ok) => cv.toBlob((b) => ok(b), "image/png"));
   };
   /* share the picture where the device can, otherwise save it */
-  G.alertCardShare = async (a, o) => { const b = o && o.view ? await G.alertBanner(a, o) : await G.alertCard(a, o); if (!b) return "fail"; const f = new File([b], "gati-" + a.identifier.replace(/[^\w-]+/g, "-").slice(-60) + ".png", { type: "image/png" }), i = a.info[G.lang] || a.info.ne, url = new URL(G.root + "alerts/" + a.identifier + "/", location.href).href;
-    try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: i.headline, text: `${i.headline} ${T("स्रोत", "Source")}: ${G.agencyOf(a)}. ${url}` }); return "shared"; } } catch (e) { if (e && e.name === "AbortError") return "cancel"; }
-    const u = URL.createObjectURL(b), l = document.createElement("a"); l.href = u; l.download = f.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); return "saved"; };
+  G.alertCardShare = async (a, o) => { const b = o && o.view ? await G.alertBanner(a, o) : await G.alertCard(a, o); if (!b) return "fail"; const f = new File([b], "gati-" + a.identifier.replace(/[^\w-]+/g, "-").slice(-60) + ".png", { type: "image/png" }), i = a.info[G.lang] || a.info.ne, url = new URL(G.root + "alerts/" + a.identifier + "/", location.href).href, txt = `${i.headline}\n${T("स्रोत", "Source")}: ${G.agencyOf(a)}\n${url}\n\n${T("गति", "Gati")} · ${T("सही सूचना, सही समयमा ।", "The right alert, right on time.")}\nhttps://gatialerts.com/`;   /* the words sent with the picture: the notice, its source and page, then Gati and its address */
+    try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: i.headline, text: txt }); return "shared"; } } catch (e) { if (e && e.name === "AbortError") return "cancel"; }
+    let copied = false; try { await navigator.clipboard.writeText(txt); copied = true; } catch (e) { /* the picture is still saved */ }
+    const u = URL.createObjectURL(b), l = document.createElement("a"); l.href = u; l.download = f.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); return copied ? "saved+link" : "saved"; };
 })();
