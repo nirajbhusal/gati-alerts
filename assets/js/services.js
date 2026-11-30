@@ -10,7 +10,7 @@
     ["contacts/", "आपतकालीन नम्बर", "Emergency numbers", "#b91c1c", I('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>'), "phone call police ambulance emergency number"],
     ["map/", "नक्सा", "Map", "#0B1424", I('<path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/>'), "map"],
     ["weather/", "मौसम र हावा", "Weather & air", "#0284c7", I('<path d="M7 18a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 12 3 3 0 0 1 18 18z"/><path d="M8 21l1-2M12 21l1-2M16 21l1-2"/>'), "weather rain aqi air"],
-    ["roads/", "सडक र इन्धन", "Roads & fuel", "#ea580c", I('<path d="M8 3 4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/>'), "road highway"],
+    ["roads/", "सडक", "Roads", "#ea580c", I('<path d="M8 3 4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/>'), "road highway"],
     ["health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood", "#be123c", I('<path d="M3 12h7V5h4v7h7v4h-7v7h-4v-7H3z"/><path d="M19 17.2c0 1.6-1.3 2.8-1.3 2.8S16.4 18.8 16.4 17.2a1.3 1.3 0 0 1 2.6 0z"/>'), "hospital bed blood bank rakta aspatal health"],
     ["flights/", "उडान", "Flights", "#0369a1", I('<path d="M2.5 13.5l19-7-5 14-3.5-6z"/><path d="M13 14.5l8.5-8"/>'), "flight udan airport bimansthal plane pokhara metar visibility fog delay"],
     ["notifications/", "मेरा लागि", "For me", "#0B1424", I('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 19.5a2 2 0 0 0 4 0"/>'), "notification bell suchana alert watch"],
