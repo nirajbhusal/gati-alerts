@@ -134,7 +134,7 @@
     const signs = (o.trail || air ? [] : zones).map((z) => ({ s: Math.min(S, z.s0 + 45), status: z.status, text: () => `${z.name || ""} · ${T(...STN[z.status])}` }));
     /* marked stretches: a place on the road that an official notice names, such as a daily timed closure */
     const marks = (o.marks || []).map((m) => { const near = (ll) => { const q = fwd(ll); let b = 0, bd = 1e18; for (let i = 0; i < R.length; i++) { const d = (R[i].x - q[0]) ** 2 + (R[i].y - q[1]) ** 2; if (d < bd) { bd = d; b = i; } } return bd < 600 * 600 ? R[b].s : null; }, a = near(m.a), b = near(m.b);
-      return a == null || b == null || Math.abs(a - b) < 50 ? null : { s0: Math.min(a, b), s1: Math.max(a, b), text: m.text, stop: m.stop, slide: m.slide }; }).filter(Boolean);
+      return a == null || b == null || Math.abs(a - b) < 50 ? null : { s0: Math.min(a, b), s1: Math.max(a, b), text: m.text, stop: m.stop, win: m.win, slide: m.slide }; }).filter(Boolean);
     marks.forEach((m) => { signs.push({ s: Math.max(0, m.s0 - 30), status: "oneway", stop: m.stop, text: () => m.text() }); signs.push({ s: Math.min(S, m.s1 + 30), status: "open", text: () => T("बन्द हुने खण्ड सकियो", "End of the closure stretch") }); });
     const markAt = (s) => marks.find((m) => s >= m.s0 && s <= m.s1);
     const slides = [...marks.filter((m) => m.slide).map((m) => ({ s: Math.min(S, m.s0 + 16), full: !!m.stop })), ...zones.filter((z) => z.status === "blocked" && z.slide).map((z) => ({ s: Math.min(S, z.s0 + 110), full: true }))];
@@ -195,7 +195,7 @@
     /* ---------- camera ---------- */
     const foc = o.focus != null ? marks[o.focus] : null;
     if (foc) { bx0 = by0 = 1e12; bx1 = by1 = -1e12; R.forEach((p) => { if (p.s < foc.s0 - 400 || p.s > foc.s1 + 400) return; bx0 = Math.min(bx0, p.x); bx1 = Math.max(bx1, p.x); by0 = Math.min(by0, p.y); by1 = Math.max(by1, p.y); });
-      const m = at(Math.min(S, foc.s0 + 16)); pls.push({ ne: o.label, en: o.label, s: Math.min(S, foc.s0 + 16), x: m.x, y: m.y, z: m.z, near: true, pin: true }); }
+      const m = at(Math.min(S, foc.s0 + 16)); pls.push({ ne: o.label, en: o.label, s: Math.min(S, foc.s0 + 16), x: m.x, y: m.y, z: m.z, near: true, pin: true, st: foc.stop ? "c" : foc.win ? "o" : "" }); }
     const spotS = foc ? Math.min(S, foc.s0 + 16) : 0;
     /* a route opened zoomed in: on the place a notice names if there is one on the way, else on where the route starts */
     const zoomS = marks[0] ? Math.min(S, marks[0].s0 + 16) : Math.min(S, 180);
@@ -267,6 +267,11 @@
         if (sg.status === "blocked" || sg.stop) for (let k = -4; k < 4; k++) box(out, [a.x - a.dy * (k + 0.5) * 1.05, a.y + a.dx * (k + 0.5) * 1.05], a.dx, a.dy, 0.12, 0.52, a.z + 1.2, a.z + 1.6, (k + 4) % 2 ? [0.95, 0.95, 0.95] : [0.86, 0.15, 0.15], true); });
       /* a landslide named by an official notice, drawn as one: a scar up the slope, earth and boulders, cones. The notice gives no exact point, so this is an illustration at the start of the stretch; the note under the view says so. */
       const fq = (p0, p1, p2, p3, col, leg) => { const zz = (p) => { const g = ground(p[0], p[1], leg); return (g === g ? g : 0) + 0.45; }, v = (p, k) => out.push(p[0] - OX, p[1] - OY, zz(p), col[0] * k, col[1] * k, col[2] * k, 0); v(p0, 1); v(p1, 1); v(p2, 0.9); v(p0, 1); v(p2, 0.9); v(p3, 0.9); };
+      /* while the notice's closure is in force: an excavator at the debris, as a sign of works. An illustration, like the slide itself. */
+      slides.forEach((sl) => { if (!sl.full || sl.s < a0 || sl.s > a1) return; const q = at(clamp(sl.s - 17, 0, LEN)), c = [q.x, q.y], Y = [0.96, 0.72, 0.1], DK = [0.14, 0.14, 0.16], z = q.z + 0.45, f = (d, l) => [c[0] + q.dx * d - q.dy * l, c[1] + q.dy * d + q.dx * l];
+        [-1.15, 1.15].forEach((l) => box(out, f(0, l), q.dx, q.dy, 2.3, 0.36, z, z + 0.75, DK)); box(out, f(-0.2, 0), q.dx, q.dy, 1.9, 1.25, z + 0.75, z + 1.9, Y); box(out, f(-1.5, 0), q.dx, q.dy, 0.5, 1.2, z + 1.9, z + 2.3, DK); box(out, f(0.3, 0.55), q.dx, q.dy, 0.75, 0.6, z + 1.9, z + 3.2, Y); box(out, f(0.34, 0.55), q.dx, q.dy, 0.78, 0.5, z + 2.35, z + 3.0, [0.2, 0.3, 0.38]);
+        for (let k = 0; k < 5; k++) box(out, f(1.5 + k * 0.95, -0.35), q.dx, q.dy, 0.6, 0.2, z + 1.9 + k * 0.72, z + 2.5 + k * 0.72, Y); for (let k = 0; k < 4; k++) box(out, f(6.1 + k * 0.5, -0.35), q.dx, q.dy, 0.34, 0.16, z + 4.4 - k * 0.95, z + 5.4 - k * 0.95, Y); box(out, f(7.9, -0.35), q.dx, q.dy, 0.6, 0.55, z + 0.5, z + 1.5, DK);
+        shadow(sh, c, q.dx, q.dy, 2.6, 1.6, 2.4, q.leg, q.z + 0.68); });
       slides.forEach((sl) => { if (sl.s < a0 || sl.s > a1) return; const a = at(sl.s), gl = ground(a.x - a.dy * 24, a.y + a.dx * 24, a.leg), gr = ground(a.x + a.dy * 24, a.y - a.dx * 24, a.leg), up = gl === gl && gr === gr && gr > gl ? -1 : 1, ux = -a.dy * up, uy = a.dx * up, E1 = [0.5, 0.39, 0.28], E2 = [0.42, 0.33, 0.25];
         for (let k = 0; k < 10; k++) { const d0 = 5 + k * 9, d1 = d0 + 9.5, w0 = 12 - k * 0.95, w1 = 12 - (k + 1) * 0.95, j0 = (hash(k, 7) - 0.5) * 4, j1 = (hash(k + 1, 7) - 0.5) * 4, c0 = [a.x + ux * d0 + a.dx * j0, a.y + uy * d0 + a.dy * j0], c1 = [a.x + ux * d1 + a.dx * j1, a.y + uy * d1 + a.dy * j1];
           fq([c0[0] - a.dx * w0, c0[1] - a.dy * w0], [c0[0] + a.dx * w0, c0[1] + a.dy * w0], [c1[0] + a.dx * w1, c1[1] + a.dy * w1], [c1[0] - a.dx * w1, c1[1] - a.dy * w1], k % 2 ? E1 : E2, a.leg); }
@@ -309,6 +314,8 @@
     const KIND = ["car", "bus", "car", "truck", "bike", "jeep", "car", "micro", "bike", "truck"];
     const cars = []; for (let i = 0, n = trail || air ? 0 : clamp(Math.round(LEN / 700), 14, 180); i < n; i++) cars.push({ s: (i + 0.5) / n * LEN, dir: i % 2 ? 1 : -1, c: CARCOL[(i * 5) % CARCOL.length], k: 0.8 + (i * 37 % 10) / 25, kind: KIND[i % KIND.length] });
     /* a vehicle from a few solids: body, tapered cabin with dark glass, wheels, lamps; and its shadow */
+    const shut = marks.filter((m) => m.stop), held = []; shut.forEach((m) => { for (let k = 0; k < 4; k++) { if (m.s0 - 46 - k * 13 > 0) held.push({ s: m.s0 - 46 - k * 13, dir: 1, c: CARCOL[(k * 3 + 1) % CARCOL.length], kind: KIND[(k * 2 + 1) % KIND.length] }); if (m.s1 + 46 + k * 13 < LEN) held.push({ s: m.s1 + 46 + k * 13, dir: -1, c: CARCOL[(k * 5 + 2) % CARCOL.length], kind: KIND[(k * 3) % KIND.length] }); } });   /* closed now: vehicles wait at both ends, none pass */
+    const live = !!foc && !trail && !air && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); let liveT = 0;   /* a spot view keeps its traffic moving */
     const carBox = (out, sh, s, dir, off, col, own, kind, hoodOnly) => { const a = at(s), dx = a.dx * dir, dy = a.dy * dir, c = [a.x - a.dy * off, a.y + a.dx * off], z = a.z + 0.62, GL = [0.1, 0.13, 0.17], DK = [0.07, 0.07, 0.08];
       const D = { car: [2.1, 0.86, 0.72, 1.32], jeep: [2.2, 0.92, 0.9, 1.75], micro: [2.6, 0.95, 1.0, 2.1], bus: [5.6, 1.22, 1.3, 3.15], truck: [4.2, 1.2, 1.3, 2.9], bike: [1.0, 0.22, 0.6, 1.0] }[kind] || [2.1, 0.86, 0.72, 1.32], L = D[0], Wd = D[1];
       if (hoodOnly) { taper(out, [c[0] + dx * 2.5, c[1] + dy * 2.5], dx, dy, 0.6, Wd * 0.95, 0.55, Wd * 0.86, 0.04, z + 0.3, z + 0.58, [col[0] * 0.8, col[1] * 0.8, col[2] * 0.8]); return; }
@@ -346,7 +353,8 @@
         let fs = focus; if (fs == null) { let b = 0, bd = 1e18; for (let i = 0; i < R.length; i += 3) { const d = (R[i].x - cam.tx) ** 2 + (R[i].y - cam.ty) ** 2; if (d < bd) { bd = d; b = i; } } fs = R[b].s; }
         if (Math.abs(fs - treeAt) > 700) trees(fs);
         const out = [], dsh = []; if (tun) { const e = at(Math.min(LEN, tun.s1 + 4)), b0 = at(Math.max(0, tun.s0 - 4)); box(out, [e.x, e.y], e.dx, e.dy, 0.1, 5.1, e.z + 0.6, e.z + 5.3, day.hor, true); box(out, [b0.x, b0.y], b0.dx, b0.dy, 0.1, 5.1, b0.z + 0.6, b0.z + 5.3, day.hor, true); }   /* daylight at both mouths */
-        cars.forEach((c) => { if (c.s < fs - 600 || c.s > fs + 2600) return; carBox(out, dsh, c.s, c.dir, c.dir * (c.kind === "bike" ? 2.6 : 1.8), c.c, false, c.kind); }); if (sim && sim.mode === "drive" && trail) { if (sim.view !== "seat") { const a = at(sim.s), c = [a.x, a.y], z = a.z + 0.6, sw = Math.sin(sim.s * 2.2) * 0.18; box(out, [c[0] + a.dx * sw, c[1] + a.dy * sw], a.dx, a.dy, 0.1, 0.09, z, z + 0.85, [0.2, 0.22, 0.3]); box(out, [c[0] - a.dx * sw, c[1] - a.dy * sw], a.dx, a.dy, 0.1, 0.09, z, z + 0.85, [0.2, 0.22, 0.3]); box(out, c, a.dx, a.dy, 0.16, 0.24, z + 0.85, z + 1.5, [0.86, 0.08, 0.24]); box(out, [c[0] - a.dx * 0.2, c[1] - a.dy * 0.2], a.dx, a.dy, 0.13, 0.2, z + 0.9, z + 1.45, [0.06, 0.49, 0.53]); box(out, c, a.dx, a.dy, 0.11, 0.11, z + 1.5, z + 1.75, [0.85, 0.68, 0.52]); shadow(dsh, c, a.dx, a.dy, 0.2, 0.25, 1.7, a.leg, a.z + 0.66); } }
+        held.forEach((h) => carBox(out, dsh, h.s, h.dir, h.dir * 1.8, h.c, false, h.kind));
+        cars.forEach((c) => { if (c.s < fs - 600 || c.s > fs + 2600 || shut.some((m) => c.s > m.s0 - 110 && c.s < m.s1 + 110)) return; carBox(out, dsh, c.s, c.dir, c.dir * (c.kind === "bike" ? 2.6 : 1.8), c.c, false, c.kind); }); if (sim && sim.mode === "drive" && trail) { if (sim.view !== "seat") { const a = at(sim.s), c = [a.x, a.y], z = a.z + 0.6, sw = Math.sin(sim.s * 2.2) * 0.18; box(out, [c[0] + a.dx * sw, c[1] + a.dy * sw], a.dx, a.dy, 0.1, 0.09, z, z + 0.85, [0.2, 0.22, 0.3]); box(out, [c[0] - a.dx * sw, c[1] - a.dy * sw], a.dx, a.dy, 0.1, 0.09, z, z + 0.85, [0.2, 0.22, 0.3]); box(out, c, a.dx, a.dy, 0.16, 0.24, z + 0.85, z + 1.5, [0.86, 0.08, 0.24]); box(out, [c[0] - a.dx * 0.2, c[1] - a.dy * 0.2], a.dx, a.dy, 0.13, 0.2, z + 0.9, z + 1.45, [0.06, 0.49, 0.53]); box(out, c, a.dx, a.dy, 0.11, 0.11, z + 1.5, z + 1.75, [0.85, 0.68, 0.52]); shadow(dsh, c, a.dx, a.dy, 0.2, 0.25, 1.7, a.leg, a.z + 0.66); } }
         else if (sim && sim.mode === "drive") carBox(out, dsh, sim.s, 1, 1.8, [0.86, 0.08, 0.24], true, "car", sim.view === "seat");
         /* shadows first, blended onto the ground and the road */
         gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -361,7 +369,7 @@
       signs.forEach((sg, i) => { const d = signEls[i]; let show = false; if (sim && sg.s > sim.s + 6 && sg.s < sim.s + 260) { const a = at(sg.s), q = proj(a.x - a.dy * 7, a.y + a.dx * 7, a.z + 3.75); if (q && q[0] > 60 && q[0] < W - 60 && q[1] > 150 && q[1] < H - 60) { show = true; const k = clamp(46 / q[2], 0.45, 1.5); d.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-50%) scale(${k.toFixed(2)})`; const t = sg.text(); if (d._t !== t) { d._t = t; d.innerHTML = MARK + `<span>${E(t)}</span>`; } } } d.style.display = show ? "" : "none"; });
       /* place names */
       const tunL = sim ? runAt(sim.s) : null;
-      pls.forEach((p, i) => { const q = proj(p.x, p.y, p.z + 4), d = labEls[i] || (labEls[i] = mkLab(p)); const show = q && q[0] > 20 && q[0] < W - 20 && q[1] > 60 && q[1] < H - 46 && (!sim || Math.abs(p.s - sim.s) < 9000) && (!p.way || (sim ? p.s > sim.s - 150 && p.s < sim.s + 2500 && !(tunL && tunL.deep) : p.rk >= 3 || cam.dist < 5000)); d.style.display = show ? "" : "none"; if (show) { d.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-120%)`; const t = T(p.ne, p.en); if (d._t !== t) { d._t = t; if (p.pin) d.innerHTML = MARK + `<span>${E(t)}</span>`; else d.textContent = t; } } });
+      pls.forEach((p, i) => { const q = proj(p.x, p.y, p.z + 4), d = labEls[i] || (labEls[i] = mkLab(p)); const show = q && q[0] > 20 && q[0] < W - 20 && q[1] > 60 && q[1] < H - 46 && (!sim || Math.abs(p.s - sim.s) < 9000) && (!p.way || (sim ? p.s > sim.s - 150 && p.s < sim.s + 2500 && !(tunL && tunL.deep) : p.rk >= 3 || cam.dist < 5000)); d.style.display = show ? "" : "none"; if (show) { d.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-120%)`; const t = T(p.ne, p.en); if (d._t !== t) { d._t = t; if (p.pin) d.innerHTML = MARK + `<span>${E(t)}</span>` + (p.st ? `<em class="pst ${p.st}">${p.st === "c" ? T("बाटो बन्द", "Road closed") : T("बाटो खुला", "Road open")}</em>` : ""); else d.textContent = t; } } });
     }
 
     /* ---------- watching and driving ---------- */
@@ -430,8 +438,9 @@
         if (!cock.hidden) { const st = clamp(bend(sim.s, 22) * 2.4, -120, 120); steer += (st - steer) * Math.min(1, dt * 5); whl.style.transform = `rotate(${steer.toFixed(1)}deg)`; ndl.setAttribute("transform", `rotate(${(-120 + Math.min(100, kmh(sim.v)) * 2.4).toFixed(1)} 60 60)`); const kk2 = N(kmh(sim.v)); if (dkm.textContent !== kk2) dkm.textContent = kk2; }
         dirty = true; if (t - hudT > 220) { hudT = t; hudDraw(); }
       }
+      if (!sim && live && vis && !flat) { if (t - liveT > 60) { const d2 = Math.min(0.2, (t - liveT) / 1000); liveT = t; cars.forEach((c) => { c.s += c.dir * 12 * c.k * d2; if (c.s > LEN) c.s -= LEN; if (c.s < 0) c.s += LEN; }); dirty = true; } }
       if (dirty) draw();
-      if (vis && sim) raf = requestAnimationFrame(frame);
+      if (vis && (sim || (live && !flat))) raf = requestAnimationFrame(frame);
     }
     const kick = () => { dirty = true; if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
     const start = (mode) => { if (flat) { flat = false; el.classList.remove("flat2d"); el.querySelectorAll(".d3mode button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === "3d" ? "true" : "false")); } sim = { mode, view: mode === "drive" ? "seat" : "chase", s: startS, v: 0, want: trail ? 5 : 40, warp: trail && mode === "drive" ? 20 : 1, paused: false, stop: "", hard: false }; text(); hudDraw(); if (G.pulse && G.pulse.track) G.pulse.track("drive3d-" + mode); kick(); };
