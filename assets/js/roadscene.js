@@ -157,7 +157,7 @@
           let target = sim.want / 3.6; if (b > 20) target = Math.min(target, Math.max(4.2, target * (1 - (b - 20) / 90)));       /* slow for the bend */
           if (z && z.status === "oneway") target = Math.min(target, 20 / 3.6);
           if (z && z.status === "blocked" && !sim.hard) { sim.hard = true; sim.stop = T("यहाँ आधिकारिक सूचना अनुसार बन्द छ। यात्रा अघि प्रहरी (१००) मा बुझ्नुहोस्।", "Blocked here by official notice. Check with police (100) before you travel."); sim.paused = true; sim.v = 0; }
-          if (M.closedNow && !sim.hard && sim.s < hs.s0 && sim.s + 25 >= hs.s0) { sim.hard = true; sim.stop = T("अहिले बन्दको समयभित्र: यहाँ सवारी रोकिन्छ।", "Inside the closure window now: vehicles are stopped here."); sim.paused = true; sim.v = 0; }
+          if (M.closedNow && !sim.hard && sim.s < hs.s0 && sim.s + 25 >= hs.s0) { sim.hard = true; sim.stop = T("अहिले बाटो बन्द छ: यहाँ सवारी रोकिन्छ।", "The road is closed now: vehicles are stopped here."); sim.paused = true; sim.v = 0; }
           sim.v += clamp(target - sim.v, -5.5 * dt, 2.4 * dt); sim.s += sim.v * dt * sim.warp;
           if (sim.s >= (sim.end || LEN) - 5) { sim.s = (sim.end || LEN) - 5; sim.paused = true; sim.v = 0; sim.stop = T("पुगियो।", "You have arrived."); }
         }
@@ -203,7 +203,7 @@
       const road = pairs(D.road), cum = [0]; for (let i = 1; i < road.length; i++) cum.push(cum[i - 1] + Math.hypot(road[i][0] - road[i - 1][0], road[i][1] - road[i - 1][1]));
       const sA = cum[D.stretch[0]], sB = cum[D.stretch[1]], col = o.color || "#DC143C";
       scene(el, { road, major: D.major.map(pairs), minor: D.minor.map(pairs), river: D.river.map(pairs), places: D.places, half: [-D.half[0], -D.half[1], D.half[0], D.half[1]],
-        zones: [{ s0: sA, s1: sB, col, glow: true, status: "marked", name: o.label, text: o.closedNow ? T("अहिले बन्दको समय", "Closure window now") : T("सूचनाले नाम लिएको खण्ड", "The stretch the notice names") }],
+        zones: [{ s0: sA, s1: sB, col, glow: true, status: "marked", name: o.label, text: o.closedNow ? T("अहिले बाटो बन्द", "Road closed now") : T("सूचनाले नाम लिएको खण्ड", "The stretch the notice names") }],
         bars: [{ s: sA, col }, { s: sB, col }], home: { s0: sA - (sB - sA) * 0.1, s1: sB + (sB - sA) * 0.1 }, label: o.label, labelS: (sA + sB) / 2, labelCol: col, closedNow: o.closedNow, real: true,
         driveFrom: Math.max(0, sA - 900), driveTo: Math.min(cum[cum.length - 1], sB + 400), driveLabel: ["यो खण्ड चलाएर हेर्नुहोस्", "Drive this stretch"],
         caption: () => `<b style="color:${col}">▬</b> ${T(`सूचनाले नाम लिएको वडाभित्रको राजमार्ग, करिब ${N(D.km)} कि.मि. ठ्याक्कै बिन्दु सूचनामा छैन।`, `The highway inside the ward the notice names, about ${D.km} km. The notice gives no exact point.`)} <span>${T("गाडी सजावट मात्र हुन्।", "Vehicles are decoration.")} © OpenStreetMap</span> <a href="${G.root}map/">${T("पूरा नक्सा", "Full map")} →</a>` });
