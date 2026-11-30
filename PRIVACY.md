@@ -51,7 +51,7 @@ Your browser contacts these services directly, so they see your IP address as an
 |---|---|---|
 | GitHub Pages | Every page | Standard web request. GitHub hosts the site and keeps its own server logs. |
 | GitHub API | Home and Reports pages | A request for public report issues. |
-| OpenStreetMap tile servers | Pages with a map | The map tiles for the area you view. |
+| OpenStreetMap tile servers | Pages with a map, and Home or Alerts while a Breaking banner shows a map of a place | The map tiles for the area you view. |
 | Open-Meteo | Weather, air quality and "Am I affected" | Coordinates of a place (see Location). |
 | GDACS, EMSC, Open-Meteo Flood API, IFRC GO | Only when you open "Meanwhile, from global sources" (Sources, Rivers) or the Sources page | A standard web request for fixed places in Nepal. Nothing about you or your location. |
 | Ask Gati Worker (Cloudflare) | Only when you send a question in Ask Gati | Your question text and language. |

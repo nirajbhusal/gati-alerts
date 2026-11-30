@@ -2773,3 +2773,18 @@ html:not([data-theme=dark]) .brkhero .brkx{color:var(--ink)!important;background
 .breaking li.brkhero+li.brkhero{border-top:0}
 .bhheld{margin-top:6px!important;font-size:.8rem;line-height:1.35;color:rgba(255,255,255,.82);border-left:3px solid var(--sc);padding-left:8px}
 html:not([data-theme=dark]) .bhheld{color:var(--slate)}
+/* Breaking banner with a real map of the place: the map on the left, the notice on the right; stacked on phones */
+.bhmap{display:none}
+.brkhero.hasmap .bhmap{display:block;position:relative;min-height:260px;height:100%;border-radius:14px;overflow:hidden;background:var(--surface2);border:1px solid var(--line);z-index:0}
+.breaking li.brkhero.hasmap,.brklist li.brkhero.hasmap{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"view main" "view time" "view side";align-items:start;row-gap:12px}
+.breaking li.brkhero.hasmap.nowin,.brklist li.brkhero.hasmap.nowin{grid-template-areas:"view main" "view side"}
+.brkhero.hasmap .bhmap{grid-area:view}.brkhero.hasmap .bhmain{grid-area:main}.brkhero.hasmap .bhtime{grid-area:time}.brkhero.hasmap .bhside{grid-area:side}
+.smpin i{display:block;width:20px;height:20px;margin:4px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px rgba(11,20,36,.5),0 2px 8px rgba(0,0,0,.4)}
+.smtip{font:700 .78rem/1.2 Inter,Mukta,sans-serif!important;color:#14202B!important;background:#fff!important;border:1px solid rgba(11,20,36,.25)!important;border-radius:99px!important;padding:3px 10px!important;box-shadow:0 2px 8px rgba(0,0,0,.2)!important}
+.smtip::before{display:none!important}
+.smleg{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.92);color:#14202B;font:600 .72rem/1.3 Inter,Mukta,sans-serif;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.smleg span{display:inline-flex;align-items:center;gap:5px}.smleg i{width:14px;height:5px;border-radius:3px;display:inline-block}
+.smleg a{color:#0F7C86!important;text-decoration:none!important;font-weight:700}
+.brkhero.hasmap .bhmap a{color:#0F7C86!important}
+@media(prefers-reduced-motion:no-preference){@keyframes smp{0%{box-shadow:0 0 0 2px rgba(11,20,36,.5),0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent)}100%{box-shadow:0 0 0 2px rgba(11,20,36,.5),0 0 0 16px transparent}}.smpin i{animation:smp 1.8s ease-out infinite}}
+@media(max-width:1020px){.breaking li.brkhero.hasmap,.brklist li.brkhero.hasmap{grid-template-columns:minmax(0,1fr);grid-template-areas:"view" "main" "time" "side"}.breaking li.brkhero.hasmap.nowin,.brklist li.brkhero.hasmap.nowin{grid-template-areas:"view" "main" "side"}.brkhero.hasmap .bhmap{height:240px;min-height:0}.brkhero.hasmap .bhside{grid-column:auto}.brkhero.hasmap .brkx{z-index:3;background:rgba(255,255,255,.92)!important;color:#14202B!important}.brkhero.hasmap .bhmain{padding-right:0}}
