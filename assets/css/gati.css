@@ -2928,3 +2928,14 @@ body[data-page=roads] #gdash{min-height:1000px}@media(min-width:760px){body[data
    Verified, Community, Demo) always stay on the item. */
 li .trust.t-Official,article .trust.t-Official,tr .trust.t-Official,.leaflet-popup .trust.t-Official,.atrust .trust.t-Official,.fcard .trust.t-Official,.mxitem .trust.t-Official,.na .trust.t-Official,.flc .trust.t-Official{display:none}
 li.brkhero .trust.t-Official,body[data-page=sources] .trust.t-Official,.afsrc .trust.t-Official,.vzf .trust.t-Official,.gdsrc .trust.t-Official,.fpsrc .trust.t-Official,.afhero .trust.t-Official,.mxchips .trust.t-Official,.mxchip .trust.t-Official{display:inline-flex}
+#trek[hidden]{display:none!important}
+.homev3>#hviz,.arnabcard{display:none!important}
+/* Flights: "Is my flight delayed or cancelled?" as the first card, in three steps */
+.flaskc{border-left:6px solid #0F7C86}.flask-l{margin:0 0 12px;max-width:70ch}
+.flask{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.flask li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:14px;border-radius:16px;background:var(--surface2);border:1px solid var(--line)}
+.flask-n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#0F7C86;color:#fff;font-weight:800}
+.flask b{display:block;font-size:var(--fs-4);line-height:1.25}.flask p{margin:4px 0 10px;font-size:var(--fs-5);color:var(--slate)}
+.flbtn{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink)!important;font-weight:700;font-size:var(--fs-5);text-decoration:none!important;transition:transform .15s ease,box-shadow .15s ease}
+.flbtn:hover{transform:translateY(-1px);box-shadow:var(--sh1)}.flbtn.main{background:#0B1424;color:#fff!important;border-color:#0B1424}.flbtns{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:900px){.flask{grid-template-columns:1fr}}
