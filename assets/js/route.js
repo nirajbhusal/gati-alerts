@@ -84,6 +84,7 @@
         : `<p class="meta">${T("गतिको सडक तथ्याङ्कमा फरक वैकल्पिक मार्ग छैन।", "No distinct alternative route in Gati's road data.")}</p>`}</section>
       <p><a class="btn" href="${R}roads/">${T("सबै सडक र स्रोत हेर्नुहोस् →", "See all roads and sources →")}</a></p>`;
     drawMap(P, alts.map((r) => r.P));
+    dispatchEvent(new CustomEvent("gati:route", { detail: P }));   /* the drive view (assets/js/hwdrive.js) */
     try { const u = new URL(location.href); u.searchParams.set("from", f.value); u.searchParams.set("to", t.value); history.replaceState(null, "", u); } catch (e) {}
     pops();
     /* travel card: the same answer as a picture or as text, with nothing added */

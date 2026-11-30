@@ -2769,16 +2769,9 @@ html:not([data-theme=dark]) .bhheld{color:var(--slate)}
 /* Breaking banner with a real map of the place: the map on the left, the notice on the right; stacked on phones */
 .bhmap{display:none}
 .brkhero.hasmap .bhmap{display:block;position:relative;min-height:300px;height:100%;border-radius:14px;overflow:hidden;background:#D8C49C;border:1px solid var(--line);z-index:0}
-.bhmap .rscv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;user-select:none}.bhmap .rscv:active{cursor:grabbing}
-.bhmap .rsctl{position:absolute;top:10px;right:10px;display:grid;gap:6px}
-.bhmap .rsctl button,.bhmap .rsdrive{font:700 1rem/1 Inter,Mukta,sans-serif;color:#14202B;background:rgba(255,255,255,.94);border:1px solid rgba(11,20,36,.18);border-radius:10px;min-width:36px;min-height:36px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .15s ease,background .15s ease}
-.bhmap .rsctl button:hover,.bhmap .rsdrive:hover{background:#fff;transform:translateY(-1px)}
-.bhmap .rsdrive{position:absolute;top:10px;left:10px;font-size:.84rem;padding:0 14px;border-radius:99px}
-.bhmap .rsnote{position:absolute;left:8px;right:8px;bottom:8px;margin:0;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.92);color:#14202B;font:600 .72rem/1.4 Inter,Mukta,sans-serif;box-shadow:0 1px 6px rgba(0,0,0,.2)}
-.bhmap .rsnote span{opacity:.7;font-weight:500}.bhmap .rsnote a{color:#0F7C86!important;font-weight:700;text-decoration:none!important;white-space:nowrap}
-html[data-theme=dark] .brkhero.hasmap .bhmap{background:#172029}html[data-theme=dark] .bhmap .rsctl button,html[data-theme=dark] .bhmap .rsdrive,html[data-theme=dark] .bhmap .rsnote{background:rgba(11,20,36,.9);color:#EAF0F6;border-color:rgba(255,255,255,.18)}html[data-theme=dark] .bhmap .rsnote a{color:#6FD0DA!important}
+html[data-theme=dark] .brkhero.hasmap .bhmap{background:#172029}
 @media(max-width:1020px){.brkhero.hasmap .bhmap{min-height:0;height:auto;aspect-ratio:16/10}}
-@media(max-width:600px){.brkhero.hasmap .bhmap{aspect-ratio:1/1}.bhmap .rsnote{font-size:.68rem;padding:5px 8px}.bhmap .rsnote span{display:none}.bhmap .rsctl{gap:4px}.bhmap .rsctl button{min-width:32px;min-height:32px}.bhmap .rsdrive{min-height:32px;font-size:.8rem}}
+@media(max-width:600px){.brkhero.hasmap .bhmap{aspect-ratio:4/5}}
 .breaking li.brkhero.hasmap,.brklist li.brkhero.hasmap{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"view main" "view time" "view side";align-items:start;row-gap:12px}
 .breaking li.brkhero.hasmap.nowin,.brklist li.brkhero.hasmap.nowin{grid-template-areas:"view main" "view side"}
 .brkhero.hasmap .bhmap{grid-area:view}.brkhero.hasmap .bhmain{grid-area:main}.brkhero.hasmap .bhtime{grid-area:time}.brkhero.hasmap .bhside{grid-area:side}
@@ -2792,3 +2785,28 @@ html[data-theme=dark] .brkhero.hasmap .bhmap{background:#172029}html[data-theme=
 .langmenu small{margin-left:4px;font-size:.72em;font-weight:700;color:var(--teal)}.langmenu i{font-style:normal;font-weight:800}
 @media(max-width:720px){.langbtn .lfull,.langbtn .lcar{display:none}.langbtn .lshort{display:none}}
 @media(prefers-reduced-motion:no-preference){.langmenu{animation:lgm .14s ease-out}@keyframes lgm{from{opacity:0;transform:translateY(-4px)}}}
+/* road view and drive on Roads and Route check */
+.rsbox{position:relative;overflow:hidden;border-radius:14px;background:#D8C49C;border:1px solid var(--line)}
+html[data-theme=dark] .rsbox{background:#172029}
+.hwscene{height:380px}.rdrivec .hwscene{height:440px}
+.rsbox .rscv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;user-select:none;outline-offset:-3px}.rsbox .rscv:active{cursor:grabbing}
+.rsbox .rsctl{position:absolute;top:10px;right:10px;display:grid;gap:6px;z-index:2}
+.rsbox .rsctl button,.rsbox .rsdrive,.rshud button{font:700 1rem/1 Inter,Mukta,sans-serif;color:#14202B;background:rgba(255,255,255,.94);border:1px solid rgba(11,20,36,.18);border-radius:10px;min-width:36px;min-height:36px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .15s ease,background .15s ease}
+.rsbox .rsctl button:hover,.rsbox .rsdrive:hover,.rshud button:hover{background:#fff;transform:translateY(-1px)}
+.rsbox .rsdrive{position:absolute;top:10px;left:10px;font-size:.84rem;padding:0 14px;border-radius:99px;z-index:2}
+.rsbox:not(.sim) .rsdrive{background:#DC143C;color:#fff;border-color:#DC143C}.rsbox:not(.sim) .rsdrive:hover{background:#c01235}
+.rsbox .rsnote{position:absolute;left:8px;right:8px;bottom:8px;margin:0;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.92);color:#14202B;font:600 .72rem/1.4 Inter,Mukta,sans-serif;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.rsbox .rsnote span{opacity:.7;font-weight:500}.rsbox .rsnote a{color:#0F7C86!important;font-weight:700;text-decoration:none!important;white-space:nowrap}
+.rsbox.sim .rsctl button:not([data-a=home]){display:none}.rsbox.sim .rsnote{font-weight:500;font-size:.68rem;opacity:.92}
+.rshud{position:absolute;left:8px;right:8px;top:54px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;padding:8px 12px;border-radius:14px;background:rgba(11,20,36,.82);color:#fff;font:600 .78rem/1.35 Inter,Mukta,sans-serif;backdrop-filter:blur(6px);z-index:2}
+.rshud[hidden]{display:none}
+.rsh1{display:grid;justify-items:center;min-width:64px}.rsh1 b{font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums}.rsh1 small{opacity:.7;font-size:.66rem}
+.rsh2 p{margin:0}.rsprog{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.rsbar{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.22);margin:5px 0;overflow:hidden}.rsbar i{position:absolute;inset:0 auto 0 0;background:#fff;border-radius:3px;z-index:1;opacity:.9}.rsbar u{position:absolute;top:0;bottom:0;opacity:.95}
+.rszone{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rszone i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.rsbend{color:#FFD08A;font-weight:700}.rsstop{color:#fff;background:#DC143C;border-radius:8px;padding:4px 8px;margin-top:4px!important}
+.rsh3{grid-column:1/-1;display:flex;align-items:center;gap:6px}.rsh3 span{min-width:2.4em;text-align:center;font-variant-numeric:tabular-nums}.rsh3 button{min-height:34px;min-width:40px;font-size:.9rem}.rsh3 button[data-k=warp]{margin-left:auto}
+html[data-theme=dark] .rsbox .rsctl button,html[data-theme=dark] .rsbox.sim .rsdrive,html[data-theme=dark] .rsbox .rsnote{background:rgba(11,20,36,.9);color:#EAF0F6;border-color:rgba(255,255,255,.18)}html[data-theme=dark] .rsbox .rsnote a{color:#6FD0DA!important}
+.hwpick{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:10px 0;font-weight:600;font-size:var(--fs-5)}.hwpick select{width:100%;min-width:0;text-overflow:ellipsis;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 10px;max-width:100%}
+.hwstat{margin:10px 0 0;font-size:var(--fs-5);color:var(--muted)}.hwstat b{color:var(--ink);margin-right:4px}
+@media(max-width:600px){.hwscene,.rdrivec .hwscene{height:auto;aspect-ratio:4/5}.rsbox .rsnote{font-size:.68rem;padding:5px 8px}.rsbox .rsnote span{display:none}.rsbox .rsctl{gap:4px}.rsbox .rsctl button{min-width:32px;min-height:32px}.rsbox .rsdrive{min-height:32px;font-size:.8rem}.rsh1 b{font-size:1.5rem}.rshud{top:48px;padding:6px 10px}}
