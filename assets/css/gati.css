@@ -2900,3 +2900,20 @@ body[data-page=roads] #gdash{min-height:1320px}@media(min-width:760px){body[data
 .d3mode button[aria-pressed=true]{background:#14202B;color:#fff}
 .rsbox.d3.flat2d .rsctl button[data-a=rot]{display:none}
 @media(max-width:600px){.d3mode button{min-height:32px;min-width:36px;padding:0 9px}}
+
+/* the driver's cockpit over the 3D road view: pillars, dashboard, wheel on the right as in Nepal, speedometer */
+.d3cock{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}.d3cock[hidden]{display:none}
+.d3cock .pl,.d3cock .pr{position:absolute;top:-6%;bottom:22%;width:9%;background:linear-gradient(90deg,#0c0f14,#1c222b)}
+.d3cock .pl{left:-3%;transform:skewX(-9deg);box-shadow:6px 0 18px rgba(0,0,0,.35)}.d3cock .pr{right:-3%;transform:skewX(9deg);background:linear-gradient(270deg,#0c0f14,#1c222b);box-shadow:-6px 0 18px rgba(0,0,0,.35)}
+.d3cock .dash{position:absolute;left:-4%;right:-4%;bottom:0;height:30%;background:radial-gradient(120% 140% at 50% 0,#2a313c 0,#151a21 55%,#0b0e12 100%);border-top-left-radius:50% 38%;border-top-right-radius:50% 38%;box-shadow:0 -10px 30px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.07)}
+.d3cock .vent{position:absolute;left:40%;right:40%;top:26%;display:flex;gap:8%;justify-content:center}.d3cock .vent i{flex:1;height:14px;border-radius:5px;background:repeating-linear-gradient(0deg,#05070a 0 3px,#222a34 3px 5px)}
+.d3cock .clu{position:absolute;right:20%;top:-34%;width:min(15%,120px);aspect-ratio:1;display:grid;place-items:center;transform:translateX(50%)}
+.d3cock .spd{position:absolute;inset:0;width:100%;height:100%}.d3cock .face{fill:#0a0d11;stroke:#3a4452;stroke-width:3}.d3cock .tk line{stroke:#cfd6de;stroke-width:1.6}.d3cock .ndl{stroke:#ff4b3a;stroke-width:3;stroke-linecap:round;transition:transform .2s linear}.d3cock .cap{fill:#cfd6de}
+.d3cock .dkm{position:relative;margin-top:44%;color:#fff;font:800 clamp(.8rem,2.2vw,1.15rem)/1 Inter,sans-serif;font-variant-numeric:tabular-nums}.d3cock .clu small{position:absolute;bottom:14%;color:#9aa6b2;font:600 .55rem/1 Inter,sans-serif}
+.d3cock .whl{position:absolute;right:20%;bottom:-62%;width:min(34%,300px);transform-origin:50% 50%;translate:50% 0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.d3cock .rim{fill:none;stroke:#14181e;stroke-width:17}.d3cock .spk{stroke:#1d232b;stroke-width:15;stroke-linecap:round;fill:none}.d3cock .hub{fill:#232a33;stroke:#3a4452;stroke-width:2}
+.rsbox.d3.cockpit .rsnote{background:transparent;color:#aab4bf;box-shadow:none;font-weight:500;font-size:.64rem;z-index:2;left:6%;right:42%;bottom:4px;padding:0}
+.rsbox.d3.cockpit .rshud{z-index:3}
+@media(max-width:600px){.d3cock .dash{height:26%}.d3cock .whl{width:44%;right:24%;bottom:-70%}.d3cock .clu{right:24%;width:20%;top:-40%}.rsbox.d3.cockpit .rsnote{display:none}}
+.d3cock .clu small{display:none}
+@media(max-width:600px){.d3cock .whl{bottom:-46%}.rsbox.d3.cockpit .rsh1{display:none}.rsbox.d3.cockpit .rshud{grid-template-columns:minmax(0,1fr);gap:4px 0;padding:6px 10px}.rsbox.d3.cockpit .rsfacts{font-size:.72rem}}
