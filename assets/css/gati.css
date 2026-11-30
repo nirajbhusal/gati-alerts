@@ -2884,3 +2884,7 @@ body[data-page=roads] #gdash{min-height:1320px}@media(min-width:760px){body[data
 @media(max-width:760px){.affacts{grid-template-columns:1fr 1fr}.afbelow{grid-template-columns:1fr}.afhero{padding:18px 16px 18px 20px;border-radius:20px}.afring{width:60px;height:60px}.afring svg{width:28px;height:28px}.afhmain{gap:14px}.afhact .afcall,.afhact .afbtn{flex:1 1 46%;justify-content:center;text-align:center}}
 .afhero .affacts a,.afhero .affacts a b,.afhero .affacts a span{text-decoration:none!important}.afhero .affacts a b{color:var(--ink)!important}.afhero .affacts a span{color:var(--slate)!important}
 .afc .afrows li{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.afc .afrows li>span:first-child{min-width:0}.afc .afst{white-space:nowrap}
+.afinput .afchg{display:none}.afinput.afhas .afchg{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px}
+.afinput.afhas:not(.afopen)>*:not(.afchg){display:none!important}
+.afinput.afhas .afchg{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink)!important;text-decoration:none!important;font-weight:700;min-height:40px}
+.afpage:has(.afinput.afhas) .lead{display:none}

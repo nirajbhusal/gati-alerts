@@ -53,7 +53,7 @@
     if (q.r && RD) { route = RD.routes.find((r) => r.id === q.r); if (!route) return; codes = routeDistricts(route.id); title = T(route.name_ne, route.name_en); inp.querySelector("#afr").value = q.r; tab("r"); }
     else if (q.d) { codes = [q.d]; title = dname(q.d); inp.querySelector("#afd").value = q.d;
       if (q.u) { const lu = await loadLU(); const f = lu && lu.features.find((x) => x.properties.code === q.u); if (f) unit = f.properties.ne || f.properties.en; } }
-    else { /* nothing chosen yet: say how to start, and offer the districts that are under an alert right now */
+    else { inp.classList.remove("afhas", "afopen"); /* nothing chosen yet: say how to start, and offer the districts that are under an alert right now */
       const now = Date.now(), hot = [...new Set((AL ? AL.alerts : []).filter((a) => a.trust === "Official" && !a.supersededBy && Date.parse(a.expires) > now).flatMap((a) => a.districts))];
       const mine = G.district.get();
       box.innerHTML = `<section class="card afstart"><h2>${T("यहाँबाट सुरु गर्नुहोस्", "Start here")}</h2>
@@ -63,6 +63,10 @@
       box.querySelectorAll(".afgo").forEach((b) => (b.onclick = () => go({ d: b.dataset.d })));
       const sl = box.querySelector("#afstartloc"); if (sl) sl.onclick = () => { tab("loc"); const lb = inp.querySelector("#afloc"); if (lb) lb.click(); };
       return; }
+    /* once there is an answer, the picker folds into one "Change place" button so the answer sits at the top */
+    inp.classList.add("afhas"); if (!inp.contains(document.activeElement)) inp.classList.remove("afopen");
+    if (!inp.querySelector(".afchg")) { const b = document.createElement("button"); b.type = "button"; b.className = "afbtn afchg"; b.onclick = () => { const o = inp.classList.toggle("afopen"); b.setAttribute("aria-expanded", o ? "true" : "false"); if (o) { const f = inp.querySelector("#afd"); if (f) f.focus(); } }; inp.prepend(b); }
+    { const b = inp.querySelector(".afchg"); b.innerHTML = `<span aria-hidden="true">📍</span> ${T("ठाउँ वा दायरा बदल्नुहोस्", "Change place or radius")} <span aria-hidden="true">▾</span>`; b.setAttribute("aria-expanded", inp.classList.contains("afopen") ? "true" : "false"); }
     const v = G.affect.verdict(codes, { ...D, DG }, route ? 0 : G.affect.getR()); if (!route) codes = v.area; const place = title; if (!route) title = G.affect.label(title, v.r);
     let lv = v.lv; if (route) { const rl = { open: 0, none: 1, oneway: 2, blocked: 3 }[route.status] || 0; if (rl > lv) lv = rl; }
     const V = { ...G.affect.LV[lv] }, label = T(V.ne, V.en);
