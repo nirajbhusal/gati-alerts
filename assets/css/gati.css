@@ -3031,3 +3031,7 @@ li.brkhero .trust.t-Official,body[data-page=sources] .trust.t-Official,.afsrc .t
 .homev3.hasnow>#hviz{order:3!important;margin-top:0}
 @media(max-width:700px){.hntop{grid-template-columns:1fr;padding:16px 16px 16px 20px}.hnmap{justify-items:start}.hnmap svg{width:100%;max-width:300px}}
 .hwtunband{fill:color-mix(in srgb,var(--ink) 10%,transparent)}
+/* the notice's road view on a phone: full width, and the controls clear of the close button */
+@media(max-width:600px){.brkhero.hasmap .bhmap,.brkhero.hasmap .bhmap.d3{aspect-ratio:auto;width:100%;justify-self:stretch;height:clamp(300px,86vw,380px);min-height:0}
+.brkhero.hasmap .bhmap .d3acts{right:52px}.brkhero.hasmap:has(.brkx) .bhmap .rsctl{top:54px}
+.brkhero.hasmap .brkx{top:calc(clamp(14px,2vw,20px) + 8px);right:calc(clamp(14px,2.4vw,26px) + 8px);width:36px;min-width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.18)}}
