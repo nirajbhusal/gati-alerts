@@ -75,7 +75,8 @@
       return `<li class="rdrow"><span class="rdname">${nh ? `<b class="rdnh">${E(N(k))}</b>` : ""}<span>${E(name)}</span></span>${G.roadStrip(segs, aria, i)}<span class="rdn">${N(list.length)}</span></li>`; }).join("");
     const c = {}; rs.forEach((r) => (c[r.status] = (c[r.status] || 0) + 1));
     const srcs = Object.values(RD.sources || {}).map((s) => [s.u, L(s.ne, s.en)]);
-    return card(L("राजमार्गको अवस्था", "Highway status"), G.roadLegend(c) + `<ul class="rdrows">${rows}</ul><p class="gdnote">${L("हरेक टुक्रा एउटा मार्ग खण्ड हो; दायाँको अंक खण्ड संख्या।", "Each block is one route section; the number is sections per road.")}</p>`,
+    void rows;
+    return card(L("राजमार्ग चलाएर हेर्नुहोस्", "Drive a highway"), G.roadLegend(c) + `<div class="hwdrive" data-hwdrive></div>`,
       srcs, L(RD.as_of_ne, RD.as_of_en), "gdroads"); };
   /* Small road network map (SVG, no tiles, no Leaflet): same geometry and palette as the Map page; tap opens the full map. */
   B.roadmap = (D) => { const RD = D.roads, RG = D.rgeo; if (!RG) return ""; const st = Object.fromEntries((RD.routes || []).map((r) => [r.id, r.status]));
