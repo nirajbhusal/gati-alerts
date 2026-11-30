@@ -6,7 +6,7 @@
   const COL = { open: "#16a34a", oneway: "#f59e0b", blocked: "#dc2626", none: "#86D8A0" };
   let map, lay;
   function drawMap(P, alt) {
-    if (!window.L || !RG) return;
+    if (!window.L || !RG || !document.getElementById("rmap")) return;   /* the route page now shows the road ahead (hwdrive.js) in place of this map */
     if (!map) {
       map = L.map("rmap", { zoomSnap: 0.25, scrollWheelZoom: false, tap: true }); map.attributionControl.setPrefix("").addAttribution("© OpenStreetMap contributors (ODbL) · COD-AB / OCHA HDX · Open Knowledge Nepal");
       if (DG) L.geoJSON(DG, { style: { color: "#c3ccd6", weight: 0.7, fillColor: "#f3f6f9", fillOpacity: 1 }, interactive: false }).addTo(map);
@@ -79,6 +79,7 @@
       <aside class="rcheck" id="rcheck"></aside>
       <div id="rcard"></div><div id="revbox" hidden></div>
       <p><a class="more" href="${R}map/?route=${encodeURIComponent(f.value + "," + t.value)}">${T("नक्सामा हेर्नुहोस् →", "View on map →")}</a></p></section>
+      <section class="card rdrivec" id="rdrive" hidden></section>
       ${steps(RTS[0])}
       <section class="card ralts"><h2>${T("वैकल्पिक मार्ग", "Alternative routes")}</h2>${alts.length ? alts.map((r, k) => `<details class="ralt r-${r.st}"><summary><b>${T(`विकल्प ${G.num(k + 1)}`, `Option ${k + 1}`)}</b>: ${via(r)}<br>${etaLine(r)}<span class="tag rs-${r.st === "ok" ? "open" : r.st === "bad" ? "blocked" : r.st === "unk" ? "oneway" : "none"}">${head(r)}</span></summary>${steps(r)}</details>`).join("")
         : `<p class="meta">${T("गतिको सडक तथ्याङ्कमा फरक वैकल्पिक मार्ग छैन।", "No distinct alternative route in Gati's road data.")}</p>`}</section>

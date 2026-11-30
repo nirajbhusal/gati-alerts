@@ -221,9 +221,9 @@
        it is in force, because it changes what a traveller can do today. Its tag says "In force today", not "Breaking". */
     /* A daily closure that the agency says runs "until further notice" does not end when the day's notice expires at the
        close of the window. It stays on the banner until a newer notice replaces it (a reopening supersedes it), for at
-       most three days after the last notice Gati holds, and the banner then says which notice that was. */
+       most seven days after the last notice Gati holds, and the banner then says which notice that was. */
     const UFN = /until (further|another) notice|until another notice is published/i;
-    const standing = (a) => !!brkWin(a) && !a.supersededBy && UFN.test(((a.info.en || {}).headline || "") + " " + ((a.info.en || {}).description || "")) && now - Date.parse(a.sent) < 3 * 864e5;
+    const standing = (a) => !!brkWin(a) && !a.supersededBy && UFN.test(((a.info.en || {}).headline || "") + " " + ((a.info.en || {}).description || "")) && now - Date.parse(a.sent) < 7 * 864e5;
     const live = (a) => !a.expired && Date.parse(a.expires) > now;
     return d.alerts.filter((a) => a.trust === "Official" && !a.supersededBy && SV.includes(a.severity) && ((live(a) && ((now - Date.parse(a.sent) < 864e5 && (now - began(a) < 864e5 || raised(a))) || !!brkWin(a))) || standing(a)))
       .map((a) => { a._held = !live(a); return a; })
