@@ -11,7 +11,7 @@
   const NEED = { rivers: ["data/rivers.json"], weather: ["data/weather.json"], roads: ["data/roads.json"], earthquakes: ["data/alerts.json"], alerts: ["data/alerts.json"] }[PAGE]; if (!NEED) return;
   const box = document.createElement("section"); box.id = "pviz"; box.className = "pviz";
   const h1 = main.querySelector("h1"), after = h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === "P" ? h1.nextElementSibling : h1;
-  const gd = document.getElementById("gdash");   /* the answer always comes before the older summary cards */
+  const gd = /^(roads|alerts)$/.test(document.body.dataset.page) ? null : document.getElementById("gdash");   /* on Roads and Alerts the summary cards now sit lower; the answer still goes right under the heading */   /* the answer always comes before the older summary cards */
   if (gd) gd.before(box); else if (after && after.parentNode === main) after.insertAdjacentElement("afterend", box); else if (after) after.parentNode.insertAdjacentElement("afterend", box); else main.prepend(box);
   let D = null;
   const active = (a) => !a.expired && !a.supersededBy && Date.parse(a.expires || "2999-01-01") > Date.now();

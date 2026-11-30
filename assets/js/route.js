@@ -86,7 +86,11 @@
       <p><a class="more" href="${R}map/?route=${encodeURIComponent(f.value + "," + t.value)}">${T("नक्सामा हेर्नुहोस् →", "View on map →")}</a></p></section>
       <p><a class="btn" href="${R}roads/">${T("सबै सडक, इन्धन मूल्य र स्रोत हेर्नुहोस् →", "See all roads, fuel prices and sources →")}</a></p>`;
     drawMap(P, alts.map((r) => r.P));
-    dispatchEvent(new CustomEvent("gati:route", { detail: P }));   /* the drive view (assets/js/hwdrive.js) */
+    dispatchEvent(new CustomEvent("gati:route", { detail: P }));
+    /* a timed closure the police have announced on a road of this route belongs in the verdict, not only in the section text */
+    if (G.brkMarks) G.brkMarks().then((M) => { const ids = new Set(P.map((x) => x[2].id)), hit = M.filter((m) => ids.has(m.road)), box = out.querySelector(".rsum"), big = box && box.querySelector(".bigmsg"); if (!hit.length || !big) return;
+      if (RTS[0].st === "ok") big.textContent = T("बाटोका खण्ड खुला देखिन्छन्, तर बाटोमा निश्चित समयको बन्द लागू छ।", "The corridors show open, but a timed closure is in force on the way.");
+      const el = document.createElement("div"); el.className = "rtimed"; el.innerHTML = hit.map((m) => { const i = m.alert.info[G.lang] || m.alert.info.ne; return `<p><b>⚠ ${T("यो बाटोमा निश्चित समयको बन्द", "Timed closure on this route")}:</b> ${esc(i.headline)} ${m.inside ? `<span class="tag rs-blocked">${T("अहिले बन्दको समय", "In force now")}</span>` : ""} <a href="${R}alerts/${m.id}/">${T("पूरा सूचना", "Full notice")} →</a></p>`; }).join(""); big.after(el); }).catch(() => {});   /* the drive view (assets/js/hwdrive.js) */
     try { const u = new URL(location.href); u.searchParams.set("from", f.value); u.searchParams.set("to", t.value); history.replaceState(null, "", u); } catch (e) {}
     pops();
     /* travel card: the same answer as a picture or as text, with nothing added */

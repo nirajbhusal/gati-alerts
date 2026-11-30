@@ -2917,3 +2917,14 @@ body[data-page=roads] #gdash{min-height:1320px}@media(min-width:760px){body[data
 @media(max-width:600px){.d3cock .dash{height:26%}.d3cock .whl{width:44%;right:24%;bottom:-70%}.d3cock .clu{right:24%;width:20%;top:-40%}.rsbox.d3.cockpit .rsnote{display:none}}
 .d3cock .clu small{display:none}
 @media(max-width:600px){.d3cock .whl{bottom:-46%}.rsbox.d3.cockpit .rsh1{display:none}.rsbox.d3.cockpit .rshud{grid-template-columns:minmax(0,1fr);gap:4px 0;padding:6px 10px}.rsbox.d3.cockpit .rsfacts{font-size:.72rem}}
+
+/* clean-up pass */
+/* Home: active alerts come straight after Nepal Now, before Features */
+.homev3>.hcols{order:3!important}.homev3>#services{order:4!important}.homev3>#nowcards{order:5!important}.homev3>#hviz{order:6!important}
+body[data-page=roads] #gdash{min-height:1000px}@media(min-width:760px){body[data-page=roads] #gdash{min-height:480px}}
+.rtimed{margin:8px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#f59e0b 14%,var(--surface));border:1px solid color-mix(in srgb,#f59e0b 45%,var(--line))}.rtimed p{margin:0}
+/* The Official label is not repeated on every row, card or popup: it is stated once for the section, in its footer line,
+   and shown on Breaking banners and the Sources page. Labels that say something is NOT official (Reported, Model,
+   Verified, Community, Demo) always stay on the item. */
+li .trust.t-Official,article .trust.t-Official,tr .trust.t-Official,.leaflet-popup .trust.t-Official,.atrust .trust.t-Official,.fcard .trust.t-Official,.mxitem .trust.t-Official,.na .trust.t-Official,.flc .trust.t-Official{display:none}
+li.brkhero .trust.t-Official,body[data-page=sources] .trust.t-Official,.afsrc .trust.t-Official,.vzf .trust.t-Official,.gdsrc .trust.t-Official,.fpsrc .trust.t-Official,.afhero .trust.t-Official,.mxchips .trust.t-Official,.mxchip .trust.t-Official{display:inline-flex}

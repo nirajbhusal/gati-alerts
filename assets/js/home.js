@@ -84,7 +84,7 @@
       ${G.roadOngoingLine(a)}
       <p class="aarea">📍 ${G.esc(areas)}</p>
       <p class="atime">🕒 ${T("स्रोतको समय", "Source time")}: <strong>${G.npt(i.params["gati:sourceTime"] || a.sent)}</strong></p>
-      <div class="atrust">${G.trustChip(a.trust)}${a.state ? G.trustChip(a.state) : ""}<span class="meta">${G.srcLabel(a, i)} · ${T("गति मार्फत", "relayed by Gati")}</span></div>
+      <div class="atrust">${G.trustChip(a.trust)}${a.state ? G.trustChip(a.state) : ""}<span class="meta">${G.srcLabel(a, i)}</span></div>
       ${corr ? `<div class="correction">✎ ${G.esc(corr)}</div>` : ""}
       ${i.instruction && !a.expired ? `<div class="instr"><strong>${T("के गर्ने", "What to do")}:</strong> ${G.esc(i.instruction)}</div>` : ""}
       ${a.hazard !== "earthquake" && !a.expired ? `<p class="afxrow">${G.affChip(a.districts)}</p>` : ""}
@@ -355,7 +355,7 @@
     };
     const cmp = CMP[s] || CMP.severity;
     list.sort(cmp);
-    const act = list.filter((a) => !a.expired), exp = list.filter((a) => a.expired).sort((a, b) => s === "severity" ? b.sent.localeCompare(a.sent) : cmp(a, b));
+    const act = list.filter((a) => !a.expired && !a.supersededBy), exp = list.filter((a) => a.expired || a.supersededBy)   /* a notice replaced by a newer one is no longer active */.sort((a, b) => s === "severity" ? b.sent.localeCompare(a.sent) : cmp(a, b));
     $("nActive").textContent = `(${G.num(act.length)})`;
     $("nExpired").textContent = `(${G.num(exp.length)})`;
     /* home: the first three alerts, the rest one tap away, so the page stays short */
