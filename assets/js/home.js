@@ -193,7 +193,7 @@
   function summary() {
     const el = $("sumcard"), p = picked;
     if (!p) {
-      const act = data.alerts.filter((a) => !a.expired);
+      const act = data.alerts.filter((a) => !a.expired && !a.supersededBy);   /* a notice replaced by a newer one is no longer active */
       el.innerHTML = `<p class="kick">${T("नक्सामा केही थिच्नुहोस्", "Tap something on the map")}</p>
         <p class="sumh">${act.length ? T(`${G.num(act.length)} चालु सूचना`, `${act.length} active alert${act.length > 1 ? "s" : ""}`) : T("कुनै चालु सूचना छैन", "No active alert")}</p>
         ${act.slice(0, 3).map((a) => `<button type="button" class="sumpick" data-id="${G.esc(a.identifier)}"><span aria-hidden="true">${HZICON[a.hazard] || "⚠"}</span> ${G.esc(G.headline(a, a.info[G.lang]))}</button>`).join("")}`;
@@ -244,7 +244,7 @@
       <p class="meta">${T("बार = अहिलेको सतह; सुन्तला रेखा = चेतावनी तह; रातो रेखा = खतरा तह।", "Bar = current level; orange line = warning level; red line = danger level.")} ${T("स्रोत", "Source")}: <a href="${G.esc(gauges.url)}" target="_blank" rel="noopener">${G.esc(T(gauges.source_ne, gauges.source_en))}</a> · ${G.esc(T(gauges.as_of_ne, gauges.as_of_en))}</p>`;
   }
   function glance() {
-    const act = data.alerts.filter((a) => !a.expired);
+    const act = data.alerts.filter((a) => !a.expired && !a.supersededBy);   /* a notice replaced by a newer one is no longer active */
     const wx = data.alerts.filter((a) => a.hazard === "weather").sort((a, b) => b.sent.localeCompare(a.sent))[0];
     const rc = roads.routes.reduce((m, r) => ((m[r.status] = (m[r.status] || 0) + 1), m), {});
     const below = gauges.gauges.filter((g) => gaugeState(g) === "below").length;
@@ -262,7 +262,7 @@
 
   /* ---------- KPIs ---------- */
   function kpis() {
-    const act = data.alerts.filter((a) => !a.expired), exp = data.alerts.filter((a) => a.expired);
+    const act = data.alerts.filter((a) => !a.expired && !a.supersededBy), exp = data.alerts.filter((a) => a.expired || a.supersededBy);
     const hzc = {}; data.alerts.forEach((a) => (hzc[a.hazard] = (hzc[a.hazard] || 0) + 1));
     const dset = new Set(data.alerts.flatMap((a) => a.districts)), dact = new Set(act.flatMap((a) => a.districts));
     const latest = data.alerts.reduce((m, a) => (a.sent > m ? a.sent : m), "");

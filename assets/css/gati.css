@@ -3147,3 +3147,9 @@ li.brkhero .trust.t-Official,body[data-page=sources] .trust.t-Official,.afsrc .t
 @media(max-width:700px){.vzmeh{grid-template-columns:auto minmax(0,1fr)}.vzmeh .vzmebtn{grid-column:1/-1;width:100%}.vzmepre{grid-template-columns:repeat(2,minmax(0,1fr))}.vzmepin{width:48px;height:48px}}
 .vzdays li{padding-left:2px;padding-right:2px}.vzdays li *{overflow-wrap:normal;word-break:normal;hyphens:none}.vzdays li small,.vzdays li em,.vzdays li i{font-size:.66rem}
 @media(max-width:720px){.tabbar a span:not(.tico){white-space:normal!important;text-overflow:clip;line-height:1.1;text-align:center;font-size:.64rem;max-height:2.3em}}
+/* phones: the calendar comes straight after the day's sentence; agency names in the 7-day table are not cut */
+@media(max-width:700px){.mxpage.vp .hncards{display:none}.vzheat th[scope=row]{white-space:normal;overflow:visible;text-overflow:clip;font-size:.76rem;line-height:1.15;width:26%}.vzheat thead th:first-child{width:26%}}
+/* Feed on phones: the swipe hint sits under the card's text, not on it */
+@media(max-width:720px){.feedwrap:has(.feed:not(.flist)) .fcard .fmain{padding-bottom:34px}.feedwrap:has(.feed:not(.flist)) .fhint{bottom:74px;font-size:.72rem;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:99px}}
+/* small tiles: whole words, never a word cut in two */
+.gdt{flex:1 1 92px;overflow-wrap:normal}.gdt span{overflow-wrap:normal;word-break:normal;hyphens:none;font-size:.74rem;line-height:1.2;display:block}
