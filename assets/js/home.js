@@ -188,7 +188,7 @@
   function srcLinks(keys) { return keys.map((k) => `<a href="${G.esc(roads.sources[k].u)}" target="_blank" rel="noopener">${G.esc(ne() ? roads.sources[k].ne : roads.sources[k].en)}</a>`).join(" · "); }
   function alertBlock(a) { const i = a.info[G.lang];
     return `<div class="chips">${G.sevChip(a.severity)}${G.trustChip(a.trust)}${a.expired ? `<span class="tag exp">${T("म्याद सकियो", "Expired")}</span>` : `<span class="tag">${T("चालु", "Active")}</span>`}</div>
-      <p class="sumh">${G.esc(i.headline)}</p><p class="meta">${G.esc(agency(a))} · ${G.npt(a.sent)}</p>
+      <p class="sumh">${G.esc(G.headline(a, i))}</p><p class="meta">${G.esc(agency(a))} · ${G.npt(a.sent)}</p>
       <p class="meta"><a href="#${encodeURIComponent(a.identifier)}">${T("सूचीमा पूरा विवरण", "Full details in list")}</a> · <a href="${G.esc(i.web)}" target="_blank" rel="noopener">${T("मूल सूचना", "Original")} ↗</a></p>`; }
   function summary() {
     const el = $("sumcard"), p = picked;
@@ -196,7 +196,7 @@
       const act = data.alerts.filter((a) => !a.expired);
       el.innerHTML = `<p class="kick">${T("नक्सामा केही थिच्नुहोस्", "Tap something on the map")}</p>
         <p class="sumh">${act.length ? T(`${G.num(act.length)} चालु सूचना`, `${act.length} active alert${act.length > 1 ? "s" : ""}`) : T("कुनै चालु सूचना छैन", "No active alert")}</p>
-        ${act.slice(0, 3).map((a) => `<button type="button" class="sumpick" data-id="${G.esc(a.identifier)}"><span aria-hidden="true">${HZICON[a.hazard] || "⚠"}</span> ${G.esc(a.info[G.lang].headline)}</button>`).join("")}`;
+        ${act.slice(0, 3).map((a) => `<button type="button" class="sumpick" data-id="${G.esc(a.identifier)}"><span aria-hidden="true">${HZICON[a.hazard] || "⚠"}</span> ${G.esc(G.headline(a, a.info[G.lang]))}</button>`).join("")}`;
       el.querySelectorAll(".sumpick").forEach((b) => (b.onclick = () => { picked = { type: "alert", a: data.alerts.find((x) => x.identifier === b.dataset.id) }; summary(); }));
       return;
     }
@@ -308,7 +308,7 @@
     for (let g = 0; g <= mx; g += Math.max(1, Math.ceil(mx / 4))) { const y = H - (g / mx) * (H - 20); s += `<line x1="${pad}" x2="${W - 8}" y1="${y}" y2="${y}" class="grid"/><text x="${pad - 6}" y="${y + 4}" text-anchor="end" class="ax">${G.num(g)}</text>`; }
     all.forEach((d, i) => {
       let y = H; const l = [...byDay[d]].sort((a, b) => G.SEVORDER.indexOf(b.severity) - G.SEVORDER.indexOf(a.severity));
-      l.forEach((a) => { const h = (H - 20) / mx; y -= h; s += `<rect x="${pad + i * bw + 2}" y="${y}" width="${Math.max(2, bw - 4)}" height="${h - 1.5}" rx="2" fill="${G.SEVCOLOR[a.severity]}"><title>${G.esc(a.info[G.lang].headline)}</title></rect>`; });
+      l.forEach((a) => { const h = (H - 20) / mx; y -= h; s += `<rect x="${pad + i * bw + 2}" y="${y}" width="${Math.max(2, bw - 4)}" height="${h - 1.5}" rx="2" fill="${G.SEVCOLOR[a.severity]}"><title>${G.esc(G.headline(a, a.info[G.lang]))}</title></rect>`; });
       const dd = +d.slice(8), lab = dd === 1 || i === 0 || i === all.length - 1 || dd % 5 === 0;
       if (lab) s += `<text x="${pad + i * bw + bw / 2}" y="${H + 22}" text-anchor="middle" class="ax">${G.num(dd)}</text>`;
       if (dd === 1 || i === 0) s += `<text x="${pad + i * bw + bw / 2}" y="${H + 42}" text-anchor="middle" class="ax b">${T(["","","","","","","","","सेप्टेम्बर","अक्टोबर","नोभेम्बर",""][+d.slice(5, 7) - 1] || d.slice(5, 7), ["","","","","","","","","Sep","Oct","Nov",""][+d.slice(5, 7) - 1] || d.slice(5, 7))}</text>`;
@@ -422,7 +422,7 @@
       const bs = window.BS && window.BS.toBS(y, m, dd);
       const main = G.cal === "bs" && bs ? (ne() ? `${window.BS.MN[bs.m - 1]} ${bs.d}` : `${bs.d} ${window.BS.ME[bs.m - 1]}`) : (ne() ? `${["जनवरी","फेब्रुअरी","मार्च","अप्रिल","मे","जुन","जुलाई","अगस्ट","सेप्टेम्बर","अक्टोबर","नोभेम्बर","डिसेम्बर"][m - 1]} ${dd}` : `${dd} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1]}`);
       return G.num(main) + ", " + (ne() ? window.BS.WN[wd] : window.BS.WE[wd].slice(0, 3)); };
-    const rows = act.map((a) => `<li><span class="wd">${T("अहिले चालु", "Active now")}</span><span class="wt">${G.sevChip(a.severity)} <a href="${RT}alerts/${G.esc(a.identifier)}/">${G.esc(a.info[G.lang].headline)}</a> <span class="meta">${G.esc(agency(a))} · ${T("म्याद", "until")} ${G.npt(a.expires)}</span></span></li>`)
+    const rows = act.map((a) => `<li><span class="wd">${T("अहिले चालु", "Active now")}</span><span class="wt">${G.sevChip(a.severity)} <a href="${RT}alerts/${G.esc(a.identifier)}/">${G.esc(G.headline(a, a.info[G.lang]))}</a> <span class="meta">${G.esc(agency(a))} · ${T("म्याद", "until")} ${G.npt(a.expires)}</span></span></li>`)
       .concat(ev.map((e) => `<li><span class="wd">${dlabel(e.date_ad)}</span><span class="wt">${e.type === "closure" ? "🚧" : "🗓"} ${G.esc(T(e.title_ne, e.title_en))} ${G.trustChip(e.trust || "Official")} <a class="meta" href="${G.esc(e.sourceUrl)}" target="_blank" rel="noopener">${T("स्रोत", "Source")} ↗</a></span></li>`));
     box.innerHTML = `<h3 style="margin-top:0">${T("यो हप्ता", "This week")}</h3>` + (rows.length ? `<ul class="week">${rows.join("")}</ul>` : `<p class="meta">${T("यो हप्ता गतिमा केही छैन; खतरा छैन भन्ने होइन।", "Nothing in Gati this week; that does not mean no risk.")}</p>`) +
       `<p class="meta">${G.esc(T(cal.note_ne || "", cal.note_en || ""))} ${T("तोकिएको सडक बन्दको आधिकारिक सूचना भेटिएन, त्यसैले राखिएको छैन।", "No officially announced planned closure was found, so none is listed.")} <a href="${RT}map/?view=patro">${T("पूरा पात्रो", "Full calendar")}</a></p>`;
@@ -470,7 +470,7 @@
     const paint = () => {
       const w = allAlerts.filter((a) => a.hazard === "weather").sort((a, b) => b.sent.localeCompare(a.sent))[0];
       const extra = forecastHome(wxDoc && wxDoc.forecast24);
-      const head = w ? (() => { const i = w.info[G.lang], live = Date.parse(w.expires) > now; return `<p class="hisum">${G.esc(i.headline)}</p><div class="atrust">${G.trustChip(w.trust)}${live ? "" : `<span class="tag exp">${T("म्याद सकियो", "Expired")}</span>`}<span class="meta">${T("स्रोतको समय", "Source time")}: ${G.npt(i.params["gati:sourceTime"] || w.sent)} · <a class="wxsrc" href="${G.esc(i.web)}" target="_blank" rel="noopener">${T("स्रोत", "Source")} ↗</a></span></div>`; })() : "";
+      const head = w ? (() => { const i = w.info[G.lang], live = Date.parse(w.expires) > now; return `<p class="hisum">${G.esc(G.headline(w, i))}</p><div class="atrust">${G.trustChip(w.trust)}${live ? "" : `<span class="tag exp">${T("म्याद सकियो", "Expired")}</span>`}<span class="meta">${T("स्रोतको समय", "Source time")}: ${G.npt(i.params["gati:sourceTime"] || w.sent)} · <a class="wxsrc" href="${G.esc(i.web)}" target="_blank" rel="noopener">${T("स्रोत", "Source")} ↗</a></span></div>`; })() : "";
       box.innerHTML = head + extra || `<p class="meta">${T("उपलब्ध छैन", "Not available")}</p>`;
     };
     paint();
@@ -478,7 +478,7 @@
   }
   /* Full archive on /alerts/: the static list is Nepali; re-render it in the chosen language */
   function archive() { const ul = document.querySelector("ul.archive"); if (!ul || !data) return;
-    ul.innerHTML = [...data.alerts].sort((a, b) => b.sent.localeCompare(a.sent)).map((a) => `<li><a href="${G.esc(a.identifier)}/">${G.esc((a.info[G.lang] || a.info.ne).headline)}</a> <span class="meta">${G.npt(a.sent)}</span></li>`).join(""); }
+    ul.innerHTML = [...data.alerts].sort((a, b) => b.sent.localeCompare(a.sent)).map((a) => `<li><a href="${G.esc(a.identifier)}/">${G.esc(G.headline(a, a.info[G.lang] || a.info.ne))}</a> <span class="meta">${G.npt(a.sent)}</span></li>`).join(""); }
   function all() { archive(); riverHi(); roadHi(); wxHome(); if (!map && PAGE === "roads") { roadList(); summary(); } myDistrict(); thisWeek(); dsearch(); kpis(); glance(); drawMap(); gaugesCard(); charts(); render(); updates(); }
   initMap(); fillDistricts(); all();
   sel.onchange = sortSel.onchange = showExp.onchange = render;

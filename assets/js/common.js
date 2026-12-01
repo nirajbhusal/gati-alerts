@@ -20,7 +20,23 @@
   /* Lists and cards show the short agency name once, as a label; the full name stays on the alert's own page and in
      Details. A headline that starts with that same short name ("DHM: …") drops the repeat. */
   G.agencyFull = (i) => String((i && i.senderName) || "").split(" — ")[0].split(" · ")[0];
-  G.headline = (a, i) => { const h = String((i && i.headline) || ""), s = String(G.agencyOf(a) || ""); return /^[A-Z]{2,8}$/.test(s) && h.indexOf(s + ":") === 0 ? h.slice(s.length + 1).trim().replace(/^[a-z]/, (c) => c.toUpperCase()) : h; };
+  /* DHM's five-day bulletin speaks in map colours ("yellow (be updated)"). For the public the same notice is said in
+     plain words: what may happen, where, on which days, and whether to stay informed, be prepared or act. Only the
+     wording of the headline changes; the notice, its colour and DHM's own text stay in the details. An unfamiliar
+     headline is shown as it is. */
+  const WXCOL = { ne: [["पहेँलो", "अद्यावधिक रहनुहोस्", "हुन सक्छ", "ताजा जानकारी लिइरहनुहोस्"], ["सुन्तले", "तयार रहनुहोस्", "हुने सम्भावना बढी छ", "तयार रहनुहोस्"], ["रातो", "प्रतिकार्य गर्नुहोस्", "हुँदै छ", "तुरुन्त सुरक्षित हुनुहोस्"]],
+    en: [["yellow", "be updated", "possible", "stay informed"], ["orange", "be prepared", "likely", "be prepared"], ["red", "take action", "expected", "act now to stay safe"]] };
+  const wxPlain = (a, i, h) => { if (!/dhm-5day-bulletin/.test(a.identifier || "")) return null; const ne = /[ऀ-ॿ]/.test(h), d = String(i.description || ""), cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    if (ne) { if (/देशभर कुनै मौसम चेतावनी छैन/.test(h)) return h.replace(/\s*\(हरियो\)/, "").replace("पाँचै दिन ", "") + "।";
+      const hz = /हिमपात/.test(d) ? "हिमपात" : /वर्षा/.test(d) ? "भारी वर्षा" : /हावाहुरी|आँधी/.test(d) ? "हावाहुरी" : "मौसम खराब";
+      for (const c of WXCOL.ne) { const m = h.match(new RegExp("^(.*?)\\s+मा\\s+(.*?)\\s*भाग\\s+" + c[0] + "\\s*\\([^)]*\\),?\\s*(.*)$")); if (m) return `${m[1]} मा ${m[2]} भागमा ${hz} ${c[2]}; ${c[3]}।${m[3] ? " " + m[3].replace(/चेतावनी छैन$/, "मौसम चेतावनी छैन") + "।" : ""}`; }
+      return null; }
+    if (/no (weather )?warning anywhere|no warning .* (all|five) /i.test(h) && !/yellow|orange|red/i.test(h)) return cap(h.replace(/\s*\(green\)/i, "")) + ".";
+    const hz = /snow/i.test(d) ? "Snow" : /rain/i.test(d) ? "Heavy rain" : /wind|storm/i.test(d) ? "Strong wind" : "Bad weather";
+    for (const c of WXCOL.en) { const m = h.match(new RegExp("^(.*?)\\s+" + c[0] + "\\s*\\([^)]*\\)\\s+on\\s+(.*?)(?:;\\s*(.*))?$", "i")); if (m) return `${hz} ${c[2]} in ${m[1]} on ${m[2]}; ${c[3]}.${m[3] ? " " + cap(m[3]).replace(/^No warning/, "No weather warning") + "." : ""}`; }
+    return null; };
+  G.headline = (a, i) => { const h0 = String((i && i.headline) || ""), s0 = String(G.agencyOf(a) || ""), bare = /^[A-Z]{2,8}$/.test(s0) && h0.indexOf(s0 + ":") === 0 ? h0.slice(s0.length + 1).trim() : h0, px = i ? wxPlain(a, i, bare) : null; if (px) return px;
+    const h = String((i && i.headline) || ""), s = String(G.agencyOf(a) || ""); return /^[A-Z]{2,8}$/.test(s) && h.indexOf(s + ":") === 0 ? h.slice(s.length + 1).trim().replace(/^[a-z]/, (c) => c.toUpperCase()) : h; };
   G.srcLabel = (a, i) => `<abbr class="srcl" title="${String(G.agencyFull(i)).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]))}">${String(G.agencyOf(a)).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]))}</abbr>`;
   /* Display preferences, kept in this browser only. */
   const pref = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };

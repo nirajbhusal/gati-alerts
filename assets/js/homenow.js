@@ -9,7 +9,7 @@
   const RK = { Extreme: 4, Severe: 3, Moderate: 2, Minor: 1, Unknown: 0 }, WLC = { yellow: "#d4a100", orange: "#f28c1e", red: "#dc2626" }, WLN = { yellow: ["पहेँलो", "Yellow"], orange: ["सुन्तले", "Orange"], red: ["रातो", "Red"] };
   let D = null;
   const ico = (id, col) => `<span class="hnico" style="--c:${col}" aria-hidden="true">${G.MIC ? G.MIC(id, 22) : ""}</span>`;
-  const place = (a) => { const i = a.info[G.lang] || a.info.ne, hd = String(i.headline || ""), k = hd.indexOf(":"); return [k > 0 ? hd.slice(0, k).trim() : hd, k > 0 ? hd.slice(k + 1).trim() : ""]; };
+  const place = (a) => { const i = a.info[G.lang] || a.info.ne; if (/dhm-5day-bulletin/.test(a.identifier || "")) return [G.headline(a, i), ""]; const hd = String(i.headline || ""), k = hd.indexOf(":"); return [k > 0 ? hd.slice(0, k).trim() : hd, k > 0 ? hd.slice(k + 1).trim() : ""]; };
   function draw() {
     if (!D) return; const now = Date.now(), al = (D.al && D.al.alerts) || [];
     const act = al.filter((a) => a.trust === "Official" && !a.expired && !a.supersededBy && a.msgType !== "Cancel" && Date.parse(a.expires || "2999-01-01") > now && a.hazard !== "earthquake");
