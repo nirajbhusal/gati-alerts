@@ -55,7 +55,7 @@
     return card(L("भरोसा चिह्न, निकाय अनुसार", "Trust labels by agency"), `<div class="gdtrs">${rows}</div>`, [[R + "about/#trust", L("भरोसा चिह्नको अर्थ", "What the labels mean")]], L("अद्यावधिक", "Updated") + " " + G.npt(D.alerts.generated)); };
   B.quakes = (D) => { const A = (D.alerts.alerts || []).filter((a) => a.hazard === "earthquake");
     const per = [["seismonepal.gov.np", "https://seismonepal.gov.np/ne"], ["earthquake.usgs.gov", "https://earthquake.usgs.gov/"]].map(([s, u]) => {
-      const m = A.filter((a) => a.sender === s).map((a) => ({ t: a.sent, m: parseFloat(((a.info.en || a.info.ne).params || {})["gati:magnitude"]) || 0, id: a.identifier })).sort((x, y) => x.t.localeCompare(y.t));
+      const m = A.filter((a) => a.sender === s).map((a) => ({ t: a.sent, m: parseFloat(String(((a.info.en || a.info.ne).params || {})["gati:magnitude"] || "").replace(/^M\s*/i, "")) || 0, id: a.identifier })).sort((x, y) => x.t.localeCompare(y.t));
       const mx = 7, w = 100 / Math.max(1, m.length);
       const svg = `<svg class="gdspark" viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label="${E(agName(s) + ": " + m.map((q) => N(q.m)).join(", "))}">${m.map((q, i) => `<rect class="gdgrow" x="${i * w + w * 0.2}" width="${w * 0.6}" y="${40 - (40 * q.m) / mx}" height="${(40 * q.m) / mx}" style="--c:var(--gdblue)"><title>${E(N(q.m))}</title></rect>`).join("")}</svg>`;
       const top = m.reduce((a, q) => (q.m > a ? q.m : a), 0), last = m[m.length - 1];

@@ -90,6 +90,7 @@
     /* a timed closure the police have announced on a road of this route belongs in the verdict, not only in the section text */
     if (G.brkMarks) G.brkMarks().then((M) => { const ids = new Set(P.map((x) => x[2].id)), hit = M.filter((m) => ids.has(m.road)), box = out.querySelector(".rsum"), big = box && box.querySelector(".bigmsg"); if (!hit.length || !big) return;
       if (RTS[0].st === "ok") big.textContent = T("बाटोका खण्ड खुला देखिन्छन्, तर बाटोमा निश्चित समयको बन्द लागू छ।", "The corridors show open, but a timed closure is in force on the way.");
+      box.querySelectorAll(".rtimed").forEach((x) => x.remove());   /* the route is drawn again when the language or data changes: one notice, not one per draw */
       const el = document.createElement("div"); el.className = "rtimed"; el.innerHTML = hit.map((m) => { const i = m.alert.info[G.lang] || m.alert.info.ne; return `<p><b>⚠ ${T("यो बाटोमा निश्चित समयको बन्द", "Timed closure on this route")}:</b> ${esc(i.headline)} ${m.inside ? `<span class="tag rs-blocked">${T("अहिले बाटो बन्द", "Road closed now")}</span>` : m.win ? `<span class="tag rs-open">${T("अहिले बाटो खुला", "Road open now")}</span>` : ""} <a href="${R}alerts/${m.id}/">${T("पूरा सूचना", "Full notice")} →</a></p>`; }).join(""); big.after(el); }).catch(() => {});   /* the drive view (assets/js/hwdrive.js) */
     try { const u = new URL(location.href); u.searchParams.set("from", f.value); u.searchParams.set("to", t.value); history.replaceState(null, "", u); } catch (e) {}
     pops();

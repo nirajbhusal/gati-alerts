@@ -81,7 +81,7 @@
         `DHM · ${st ? LC() : ""}${E(T(RV.as_of_ne, RV.as_of_en))} ${G.trustChip("Official")}${G.staleChip(RV.as_of + "T12:00:00" + G.tzIso)}`, st || G.isStale(RV.as_of + "T12:00:00" + G.tzIso))); }
     /* latest quake with magnitude chip */
     const q = AL ? AL.alerts.filter((a) => a.hazard === "earthquake").sort((a, b) => b.sent.localeCompare(a.sent))[0] : null;
-    if (q) { const qi = q.info[G.lang] || q.info.ne, mg = ((q.info.en.params || {})["gati:magnitude"]) || "", mv = parseFloat(mg) || 0, ar = q.areas[0] ? (q.areas[0][G.lang] || q.areas[0].en) : "";
+    if (q) { const qi = q.info[G.lang] || q.info.ne, mg = ((q.info.en.params || {})["gati:magnitude"]) || "", mv = parseFloat(String(mg).replace(/^M\s*/i, "")) || 0, ar = q.areas[0] ? (q.areas[0][G.lang] || q.areas[0].en) : "";
       rows.push(row("eq", "earthquakes/", T("पछिल्लो भूकम्प", "Latest quake"), `<span class="tdmag" style="--mc:${mv >= 6 ? "#D93025" : mv >= 5 ? "#F28C1E" : mv >= 4 ? "#7c3aed" : "#8a96a3"}">M ${N(mg.replace(/\s*ML/, ""))}<small>ML</small></span><span class="tdtxt">${E(ar || qi.headline)}</span>`,
         `${E(G.agencyOf(q))} · ${G.npt((qi.params || {})["gati:sourceTime"] || q.sent)} ${G.trustChip(q.trust)}`, false)); }
     /* air gauge */
