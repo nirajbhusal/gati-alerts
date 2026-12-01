@@ -3125,3 +3125,25 @@ li.brkhero .trust.t-Official,body[data-page=sources] .trust.t-Official,.afsrc .t
 #hviz .vzgt b::before,#hviz .vzgt b::after,#hviz .vzgt small::before,#hviz .vzgt small::after{content:none!important}
 .vzgi svg{width:24px;height:24px}
 #hviz .vzg span.vzgt{display:grid!important;gap:2px;height:auto!important;min-height:0!important;background:none!important;position:static!important;border-radius:0!important;overflow:visible!important;width:auto!important;margin:0!important;padding:0!important}
+/* Nepal at a glance, in detail: each card shows its subject, says its one line first, and keeps the source small */
+#hviz .vz{border-radius:20px;padding:16px 18px 12px;gap:12px;border-color:var(--line)}
+#hviz .vz.vzsj{border-top:4px solid var(--sj)}
+#hviz .vzh{border-bottom:0;padding-bottom:0;gap:10px;justify-content:flex-start}#hviz .vzh h3{flex:1;min-width:0}
+.vzhi{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--sj) 14%,transparent);color:var(--sj)}.vzhi svg{color:var(--sj)!important}
+#hviz .vz.vzsj>.vzsay{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--sj) 8%,var(--surface2,transparent));border-left:4px solid var(--sj);font-size:1rem;line-height:1.4}
+#hviz .vzf{border-top:0;padding-top:2px;font-size:.74rem;opacity:.85}
+#hviz .vzh a{background:none;border-color:transparent;color:var(--sj,var(--ink))!important;font-weight:700;padding:4px 0}
+/* My district */
+#hviz .vzme{border:0;background:linear-gradient(120deg,color-mix(in srgb,#0F7C86 12%,var(--surface)),var(--surface) 62%);box-shadow:inset 0 0 0 1px color-mix(in srgb,#0F7C86 26%,var(--line));border-top:0!important}
+.vzmeh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}.vzmeh h3{margin:0;font-size:1.25rem}.vzmeh .vzsay{font-weight:500;color:var(--slate)}
+.vzmepin{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#0F7C86;color:#fff;box-shadow:0 0 0 7px color-mix(in srgb,#0F7C86 20%,transparent)}.vzmepin svg{color:#fff!important}
+.vzmebtn{font:800 .95rem/1 Inter,Mukta,sans-serif;padding:13px 20px;border-radius:99px;border:0;background:#0B1424;color:#fff;cursor:pointer;min-height:46px;transition:transform .15s ease}.vzmebtn:hover{transform:translateY(-2px)}
+.vzmebtn.alt{background:none;color:var(--ink);border:1px solid var(--line);padding:9px 16px;min-height:40px;font-weight:700}
+.vzmepre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.vzmepre span{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px dashed color-mix(in srgb,#0F7C86 35%,var(--line));color:#0F7C86}
+.vzmepre b{font-size:.84rem;color:var(--ink);line-height:1.25}.vzmepre i{grid-column:2;height:8px;width:60%;border-radius:4px;background:var(--line)}.vzmepre svg{width:22px;height:22px;color:#0F7C86!important}
+#hviz .vzme .vzmt{border:0;background:var(--surface);border-radius:14px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line)}#hviz .vzme .vzmt .vzic{width:26px;height:26px}
+#hviz .vzme .vzmt.ok{box-shadow:inset 0 0 0 1px color-mix(in srgb,#16a34a 40%,var(--line));background:color-mix(in srgb,#16a34a 7%,var(--surface))}.vzmt.ok .vzic{color:#16a34a}.vzmt.ok b{color:#166534}html[data-theme=dark] .vzmt.ok b{color:#86efac}
+#hviz .vzme .vzmt.warn{background:color-mix(in srgb,#F28C1E 9%,var(--surface))}#hviz .vzme .vzmt.bad{background:color-mix(in srgb,#DC2626 9%,var(--surface))}
+@media(max-width:700px){.vzmeh{grid-template-columns:auto minmax(0,1fr)}.vzmeh .vzmebtn{grid-column:1/-1;width:100%}.vzmepre{grid-template-columns:repeat(2,minmax(0,1fr))}.vzmepin{width:48px;height:48px}}
+.vzdays li{padding-left:2px;padding-right:2px}.vzdays li *{overflow-wrap:normal;word-break:normal;hyphens:none}.vzdays li small,.vzdays li em,.vzdays li i{font-size:.66rem}
+@media(max-width:720px){.tabbar a span:not(.tico){white-space:normal!important;text-overflow:clip;line-height:1.1;text-align:center;font-size:.64rem;max-height:2.3em}}
