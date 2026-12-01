@@ -3092,3 +3092,9 @@ li.brkhero .trust.t-Official,body[data-page=sources] .trust.t-Official,.afsrc .t
 .sv-steam{animation:svsteam 2s ease-in-out infinite}@keyframes svsteam{0%{transform:translateY(4px);opacity:0}40%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
 .sv-snow{animation:svsnow 3s linear infinite}@keyframes svsnow{to{transform:translateY(26px);opacity:.2}}
 .sv-flowd{stroke-dasharray:10 8;animation:svflowd 1s linear infinite}@keyframes svflowd{to{stroke-dashoffset:-18}}}
+/* Home: no empty places. The district card fills its row beside Before you travel, and alert cards share the row's full width however many there are. */
+@media(min-width:1000px){.homev3>#hme{align-self:stretch!important;display:flex;flex-direction:column;justify-content:space-between;gap:14px}.homev3>#hme .afhmain{flex:1;align-content:center}}
+.homev3 #active{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+@media(min-width:900px){.homev3 #active>article:only-of-type{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:28px;align-items:start}.homev3 #active>article:only-of-type>.ahead,.homev3 #active>article:only-of-type>h4,.homev3 #active>article:only-of-type>.aarea,.homev3 #active>article:only-of-type>.atime,.homev3 #active>article:only-of-type>.atrust{grid-column:1}.homev3 #active>article:only-of-type>.instr,.homev3 #active>article:only-of-type>.afxrow,.homev3 #active>article:only-of-type>details,.homev3 #active>article:only-of-type>.correction{grid-column:2}.homev3 #active>article:only-of-type>.instr{grid-row:1/span 4;align-self:start;margin-top:0}}
+.hgsteps2 a small{padding-left:0!important;margin-top:0!important;flex-basis:auto}
+@media(min-width:900px){.homev3 #active>article:only-of-type>.instr{grid-row:1/span 2}.homev3 #active>article:only-of-type>.afxrow{grid-row:3}.homev3 #active>article:only-of-type>details{grid-row:4/span 3}}
