@@ -82,13 +82,13 @@
     ["travel", "यात्रा", "Travel", [["roads", "roads/", "सडक", "Roads"], ["route", "route/", "मार्ग जाँच", "Route check"], ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"]]],
     ["help", "सहायता", "Help", [["contacts", "contacts/", "आपतकालीन नम्बर", "Emergency numbers"], ["health", "health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood"], ["safety", "safety/", "के गर्ने", "What to do"]]],
     ["reports", "नागरिक रिपोर्ट", "Reports", [["report", "report/", "नागरिक रिपोर्ट", "Citizen reports"]]],
-    ["about", "बारेमा र थप", "About and more", [["about", "about/", "बारेमा", "About"], ["sources", "sources/", "स्रोत", "Sources"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["log", "log/", "परिवर्तन लग", "Change log"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["lite", "lite/", "गति Lite", "Gati Lite"]]],
+    ["about", "बारेमा र थप", "About and more", [["about", "about/", "बारेमा", "About"], ["impact", "impact/", "प्रभाव", "Impact"], ["get-involved", "get-involved/", "सहभागी हुनुहोस्", "Get involved"], ["sources", "sources/", "स्रोत", "Sources"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["log", "log/", "परिवर्तन लग", "Change log"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["lite", "lite/", "गति Lite", "Gati Lite"]]],
   ];
   const DSHORT = { about: "About" };   /* shorter English group names for the desktop menu */
   const areaOf = (id) => AREAS.find((a) => a[3].some((x) => x[0] === id));
   /* shorter English labels for the desktop menu row only */
   const SHORT = { fuel: "Fuel", notifications: "Notifications", trek: "Trekking", air: "Air", route: "Route", weather: "Weather", contacts: "Emergency", health: "Beds & blood", safety: "Safety", log: "Changes" };
-  G.PAGES = [...NAV, ...MORE, ["notifications", "notifications/", "सूचना र नोटिफिकेसन", "Alerts & notifications"], ["affected", "affected/", "के म प्रभावित छु?", "Am I affected?"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["report", "report/", "नागरिक रिपोर्ट", "Citizen reports"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["lite", "lite/", "गति Lite", "Gati Lite"]];
+  G.PAGES = [...NAV, ...MORE, ["notifications", "notifications/", "सूचना र नोटिफिकेसन", "Alerts & notifications"], ["affected", "affected/", "के म प्रभावित छु?", "Am I affected?"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["report", "report/", "नागरिक रिपोर्ट", "Citizen reports"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["impact", "impact/", "प्रभाव", "Impact"], ["get-involved", "get-involved/", "सहभागी हुनुहोस्", "Get involved"], ["lite", "lite/", "गति Lite", "Gati Lite"]];
   /* Mobile bottom bar */
   /* Mobile bottom bar: Home, Alerts, Route, Feed, Map, Hazards. Line icons (24px, 1.8 stroke). */
   const ICON = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
@@ -125,6 +125,8 @@
     report: '<path d="M12 4v10M7.5 9.5 12 14l4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/>',
     lite: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/>',
     about: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h0"/>',
+    impact: '<path d="M4 19.5h16"/><path d="M6.5 16v-4M11 16V8M15.500 16v-6M20 16V5"/>',
+    "get-involved": '<circle cx="9" cy="8.5" r="3"/><path d="M3.500 19c.8-3.200 3-4.800 5.500-4.800s4.700 1.600 5.500 4.800"/><path d="M17.500 8v6M14.500 11h6"/>',
     sources: '<path d="M9.5 14.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14.5 9.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
     api: '<path d="m8.5 7.5-4.5 4.5 4.5 4.5M15.5 7.5l4.5 4.5-4.5 4.5"/>',
     log: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
