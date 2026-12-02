@@ -3372,10 +3372,10 @@ html[data-theme=dark] .ghero{background:radial-gradient(120% 140% at 0 0,#1B2F4D
 @media(max-width:820px){.ghero{grid-template-columns:minmax(0,1fr);border-radius:24px;padding:16px}.ghero .ghnow{order:-1}.ghero.home .ghq,.ghero.home .ghfree{display:none}.ghero.home h1{font-size:1.6rem}.ghero.home h1 br{display:none}.ghbtn{flex:1;justify-content:center;min-height:46px;padding:0 14px}.ghcta{margin-top:12px}}
 .ghbtn{white-space:nowrap}.ghero.home{padding:clamp(16px,2.4vw,26px) clamp(16px,3vw,34px);margin-bottom:10px}.ghero.home .ghnow h2{font-size:clamp(1.15rem,2.1vw,1.45rem)}
 @media(max-width:820px){.ghgo .ghbtn{font-size:.92rem}}
-/* Welcome: the Gati mark sending its signal */
-.ghlogo{position:relative;width:84px;height:84px;margin:0 0 22px}.ghlogo img{position:relative;z-index:1;display:block;width:84px;height:84px;border-radius:22px;box-shadow:0 12px 28px rgba(226,54,43,.35)}
-.ghlogo i{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:26px;border:3px solid #E2362B;opacity:0}
-@media(prefers-reduced-motion:no-preference){.ghlogo img{animation:ghbob 3.2s ease-in-out infinite}.ghlogo i{animation:ghwave 2.7s ease-out infinite}.ghlogo i:nth-child(2){animation-delay:.9s}.ghlogo i:nth-child(3){animation-delay:1.8s}
-  @keyframes ghwave{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.5);opacity:0}}@keyframes ghbob{50%{transform:translateY(-5px) scale(1.03)}}}
-@media(prefers-reduced-motion:reduce){.ghlogo i:first-child{opacity:.25;transform:scale(1.35)}}
-@media(max-width:820px){.ghlogo{width:64px;height:64px;margin-bottom:16px}.ghlogo img,.ghlogo i{width:64px;height:64px}.ghlogo i{margin:-32px 0 0 -32px;border-radius:20px}.ghlogo img{border-radius:17px}}
+/* Welcome: the signal waves of the Gati mark, the ")))", sent across the background one after another */
+.ghero:has(.ghwaves)::before{display:none}
+.ghwaves{position:absolute;left:-40px;top:0;height:100%;width:auto;min-width:70%;z-index:0;pointer-events:none;fill:none;stroke:#E2362B;stroke-linecap:round;stroke-width:30}
+.ghwaves path{opacity:.07}
+@media(prefers-reduced-motion:no-preference){.ghwaves path{animation:ghsig 3.2s ease-in-out infinite}.ghwaves path:nth-child(2){animation-delay:.35s}.ghwaves path:nth-child(3){animation-delay:.7s}.ghwaves path:nth-child(4){animation-delay:1.05s}.ghwaves path:nth-child(5){animation-delay:1.4s}
+  @keyframes ghsig{0%,55%,100%{opacity:.05}18%{opacity:.19}}}
+@media(max-width:820px){.ghwaves{stroke-width:22;min-width:120%}}
