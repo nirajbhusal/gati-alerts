@@ -1,0 +1,47 @@
+/* The Gati hero, shared by Home and the Welcome page: the tagline on one side and, on the other, what official
+   sources say is in force right now, made hard to miss (severity colour, a live dot, the plain open/closed line for a
+   timed road closure, and the way to the notice). Everything in the card is the same official data Nepal Now shows.
+   Home: sits above the notice banner and replaces the small Nepal Now sentence. Welcome: fills #wlhero. */
+(function () {
+  "use strict";
+  const G = window.Gati, pg = document.body.dataset.page; if (!G || !/^(home|welcome)$/.test(pg)) return;
+  const T = (ne, en) => (G.lang === "ne" ? ne : en), N = (v) => G.num(String(v)), E = G.esc, R = G.root, home = pg === "home";
+  let box = document.getElementById("wlhero");
+  if (!box) { const main = document.getElementById("main"); if (!main) return; const w = document.createElement("div"); w.className = "wrap gherowrap"; box = document.createElement("section"); w.append(box); (document.querySelector(".breaking") || main).before(w); }
+  box.className = "ghero" + (home ? " home" : ""); box.setAttribute("aria-live", "polite");
+  const RK = { Extreme: 4, Severe: 3, Moderate: 2, Minor: 1, Unknown: 0 };
+  let D = null;
+  const clock = (m) => { const h = Math.floor(m / 60), mm = m % 60, ap = h < 12 ? "AM" : "PM", h12 = h % 12 || 12; return G.lang === "ne" ? `${N(h12)}${mm ? ":" + N(String(mm).padStart(2, "0")) : ""} ${h < 12 ? "बिहान" : h < 16 ? "दिउँसो" : h < 19 ? "साँझ" : "राति"}` : `${h12}${mm ? ":" + String(mm).padStart(2, "0") : ""} ${ap}`; };
+  function card() {
+    const [al, rd, wx, marks] = D, now = Date.now(), d = new Date(now + G.tzMs), nowM = d.getUTCHours() * 60 + d.getUTCMinutes(), today = d.toISOString().slice(0, 10);
+    const act = al ? al.alerts.filter((a) => a.trust === "Official" && !a.expired && !a.supersededBy && a.msgType !== "Cancel" && Date.parse(a.expires || "2999-01-01") > now && a.hazard !== "earthquake") : [];
+    const routes = rd ? rd.routes : [], blocked = routes.filter((r) => r.status === "blocked").length, oneway = routes.filter((r) => r.status === "oneway").length;
+    const b5 = wx && wx.bulletin5, td = b5 && b5.days ? b5.days.find((x) => x.ad === today) : null;
+    const m = (marks || [])[0], top = act.slice().sort((a, b) => (RK[b.severity] || 0) - (RK[a.severity] || 0) || b.sent.localeCompare(a.sent))[0], a = m ? m.alert : top;
+    const head = (x) => { const i = x.info[G.lang] || x.info.ne; return G.headline ? G.headline(x, i) : i.headline; };
+    const col = a ? G.SEVCOLOR[a.severity] || "#F28C1E" : "#16a34a";
+    let status = "";
+    if (m && m.win) { const s = m.win.s, e = m.win.e, inside = nowM >= s && nowM < e;
+      status = `<p class="ghst ${inside ? "c" : "o"}"><i></i>${inside ? T(`अहिले बाटो बन्द छ · ${clock(e)} बजे खुल्छ`, `Road is closed now · opens at ${clock(e)}`) : nowM < s ? T(`अहिले बाटो खुला छ · ${clock(s)} बजे बन्द हुन्छ`, `Road is open now · closes at ${clock(s)}`) : T(`अहिले बाटो खुला छ · भोलि ${clock(s)} बजे फेरि बन्द`, `Road is open now · closes again at ${clock(s)} tomorrow`)}</p>
+        <div class="ghbar" role="img" aria-label="${E(T(`दैनिक ${clock(s)} देखि ${clock(e)} सम्म बन्द`, `Closed daily ${clock(s)} to ${clock(e)}`))}"><u style="left:${(s / 14.4).toFixed(2)}%;width:${((e - s) / 14.4).toFixed(2)}%"></u><b style="left:${(nowM / 14.4).toFixed(2)}%"></b></div>`; }
+    const WL = { green: ["ok", T("आज मौसम चेतावनी छैन", "No weather warning today")], yellow: ["warn", T("मौसम: ताजा जानकारी लिनुहोस्", "Weather: stay informed")], orange: ["warn", T("मौसम: तयार रहनुहोस्", "Weather: be prepared")], red: ["bad", T("मौसम: तुरुन्त सुरक्षित हुनुहोस्", "Weather: act now")] };
+    const chips = [[act.length ? "info" : "ok", T(`${N(act.length)} आधिकारिक सूचना चालु`, `${act.length} official notice${act.length === 1 ? "" : "s"} in force`), "alerts/"],
+      [blocked ? "bad" : oneway ? "warn" : "ok", blocked ? T(`${N(blocked)} सडक बन्द`, `${blocked} road${blocked === 1 ? "" : "s"} blocked`) : oneway ? T(`${N(oneway)} खण्ड एकतर्फी`, `${oneway} one-way`) : T("मुख्य सडक बन्द छैन", "No main road blocked"), "roads/"],
+      td && WL[td.level] ? [WL[td.level][0], WL[td.level][1], "weather/"] : null].filter(Boolean);
+    return `<div class="ghnow" style="--k:${col}"><p class="ghlive"><i></i>${T("अहिले · आधिकारिक स्रोतअनुसार", "Right now · per official sources")}</p>
+      ${a ? `<p class="ghag">${G.sevChip ? G.sevChip(a.severity) : ""}<span>${E(G.agencyOf(a))} · ${G.npt(a.sent)}</span></p><h2><a href="${R}alerts/${E(a.identifier)}/">${E(head(a))}</a></h2>${status}`
+        : `<h2>${T("अहिले कुनै आधिकारिक सूचना चालु छैन", "No official notice is in force right now")}</h2><p class="ghquiet">${T("यसको अर्थ खतरा छैन भन्ने होइन।", "That is not an all clear.")}</p>`}
+      <p class="ghchips">${chips.map(([t, l, h]) => `<a class="${t}" href="${R}${h}">${E(l)}</a>`).join("")}</p>
+      <p class="ghgo">${a ? `<a class="ghbtn" href="${R}alerts/${E(a.identifier)}/">${T("सूचना हेर्नुहोस्", "See the notice")} →</a>` : ""}<a class="ghbtn alt" href="${R}map/">${T("नेपाल अहिले", "Nepal Now")} →</a></p></div>`;
+  }
+  function draw() {
+    box.innerHTML = `<div class="ghmain"><p class="ghk">${T("नेपालका आधिकारिक विपद्, मौसम र सडक सूचना", "Nepal's official disaster, weather and road notices")}</p>
+      <h1>${T("सही सूचना,<br>सही समयमा ।", "The right alert,<br>right on time.")}</h1><p class="ghq">${T("ढिलो आएको चेतावनी समाचार मात्र हो।", "A warning that arrives late is only news.")}</p>
+      <p class="ghcta">${home ? `<a class="ghbtn" href="${R}affected/">${T("म प्रभावित छु?", "Am I affected?")} →</a><a class="ghbtn alt" href="${R}route/">${T("मार्ग जाँच", "Route check")}</a>` : `<a class="ghbtn" href="${R}">${T("गति खोल्नुहोस्", "Open Gati")} →</a><a class="ghbtn alt" href="${R}affected/">${T("म प्रभावित छु?", "Am I affected?")}</a>`}</p>
+      <p class="ghfree">${T("निःशुल्क · खुला स्रोत · खाता चाहिँदैन", "Free · Open source · No account")}</p></div>${D ? card() : `<div class="ghnow"><p class="ghlive"><i></i>…</p></div>`}`;
+    if (home) { const m = document.getElementById("main"); if (m) m.classList.add("hashero"); }
+  }
+  draw();
+  const J = (p) => G.json(p).catch(() => null);
+  Promise.all([J("data/alerts.json"), J("data/roads.json"), J("data/weather.json"), G.brkMarks ? G.brkMarks().catch(() => []) : []]).then((d) => { D = d; draw(); G.onLang(draw); setInterval(draw, 60000); });
+})();
