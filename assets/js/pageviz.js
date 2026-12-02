@@ -10,7 +10,7 @@
   const wd = (iso) => { const d = new Date(iso + "T00:00:00Z").getUTCDay(); return window.BS ? T(BS.WN[d].replace("बार", ""), BS.WE[d].slice(0, 3)) : ""; };
   const NEED = { rivers: ["data/rivers.json"], weather: ["data/weather.json"], roads: ["data/roads.json"], earthquakes: ["data/alerts.json"], alerts: ["data/alerts.json"] }[PAGE]; if (!NEED) return;
   const box = document.createElement("section"); box.id = "pviz"; box.className = "pviz";
-  const h1 = main.querySelector("h1"), after = h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === "P" ? h1.nextElementSibling : h1;
+  const h0 = main.querySelector("h1"), h1 = h0 && h0.closest(".phd") ? h0.closest(".phd") : h0, after = h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === "P" ? h1.nextElementSibling : h1;
   const gd = /^(roads|alerts)$/.test(document.body.dataset.page) ? null : document.getElementById("gdash");   /* on Roads and Alerts the summary cards now sit lower; the answer still goes right under the heading */   /* the answer always comes before the older summary cards */
   if (gd) gd.before(box); else if (after && after.parentNode === main) after.insertAdjacentElement("afterend", box); else if (after) after.parentNode.insertAdjacentElement("afterend", box); else main.prepend(box);
   let D = null;

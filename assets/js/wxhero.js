@@ -7,7 +7,7 @@
   const G = window.Gati, main = document.querySelector("body[data-page=weather] main"); if (!G || !main) return;
   const T = (ne, en) => (G.lang === "ne" ? ne : en), E = G.esc, N = (v) => G.num(String(v));
   const box = document.createElement("section"); box.id = "wxhero"; box.className = "wxhero"; box.setAttribute("aria-live", "polite");
-  const hero = main.querySelector(".hero"); (hero || main.firstElementChild).after(box);
+  const hero = main.querySelector(".phd") || main.querySelector(".hero"); (hero || main.firstElementChild).after(box);
   const LV = { green: ["ok", "चेतावनी छैन", "No warning", "#16a34a"], yellow: ["warn", "ताजा जानकारी लिनुहोस्", "Stay informed", "#EAB308"], orange: ["warn2", "तयार रहनुहोस्", "Be prepared", "#F28C1E"], red: ["bad", "तुरुन्त सुरक्षित हुनुहोस्", "Act now", "#DC2626"] };
   const S = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
   const IC = {

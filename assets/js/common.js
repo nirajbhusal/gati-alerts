@@ -721,7 +721,8 @@
   const pc = PC[pg] || "#334155"; document.body.style.setProperty("--pc", pc);
   const hero = h1.closest(".hero"), lead = (hero && hero.querySelector(".lead")) || (h1.nextElementSibling && h1.nextElementSibling.matches("p.lead,p.sub") ? h1.nextElementSibling : null);
   const hd = document.createElement("header"); hd.className = "phd"; hd.innerHTML = `<span class="phdi" aria-hidden="true">${G.MIC ? G.MIC(IC[pg] || pg, 28) || G.MIC("about", 28) : ""}</span><div class="phdt"></div>`;
-  (hero || h1).before(hd); const t = hd.querySelector(".phdt"); t.append(h1); if (lead) t.append(lead);
+  let top = hero || h1; while (top.parentElement && top.parentElement !== main) top = top.parentElement;   /* the header is always a direct child of the page, never inside a column */
+  top.before(hd); const t = hd.querySelector(".phdt"); t.append(h1); if (lead) t.append(lead);
   if (hero) { [...hero.childNodes].forEach((n) => hd.after(n)); hero.remove(); }
   main.classList.add("hasphd");
 })();

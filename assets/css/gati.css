@@ -3281,3 +3281,4 @@ main.hasphd .btn,main.hasphd .sbtn{border-radius:99px}
 .homev3 .hgt0::before,.homev3 .nch::before,.homev3 .vzt::before,.homev3 .hnhead h2::before,.homev3 .svhead h2::before,.homev3 .sechead h2::before{content:"";display:inline-block;width:6px;height:1em;border-radius:3px;background:#E2362B;margin-right:9px;vertical-align:-.12em}
 .homev3 .card,.homev3 .svcard,.homev3 .nowcards,.homev3 .hcard,.homev3 #active>article{border-radius:20px!important;border:1px solid var(--line)!important;box-shadow:none!important}
 .homev3 .hntop{border-radius:24px}.homev3 .hgsteps2 a{border-radius:20px!important}.homev3 .afhero{border-radius:24px}
+body[data-page=weather] main.haswxhero .phd .lead{display:none}.phd .phdt{min-width:0}.phd{width:100%;box-sizing:border-box}
