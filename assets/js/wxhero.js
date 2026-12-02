@@ -1,0 +1,50 @@
+/* Weather and air: the top of the page. One sky panel that says today's weather in plain words, the five days as a
+   row a person can read at a glance, and the measured extremes across DHM's stations. Everything here is DHM's own
+   published data that Gati already holds (5-day warning, 24-hour forecast, station observations); the colours are
+   DHM's warning levels said in words. Nothing is forecast by Gati. */
+(function () {
+  "use strict";
+  const G = window.Gati, main = document.querySelector("body[data-page=weather] main"); if (!G || !main) return;
+  const T = (ne, en) => (G.lang === "ne" ? ne : en), E = G.esc, N = (v) => G.num(String(v));
+  const box = document.createElement("section"); box.id = "wxhero"; box.className = "wxhero"; box.setAttribute("aria-live", "polite");
+  const hero = main.querySelector(".hero"); (hero || main.firstElementChild).after(box);
+  const LV = { green: ["ok", "चेतावनी छैन", "No warning", "#16a34a"], yellow: ["warn", "ताजा जानकारी लिनुहोस्", "Stay informed", "#EAB308"], orange: ["warn2", "तयार रहनुहोस्", "Be prepared", "#F28C1E"], red: ["bad", "तुरुन्त सुरक्षित हुनुहोस्", "Act now", "#DC2626"] };
+  const S = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  const IC = {
+    sun: `<svg viewBox="0 0 48 48" ${S}><circle cx="24" cy="24" r="8" fill="#FBBF24" stroke="#F59E0B"/><g stroke="#F59E0B"><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.300 11.300l3.500 3.500M33.200 33.200l3.500 3.500M11.300 36.700l3.500-3.500M33.200 14.800l3.500-3.500"/></g></svg>`,
+    cloud: `<svg viewBox="0 0 48 48" ${S}><circle cx="17" cy="17" r="6" fill="#FBBF24" stroke="#F59E0B"/><path d="M14 35a7 7 0 0 1 1.500-13.800A9.500 9.500 0 0 1 33.500 19 8 8 0 0 1 34 35z" fill="#fff" stroke="#94A3B8"/></svg>`,
+    snow: `<svg viewBox="0 0 48 48" ${S}><path d="M13 27a7 7 0 0 1 1.500-13.800A9.500 9.500 0 0 1 32.500 11 8 8 0 0 1 33 27z" fill="#fff" stroke="#94A3B8"/><g stroke="#38BDF8"><path d="M16 33v8M12.500 35l7 4M19.500 35l-7 4M30 33v8M26.500 35l7 4M33.500 35l-7 4"/></g></svg>`,
+    rain: `<svg viewBox="0 0 48 48" ${S}><path d="M13 27a7 7 0 0 1 1.500-13.800A9.500 9.500 0 0 1 32.500 11 8 8 0 0 1 33 27z" fill="#fff" stroke="#94A3B8"/><g stroke="#3B82F6"><path d="M16 32l-2 7M24 32l-2 7M32 32l-2 7"/></g></svg>`,
+    mist: `<svg viewBox="0 0 48 48" ${S}><path d="M8 18h26M12 25h28M8 32h22M16 39h20" stroke="#94A3B8"/><circle cx="36" cy="13" r="5" fill="#FBBF24" stroke="#F59E0B"/></svg>`,
+    moon: `<svg viewBox="0 0 48 48" ${S}><path d="M33 29.500A13 13 0 0 1 18.500 15a11 11 0 1 0 14.500 14.500z" fill="#C7D2FE" stroke="#818CF8"/></svg>`,
+    hot: `<svg viewBox="0 0 24 24" ${S}><path d="M12 3a2.500 2.500 0 0 0-2.500 2.500v8a4.500 4.500 0 1 0 5 0v-8A2.500 2.500 0 0 0 12 3z"/><path d="M12 10v6"/></svg>`,
+    drop: `<svg viewBox="0 0 24 24" ${S}><path d="M12 3.500c3 4 5.500 6.800 5.500 10a5.500 5.500 0 0 1-11 0c0-3.200 2.500-6 5.500-10z"/></svg>`,
+  };
+  const pic = (t) => (/snow|हिम/i.test(t) ? "snow" : /rain|shower|thunder|वर्षा|पानी/i.test(t) ? "rain" : /mist|fog|haze|हुस्सु|कुहिरो/i.test(t) ? "mist" : /cloud|बादल|बदली/i.test(t) ? "cloud" : "sun");
+  const wd = (iso) => { const d = new Date(iso + "T00:00:00Z").getUTCDay(); return window.BS ? T(BS.WN[d], BS.WE[d]) : ""; };
+  const day = (ms) => new Date(ms + G.tzMs).toISOString().slice(0, 10);
+  let W = null;
+  function draw() {
+    if (!W) return; const b5 = W.bulletin5, kt = W.forecast24 && W.forecast24.kathmandu, co = W.forecast24 && W.forecast24.country, so = W.station_obs, today = day(Date.now());
+    const days = (b5 && b5.days) || [], td = days.find((d) => d.ad === today) || days[0], L = td ? LV[td.level] || LV.green : null;
+    const hz = (d) => (d.level === "green" ? "sun" : pic(T(d.ne, d.en)));
+    const coming = days.filter((d) => d.ad > today && d.level !== "green");
+    const head = !td ? T("DHM को आजको चेतावनी उपलब्ध छैन", "DHM's warning for today is not available") : td.level === "green" ? T("आज देशभर मौसम चेतावनी छैन", "No weather warning anywhere in Nepal today") : T(`आज: ${L[1]}`, `Today: ${L[2]}`);
+    const sub = !td ? "" : td.level !== "green" ? T(td.ne, td.en) : coming.length ? T(`आउँदा दिनमा: ${coming.map((d) => wd(d.ad)).join(", ")} मा चेतावनी छ।`, `Coming days: a warning on ${coming.map((d) => wd(d.ad)).join(", ")}.`) : T("आउँदा चार दिनमा पनि चेतावनी छैन।", "No warning on the next four days either.");
+    const st = so && so.stations ? so.stations : [], hot = st.filter((x) => x.tmax_c != null).sort((a, b) => b.tmax_c - a.tmax_c)[0], cold = st.filter((x) => x.tmin_c != null).sort((a, b) => a.tmin_c - b.tmin_c)[0], wet = st.filter((x) => x.rain_mm > 0).sort((a, b) => b.rain_mm - a.rain_mm);
+    const stat = (ic, cls, big, lab) => `<div class="wxst ${cls}"><span class="wxsi">${IC[ic]}</span><div><b>${big}</b><small>${lab}</small></div></div>`;
+    box.innerHTML = `<div class="wxsky ${L ? L[0] : "ok"}" style="--k:${L ? L[3] : "#16a34a"}">
+        <div class="wxnow"><p class="wxk">${T("DHM अनुसार, आज", "Per DHM, today")} · ${td ? E(wd(td.ad)) : ""}</p><h2>${E(head)}</h2><p class="wxsub">${E(sub)}</p>
+          ${co ? `<p class="wxco">${E(T(co.day_ne, co.day_en))}</p>` : ""}
+          <p class="wxsrc">${T("स्रोत", "Source")}: <a href="${E((b5 && b5.url) || "https://dhm.gov.np/mfd/")}" target="_blank" rel="noopener">DHM</a>${b5 ? " · " + G.npt(b5.issued) : ""}</p></div>
+        ${kt ? `<div class="wxcity"><p class="wxk">${E(T(kt.name_ne, kt.name_en))} · ${T("२४ घण्टा", "24 hours")}</p>
+          <div class="wxdn"><div class="wxd"><span class="wxpic">${IC[pic(T(kt.day_ne, kt.day_en))]}</span><b>${kt.day_from_c != null ? N(kt.day_from_c) + "°" : "–"}</b><small>${T("दिन", "Day")} · ${E(T(kt.day_ne, kt.day_en))}</small></div>
+            <div class="wxd night"><span class="wxpic">${IC[/mist|fog|हुस्सु|कुहिरो/i.test(T(kt.night_ne, kt.night_en)) ? "mist" : "moon"]}</span><b>${kt.night_from_c != null ? N(kt.night_from_c) + "°" : "–"}</b><small>${T("रात", "Night")} · ${E(T(kt.night_ne, kt.night_en))}</small></div></div>
+          ${kt.day_rain_pct != null ? `<p class="wxrainp">${IC.drop}${T("पानी पर्ने सम्भावना", "Chance of rain")} <b>${N(kt.day_rain_pct)}%</b></p>` : ""}</div>` : ""}</div>
+      ${days.length ? `<ol class="wx5d" aria-label="${T("५ दिनको चेतावनी", "5-day warning")}">${days.map((d) => { const l = LV[d.level] || LV.green; return `<li class="${l[0]}${d.ad === today ? " on" : ""}" style="--k:${l[3]}" title="${E(T(d.ne, d.en))}"><span class="wx5w">${d.ad === today ? T("आज", "Today") : E(wd(d.ad))}</span><span class="wx5p">${IC[hz(d)]}</span><b>${T(l[1], l[2])}</b><small>${G.lang === "ne" ? E(d.bs) : new Date(d.ad + "T12:00:00" + G.tzIso).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</small></li>`; }).join("")}</ol>` : ""}
+      ${st.length ? `<div class="wxstats">${hot ? stat("hot", "hot", N(hot.tmax_c) + "°C", T("सबैभन्दा तातो: ", "Warmest: ") + E(T(hot.ne, hot.en))) : ""}${cold ? stat("hot", "cold", N(cold.tmin_c) + "°C", T("सबैभन्दा चिसो: ", "Coldest: ") + E(T(cold.ne, cold.en))) : ""}${stat("drop", wet.length ? "wet" : "dry", wet.length ? N(wet[0].rain_mm) + T(" मि.मि.", " mm") : T("पानी परेन", "No rain"), wet.length ? T("सबैभन्दा बढी वर्षा: ", "Most rain: ") + E(T(wet[0].ne, wet[0].en)) : T(`${N(st.length)} केन्द्रमा नापिएको`, `measured at ${st.length} stations`))}</div><p class="wxsrc">${T("DHM केन्द्रमा नापिएको, पूर्वानुमान होइन", "Measured at DHM stations, not a forecast")} · ${G.npt(so.issued)}</p>` : ""}
+      <nav class="wxjump" aria-label="${T("यस पृष्ठमा", "On this page")}"><a href="#mydist">${T("मेरो जिल्ला", "My district")}</a><a href="#wxmap">${T("नक्सा", "Map")}</a><a href="#air">${T("हावा", "Air")}</a><a href="#wxmodel">${T("सहरको पूर्वानुमान", "City forecast")}</a></nav>`;
+    main.classList.add("haswxhero");
+  }
+  G.json("data/weather.json").then((w) => { W = w; draw(); G.onLang(draw); }).catch(() => box.remove());
+})();
