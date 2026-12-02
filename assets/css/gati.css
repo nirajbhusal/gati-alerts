@@ -3426,3 +3426,4 @@ html[data-theme=dark] .ghero{background:radial-gradient(120% 140% at 0 0,#1B2F4D
 .wldn{margin:0;color:#C9D4E0;font-size:.78rem;line-height:1.4}
 @media(max-width:700px){.wldrive{padding:8px}.wldrive .hwscene{height:min(70vh,560px)!important}.wldh b{font-size:.95rem}}
 .wlsv a{color:var(--ink)!important;text-decoration:none!important}.wlsvp{display:block;position:relative}.wlsvc{display:grid;gap:3px;padding:12px 14px 14px}.wlsvc b{font-size:1.08rem}.wlsvc small{font-size:.88rem;color:var(--slate);line-height:1.4}.wlsvc *{text-decoration:none!important}.wlsvc b *{color:var(--ink)!important}.wlsvc small *{color:var(--slate)!important}
+html body .wl .wlsv a,html body .wl .wlsv a span,html body .wl .wlsv a b,html body .wl .wlsv a small{text-decoration:none!important}html body .wl .wlsv a b,html body .wl .wlsv a b span{color:var(--ink)!important}html body .wl .wlsv a small,html body .wl .wlsv a small span{color:var(--slate)!important}
