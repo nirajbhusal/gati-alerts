@@ -29,11 +29,11 @@
   const wxPlain = (a, i, h) => { if (!/dhm-5day-bulletin/.test(a.identifier || "")) return null; const ne = /[ऀ-ॿ]/.test(h), d = String(i.description || ""), cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
     if (ne) { if (/देशभर कुनै मौसम चेतावनी छैन/.test(h)) return h.replace(/\s*\(हरियो\)/, "").replace("पाँचै दिन ", "") + "।";
       const hz = /हिमपात/.test(d) ? "हिमपात" : /वर्षा/.test(d) ? "भारी वर्षा" : /हावाहुरी|आँधी/.test(d) ? "हावाहुरी" : "मौसम खराब";
-      for (const c of WXCOL.ne) { const m = h.match(new RegExp("^(.*?)\\s+मा\\s+(.*?)\\s*भाग\\s+" + c[0] + "\\s*\\([^)]*\\),?\\s*(.*)$")); if (m) return `${m[1]} मा ${m[2]} भागमा ${hz} ${c[2]}; ${c[3]}।${m[3] ? " " + m[3].replace(/चेतावनी छैन$/, "मौसम चेतावनी छैन") + "।" : ""}`; }
+      for (const c of WXCOL.ne) { const m = h.match(new RegExp("^(.*?)\\s+(मा|सम्म)\\s+(.*?)\\s*भाग\\s+" + c[0] + "\\s*\\([^)]*\\),?\\s*(.*)$")); if (m) return `${m[1]} ${m[2]} ${m[3]} भागमा ${hz} ${c[2]}; ${c[3]}।${m[4] ? " " + m[4].replace(/चेतावनी छैन$/, "मौसम चेतावनी छैन") + "।" : ""}`; }   /* "… मा" for named days, "… देखि … सम्म" for a run of days */
       return null; }
     if (/no (weather )?warning anywhere|no warning .* (all|five) /i.test(h) && !/yellow|orange|red/i.test(h)) return cap(h.replace(/\s*\(green\)/i, "")) + ".";
     const hz = /snow/i.test(d) ? "Snow" : /rain/i.test(d) ? "Heavy rain" : /wind|storm/i.test(d) ? "Strong wind" : "Bad weather";
-    for (const c of WXCOL.en) { const m = h.match(new RegExp("^(.*?)\\s+" + c[0] + "\\s*\\([^)]*\\)\\s+on\\s+(.*?)(?:;\\s*(.*))?$", "i")); if (m) return `${hz} ${c[2]} in ${m[1]} on ${m[2]}; ${c[3]}.${m[3] ? " " + cap(m[3]).replace(/^No warning/, "No weather warning") + "." : ""}`; }
+    for (const c of WXCOL.en) { const m = h.match(new RegExp("^(.*?)\\s+" + c[0] + "\\s*\\([^)]*\\)\\s+(on|from)\\s+(.*?)(?:;\\s*(.*))?$", "i")); if (m) return `${hz} ${c[2]} in ${m[1]} ${m[2].toLowerCase()} ${m[3]}; ${c[3]}.${m[4] ? " " + cap(m[4]).replace(/^No warning/, "No weather warning") + "." : ""}`; }
     return null; };
   G.headline = (a, i) => { const h0 = String((i && i.headline) || ""), s0 = String(G.agencyOf(a) || ""), bare = /^[A-Z]{2,8}$/.test(s0) && h0.indexOf(s0 + ":") === 0 ? h0.slice(s0.length + 1).trim() : h0, px = i ? wxPlain(a, i, bare) : null; if (px) return px;
     const h = String((i && i.headline) || ""), s = String(G.agencyOf(a) || ""); return /^[A-Z]{2,8}$/.test(s) && h.indexOf(s + ":") === 0 ? h.slice(s.length + 1).trim().replace(/^[a-z]/, (c) => c.toUpperCase()) : h; };
