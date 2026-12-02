@@ -1,7 +1,7 @@
 /* The Gati hero, shared by Home and the Welcome page: the tagline on one side and, on the other, what official
    sources say is in force right now, made hard to miss (severity colour, a live dot, the plain open/closed line for a
    timed road closure, and the way to the notice). Everything in the card is the same official data Nepal Now shows.
-   Home: sits above the notice banner and replaces the small Nepal Now sentence. Welcome: fills #wlhero. */
+   Used on the Welcome page (it fills #wlhero). Home does not load it: Home keeps its own Nepal Now sentence. */
 (function () {
   "use strict";
   const G = window.Gati, pg = document.body.dataset.page; if (!G || !/^(home|welcome)$/.test(pg)) return;
