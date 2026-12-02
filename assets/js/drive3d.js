@@ -199,7 +199,7 @@
     const spotS = foc ? Math.min(S, foc.s0 + 16) : 0;
     /* a route opened zoomed in: on the place a notice names if there is one on the way, else on where the route starts */
     const zoomS = marks[0] ? Math.min(S, marks[0].s0 + 16) : Math.min(S, 180);
-    const startS = foc ? Math.max(0, foc.s0 - 900) : 0;
+    const startS = o.startAt != null ? clamp(+o.startAt || 0, 0, S - 20) : foc ? Math.max(0, foc.s0 - 900) : 0;   /* a caller may start the ride at a given distance along the road */
     const span = Math.max(bx1 - bx0, (by1 - by0) * 1.7, 1500), east = (bx1 - bx0) >= (by1 - by0), midp = at(foc ? (foc.s0 + foc.s1) / 2 : LEN / 2);
     let W = 0, H = 0, dpr = 1, FOV = 46 * RAD;
     const HOME = { tx: (bx0 + bx1) / 2, ty: (by0 + by1) / 2, tz: midp.z, yaw: east ? 0 : 90 * RAD, pitch: 38 * RAD, dist: 0 }, MAXD = Math.max(40000, span * 2.2);
@@ -470,6 +470,7 @@
     G.onLang(() => { if (!el.isConnected) return; text(); hudDraw(); kick(); });
     size(); text(); kick();
     el._seek = (q) => { if (sim) { sim.s = clamp(q, 0, LEN - 10); kick(); } };   /* move the ride along the road (used by the checks) */
+    if (o.auto === "drive" || o.auto === "fly") setTimeout(() => start(o.auto), 350);   /* a caller may open straight into the ride */
     return { end, len: LEN, approx, snap: () => { draw(); const c2 = document.createElement("canvas"); c2.width = cv.width; c2.height = cv.height; c2.getContext("2d").drawImage(cv, 0, 0); return c2; } };   /* snap: the view as it stands, drawn this instant so it can be copied */
   }
   /* the same road as numbers, for the short route view: distance and height along it, sections, bridges and tunnels */

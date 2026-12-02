@@ -16,6 +16,22 @@
       G.onLang(() => nums.querySelectorAll("b[data-n]").forEach((b) => { if (V[b.dataset.n] != null) b.textContent = N(V[b.dataset.n]); }));
     });
   }
-  if (sv) { const fill = () => { if (!G.svPic) return; sv.querySelectorAll("a[data-sv]").forEach((a) => { if (!a.firstChild) a.innerHTML = G.svPic(a.dataset.sv, 0); }); };
+  /* "And more": each chip gets the picture of its page */
+  { const IC = { "contacts/": "contacts", "rivers/": "rivers", "earthquakes/": "earthquakes", "trek/": "trek", "flights/": "route", "health/": "health", "ask/": "ask", "report/": "report" };
+    document.querySelectorAll(".wlchips a").forEach((a) => { const k = Object.keys(IC).find((h) => a.getAttribute("href").endsWith(h)); if (k && G.MIC && !a.querySelector("svg")) a.insertAdjacentHTML("afterbegin", G.MIC(IC[k], 18)); }); }
+  /* "Try the drive": the Nagdhunga tunnel opens here, in a window over the page, already driving */
+  { const T = (ne, en) => (G.lang === "ne" ? ne : en), ph = document.getElementById("wlph"), link = document.querySelector(".wltry");
+    const load = (f) => new Promise((ok, no) => { if (G.drive3d) return ok(); const s = document.createElement("script"); s.src = G.root + "assets/js/" + f; s.onload = ok; s.onerror = no; document.body.appendChild(s); });
+    const openDrive = () => { if (document.querySelector(".wldrive")) return; const d = document.createElement("div"); d.className = "wldrive"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", T("नागढुंगा सुरुङ: चलाएर हेर्नुहोस्", "Nagdhunga tunnel: test drive"));
+      d.innerHTML = `<div class="wldin"><div class="wldh"><b>${T("नागढुंगा सुरुङ · चलाएर हेर्नुहोस्", "Nagdhunga tunnel · test drive")}</b><a href="${G.root}route/?from=ktm&to=mugling">${T("पूरा बाटो", "The whole road")} →</a><button type="button" class="wldx" aria-label="${T("बन्द", "Close")}">✕</button></div><div class="hwscene"><p class="hwwait">${T("दृश्य तयार हुँदै छ…", "Preparing the view…")}</p></div><p class="wldn">${T("वास्तविक सडक रेखा र उचाइ; गाडी र रूख सजावट हुन्। सुरुङ खुला छ कि छैन भनी गतिले पुष्टि गर्दैन।", "Real road line and heights; vehicles and trees are decoration. Gati does not confirm whether the tunnel is open to traffic.")}</p></div>`;
+      let h = null; const close = () => { try { if (h && h.end) h.end(); } catch (e) { /* closing anyway */ } d.remove(); document.body.classList.remove("sheet-open"); };
+      d.addEventListener("click", (e) => { if (e.target === d || e.target.closest(".wldx")) close(); }); document.addEventListener("keydown", function esc(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", esc); } });
+      document.body.append(d); document.body.classList.add("sheet-open"); d.querySelector(".wldx").focus();
+      const sc = d.querySelector(".hwscene");
+      load("drive3d.js").then(() => G.drive3d.open(sc, { legs: [{ id: "prithvi", from: [27.7172, 85.324], to: [27.8561, 84.561], status: "open", name: T("काठमाडौँ–मुग्लिङ (पृथ्वी)", "Kathmandu–Mugling (Prithvi)") }], places: [], label: "", startAt: 16720, auto: "drive" })).then((x) => { h = x; }).catch(() => { location.href = G.root + "route/?from=ktm&to=mugling"; });   /* no 3D on this device: the Route check page still shows the road */
+      if (G.pulse && G.pulse.track) G.pulse.track("welcome-drive"); };
+    if (ph) { ph.addEventListener("click", openDrive); ph.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDrive(); } }); }
+    if (link) link.addEventListener("click", (e) => { e.preventDefault(); openDrive(); }); }
+  if (sv) { const fill = () => { if (!G.svPic) return; sv.querySelectorAll("[data-sv]").forEach((a) => { if (!a.firstChild) a.innerHTML = G.svPic(a.dataset.sv, 0); }); };
     fill(); document.addEventListener("gati:svpic", fill); }
 })();
