@@ -3386,3 +3386,28 @@ html[data-theme=dark] .ghero{background:radial-gradient(120% 140% at 0 0,#1B2F4D
 /* sound button on the Welcome hero */
 .ghsnd{margin:12px 0 0}.ghsbtn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 .82rem/1 Inter,Mukta,sans-serif;cursor:pointer}.ghsbtn[aria-pressed=true]{border-color:#E2362B;color:#C2261C}
 .ntlive{margin-bottom:6px}
+/* ---------- Welcome page: more ways in, the road view on a phone, the map, agencies, numbers, pictures, languages ---------- */
+.wldo{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;align-items:center}
+.wlmorek{margin:18px 0 8px;font-size:.76rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--slate)}html[lang=ne] .wlmorek{letter-spacing:0;font-size:.88rem}
+.wlchips,.wllchips,.wlag p:not(.wlmorek):not(.wlagn){display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.wlchips a,.wlchips a:visited{padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink)!important;font-weight:700;font-size:.9rem;text-decoration:none!important;transition:border-color .15s ease,transform .15s ease}.wlchips a:hover{border-color:#E2362B;transform:translateY(-2px)}.wlchips a *{color:var(--ink)!important}
+.wlphone{margin:0;text-align:center}.wlph{position:relative;margin:0 auto;width:min(250px,100%);padding:10px;border-radius:38px;background:#0B1424;box-shadow:0 24px 54px rgba(11,20,36,.3),inset 0 0 0 2px rgba(255,255,255,.12);transform:rotate(2.5deg)}
+.wlph::before{content:"";position:absolute;left:50%;top:16px;width:64px;height:16px;margin-left:-32px;border-radius:99px;background:#0B1424;z-index:1}
+.wlph img{display:block;width:100%;height:auto;border-radius:28px}
+@media(prefers-reduced-motion:no-preference){.wlph{animation:wlfloat 6s ease-in-out infinite}@keyframes wlfloat{50%{transform:rotate(1.5deg) translateY(-8px)}}}
+.wlphone figcaption{margin-top:16px;font-size:.88rem;color:var(--slate);line-height:1.45}.wlphone figcaption a{font-weight:800;white-space:nowrap}
+.wlag{margin-top:16px;padding:16px 18px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}.wlag .wlmorek{margin-top:0}
+.wlag p span:not(.ne-only):not(.en-only){padding:7px 14px;border-radius:99px;background:var(--surface2,#f4f1ee);font-weight:700;font-size:.9rem}
+.wlagn{margin:10px 0 0!important;font-size:.82rem;color:var(--slate);display:block!important}
+.wlnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.wlnums div{padding:22px 14px;border-radius:22px;background:#0B1424;color:#fff;text-align:center}.wlnums div[hidden]{display:none}
+.wlnums b{display:block;font-size:clamp(2rem,5vw,3.2rem);line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#fff}.wlnums small{display:block;margin-top:8px;font-size:.86rem;color:#C9D4E0;line-height:1.3}.wlnums small *{color:#C9D4E0}
+.wlnums div:first-child{background:#E2362B}.wlnums div:first-child small,.wlnums div:first-child small *{color:#FFE3DF}
+.wlsv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.wlsv a{position:relative;display:block;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--surface);min-height:120px;transition:transform .15s ease,box-shadow .15s ease}.wlsv a:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,20,36,.14)}
+.wlsv .svbig{border-radius:0;display:block}.wlsv .svk{position:absolute;left:10px;top:10px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.wllchips span{padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:1rem}.wllchips i{font-style:normal;font-size:.72rem;font-weight:800;color:#C2261C;vertical-align:.3em}
+/* the mini map in the hero card */
+.ghmap,.ghmap:visited{display:grid;gap:4px;margin:14px 0 0;text-decoration:none!important;color:var(--slate)!important;font-size:.78rem;font-weight:600}.ghmap svg{width:100%;max-width:340px;height:auto}
+.ghmap path{fill:color-mix(in srgb,var(--ink) 9%,var(--surface));stroke:var(--surface);stroke-width:.7}.ghmap path.on{stroke:#fff;stroke-width:.9}.ghmap .dot{stroke:#fff;stroke-width:1.5}.ghmap .ping{fill:none;stroke-width:2;opacity:0}
+@media(prefers-reduced-motion:no-preference){.ghmap .ping{animation:ghping 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ghping{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(3.4)}}}
+@media(max-width:820px){.wldo{grid-template-columns:minmax(0,1fr)}.wlnums{grid-template-columns:repeat(2,minmax(0,1fr))}.wlsv{grid-template-columns:minmax(0,1fr)}.wlph{width:210px}}
+.wl .wlfeats a,.wl .wlfeats a *,.wl .wlchips a,.wl .wlchips a *{text-decoration:none!important}.wl .wlfeats a b,.wl .wlfeats a b *{color:var(--ink)!important}.wl .wlfeats a small,.wl .wlfeats a small *{color:var(--slate)!important}

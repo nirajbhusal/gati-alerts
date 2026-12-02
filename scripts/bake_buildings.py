@@ -20,7 +20,7 @@ def main():
     cells, frame = {}, None
     for f in sorted(glob.glob(os.path.join(D, "*.json"))):
         b = os.path.basename(f)
-        if b == "index.json" or b.endswith(".b.json"): continue
+        if b in ("index.json", "stats.json") or b.endswith(".b.json"): continue
         J = json.load(open(f)); frame = J["frame"]; rid = J["id"]; r = J["road"]; px = py = None
         air = J.get("air"); reach = 14 if air else REACH                       # around an airport, everything within about 850 m of the runway
         if J.get("trail"): continue                                            # trails carry no buildings
