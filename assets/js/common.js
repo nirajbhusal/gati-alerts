@@ -714,7 +714,7 @@
    the page is for. It reuses the page's own heading and lead, so nothing is reworded; Home, the Feed and Nepal Now
    keep their own tops. The colour is also handed to the page (--pc) so card headings can carry it. */
 (function () {
-  const G = window.Gati, pg = document.body.dataset.page, main = document.getElementById("main"); if (!G || !main || !pg || /^(home|stories|map)$/.test(pg) || main.querySelector(".phd")) return;
+  const G = window.Gati, pg = document.body.dataset.page, main = document.getElementById("main"); if (!G || !main || !pg || /^(home|stories|map|welcome)$/.test(pg) || main.querySelector(".phd")) return;
   const PC = { alerts: "#DC2626", notifications: "#DC2626", weather: "#0F7C86", rivers: "#2B7BD6", earthquakes: "#7C3AED", roads: "#EA7A0C", route: "#EA7A0C", flights: "#0EA5E9", trek: "#0F7C86", contacts: "#E11D48", health: "#E11D48", safety: "#16a34a", affected: "#0F7C86", report: "#EA7A0C", reports: "#EA7A0C", ask: "#0B1424" };
   const IC = { flights: "route", privacy: "about", reports: "report", settings: "me" };
   const h1 = main.querySelector("h1"); if (!h1 || h1.classList.contains("vh")) return;
