@@ -17,21 +17,32 @@
 <div class="mxtop"><h1><span class="hm"><span class="ne-only">नेपाल अहिले</span><span class="en-only">Nepal Now</span></span><span class="hp"><span class="ne-only">पात्रो</span><span class="en-only">Patro (calendar)</span></span></h1>
   <div class="seg mpsw" role="group" aria-label="Map / Patro" id="mpsw"><button type="button" data-v="map" aria-pressed="true"><span class="ne-only">नक्सा · कहाँ</span><span class="en-only">Map · where</span></button><button type="button" data-v="patro" aria-pressed="false"><span class="ne-only">पात्रो · कहिले</span><span class="en-only">Patro · when</span></button></div>
   <button type="button" class="mxsheetbtn" id="mxsheetbtn" aria-controls="mxpanel" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="ne-only">फिल्टर</span><span class="en-only">Filters</span></button></div>
-<section class="hnow" id="hnowslot"></section>
-<section class="livebox" data-live="6" hidden></section>
 <div class="mxwrap">
+  <aside class="mxside" id="mxside" aria-label="Nepal Now / नेपाल अहिले">
+    <button type="button" class="mxsgrab" id="mxsgrab" aria-expanded="false" aria-label="Open or close the panel / प्यानल खोल्नुहोस् वा बन्द गर्नुहोस्"><i></i></button>
+    <div class="mxsfind"><a class="mxshome" href="../" aria-label="Home / गृहपृष्ठ"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 10.500 12 4l8.500 6.500"/><path d="M5.500 9.500V20h13V9.500"/></svg></a><label class="mxsfl"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><select id="mxfind" aria-label="Find a district / जिल्ला खोज्नुहोस्"><option value="">…</option></select></label></div>
+    <div class="mxsbrand"><img src="../assets/img/brand/mark-192.png" width="44" height="44" alt=""><p class="mxsttl"><span class="ne-only">नेपाल अहिले</span><span class="en-only">Nepal Now</span></p><p class="mxssub"><span class="ne-only">नेपालको विपद् नक्सा, आधिकारिक स्रोतबाट। गतिले सूचना फैलाउँछ; चेतावनी जारी गर्दैन।</span><span class="en-only">The disaster map of Nepal, from official sources. Gati relays notices; it does not issue warnings.</span></p></div>
+    <section class="hnow" id="hnowslot"></section>
+    <section class="livebox" data-live="6" hidden></section>
+    <details class="mxacc" open><summary><span class="ne-only">नक्सामा के देखाउने</span><span class="en-only">What the map shows</span></summary><div class="mxchipbar" id="mxchipbar" role="group" aria-label="Hazards on the map / नक्साका प्रकोप"></div></details>
+    <details class="mxacc" id="mxacclist" open><summary><span class="ne-only">नक्सामा देखिएका</span><span class="en-only">On the map</span></summary><div class="mxdet" id="mxdet"><div class="mxdin"></div></div></details>
+    <details class="mxacc mxlegw" id="mxlegw"><summary><span class="ne-only">सङ्केत</span><span class="en-only">Legend</span></summary><div class="mxlegend" id="mxlegend" aria-live="polite"></div></details>
+    <details class="mxacc"><summary><span class="ne-only">पात्रो: कहिले</span><span class="en-only">Patro: when</span></summary><p class="mxaccp"><span class="ne-only">उही सूचना दिनअनुसार, बिदा र पर्वसहित।</span><span class="en-only">The same notices by day, with holidays and festivals.</span> <button type="button" class="mxspatro" id="mxspatro"><span class="ne-only">पात्रो खोल्नुहोस्</span><span class="en-only">Open the calendar</span> →</button></p></details>
+    <details class="mxacc"><summary><span class="ne-only">खबर कसरी गर्ने</span><span class="en-only">How to report</span></summary><p class="mxaccp"><span class="ne-only">बाढी, पहिरो वा बन्द सडक देख्नुभयो? “खतराबारे खबर गर्नुहोस्” थिच्नुहोस्। नागरिक रिपोर्ट जाँचपछि मात्र देखिन्छ र कहिल्यै आधिकारिक सूचना बन्दैन।</span><span class="en-only">Seen a flood, a landslide or a blocked road? Press “Report a hazard”. A citizen report is shown only after it is checked, and never becomes an official alert.</span> <a href="../report/"><span class="ne-only">रिपोर्ट पेज</span><span class="en-only">Report page</span> →</a></p></details>
+    <details class="mxacc mxsum" id="mxsum"><summary><span class="ne-only">निकायअनुसार सूचनाको सारांश</span><span class="en-only">Summary of alerts by agency</span></summary>
+<section class="gdash" id="gdash" aria-label="सारांश · Summary"></section>
+</details>
+  </aside>
   <aside class="mxpanel" id="mxpanel" aria-label="Map filters / नक्सा फिल्टर">
     <div class="mxph"><h2><span class="ne-only">फिल्टर</span><span class="en-only">Filters</span></h2><button type="button" class="mxclose" aria-label="Close / बन्द">×</button></div>
     <div class="mxacts"><button type="button" class="mxmine"><span class="ne-only">मेरो जिल्ला</span><span class="en-only">My district</span></button><button type="button" class="mxreset"><span class="ne-only">रिसेट</span><span class="en-only">Reset</span></button><button type="button" class="mxshare"><span class="ne-only">यो दृश्य सेयर</span><span class="en-only">Share view</span></button></div>
     <div class="mxbody"></div>
   </aside>
-  <div class="mxmapcol"><div id="mxmap" role="region" aria-label="Map of alerts, weather warnings, rivers, roads, earthquakes, air and facilities"></div>
-    <div class="mxlegend" id="mxlegend" aria-live="polite"></div></div>
-  <aside class="mxdet" id="mxdet" aria-label="Map details / नक्सा विवरण"><div class="mxdin"></div></aside>
+  <div class="mxmapcol"><div id="mxmap" role="region" aria-label="Disaster map: alerts, weather warnings, roads with trouble, rivers above warning, earthquakes"></div>
+    <button type="button" class="mxpill" id="mxpill" aria-live="polite"></button>
+    <a class="mxreport" href="../report/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.600A2.600 2.600 0 1 1 12 6.400a2.600 2.600 0 0 1 0 5.200z"/></svg><span class="ne-only">खतराबारे खबर गर्नुहोस्</span><span class="en-only">Report a hazard</span></a>
+    <div class="mxrb"><button type="button" id="mxlayers" aria-label="More layers and filters / थप तह र फिल्टर" title="More layers and filters / थप तह र फिल्टर"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 8.500 4.500L12 13 3.500 8.500z"/><path d="m3.500 12.500 8.500 4.500 8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></svg></button><button type="button" id="mxlocate" aria-label="My district / मेरो जिल्ला" title="My district / मेरो जिल्ला"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500"/></svg></button></div></div>
 </div>
-<details class="mxsum" id="mxsum"><summary><span class="ne-only">निकायअनुसार सूचनाको सारांश</span><span class="en-only">Summary of alerts by agency</span></summary>
-<section class="gdash" id="gdash" aria-label="सारांश · Summary"></section>
-</details>
 <section class="patro" id="vpatro" aria-label="पात्रो · Patro">
 <div class="playout"><aside class="pside" id="pside"></aside><section class="pmain">
 <div class="ptools" id="ptools">
@@ -50,4 +61,4 @@
 <details class="card pinfo"><summary><span class="ne-only">यो पात्रोका स्रोत र टिप्पणी</span><span class="en-only">Sources and notes for this calendar</span></summary><div id="pnotes" class="meta"></div></details>
 </section>
 </main><script>/* the calendar view is asked for with ?view=patro (the old Patro address sends people here) */if(/[?&]view=patro/.test(location.search))document.getElementById("main").classList.add("vp")</script><script src="../assets/js/bs.js"></script><script src="../assets/js/common.js"></script><script src="../assets/js/dash.js"></script><script src="../assets/vendor/leaflet/leaflet.js"></script>
-<script src="../assets/js/district.js"></script><script src="../assets/js/routeeng.js"></script><script src="../assets/js/flights.js"></script><script src="../assets/js/mapx.js"></script><script src="../assets/js/patro.js"></script><script src="../assets/js/mappatro.js"></script><script src="../assets/js/live.js"></script><script src="../assets/js/homenow.js"></script></body></html>
+<script src="../assets/js/district.js"></script><script src="../assets/js/routeeng.js"></script><script src="../assets/js/flights.js"></script><script src="../assets/js/mapx.js"></script><script src="../assets/js/patro.js"></script><script src="../assets/js/mappatro.js"></script><script src="../assets/js/mapdis.js"></script><script src="../assets/js/live.js"></script><script src="../assets/js/homenow.js"></script></body></html>
