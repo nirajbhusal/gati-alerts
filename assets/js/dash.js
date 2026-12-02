@@ -27,7 +27,7 @@
   const wide = () => matchMedia("(min-width:760px)").matches;
   const reserve = () => { if (C.h) box.style.minHeight = (wide() ? C.h[1] : C.h[0]) + "px"; };
   reserve();
-  let anchor = pre ? null : C.at ? main.querySelector(C.at) : main.querySelector("h1");
+  let anchor = pre ? null : C.at ? main.querySelector(C.at) : main.querySelector("h1"); if (anchor && anchor.closest(".phd")) anchor = anchor.closest(".phd");   /* the summary goes under the page header, not inside it */
   const spot = C.at && document.querySelector(C.at);
   if (pre) {} else if (spot) spot.before(box); else if (anchor) { let n = anchor.nextElementSibling; while (n && n.matches("p.lead,p.hsub")) { anchor = n; n = n.nextElementSibling; } anchor.after(box); } else main.prepend(box);
 

@@ -3260,3 +3260,25 @@ html[data-theme=dark] .wxcity{background:rgba(255,255,255,.07);border-color:rgba
 .wxjump a,.wxjump a:visited{color:var(--ink)!important;text-decoration:none!important}
 body[data-page=weather] main.haswxhero #wxcast{display:none}body[data-page=weather] main.haswxhero .wxpair{grid-template-columns:minmax(0,1fr)!important}
 body[data-page=weather] main.haswxhero>#mydist{margin-top:4px}
+/* ---------- One look for every inner page ---------- */
+body{--pc:#334155}
+.phd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin:10px 0 16px;padding:18px 20px;border-radius:24px;background:linear-gradient(120deg,color-mix(in srgb,var(--pc) 13%,var(--surface)) 0,var(--surface) 68%);border:1px solid color-mix(in srgb,var(--pc) 22%,var(--line));position:relative;overflow:hidden}
+.phd::after{content:"";position:absolute;right:-70px;top:-90px;width:220px;height:220px;border-radius:50%;border:26px solid color-mix(in srgb,var(--pc) 9%,transparent);pointer-events:none}
+.phdi{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:var(--pc);color:#fff;box-shadow:0 8px 18px color-mix(in srgb,var(--pc) 32%,transparent)}.phdi svg{color:#fff!important;width:30px;height:30px}
+.phd h1{margin:0!important;font-size:clamp(1.5rem,3.6vw,2.1rem)!important;line-height:1.15!important;letter-spacing:-.015em}
+.phd .lead,.phd p{margin:4px 0 0!important;font-size:.98rem!important;line-height:1.45;color:var(--slate);max-width:72ch}
+main.hasphd .card,main.hasphd .sumcard,main.hasphd .roadlist,main.hasphd .chart,main.hasphd .kpi,main.hasphd .fresh,main.hasphd .scard{border-radius:20px!important;border:1px solid var(--line)!important;box-shadow:none!important}
+main.hasphd .card>h2:first-child,main.hasphd .card>.sechead:first-child h2,main.hasphd section.card>h2,main.hasphd .sechead>h2{font-size:1.18rem!important;line-height:1.3;letter-spacing:-.005em}
+main.hasphd .card>h2:first-child::before,main.hasphd .card>.sechead:first-child h2::before{content:"";display:inline-block;width:6px;height:1em;border-radius:3px;background:var(--pc);margin-right:9px;vertical-align:-.12em}
+main.hasphd .sumcard{border-top:1px solid var(--line)!important;border-left:6px solid var(--pc)!important;background:linear-gradient(120deg,color-mix(in srgb,var(--pc) 7%,var(--surface)),var(--surface) 60%)}
+main.hasphd .pviz>*:first-child{border-radius:20px}
+main.hasphd details.card>summary{font-weight:700}main.hasphd .sibs{margin-bottom:2px}
+main.hasphd .btn,main.hasphd .sbtn{border-radius:99px}
+@media(max-width:600px){.phd{padding:14px;gap:12px;border-radius:20px;margin-top:6px}.phdi{width:46px;height:46px;border-radius:14px}.phdi svg{width:24px;height:24px}.phd .lead,.phd p{font-size:.9rem!important}}
+@media print{.phd{background:none;border:0;padding:0}.phdi{display:none}}
+/* Home wears the same look: section titles with the accent bar, cards with the same corners and edge */
+.homev3 .hgt0,.homev3 .nch,.homev3 .vzt,.homev3 .hnhead h2,.homev3 .svhead h2,.homev3 .sechead h2,.homev3 .hmehd h2{font-size:clamp(1.15rem,1rem + .6vw,1.35rem)!important;line-height:1.25;letter-spacing:-.005em}
+.homev3 .hgt0::before,.homev3 .nch::before,.homev3 .vzt::before,.homev3 .hnhead h2::before,.homev3 .svhead h2::before,.homev3 .sechead h2::before{content:"";display:inline-block;width:6px;height:1em;border-radius:3px;background:#E2362B;margin-right:9px;vertical-align:-.12em}
+.homev3 .card,.homev3 .svcard,.homev3 .nowcards,.homev3 .hcard,.homev3 #active>article{border-radius:20px!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.homev3 .hntop{border-radius:24px}.homev3 .hgsteps2 a{border-radius:20px!important}.homev3 .afhero{border-radius:24px}
+body[data-page=weather] main.haswxhero .phd .lead{display:none}.phd .phdt{min-width:0}.phd{width:100%;box-sizing:border-box}

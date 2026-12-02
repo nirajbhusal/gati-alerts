@@ -709,3 +709,20 @@
 
 /* Page totals and one-tap feedback (assets/js/pulse.js): no cookies, no identifiers; off when the browser asks not to be tracked. */
 (function () { const G = window.Gati; if (!G || G.pulse) return; const s = document.createElement("script"); s.src = G.root + "assets/js/pulse.js"; s.defer = true; document.body.appendChild(s); })();
+
+/* One page header for every inner page: the section's picture in its colour, the title, and one line that says what
+   the page is for. It reuses the page's own heading and lead, so nothing is reworded; Home, the Feed and Nepal Now
+   keep their own tops. The colour is also handed to the page (--pc) so card headings can carry it. */
+(function () {
+  const G = window.Gati, pg = document.body.dataset.page, main = document.getElementById("main"); if (!G || !main || !pg || /^(home|stories|map)$/.test(pg) || main.querySelector(".phd")) return;
+  const PC = { alerts: "#DC2626", notifications: "#DC2626", weather: "#0F7C86", rivers: "#2B7BD6", earthquakes: "#7C3AED", roads: "#EA7A0C", route: "#EA7A0C", flights: "#0EA5E9", trek: "#0F7C86", contacts: "#E11D48", health: "#E11D48", safety: "#16a34a", affected: "#0F7C86", report: "#EA7A0C", reports: "#EA7A0C", ask: "#0B1424" };
+  const IC = { flights: "route", privacy: "about", reports: "report", settings: "me" };
+  const h1 = main.querySelector("h1"); if (!h1 || h1.classList.contains("vh")) return;
+  const pc = PC[pg] || "#334155"; document.body.style.setProperty("--pc", pc);
+  const hero = h1.closest(".hero"), lead = (hero && hero.querySelector(".lead")) || (h1.nextElementSibling && h1.nextElementSibling.matches("p.lead,p.sub") ? h1.nextElementSibling : null);
+  const hd = document.createElement("header"); hd.className = "phd"; hd.innerHTML = `<span class="phdi" aria-hidden="true">${G.MIC ? G.MIC(IC[pg] || pg, 28) || G.MIC("about", 28) : ""}</span><div class="phdt"></div>`;
+  let top = hero || h1; while (top.parentElement && top.parentElement !== main) top = top.parentElement;   /* the header is always a direct child of the page, never inside a column */
+  top.before(hd); const t = hd.querySelector(".phdt"); t.append(h1); if (lead) t.append(lead);
+  if (hero) { [...hero.childNodes].forEach((n) => hd.after(n)); hero.remove(); }
+  main.classList.add("hasphd");
+})();
