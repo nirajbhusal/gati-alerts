@@ -14,6 +14,7 @@
   const sndOn = () => !!(G.sound && G.sound.on());
   /* with sound on, the chime plays as the waves light up, a few times, then stays quiet */
   const chime = () => { clearInterval(chimeT); chimes = 0; if (!sndOn()) return; G.sound.test("signal"); chimeT = setInterval(() => { if (!sndOn() || document.hidden || ++chimes >= 4) return clearInterval(chimeT); G.sound.play("signal"); }, 3200); };
+  if (!home) document.addEventListener("pointerdown", (e) => { if (sndOn() && !(e.target.closest && e.target.closest(".ghsbtn"))) G.sound.test("signal"); }, { once: true, passive: true });   /* sound is on by default, but a browser only lets it start once the page has been touched: one chime then */
   box.addEventListener("click", (e) => { const b = e.target.closest(".ghsbtn"); if (!b || !G.sound) return; G.sound.set(!G.sound.on()); draw(); chime(); });
   const clock = (m) => { const h = Math.floor(m / 60), mm = m % 60, ap = h < 12 ? "AM" : "PM", h12 = h % 12 || 12; return G.lang === "ne" ? `${N(h12)}${mm ? ":" + N(String(mm).padStart(2, "0")) : ""} ${h < 12 ? "बिहान" : h < 16 ? "दिउँसो" : h < 19 ? "साँझ" : "राति"}` : `${h12}${mm ? ":" + String(mm).padStart(2, "0") : ""} ${ap}`; };
   function card() {
