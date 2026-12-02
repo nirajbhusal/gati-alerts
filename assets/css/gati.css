@@ -3489,3 +3489,53 @@ body[data-page=roads] #roadList .rl-s{font-size:.76rem;font-weight:800;padding:4
 .d3gate{position:absolute;left:0;top:0;white-space:nowrap;font:800 .95rem/1.1 Mukta,Inter,sans-serif;color:#fff;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.5);transform-origin:center;pointer-events:none}
 .d3gate.d3g-toll{background:#DC143C;border-radius:4px;padding:3px 10px;font-size:.82rem}
 @media(min-width:721px){nav.main .morebtn .mic{flex:none;margin-right:0;opacity:.9}}
+
+/* ---------- Nepal Now as a disaster map: the map fills the screen, controls float over it ---------- */
+main.mxpage:not(.vp){max-width:none!important;padding:0!important;margin:0!important}
+main.mxpage:not(.vp) .mxtop{max-width:none;margin:0;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+main.mxpage:not(.vp) .mxtop h1{font-size:1.25rem;line-height:1.2}
+main.mxpage:not(.vp) .mxtop .mxsheetbtn{display:none}
+main.mxpage:not(.vp) .mxwrap,main.mxpage:not(.vp) .mxwrap.fopen{display:block;position:relative;height:var(--mxh,72vh);overflow:hidden;background:var(--surface2)}
+main.mxpage:not(.vp) .mxmapcol{position:absolute;inset:0}
+main.mxpage:not(.vp) #mxmap{position:absolute;inset:0;height:auto!important;min-height:0!important;border-radius:0;border:0}
+.mxbelow{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
+.mxpage.vp .mxbelow>.mxsum{display:none}
+/* hazards: one row of buttons over the map */
+.mxchipbar{position:absolute;z-index:500;left:60px;top:12px;right:372px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px}
+.mxchipbar::-webkit-scrollbar{display:none}
+.mxchipbar button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--slate);font:600 .88rem/1 Inter,Mukta,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.14);white-space:nowrap}
+.mxchipbar button .mic{color:var(--c);flex:none}
+.mxchipbar button b{font-weight:700;font-size:.78rem;background:var(--surface2);border-radius:999px;padding:2px 7px;color:var(--ink)}
+.mxchipbar button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.mxchipbar button[aria-pressed=true] .mic{color:#fff}.mxchipbar button[aria-pressed=true] b{background:rgba(255,255,255,.25);color:#fff}
+.mxchipbar button[aria-pressed=false]:not(.mxmorel){opacity:.92}
+.mxchipbar .mxmorel{border-style:dashed;color:var(--ink)}
+.mxchipbar button:focus-visible,.mxreport:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+/* the list of what is on the map, and the filters, float over the map */
+@media(min-width:861px){
+  main.mxpage:not(.vp) .mxdet{position:absolute;z-index:600;right:12px;top:12px;bottom:12px;width:348px;max-height:none;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+  main.mxpage:not(.vp) .mxwrap .mxpanel{position:absolute;z-index:700;left:12px;top:64px;bottom:12px;width:320px;max-height:none;border:1px solid var(--line);border-radius:16px;padding:10px 14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+  main.mxpage:not(.vp) .mxwrap.fopen .mxlegw{display:none}
+}
+/* legend: a small card in the corner */
+.mxlegw{position:absolute;z-index:500;left:12px;bottom:26px;max-width:min(340px,calc(100% - 24px));max-height:46%;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.14)}
+.mxlegw>summary{cursor:pointer;font-weight:700;font-size:.85rem;padding:9px 14px;list-style:none;display:flex;align-items:center;gap:8px}.mxlegw>summary::-webkit-details-marker{display:none}
+.mxlegw>summary::after{content:"▾";margin-left:auto;font-size:.8em;opacity:.7}.mxlegw[open]>summary::after{content:"▴"}
+.mxlegw .mxlegend{padding:0 14px 10px!important;gap:6px 14px;font-size:.78rem}
+/* report: always in reach, as on a crowd map */
+.mxreport{position:absolute;z-index:500;left:50%;bottom:26px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:#DC143C;color:#fff!important;font:700 .95rem/1 Inter,Mukta,sans-serif;text-decoration:none!important;box-shadow:0 6px 18px rgba(220,20,60,.4);white-space:nowrap}
+.mxreport::before{content:"+";font-size:1.3rem;font-weight:700;line-height:1}
+.mxreport:hover{background:#B10F31}
+@media(min-width:861px){.mxreport{left:calc(50% - 180px)}}
+main.mxpage:not(.vp) #mxmap .leaflet-top.leaflet-right{right:372px;top:56px}
+@media(max-width:860px){
+  main.mxpage:not(.vp) .mxtop{padding:6px 12px;gap:8px}main.mxpage:not(.vp) .mxtop h1{font-size:1.05rem}
+  main.mxpage:not(.vp) .mpsw{order:0;width:auto;margin-left:auto;display:inline-flex}
+  .mxchipbar{left:56px;right:0;top:10px;padding-right:12px}
+  .mxchipbar button{min-height:38px;padding:0 12px;font-size:.82rem}
+  main.mxpage:not(.vp) #mxmap .leaflet-top.leaflet-right{right:0;top:52px}
+  .mxlegw{left:10px;bottom:74px;max-height:40%}
+  .mxreport{left:auto;right:12px;bottom:74px;transform:none;min-height:46px;padding:0 16px;font-size:.88rem}
+  main.mxpage:not(.vp) .mxdet{position:absolute;bottom:0;z-index:650}
+  main.mxpage:not(.vp) .mxlegend{padding-bottom:10px!important}
+  .mxbelow{padding:14px 12px 90px}
+}

@@ -17,7 +17,7 @@
   const hazards = [...new Set(ALERTS.filter((a) => a.hazard !== "earthquake").map((a) => a.hazard))];
   const agencies = [...new Set(ALERTS.map((a) => G.agencyOf(a)))];
   /* ---- state <-> hash ---- */
-  const DEF = { hz: hazards, sv: SEVS, st: "active", ag: agencies, tr: TR, tm: "30d", pr: "", d: "", L: ["alerts", "wx", "rv", "rd", "eq", "lab"], rvs: ["normal", "warning", "danger"], rds: ["open", "oneway", "blocked", "none"], eqm: "0" };
+  const DEF = { hz: hazards, sv: SEVS, st: "active", ag: agencies, tr: TR, tm: "30d", pr: "", d: "", L: ["alerts", "wx", "rv", "rd", "eq", "lab"], rvs: ["warning", "danger"], rds: ["oneway", "blocked"], eqm: "0" };   /* a disaster map: it opens on what is wrong. Open roads and rivers at normal level are one tap away under Filters. */
   const LISTS = ["hz", "sv", "ag", "tr", "L", "rvs", "rds"];
   let S = JSON.parse(JSON.stringify(DEF));
   const readHash = () => { const q = new URLSearchParams(location.hash.slice(1)); S = JSON.parse(JSON.stringify(DEF)); q.forEach((v, k) => { if (!(k in S)) return; S[k] = LISTS.includes(k) ? (v ? v.split(",") : []) : v; }); };
