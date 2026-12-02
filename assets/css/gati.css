@@ -3488,3 +3488,4 @@ body[data-page=roads] #roadList .rl-s{font-size:.76rem;font-weight:800;padding:4
 /* words on a gate banner and over toll booths in the 3D ride */
 .d3gate{position:absolute;left:0;top:0;white-space:nowrap;font:800 .95rem/1.1 Mukta,Inter,sans-serif;color:#fff;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.5);transform-origin:center;pointer-events:none}
 .d3gate.d3g-toll{background:#DC143C;border-radius:4px;padding:3px 10px;font-size:.82rem}
+@media(min-width:721px){nav.main .morebtn .mic{flex:none;margin-right:0;opacity:.9}}
