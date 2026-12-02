@@ -47,7 +47,7 @@ def main():
     P = read(sys.argv[1:]); total = 0
     for f in sorted(glob.glob(os.path.join(D, "*.json"))):
         b = os.path.basename(f)
-        if b == "index.json" or b.endswith(".b.json"): continue
+        if b in ("index.json", "stats.json") or b.endswith(".b.json"): continue
         J = json.load(open(f, encoding="utf-8"))
         if J.get("air"): continue
         lon0, lat0, kx, ky = J["frame"]; r = J["road"]; n = len(r) // 3
@@ -69,6 +69,7 @@ def main():
         J["places"] = sorted(keep); total += len(keep)
         json.dump(J, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         print(J["id"], len(keep))
+    json.dump({"places": total}, open(os.path.join(D, "stats.json"), "w"))   # the total, for pages that quote it
     print("places", total)
 
 

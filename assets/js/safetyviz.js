@@ -4,7 +4,7 @@
    the people and houses are drawn in the dress and building style of Nepal's hills. */
 (function () {
   "use strict";
-  const G = window.Gati, grid = document.querySelector("body[data-page=safety] .sgrid"), toc = document.querySelector(".stoc"); if (!G || !grid) return;
+  const G = window.Gati, grid = document.querySelector("body[data-page=safety] .sgrid"), toc = document.querySelector(".stoc"); if (!G) return;
   const T = (ne, en) => (G.lang === "ne" ? ne : en), INK = "#14202B", RED = "#DC2626", GRN = "#16a34a", BLU = "#2B7BD6", EAR = "#8A6A4A", YEL = "#F5B301";
   /* ---- small drawing kit (viewBox 0 0 160 100) ---- */
   /* people drawn as people of Nepal: a man in daura-suruwal, waistcoat and Dhaka topi, a woman in kurta and shawl with a tika */
@@ -81,6 +81,9 @@
   const KIND = { d: ["यो गर्नुहोस्", "Do this", GRN, "M5 12.5l4.5 4.5L19 7.5"], x: ["यो नगर्नुहोस्", "Do not", RED, "M6 6l12 12M18 6L6 18"], i: ["यो जान्नुहोस्", "Know this", BLU, "M12 11v6M12 7v.5"] };
   const svg = (inner, cl) => `<svg class="${cl || ""}" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="svc"><rect width="160" height="100" rx="10"/></clipPath></defs><g clip-path="url(#svc)">${inner}</g></svg>`;
   const mark = (k, w) => `<span class="svk svk-${k}" style="--k:${KIND[k][2]}"><svg viewBox="0 0 24 24" width="${w || 18}" height="${w || 18}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${KIND[k][3]}"/></svg></span>`;
+  G.svPic = (id, i) => (S[id] && S[id][i] ? svg(S[id][i][1], "svbig") + mark(S[id][i][0], 18) : "");   /* one picture, for pages that show a sample (the Welcome page) */
+  document.dispatchEvent(new Event("gati:svpic"));
+  if (!grid) return;
   const cards = [...grid.querySelectorAll(".scard")].filter((c) => S[c.id]); if (!cards.length) return;
   const H = cards.map((c) => ({ id: c.id, el: c, tips: [...c.querySelectorAll("li")].map((li) => li.innerHTML), head: c.querySelector("h2").innerHTML, src: (c.querySelector("p.meta") || {}).outerHTML || "" })).filter((h) => h.tips.length === S[h.id].length);
   if (!H.length) return;   /* if the page's points and the drawings ever fall out of step, the written page is left as it is */

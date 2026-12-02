@@ -17,8 +17,14 @@
   if (!home) document.addEventListener("pointerdown", (e) => { if (sndOn() && !(e.target.closest && e.target.closest(".ghsbtn"))) G.sound.test("signal"); }, { once: true, passive: true });   /* sound is on by default, but a browser only lets it start once the page has been touched: one chime then */
   box.addEventListener("click", (e) => { const b = e.target.closest(".ghsbtn"); if (!b || !G.sound) return; G.sound.set(!G.sound.on()); draw(); chime(); });
   const clock = (m) => { const h = Math.floor(m / 60), mm = m % 60, ap = h < 12 ? "AM" : "PM", h12 = h % 12 || 12; return G.lang === "ne" ? `${N(h12)}${mm ? ":" + N(String(mm).padStart(2, "0")) : ""} ${h < 12 ? "बिहान" : h < 16 ? "दिउँसो" : h < 19 ? "साँझ" : "राति"}` : `${h12}${mm ? ":" + String(mm).padStart(2, "0") : ""} ${ap}`; };
+  /* a small map of Nepal: districts an official alert names are filled in its severity colour, a dot marks a place a notice names */
+  function mini(dg, act, marks) { const X0 = 80.0, X1 = 88.25, Y0 = 26.3, Y1 = 30.5, K = Math.cos(28.2 * Math.PI / 180), W = 320, H = Math.round(W * (Y1 - Y0) / ((X1 - X0) * K)), hit = {};
+    act.forEach((a) => (a.districts || []).forEach((c) => { if (!hit[c] || (RK[a.severity] || 0) > (RK[hit[c]] || 0)) hit[c] = a.severity; }));
+    const px = (x, y) => [((x - X0) / (X1 - X0)) * W, H - ((y - Y0) / (Y1 - Y0)) * H], path = (g) => (g.type === "Polygon" ? [g.coordinates] : g.coordinates).map((p) => p[0].filter((_, k) => k % 3 === 0).map((c, k) => (k ? "L" : "M") + px(c[0], c[1]).map((v) => v.toFixed(1)).join(" ")).join("") + "Z").join("");
+    const n = Object.keys(hit).length;
+    return `<a class="ghmap" href="${R}map/" aria-label="${T("नेपाल अहिलेको नक्सा खोल्नुहोस्", "Open the Nepal Now map")}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T("सूचना भएका जिल्ला", "Districts under an alert")}">${dg.features.map((f) => { const c = f.id || f.properties.code; return `<path d="${path(f.geometry)}"${hit[c] ? ` class="on" style="fill:${G.SEVCOLOR[hit[c]] || "#F28C1E"}"` : ""}/>`; }).join("")}${marks.map((m) => { const q = px(m.a[1], m.a[0]), c = G.SEVCOLOR[m.alert.severity] || "#F28C1E"; return `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="5" class="dot" style="fill:${c}"/><circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="5" class="ping" style="stroke:${c}"/>`; }).join("")}</svg><span>${n ? T(`${N(n)} जिल्ला सूचनामा`, `${n} district${n === 1 ? "" : "s"} under an alert`) : T("कुनै जिल्ला सूचनामा छैन", "No district is under an alert")}${marks.length ? " · " + T(`${N(marks.length)} ठाउँ चिह्नित`, `${marks.length} place${marks.length === 1 ? "" : "s"} marked`) : ""}</span></a>`; }
   function card() {
-    const [al, rd, wx, marks] = D, now = Date.now(), d = new Date(now + G.tzMs), nowM = d.getUTCHours() * 60 + d.getUTCMinutes(), today = d.toISOString().slice(0, 10);
+    const [al, rd, wx, marks, dg] = D, now = Date.now(), d = new Date(now + G.tzMs), nowM = d.getUTCHours() * 60 + d.getUTCMinutes(), today = d.toISOString().slice(0, 10);
     const act = al ? al.alerts.filter((a) => a.trust === "Official" && !a.expired && !a.supersededBy && a.msgType !== "Cancel" && Date.parse(a.expires || "2999-01-01") > now && a.hazard !== "earthquake") : [];
     const routes = rd ? rd.routes : [], blocked = routes.filter((r) => r.status === "blocked").length, oneway = routes.filter((r) => r.status === "oneway").length;
     const b5 = wx && wx.bulletin5, td = b5 && b5.days ? b5.days.find((x) => x.ad === today) : null;
@@ -36,6 +42,7 @@
     return `<div class="ghnow" style="--k:${col}"><p class="ghlive"><i></i>${T("अहिले · आधिकारिक स्रोतअनुसार", "Right now · per official sources")}</p>
       ${a ? `<p class="ghag">${G.sevChip ? G.sevChip(a.severity) : ""}<span>${E(G.agencyOf(a))} · ${G.npt(a.sent)}</span></p><h2><a href="${R}alerts/${E(a.identifier)}/">${E(head(a))}</a></h2>${status}`
         : `<h2>${T("अहिले कुनै आधिकारिक सूचना चालु छैन", "No official notice is in force right now")}</h2><p class="ghquiet">${T("यसको अर्थ खतरा छैन भन्ने होइन।", "That is not an all clear.")}</p>`}
+      ${!home && dg ? mini(dg, act, marks || []) : ""}
       <p class="ghchips">${chips.map(([t, l, h]) => `<a class="${t}" href="${R}${h}">${E(l)}</a>`).join("")}</p>
       <p class="ghgo">${a ? `<a class="ghbtn" href="${R}alerts/${E(a.identifier)}/">${T("सूचना हेर्नुहोस्", "See the notice")} →</a>` : ""}<a class="ghbtn alt" href="${R}map/">${T("नेपाल अहिले", "Nepal Now")} →</a></p></div>`;
   }
@@ -48,5 +55,5 @@
   }
   draw();
   const J = (p) => G.json(p).catch(() => null);
-  Promise.all([J("data/alerts.json"), J("data/roads.json"), J("data/weather.json"), G.brkMarks ? G.brkMarks().catch(() => []) : []]).then((d) => { D = d; draw(); G.onLang(draw); setInterval(draw, 60000); });
+  Promise.all([J("data/alerts.json"), J("data/roads.json"), J("data/weather.json"), G.brkMarks ? G.brkMarks().catch(() => []) : [], home ? null : J("data/districts.geojson")]).then((d) => { D = d; draw(); G.onLang(draw); setInterval(draw, 60000); });
 })();
