@@ -338,7 +338,7 @@
     }
     if (rcache === "fail") { el.innerHTML = `<p class="meta">${T("GitHub बाट सङ्ख्या ल्याउन सकिएन।", "Could not load counts from GitHub.")}</p>`; return; }
     el.innerHTML = bars([{ label: G.trustChip("Verified"), n: rcache.Verified, c: "var(--teal)" }, { label: `<span class="trust t-Reported">◌ ${T("जाँच्न बाँकी", "Pending")}</span>`, n: rcache.Reported, c: "#94a3b8" },
-      { label: G.trustChip("Retracted"), n: rcache.Retracted, c: "#14202B" }]) + `<p class="meta"><a href="${RT}reports/">${T("जाँचिएका रिपोर्ट हेर्नुहोस्", "See verified reports")}</a></p>`;
+      { label: G.trustChip("Retracted"), n: rcache.Retracted, c: "#14202B" }]) + `<p class="meta"><a href="${RT}report/#verified">${T("जाँचिएका रिपोर्ट हेर्नुहोस्", "See verified reports")}</a></p>`;
   }
 
   function updates() {

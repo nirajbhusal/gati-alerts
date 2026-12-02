@@ -209,7 +209,7 @@
       <h2>${crFailed ? T("समुदायका रिपोर्ट अहिले ल्याउन सकिएन", "Community reports could not be loaded right now") : n ? T("जाँचिएका रिपोर्ट सबै हेरिसक्नुभयो", "You have seen all checked reports") : T("अहिले जाँचिएको कुनै समुदाय रिपोर्ट छैन", "No checked community reports right now")}</h2>
       <p>${T("यहाँ मोडेरेटरले जाँचेका नागरिक रिपोर्ट मात्र देखिन्छन्। जाँच नभएका रिपोर्ट देखाइँदैनन्।", "Only citizen reports a moderator has checked appear here. Unchecked reports are not shown.")}</p>
       <p><a class="btn" href="${R}report/">${T("खतराबारे खबर गर्नुहोस्", "Report a hazard")}</a></p>
-      <p><a href="${R}reports/">${T("नागरिक रिपोर्ट पेज", "Citizen reports page")}</a> · <a href="${R}about/#trust">${T("गतिले कसरी जाँच्छ", "How Gati checks")}</a></p>
+      <p><a href="${R}report/#verified">${T("नागरिक रिपोर्ट पेज", "Citizen reports page")}</a> · <a href="${R}about/#trust">${T("गतिले कसरी जाँच्छ", "How Gati checks")}</a></p>
       <p class="fdisc">${T("आपत्कालमा १००, १०१, १०२ वा १२३४ मा फोन गर्नुहोस्।", "In an emergency call 100, 101, 102 or 1234.")}</p></div></section>`;
   function drawCommunity() {
     feed.classList.remove("flist"); chips.hidden = true;
