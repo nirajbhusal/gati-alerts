@@ -61,33 +61,32 @@
     const areas = a.areas.map((x) => x[G.lang] || x.en).filter(Boolean).join(" · ");
     const lv = LV[sev], tl = left(a), nd = a.districts.length;
     const na = nAct(), PIN = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.4"/></svg>';
-    return `<div class="fbg"></div><div class="fwm" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${HZ[a.hazard] || HZ.other}</svg></div>
-      ${act && na > 1 && na <= 14 ? `<div class="fprog" aria-hidden="true">${Array.from({ length: na }, (_, n) => `<i${n <= k ? ' class="on"' : ""}></i>`).join("")}</div>` : ""}
-      <div class="fmain">
-        <div class="fhero">${art(a)}<div class="ftags">${G.sevChip(sev)}${status(a)}${G.roadOngoingChip(a)}${G.district && G.district.get() && a.districts.includes(G.district.get()) ? `<span class="tag fmine">📍 ${T("मेरो जिल्ला", "My district")}</span>` : ""}<span class="tag">${esc(T(...(HZN[a.hazard] || [i.event, i.event])))}</span></div><span class="fpos" aria-label="${act ? T("चालु सूचनामध्ये", "Among active alerts") : T("पुरानो सूचना", "Past alert")}">${act ? `${G.num(String(k + 1))} / ${G.num(String(nAct()))}` : T("पुरानो", "Past")}</span></div>
+    /* the reel: the map fills the top, the words sit at the bottom left like a caption, the actions run down the right */
+    const IC = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`, sv = saved().includes(a.identifier);
+    const hz = `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${HZ[a.hazard] || HZ.other}</svg>`;
+    return `<div class="rl" data-k="${k}"><div class="rlbg"></div><div class="rlwm" aria-hidden="true">${hz}</div>
+      <div class="rlvis">${mini(a)}</div>
+      ${act && na > 1 && na <= 14 ? `<div class="rlprog" aria-hidden="true">${Array.from({ length: na }, (_, n) => `<i${n <= k ? ' class="on"' : ""}></i>`).join("")}</div>` : ""}
+      <div class="rlcap">
+        <p class="rlby"><span class="rlav" aria-hidden="true">${hz}</span><a href="${esc(i.web)}" target="_blank" rel="noopener" title="${esc(agency(i))}">${esc(G.agencyOf(a))}</a>${a.trust === "Official" ? `<span class="fok" title="${T("आधिकारिक स्रोत", "Official source")}">✓<span class="vh"> ${T("आधिकारिक", "Official")}</span></span>` : G.trustChip(a.trust)}<small title="${esc(G.npt(srcTime(a, i)))}">· ${G.ago(srcTime(a, i))}</small><span class="rlpos">${act ? `${G.num(String(k + 1))}/${G.num(String(na))}` : T("पुरानो", "Past")}</span></p>
+        <div class="rlchips">${G.sevChip(sev)}${status(a)}${G.roadOngoingChip(a)}${G.district && G.district.get() && a.districts.includes(G.district.get()) ? `<span class="tag fmine">📍 ${T("मेरो जिल्ला", "My district")}</span>` : ""}<span class="tag">#${esc(T(...(HZN[a.hazard] || [i.event, i.event])))}</span><span class="tag">${nd ? `${G.num(String(nd))} ${T("जिल्ला", nd === 1 ? "district" : "districts")}` : T("देशभर", "All Nepal")}</span>${act ? `<span class="tag">${tl[0]} ${tl[1]}</span>` : ""}</div>
         <h2 title="${esc(i.headline)}">${esc(G.headline(a, i))}</h2>
         ${G.roadOngoingLine(a)}
-        ${i.instruction ? `<p class="fins"><strong>${act ? T("के गर्ने", "What to do") : T("त्यति बेलाको निर्देशन", "Instruction at the time")}:</strong> ${esc(i.instruction)}</p>` : ""}
-        <div class="fviz"><div class="fmini" data-k="${k}">${mini(a)}</div>
-          <div class="finfo">
-            <div class="fi"><div class="fmeter" aria-label="${esc(T(G.SEV[sev][0], G.SEV[sev][1]))}">${[1, 2, 3, 4, 5].map((n) => `<i${n <= lv ? ' class="on"' : ""}></i>`).join("")}</div><span>${T("गम्भीरता", "Severity")}</span></div>
-            <div class="fi"><b>${nd ? G.num(String(nd)) : T("देशभर", "All")}</b><span>${nd ? T("जिल्ला", "districts") : T("नेपाल", "Nepal")}</span></div>
-            <div class="fi"><b>${tl[0]}</b><span>${tl[1]}</span></div>
-          </div></div>
-      </div>
-      <div class="flow" style="--sc:${G.SEVCOLOR[sev]}">
-        <p class="fsrcline"><span class="fav" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${HZ[a.hazard] || HZ.other}</svg></span><span class="fby"><a href="${esc(i.web)}" target="_blank" rel="noopener" title="${esc(agency(i))}">${esc(G.agencyOf(a))}</a>${a.trust === "Official" ? `<span class="fok" title="${T("आधिकारिक स्रोत", "Official source")}">✓<span class="vh"> ${T("आधिकारिक", "Official")}</span></span>` : G.trustChip(a.trust)}<small title="${esc(G.npt(srcTime(a, i)))}">${G.ago(srcTime(a, i))}<span class="fnpt"> · ${G.npt(srcTime(a, i))}</span></small></span></p>
-        <details class="fsrc"><summary>${T("स्रोत विवरण", "Source")}</summary>
-          ${areas ? `<p>📍 ${esc(areas)}</p>` : ""}${a.state ? `<p>${G.trustChip(a.state)}</p>` : ""}
-          <p>${T("स्रोतको समय", "Source time")}: ${G.npt(srcTime(a, i))} · ${T("म्याद", "Expires")}: ${G.npt(a.expires)}</p>
-          <p class="fdisc"><a class="relaylink" href="${G.root}about/">${T("गतिले आधिकारिक स्रोत मात्र प्रसारण गर्छ", "Gati relays official sources")}</a></p></details>
+        ${i.instruction ? `<button type="button" class="rlins" data-act="details" data-k="${k}"><strong>${act ? T("के गर्ने", "What to do") : T("त्यति बेलाको निर्देशन", "Instruction at the time")}:</strong> ${esc(i.instruction)} <u>${T("थप", "more")}</u></button>` : ""}
+        <p class="rlrelay"><a class="relaylink" href="${G.root}about/">${T("गतिले आधिकारिक स्रोत मात्र प्रसारण गर्छ", "Gati relays official sources")}</a></p>
       </div>
       <div class="rail">
         <a class="railaf" href="${R}affected/">${PIN}${T("म प्रभावित?", "Affected?")}</a>
+        <button type="button" data-act="save" data-k="${k}" aria-pressed="${sv}">${IC('<path d="M6.5 3.5h11a1 1 0 0 1 1 1V21l-6.500-4.300L5.500 21V4.500a1 1 0 0 1 1-1z"/>')}<i class="rll">${sv ? T("राखियो", "Saved") : T("राख्नुहोस्", "Save")}</i></button>
+        <button type="button" data-act="follow" data-k="${k}">${IC('<path d="M12 5v14M5 12h14"/>')}${T("पछ्याउ", "Follow")}</button>
         <button type="button" data-act="share" data-k="${k}">${G.SHAREICON || ""}${T("सेयर", "Share")}</button>
-        <button type="button" data-act="details" data-k="${k}"><span aria-hidden="true">≡</span>${T("विवरण", "Details")}</button>
-      </div>`;
+        <button type="button" data-act="details" data-k="${k}">${IC('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.500"/>')}${T("विवरण", "Details")}</button>
+      </div><div class="rlburst" aria-hidden="true">${IC('<path d="M6.5 3.5h11a1 1 0 0 1 1 1V21l-6.500-4.300L5.500 21V4.500a1 1 0 0 1 1-1z"/>')}</div></div>`;
   }
+  /* saved notices stay on this device (localStorage "gati-saved"); a double tap on the picture saves too */
+  const saved = () => { try { return JSON.parse(localStorage.getItem("gati-saved") || "[]"); } catch (e) { return []; } };
+  function toggleSave(a, on) { let L = saved(); const has = L.includes(a.identifier); if (on === true && has) return true; L = has ? L.filter((x) => x !== a.identifier) : [a.identifier].concat(L).slice(0, 100); try { localStorage.setItem("gati-saved", JSON.stringify(L)); } catch (e) { /* still shown as saved for this visit */ }
+    feed.querySelectorAll(`.rail [data-act=save][data-k="${items.indexOf(a)}"]`).forEach((b) => { b.setAttribute("aria-pressed", !has); const t = b.querySelector(".rll"); if (t) t.textContent = !has ? T("राखियो", "Saved") : T("राख्नुहोस्", "Save"); }); return !has; }
   function endCard(nAct) { const nOld = items.length - nAct;
     return `<div class="fmain fend"><h2>${nAct ? T("चालु सूचना सबै हेरिसक्नुभयो", "You have seen all active alerts") : T("अहिले गतिमा कुनै चालु सूचना छैन", "No active alert in Gati right now")}</h2>
       <p>${T("यसको अर्थ खतरा छैन भन्ने होइन। आफ्नो क्षेत्रको आधिकारिक सूचना र मौसम हेरिरहनुहोस्।", "This is not an all clear and implies no absence of risk. Keep checking official notices and the weather for your area.")}</p>
@@ -137,8 +136,12 @@
   feed.addEventListener("click", (e) => {
     const t = e.target.closest("[data-act]"); if (!t) return;
     if (t.dataset.act === "older") { showOld = true; draw(); const first = feed.querySelector(".fcard.old"); if (first) first.scrollIntoView({ behavior: "smooth" }); return; }
-    const a = items[+t.dataset.k]; ({ share: shareSheet, qr: qrSheet, details: detailSheet, follow: followSheet })[t.dataset.act](a);
+    const a = items[+t.dataset.k]; if (t.dataset.act === "save") { toggleSave(a); return; }
+    ({ share: shareSheet, qr: qrSheet, details: detailSheet, follow: followSheet })[t.dataset.act](a);
   });
+  { let lastTap = 0; const burst = (rl) => { const k = +rl.dataset.k; toggleSave(items[k], true); const bx = rl.querySelector(".rlburst"); if (bx) { bx.classList.remove("go"); void bx.offsetWidth; bx.classList.add("go"); } };
+    feed.addEventListener("dblclick", (e) => { const rl = e.target.closest(".rl"); if (rl && !e.target.closest(".rail,a,button")) burst(rl); });
+    feed.addEventListener("touchend", (e) => { const rl = e.target.closest && e.target.closest(".rl"); if (!rl || e.target.closest(".rail,a,button")) return; const n = Date.now(); if (n - lastTap < 300) { burst(rl); lastTap = 0; } else lastTap = n; }, { passive: true }); }
   /* Lazy-load: each screen is an empty shell until it nears the viewport. */
   /* the card on screen gets .in, which plays its entrance once */
   const seen = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) en.target.classList.add("in"); }), { root: feed, threshold: 0.55 });
