@@ -3427,3 +3427,41 @@ html[data-theme=dark] .ghero{background:radial-gradient(120% 140% at 0 0,#1B2F4D
 @media(max-width:700px){.wldrive{padding:8px}.wldrive .hwscene{height:min(70vh,560px)!important}.wldh b{font-size:.95rem}}
 .wlsv a{color:var(--ink)!important;text-decoration:none!important}.wlsvp{display:block;position:relative}.wlsvc{display:grid;gap:3px;padding:12px 14px 14px}.wlsvc b{font-size:1.08rem}.wlsvc small{font-size:.88rem;color:var(--slate);line-height:1.4}.wlsvc *{text-decoration:none!important}.wlsvc b *{color:var(--ink)!important}.wlsvc small *{color:var(--slate)!important}
 html body .wl .wlsv a,html body .wl .wlsv a span,html body .wl .wlsv a b,html body .wl .wlsv a small{text-decoration:none!important}html body .wl .wlsv a b,html body .wl .wlsv a b span{color:var(--ink)!important}html body .wl .wlsv a small,html body .wl .wlsv a small span{color:var(--slate)!important}
+/* ---------- Route check, redesigned: a verdict you can read from across the room, the route as a strip, the road view next, sections as short lines ---------- */
+#rout .rsum{--v:#16a34a;border:1px solid color-mix(in srgb,var(--v) 35%,var(--line))!important;border-left:10px solid var(--v)!important;border-radius:26px!important;padding:22px 24px;background:linear-gradient(120deg,color-mix(in srgb,var(--v) 10%,var(--surface)),var(--surface) 62%)}
+#rout .rsum.r-bad{--v:#DC2626}#rout .rsum.r-unk{--v:#EA7A0C}#rout .rsum.r-nc{--v:#7FA98C}
+#rout .rsum .rod{margin:10px 0 0!important;font-size:clamp(1.5rem,4vw,2.3rem)!important;line-height:1.15;letter-spacing:-.02em}#rout .rsum .rod::before{content:none!important}#rout .rsum .rod span{color:var(--v);padding:0 .15em}
+#rout .rsum .bigmsg{font-size:clamp(1.05rem,2vw,1.3rem);margin:8px 0 0}
+.rfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 0}.rfacts div{padding:12px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.rfacts b{display:block;font-size:clamp(1.15rem,2.6vw,1.6rem);line-height:1.1;font-variant-numeric:tabular-nums}.rfacts small{display:block;margin-top:3px;font-size:.76rem;color:var(--slate)}
+.rstrip{margin:18px 0 6px}.rsbar{display:flex;gap:3px;height:14px}.rsbar i{border-radius:7px;background:#16a34a;min-width:10px}.rsbar i.r-bad{background:#DC2626}.rsbar i.r-warn{background:#EA7A0C}.rsbar i.r-nc{background:repeating-linear-gradient(90deg,#9CC7A9 0 8px,#CFE5D6 8px 14px)}
+.rsnodes{display:flex;gap:3px;margin-top:7px}.rsnodes span{min-width:0;display:grid;gap:1px;position:relative;padding-top:8px}.rsnodes span::before{content:"";position:absolute;left:0;top:-13px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--ink)}
+.rsnodes span.end{flex:0 0 auto;text-align:right}.rsnodes span.end::before{left:auto;right:0}
+.rsnodes b{font-size:.84rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rsnodes small{font-size:.7rem;color:var(--slate)}.rsnodes u{text-decoration:none;display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--ink);color:var(--surface);font-size:.7em}
+#rout .rsum>.reta{display:none}
+#rout .rsteps{display:grid;gap:10px;margin:10px 0 18px}#rout .rstep{padding:14px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}#rout .rstep::before{display:none}
+#rout .rstep .rtop b{font-size:1.05rem}.rfirst{margin:6px 0 0!important;line-height:1.5}
+.rmore{margin-top:8px}.rmore summary{cursor:pointer;font-weight:700;font-size:.86rem;color:var(--pc,#EA7A0C);min-height:36px;display:flex;align-items:center}.rmore p{font-size:.9rem;line-height:1.55;color:var(--slate)}
+#rout .rsech{margin:22px 0 4px}
+@media(max-width:600px){#rout .rsum{padding:16px;border-radius:22px;border-left-width:8px!important}.rfacts{gap:6px}.rfacts div{padding:10px}.rsnodes b{font-size:.72rem}.rsnodes small{display:none}}
+/* ---------- Roads, redesigned: the state of the highways first, counts that filter, then the road itself ---------- */
+body[data-page=roads] main.hasrdhero{display:flex;flex-direction:column}
+body[data-page=roads] main.hasrdhero>.sibs{order:-5}body[data-page=roads] main.hasrdhero>.phd{order:-4}body[data-page=roads] main.hasrdhero>#rdhero{order:-3}
+body[data-page=roads] main.hasrdhero>.grid2{order:1}body[data-page=roads] main.hasrdhero>.hwclose{order:2}body[data-page=roads] main.hasrdhero>#gdash{order:3}body[data-page=roads] main.hasrdhero>#fuel{order:4}body[data-page=roads] main.hasrdhero>#hwk{order:5}body[data-page=roads] main.hasrdhero>#navlist{order:6}body[data-page=roads] main.hasrdhero>.pgshare{order:9}
+body[data-page=roads] main.hasrdhero>#pviz,body[data-page=roads] main.hasrdhero>.rdnote{display:none}
+.rdhero{display:grid;gap:10px;margin:0 0 16px}
+.rdtop{--v:#16a34a;padding:20px 22px;border-radius:26px;border:1px solid color-mix(in srgb,var(--v) 35%,var(--line));border-left:10px solid var(--v);background:linear-gradient(120deg,color-mix(in srgb,var(--v) 10%,var(--surface)),var(--surface) 62%)}
+.rdk{margin:0 0 6px;font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--v)}html[lang=ne] .rdk{letter-spacing:0;font-size:.86rem}
+.rdtop h2{margin:0;font-size:clamp(1.2rem,2.8vw,1.75rem);line-height:1.25;letter-spacing:-.01em}.rdtop h2::before{content:none!important}.rdas{margin:6px 0 0;font-size:.82rem;color:var(--slate)}
+.rdgo{margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap}.rdbtn,.rdbtn:visited{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:#0B1424;color:#fff!important;font-weight:800;text-decoration:none!important}.rdbtn.alt,.rdbtn.alt:visited{background:var(--surface);color:var(--ink)!important;border:1px solid var(--line)}
+.rdtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rdtiles button{--c:#16a34a;display:grid;gap:2px;justify-items:start;text-align:left;padding:14px 16px;border-radius:20px;border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));border-top:6px solid var(--c);background:color-mix(in srgb,var(--c) 8%,var(--surface));color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.rdtiles button:hover{transform:translateY(-2px)}.rdtiles button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.rdtiles b{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}.rdtiles span{font-size:.84rem;font-weight:700;line-height:1.2}
+.rdhint{margin:0;font-size:.8rem;color:var(--slate)}.rdclear{font:700 .82rem/1 Inter,Mukta,sans-serif;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+body[data-page=roads] #roadList{display:grid;gap:6px;list-style:none;margin:0;padding:0}body[data-page=roads] #roadList li[hidden]{display:none}
+body[data-page=roads] #roadList button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);text-align:left;min-height:48px}
+body[data-page=roads] #roadList .rl-bar{width:6px;height:28px;border-radius:3px}body[data-page=roads] #roadList .rl-n{font-weight:700;line-height:1.25}
+body[data-page=roads] #roadList .rl-s{font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,currentColor 12%,transparent);white-space:nowrap}
+@media(max-width:700px){.rdtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.rdtop{padding:16px;border-radius:22px;border-left-width:8px}.rdbtn{flex:1;justify-content:center}}
+#rout .rsum .rsbar i{position:static!important;display:block!important;height:14px!important;width:auto!important;left:auto!important;top:auto!important;margin:0!important;box-shadow:none!important}
