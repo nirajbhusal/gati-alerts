@@ -24,7 +24,7 @@
   const writeHash = () => { const q = new URLSearchParams(); Object.keys(S).forEach((k) => { const a = LISTS.includes(k) ? S[k].join(",") : S[k], b = LISTS.includes(k) ? DEF[k].join(",") : DEF[k]; if (a !== b) q.set(k, a); }); history.replaceState(null, "", "#" + q.toString()); };
   readHash();
   /* ---- map ---- */
-  const map = L.map("mxmap", { zoomSnap: 0.25, minZoom: 6, maxBounds: G.country.map.maxBounds }).fitBounds(G.country.map.bounds);
+  const map = L.map("mxmap", { zoomSnap: 0.25, minZoom: 6, maxBounds: G.country.map.maxBounds }).fitBounds(G.country.map.bounds); G._mxmap = map;   /* live citizen reports draw their dots on this map (assets/js/live.js) */
   const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 16, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   /* Offline base map. When background tiles cannot load:
      1. if the person has saved the offline street map (data/offline/basemap.pmtiles, kept by the service worker), draw it;

@@ -1,1 +1,7 @@
-{"worker": "", "turnstileSiteKey": "", "note": "Set worker to the deployed Worker URL ending in /report (for example https://gati-ask.<account>.workers.dev/report) to let people send reports without a GitHub account. Empty means the form only offers the GitHub route. turnstileSiteKey is optional and only used if the Worker has TURNSTILE_SECRET set."}
+{
+ "worker": "",
+ "turnstileSiteKey": "",
+ "note": "Set worker to the deployed Worker URL ending in /report (for example https://gati-ask.<account>.workers.dev/report) to let people send reports without a GitHub account. Empty means the form only offers the GitHub route. turnstileSiteKey is optional and only used if the Worker has TURNSTILE_SECRET set.",
+ "live": "",
+ "live_note": "Set live to the Worker's base address (for example https://gati-ask.<account>.workers.dev) and set LIVE_REPORTS = \"on\" in worker/wrangler.toml to show live citizen reports (assets/js/live.js). Empty means the feature is off and nothing is shown."
+}

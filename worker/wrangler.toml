@@ -20,6 +20,14 @@ REPORT_PER_IP_PER_DAY = "10"
 REPORT_DAILY_CAP = "300"
 PHOTO_KEEP_DAYS = "30"
 
+# Live citizen reports (GET /live/reports, POST /live/report, POST /live/vote). Off until this says "on".
+# Set the LIVE_SALT secret too (wrangler secret put LIVE_SALT): it salts the hash that stops double votes.
+LIVE_REPORTS = "off"
+LIVE_PER_IP_PER_HOUR = "3"
+LIVE_PER_IP_PER_DAY = "8"
+LIVE_DAILY_CAP = "500"
+LIVE_VOTES_PER_HOUR = "30"
+
 # Rate limit and daily cap counters. Create with: npx wrangler kv namespace create GATI_ASK_KV, then paste the id.
 [[kv_namespaces]]
 binding = "KV"
