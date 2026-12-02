@@ -3465,3 +3465,26 @@ body[data-page=roads] #roadList .rl-bar{width:6px;height:28px;border-radius:3px}
 body[data-page=roads] #roadList .rl-s{font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,currentColor 12%,transparent);white-space:nowrap}
 @media(max-width:700px){.rdtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.rdtop{padding:16px;border-radius:22px;border-left-width:8px}.rdbtn{flex:1;justify-content:center}}
 #rout .rsum .rsbar i{position:static!important;display:block!important;height:14px!important;width:auto!important;left:auto!important;top:auto!important;margin:0!important;box-shadow:none!important}
+
+/* ---------- Desktop menu in groups: the same areas as the phone menu, one dropdown each ---------- */
+@media(min-width:721px){
+  nav.main{gap:4px!important;align-items:center}
+  nav.main .more{position:relative;display:inline-flex}
+  nav.main .morebtn{display:inline-flex!important;align-items:center;gap:6px;white-space:nowrap}
+  nav.main .morebtn .mcar{font-size:.72em;opacity:.7;transition:transform .15s}
+  nav.main .morebtn[aria-expanded=true] .mcar{transform:rotate(180deg)}
+  nav.main .moremenu{top:100%;left:0;min-width:240px;padding:8px;margin-top:0;border-radius:14px;animation:mdrop .14s ease-out}
+  nav.main .moremenu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}
+  nav.main .moremenu.flip{left:auto;right:0}
+  nav.main .moremenu a{white-space:nowrap;font-weight:500;padding:0 12px!important;gap:6px}
+  nav.main .moremenu a[aria-current=page]{color:var(--saffron)!important;font-weight:700;box-shadow:none!important}
+  nav.main .moremenu a:hover{background:rgba(242,140,30,.12)!important}
+}
+@keyframes mdrop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){nav.main .moremenu{animation:none!important}nav.main .morebtn .mcar{transition:none}}
+.rplist{margin-top:28px;padding-top:8px;border-top:1px solid var(--line);scroll-margin-top:90px}.rplist h2{scroll-margin-top:90px}
+#contact{scroll-margin-top:90px;margin-top:24px}
+
+/* words on a gate banner and over toll booths in the 3D ride */
+.d3gate{position:absolute;left:0;top:0;white-space:nowrap;font:800 .95rem/1.1 Mukta,Inter,sans-serif;color:#fff;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.5);transform-origin:center;pointer-events:none}
+.d3gate.d3g-toll{background:#DC143C;border-radius:4px;padding:3px 10px;font-size:.82rem}

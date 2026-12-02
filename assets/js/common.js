@@ -81,13 +81,14 @@
     ["hazards", "मौसम र जोखिम", "Hazards", [["weather", "weather/", "मौसम र हावा", "Weather & air"], ["rivers", "rivers/", "नदी", "Rivers"], ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes"]]],
     ["travel", "यात्रा", "Travel", [["roads", "roads/", "सडक", "Roads"], ["route", "route/", "मार्ग जाँच", "Route check"], ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"]]],
     ["help", "सहायता", "Help", [["contacts", "contacts/", "आपतकालीन नम्बर", "Emergency numbers"], ["health", "health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood"], ["safety", "safety/", "के गर्ने", "What to do"]]],
-    ["reports", "नागरिक रिपोर्ट", "Reports", [["report", "report/", "रिपोर्ट गर्नुहोस्", "Report a hazard"], ["reports", "reports/", "नागरिक रिपोर्ट", "Citizen reports"]]],
-    ["about", "बारेमा र थप", "About and more", [["about", "about/", "बारेमा", "About"], ["sources", "sources/", "स्रोत", "Sources"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["log", "log/", "परिवर्तन लग", "Change log"], ["contact", "contact/", "सम्पर्क", "Contact"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["lite", "lite/", "गति Lite", "Gati Lite"]]],
+    ["reports", "नागरिक रिपोर्ट", "Reports", [["report", "report/", "नागरिक रिपोर्ट", "Citizen reports"]]],
+    ["about", "बारेमा र थप", "About and more", [["about", "about/", "बारेमा", "About"], ["sources", "sources/", "स्रोत", "Sources"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["log", "log/", "परिवर्तन लग", "Change log"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["lite", "lite/", "गति Lite", "Gati Lite"]]],
   ];
+  const DSHORT = { about: "About" };   /* shorter English group names for the desktop menu */
   const areaOf = (id) => AREAS.find((a) => a[3].some((x) => x[0] === id));
   /* shorter English labels for the desktop menu row only */
   const SHORT = { fuel: "Fuel", notifications: "Notifications", trek: "Trekking", air: "Air", route: "Route", weather: "Weather", contacts: "Emergency", health: "Beds & blood", safety: "Safety", log: "Changes" };
-  G.PAGES = [...NAV, ...MORE, ["notifications", "notifications/", "सूचना र नोटिफिकेसन", "Alerts & notifications"], ["reports", "reports/", "नागरिक रिपोर्ट", "Citizen reports"], ["affected", "affected/", "के म प्रभावित छु?", "Am I affected?"], ["contact", "contact/", "सम्पर्क", "Contact"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["report", "report/", "रिपोर्ट गर्नुहोस्", "Report"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["lite", "lite/", "गति Lite", "Gati Lite"]];
+  G.PAGES = [...NAV, ...MORE, ["notifications", "notifications/", "सूचना र नोटिफिकेसन", "Alerts & notifications"], ["affected", "affected/", "के म प्रभावित छु?", "Am I affected?"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["report", "report/", "नागरिक रिपोर्ट", "Citizen reports"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["lite", "lite/", "गति Lite", "Gati Lite"]];
   /* Mobile bottom bar */
   /* Mobile bottom bar: Home, Alerts, Route, Feed, Map, Hazards. Line icons (24px, 1.8 stroke). */
   const ICON = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
@@ -154,10 +155,7 @@
     <a class="mebtn profbtn" id="profbtn" href="${ROOT}me/" aria-label="प्रोफाइल र सेटिङ / Profile & Settings" title="प्रोफाइल र सेटिङ / Profile & Settings"${PAGE === "me" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></a>
     </div>
   </div>
-  <nav class="main" id="mainnav" aria-label="Main"><div class="navtop"><a class="navtopbtn" href="${ROOT}me/"${PAGE === "me" ? ' aria-current="page"' : ""}>👤 ${b("प्रोफाइल र सेटिङ", "Profile & Settings")}</a></div>${mgroups}<a class="navhome" href="${ROOT}" aria-label="गृहपृष्ठ / Home" title="गृहपृष्ठ / Home"${PAGE === "home" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a>${NAV.map(([id, href, ne, en]) =>
-    `<a${id === "ask" ? ' class="navask"' : ""} href="${ROOT}${href}"${id === PAGE ? ' aria-current="page"' : ""}>${MIC(id, 18)}${b(ne, en)}</a>`).join("")+MORE.map(([id, href, ne, en]) => `<a class="nx" data-id="${id}" href="${ROOT}${href}"${id === PAGE ? ' aria-current="page"' : ""}>${MIC(id, 18)}${b(ne, SHORT[id] || en)}</a>`).join("")}
-    <div class="more"><button type="button" class="morebtn" aria-expanded="false" aria-haspopup="true"${MORE.some((m) => m[0] === PAGE) ? ' aria-current="page"' : ""}>${b("थप", "More")} ▾</button>
-      <div class="moremenu" role="menu" hidden>${MORE.map(([id, href, ne, en]) => `<a role="menuitem" data-id="${id}" href="${ROOT}${href}"${id === PAGE ? ' aria-current="page"' : ""}>${MIC(id, 18)}${b(ne, en)}</a>`).join("")}</div></div><a class="mebtn navme" id="mebtn" href="${ROOT}me/" aria-label="प्रोफाइल र सेटिङ / Profile & Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg><span>${b("प्रोफाइल र सेटिङ", "Profile & Settings")}</span></a></nav>`;
+  <nav class="main" id="mainnav" aria-label="Main"><div class="navtop"><a class="navtopbtn" href="${ROOT}me/"${PAGE === "me" ? ' aria-current="page"' : ""}>👤 ${b("प्रोफाइल र सेटिङ", "Profile & Settings")}</a></div>${mgroups}<a class="navhome" href="${ROOT}" aria-label="गृहपृष्ठ / Home" title="गृहपृष्ठ / Home"${PAGE === "home" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a>${AREAS.map(([aid, ne, en, it]) => { const cur = it.some((x) => x[0] === PAGE); return it.length < 2 ? `<a href="${ROOT}${it[0][1]}"${cur ? ' aria-current="page"' : ""}>${MIC(it[0][0], 18)}${b(it[0][2], it[0][3])}</a>` : `<div class="more" data-area="${aid}"><button type="button" class="morebtn" aria-expanded="false" aria-haspopup="true"${cur ? ' aria-current="page"' : ""}>${b(ne, DSHORT[aid] || en)} <span class="mcar" aria-hidden="true">▾</span></button><div class="moremenu" role="menu" hidden>${it.map(([id, href, n, e]) => `<a role="menuitem" data-id="${id}" href="${ROOT}${href}"${id === PAGE ? ' aria-current="page"' : ""}>${MIC(id, 18)}${b(n, e)}</a>`).join("")}</div></div>`; }).join("")}<a class="navask" href="${ROOT}ask/"${PAGE === "ask" ? ' aria-current="page"' : ""}>${MIC("ask", 18)}${b("सोध्नुहोस्", "Ask")}</a><a class="mebtn navme" id="mebtn" href="${ROOT}me/" aria-label="प्रोफाइल र सेटिङ / Profile & Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg><span>${b("प्रोफाइल र सेटिङ", "Profile & Settings")}</span></a></nav>`;
   /* Phone menu drawer: a fixed sheet over the page (no layout shift), Ask Gati card on top, grouped icon rows, Profile & Settings at the bottom */
   const cur = (id) => (id === PAGE ? ' aria-current="page"' : "");
   const mrow = ([id, href, n, e]) => `<a class="mrow" href="${ROOT}${href}"${cur(id)}><span class="mri">${MIC(id, 22)}</span><span class="mrl">${b(n, e)}</span></a>`;
@@ -200,7 +198,7 @@
       ${G.helplinesHtml()}</div>
     <div class="fabout"><p class="find">${b("गति एउटा स्वतन्त्र नागरिक परियोजना हो, कुनै सरकारी निकायको आधिकारिक प्रणाली होइन।", "Gati is an independent citizen project, not an official system of any government agency.")}</p>
       <p class="fwho"><strong>${b("नीरज भुसाल", "Niraj Bhusal")}</strong><span>${b("सिर्जनाकर्ता र सम्पादक", "Creator and Maintainer")}</span></p>
-      <nav class="flinks" aria-label="${G.lang === "ne" ? "थप लिङ्क" : "More links"}"><a href="https://nirajbhusal.github.io/rasuwa-flood-bulletin/">${b("रसुवा–भोटेकोशी बुलेटिन", "Rasuwa–Bhotekoshi bulletin")}</a><a href="${ROOT}report/">${b("रिपोर्ट गर्नुहोस्", "Report")}</a><a href="${ROOT}reports/">${b("नागरिक रिपोर्ट", "Reports")}</a><a href="${ROOT}contact/">${b("सम्पर्क", "Contact")}</a><a href="${ROOT}privacy/">${b("गोपनीयता", "Privacy")}</a><a href="${ROOT}lite/">${b("हल्का संस्करण", "Lite")}</a><a href="${ROOT}alerts/">${b("अभिलेख", "Archive")}</a>${G.country.channels && G.country.channels.telegram ? `<a href="${G.country.channels.telegram}" rel="noopener">Telegram</a>` : ""}<a href="${ROOT}atom.xml">${b("CAP Atom फिड", "CAP Atom feed")}</a><a href="${ROOT}data/alerts.json">JSON</a><a href="https://github.com/${G.country.repository}">GitHub</a></nav></div></div>`;
+      <nav class="flinks" aria-label="${G.lang === "ne" ? "थप लिङ्क" : "More links"}"><a href="https://nirajbhusal.github.io/rasuwa-flood-bulletin/">${b("रसुवा–भोटेकोशी बुलेटिन", "Rasuwa–Bhotekoshi bulletin")}</a><a href="${ROOT}report/">${b("रिपोर्ट गर्नुहोस्", "Report")}</a><a href="${ROOT}report/#verified">${b("नागरिक रिपोर्ट", "Reports")}</a><a href="${ROOT}about/#contact">${b("सम्पर्क", "Contact")}</a><a href="${ROOT}privacy/">${b("गोपनीयता", "Privacy")}</a><a href="${ROOT}lite/">${b("हल्का संस्करण", "Lite")}</a><a href="${ROOT}alerts/">${b("अभिलेख", "Archive")}</a>${G.country.channels && G.country.channels.telegram ? `<a href="${G.country.channels.telegram}" rel="noopener">Telegram</a>` : ""}<a href="${ROOT}atom.xml">${b("CAP Atom फिड", "CAP Atom feed")}</a><a href="${ROOT}data/alerts.json">JSON</a><a href="https://github.com/${G.country.repository}">GitHub</a></nav></div></div>`;
   const tabs = document.createElement("nav");
   tabs.className = "tabbar"; tabs.setAttribute("aria-label", "Quick / छिटो");
   tabs.innerHTML = TABS.map(([id, href, ic, ne, en, area]) => `<a href="${ROOT}${href}"${id === PAGE || (area ? (areaOf(PAGE) || [])[0] === area : id === "alerts" && PAGE !== "map" && PAGE !== "stories" && (areaOf(PAGE) || [])[0] === "alerts") ? ' aria-current="page"' : ""}><span class="tico">${ic.replace("<svg ", `<svg class="mic mic-${id === "stories" ? "feed" : id}" `)}</span><span class="tlab">${b(ne, en)}</span></a>`).join("");
@@ -345,24 +343,23 @@
   document.body.append(footer);
 
   const mb = header.querySelector(".menubtn"), nav = header.querySelector("nav");
-  const morebtn = header.querySelector(".morebtn"), moremenu = header.querySelector(".moremenu");
-  morebtn.onclick = (e) => { e.stopPropagation(); const o = moremenu.hidden; moremenu.hidden = !o; morebtn.setAttribute("aria-expanded", o); };
-  document.addEventListener("click", () => { moremenu.hidden = true; morebtn.setAttribute("aria-expanded", false); });
-  /* nav-full: on desktop every menu item sits inline when the row has room; only what does not fit moves into More, last first */
-  const nxs = [...nav.querySelectorAll("a.nx")], mis = [...moremenu.querySelectorAll("a[data-id]")], moreW = morebtn.closest(".more");
-  const fitNav = () => {
-    if (innerWidth <= 720) { nxs.forEach((a) => (a.hidden = false)); mis.forEach((a) => (a.hidden = false)); moreW.hidden = false; return; }
-    /* desktop: six main items and More. Everything else is in More and in the strip of related pages under the header. */
-    nxs.forEach((a) => (a.hidden = true)); moreW.hidden = false; mis.forEach((a) => (a.hidden = false)); const k = 0;
-    morebtn.toggleAttribute("aria-current", nxs.slice(k).some((a) => a.hasAttribute("aria-current")));
-    if (morebtn.hasAttribute("aria-current")) morebtn.setAttribute("aria-current", "page");
-  };
+  /* desktop menu: one dropdown per area (the same groups as the phone menu). One is open at a time; a click outside, Escape or a choice closes it. */
+  const drops = [...header.querySelectorAll("nav.main .more")], shut = (but) => drops.forEach((d) => { if (d !== but) { d.querySelector(".moremenu").hidden = true; d.querySelector(".morebtn").setAttribute("aria-expanded", "false"); } });
+  drops.forEach((d) => { const btn = d.querySelector(".morebtn"), menu = d.querySelector(".moremenu"), items = () => [...menu.querySelectorAll("a")];
+    const open = (v) => { shut(d); menu.hidden = !v; btn.setAttribute("aria-expanded", String(v)); if (v) { menu.classList.remove("flip"); if (menu.getBoundingClientRect().right > innerWidth - 8) menu.classList.add("flip"); } };
+    btn.onclick = (e) => { e.stopPropagation(); open(menu.hidden); };
+    btn.addEventListener("keydown", (e) => { if (e.key === "ArrowDown") { e.preventDefault(); open(true); items()[0].focus(); } });
+    menu.addEventListener("keydown", (e) => { const L = items(), k = L.indexOf(document.activeElement); if (e.key === "ArrowDown") { e.preventDefault(); L[(k + 1) % L.length].focus(); } else if (e.key === "ArrowUp") { e.preventDefault(); L[(k - 1 + L.length) % L.length].focus(); } });
+    d.addEventListener("mouseenter", () => { if (matchMedia("(hover:hover) and (min-width:721px)").matches) open(true); });
+    d.addEventListener("mouseleave", () => { if (matchMedia("(hover:hover) and (min-width:721px)").matches) open(false); }); });
+  document.addEventListener("click", () => shut(null));
+  document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; const d = drops.find((x) => !x.querySelector(".moremenu").hidden); if (d) { shut(null); d.querySelector(".morebtn").focus(); } });
+  const fitNav = () => {};
   /* language button: left of the logo on mobile, in the right cluster (after search) on desktop */
   const lb = header.querySelector("#langbtn"), hl = header.querySelector(".bar .hl"), hrr = header.querySelector(".bar .hr"), mqm = matchMedia("(max-width:720px)");
   const placeLang = () => { if (mqm.matches) hl.append(lb); else hrr.querySelector(".srchbtn").after(lb); };
   placeLang(); mqm.addEventListener && mqm.addEventListener("change", () => { placeLang(); fitNav(); });
   G.fitNav = fitNav; fitNav(); addEventListener("resize", fitNav); setTimeout(() => G.onLang(fitNav), 0); document.fonts && document.fonts.ready.then(fitNav);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !moremenu.hidden) { moremenu.hidden = true; morebtn.focus(); } });
   /* Drawer open/close: focus moves in and is trapped, Esc or scrim closes, focus goes back to the menu button */
   const sheet = drawer.querySelector(".mdsheet");
   const focusables = () => [...drawer.querySelectorAll("a[href],button")].filter((e) => e.offsetParent);
