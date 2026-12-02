@@ -198,14 +198,9 @@
     ${PAGE === "home" ? `<p class="frecog"><a class="recog" href="${OCTOVERSE}" rel="noopener"><span class="recogs" aria-hidden="true">★</span><span class="en-only">Top Open Source Project of the Year 2026</span><span class="ne-only">२०२६ को शीर्ष ओपन सोर्स परियोजना</span><span class="recogd" aria-hidden="true"></span><img src="${ROOT}assets/img/brand/github-octoverse-2026-white.png" width="1087" height="96" alt="GitHub Octoverse 2026" loading="lazy"></a> <a class="recogm" href="${ROOT}about/#recognition">${b("यसबारे थप", "About this")}</a></p>` : ""}
     <div class="helplines" aria-label="Emergency helplines">
       ${G.helplinesHtml()}</div>
-    <div>${b("गति एउटा स्वतन्त्र नागरिक परियोजना हो, कुनै सरकारी निकायको आधिकारिक प्रणाली होइन। सम्पादक: नीरज भुसाल।",
-             "Gati is an independent citizen project, not an official system of any government agency. Maintainer: Niraj Bhusal.")}
-      · <a href="https://nirajbhusal.github.io/rasuwa-flood-bulletin/">${b("रसुवा–भोटेकोशी बुलेटिन", "Rasuwa–Bhotekoshi bulletin")}</a>
-      · <a href="${ROOT}report/">${b("रिपोर्ट गर्नुहोस्", "Report")}</a> · <a href="${ROOT}reports/">${b("नागरिक रिपोर्ट", "Reports")}</a>
-      · <a href="${ROOT}contact/">${b("सम्पर्क", "Contact")}</a> · <a href="${ROOT}privacy/">${b("गोपनीयता", "Privacy")}</a> · <a href="${ROOT}lite/">${b("हल्का संस्करण", "Lite")}</a> · <a href="${ROOT}alerts/">${b("अभिलेख", "Archive")}</a>
-      ${G.country.channels && G.country.channels.telegram ? `· <a href="${G.country.channels.telegram}" rel="noopener">Telegram</a>` : ""}
-      · <a href="${ROOT}atom.xml">${b("CAP Atom फिड", "CAP Atom feed")}</a> · <a href="${ROOT}data/alerts.json">JSON</a>
-      · <a href="https://github.com/${G.country.repository}">GitHub</a></div></div>`;
+    <div class="fabout"><p class="find">${b("गति एउटा स्वतन्त्र नागरिक परियोजना हो, कुनै सरकारी निकायको आधिकारिक प्रणाली होइन।", "Gati is an independent citizen project, not an official system of any government agency.")}</p>
+      <p class="fwho"><strong>${b("नीरज भुसाल", "Niraj Bhusal")}</strong><span>${b("सिर्जनाकर्ता र सम्पादक", "Creator and Maintainer")}</span></p>
+      <nav class="flinks" aria-label="${G.lang === "ne" ? "थप लिङ्क" : "More links"}"><a href="https://nirajbhusal.github.io/rasuwa-flood-bulletin/">${b("रसुवा–भोटेकोशी बुलेटिन", "Rasuwa–Bhotekoshi bulletin")}</a><a href="${ROOT}report/">${b("रिपोर्ट गर्नुहोस्", "Report")}</a><a href="${ROOT}reports/">${b("नागरिक रिपोर्ट", "Reports")}</a><a href="${ROOT}contact/">${b("सम्पर्क", "Contact")}</a><a href="${ROOT}privacy/">${b("गोपनीयता", "Privacy")}</a><a href="${ROOT}lite/">${b("हल्का संस्करण", "Lite")}</a><a href="${ROOT}alerts/">${b("अभिलेख", "Archive")}</a>${G.country.channels && G.country.channels.telegram ? `<a href="${G.country.channels.telegram}" rel="noopener">Telegram</a>` : ""}<a href="${ROOT}atom.xml">${b("CAP Atom फिड", "CAP Atom feed")}</a><a href="${ROOT}data/alerts.json">JSON</a><a href="https://github.com/${G.country.repository}">GitHub</a></nav></div></div>`;
   const tabs = document.createElement("nav");
   tabs.className = "tabbar"; tabs.setAttribute("aria-label", "Quick / छिटो");
   tabs.innerHTML = TABS.map(([id, href, ic, ne, en, area]) => `<a href="${ROOT}${href}"${id === PAGE || (area ? (areaOf(PAGE) || [])[0] === area : id === "alerts" && PAGE !== "map" && PAGE !== "stories" && (areaOf(PAGE) || [])[0] === "alerts") ? ' aria-current="page"' : ""}><span class="tico">${ic.replace("<svg ", `<svg class="mic mic-${id === "stories" ? "feed" : id}" `)}</span><span class="tlab">${b(ne, en)}</span></a>`).join("");
@@ -706,6 +701,9 @@
   G.skyOn = () => { try { return localStorage.getItem("gati-sky") !== "off"; } catch (e) { return true; } };
   G.setSky = (on) => { try { if (on) localStorage.removeItem("gati-sky"); else localStorage.setItem("gati-sky", "off"); } catch (e) {} if (G.sky) G.sky.apply(); };
   const s = document.createElement("script"); s.src = G.root + "assets/js/sky.js"; s.defer = true; document.body.appendChild(s); })();
+
+/* Optional sound (assets/js/sound.js): off until a person turns it on. */
+(function () { const G = window.Gati; if (!G || G.sound) return; const s = document.createElement("script"); s.src = G.root + "assets/js/sound.js"; s.defer = true; document.body.appendChild(s); })();
 
 /* Page totals and one-tap feedback (assets/js/pulse.js): no cookies, no identifiers; off when the browser asks not to be tracked. */
 (function () { const G = window.Gati; if (!G || G.pulse) return; const s = document.createElement("script"); s.src = G.root + "assets/js/pulse.js"; s.defer = true; document.body.appendChild(s); })();

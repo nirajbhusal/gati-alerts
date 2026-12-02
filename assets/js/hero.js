@@ -10,7 +10,11 @@
   if (!box) { const main = document.getElementById("main"); if (!main) return; const w = document.createElement("div"); w.className = "wrap gherowrap"; box = document.createElement("section"); w.append(box); (document.querySelector(".breaking") || main).before(w); }
   box.className = "ghero" + (home ? " home" : ""); box.setAttribute("aria-live", "polite");
   const RK = { Extreme: 4, Severe: 3, Moderate: 2, Minor: 1, Unknown: 0 };
-  let D = null;
+  let D = null, chimes = 0, chimeT = 0;
+  const sndOn = () => !!(G.sound && G.sound.on());
+  /* with sound on, the chime plays as the waves light up, a few times, then stays quiet */
+  const chime = () => { clearInterval(chimeT); chimes = 0; if (!sndOn()) return; G.sound.test("signal"); chimeT = setInterval(() => { if (!sndOn() || document.hidden || ++chimes >= 4) return clearInterval(chimeT); G.sound.play("signal"); }, 3200); };
+  box.addEventListener("click", (e) => { const b = e.target.closest(".ghsbtn"); if (!b || !G.sound) return; G.sound.set(!G.sound.on()); draw(); chime(); });
   const clock = (m) => { const h = Math.floor(m / 60), mm = m % 60, ap = h < 12 ? "AM" : "PM", h12 = h % 12 || 12; return G.lang === "ne" ? `${N(h12)}${mm ? ":" + N(String(mm).padStart(2, "0")) : ""} ${h < 12 ? "बिहान" : h < 16 ? "दिउँसो" : h < 19 ? "साँझ" : "राति"}` : `${h12}${mm ? ":" + String(mm).padStart(2, "0") : ""} ${ap}`; };
   function card() {
     const [al, rd, wx, marks] = D, now = Date.now(), d = new Date(now + G.tzMs), nowM = d.getUTCHours() * 60 + d.getUTCMinutes(), today = d.toISOString().slice(0, 10);
@@ -38,7 +42,7 @@
     box.innerHTML = `${home ? "" : '<svg class="ghwaves" viewBox="0 0 700 600" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="M124 216A150 150 0 0 1 124 384"/><path d="M224 149A270 270 0 0 1 224 451"/><path d="M323 82A390 390 0 0 1 323 518"/><path d="M423 15A510 510 0 0 1 423 585"/><path d="M522 -52A630 630 0 0 1 522 652"/></svg>'}<div class="ghmain"><p class="ghk">${T("नेपालका आधिकारिक विपद्, मौसम र सडक सूचना", "Nepal's official disaster, weather and road notices")}</p>
       <h1>${T("सही सूचना,<br>सही समयमा ।", "The right alert,<br>right on time.")}</h1><p class="ghq">${T("ढिलो आएको चेतावनी समाचार मात्र हो।", "A warning that arrives late is only news.")}</p>
       <p class="ghcta">${home ? `<a class="ghbtn" href="${R}affected/">${T("म प्रभावित छु?", "Am I affected?")} →</a><a class="ghbtn alt" href="${R}route/">${T("मार्ग जाँच", "Route check")}</a>` : `<a class="ghbtn" href="${R}">${T("गति खोल्नुहोस्", "Open Gati")} →</a><a class="ghbtn alt" href="${R}affected/">${T("म प्रभावित छु?", "Am I affected?")}</a>`}</p>
-      <p class="ghfree">${T("निःशुल्क · खुला स्रोत · खाता चाहिँदैन", "Free · Open source · No account")}</p></div>${D ? card() : `<div class="ghnow"><p class="ghlive"><i></i>…</p></div>`}`;
+      ${home ? "" : `<p class="ghsnd"><button type="button" class="ghsbtn" aria-pressed="${sndOn()}">${sndOn() ? "🔊" : "🔈"} <span>${sndOn() ? T("आवाज खुला", "Sound on") : T("आवाज", "Sound")}</span></button></p>`}<p class="ghfree">${T("निःशुल्क · खुला स्रोत · खाता चाहिँदैन", "Free · Open source · No account")}</p></div>${D ? card() : `<div class="ghnow"><p class="ghlive"><i></i>…</p></div>`}`;
     if (home) { const m = document.getElementById("main"); if (m) m.classList.add("hashero"); }
   }
   draw();
