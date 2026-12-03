@@ -25,7 +25,16 @@
   readHash();
   /* ---- map ---- */
   const map = L.map("mxmap", { zoomSnap: 0.25, minZoom: 6, maxBounds: G.country.map.maxBounds }).fitBounds(G.country.map.bounds); G._mxmap = map;   /* live citizen reports draw their dots on this map (assets/js/live.js) */
-  const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 16, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+  /* Background maps. Street is the default (drawn grey so the hazards stand out); terrain shows hills and contours; satellite shows the land itself (a cloud-free mosaic from 2016, not a current picture). */
+  const BASES = { street: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png", 16, '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'],
+    terrain: ["https://tile.opentopomap.org/{z}/{x}/{y}.png", 15, 'Map: © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA), data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM'],
+    sat: ["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2016_3857/default/g/{z}/{y}/{x}.jpg", 13, '<a href="https://s2maps.eu">Sentinel-2 cloudless 2016</a> by EOX (CC BY 4.0), contains modified Copernicus Sentinel data' ] };
+  let base = "street"; try { const b = localStorage.getItem("gati-mxbase"); if (BASES[b]) base = b; } catch (e) { /* default */ }
+  const mkTiles = (k) => L.tileLayer(BASES[k][0], { maxZoom: 16, maxNativeZoom: BASES[k][1], attribution: BASES[k][2] });
+  let tiles = mkTiles(base).addTo(map), hookTiles = () => {};
+  document.getElementById("mxmap").dataset.base = base;
+  /* a new background is a new layer: swapping the address of the old one asks for tiles at fractional zoom */
+  G._mxbase = (k) => { if (!k || !BASES[k] || k === base) return base; map.removeLayer(tiles); base = k; tiles = mkTiles(k).addTo(map); tiles.bringToBack(); hookTiles(tiles); document.getElementById("mxmap").dataset.base = k; try { localStorage.setItem("gati-mxbase", k); } catch (e) { /* not saved */ } return base; };
   /* Offline base map. When background tiles cannot load:
      1. if the person has saved the offline street map (data/offline/basemap.pmtiles, kept by the service worker), draw it;
      2. otherwise draw the district outlines Gati already keeps offline.
@@ -48,8 +57,8 @@
     if (!street) offBase = L.geoJSON(DIST, { pane: "offbase", interactive: false, style: { color: "#8a94a3", weight: 0.8, fillColor: "#e8ecf1", fillOpacity: 1 } }).addTo(map);
     offNote = L.control({ position: "bottomleft" }); offNote.onAdd = () => { const d = L.DomUtil.create("div", "leaflet-control-attribution"); d.setAttribute("role", "status");
       d.textContent = street ? T("अफलाइन नक्सा (सडक र बस्ती)", "Offline map (roads and towns)") : T("अफलाइन नक्सा: जिल्ला सिमाना मात्र", "Offline map: district outlines only"); return d; }; offNote.addTo(map); };
-  tiles.on("tileerror", () => { if (++tileErr >= 3 || !navigator.onLine) offlineBase(); });
-  tiles.on("tileload", () => { tileErr = 0; });
+  hookTiles = (t) => { t.on("tileerror", () => { if (++tileErr >= 3 || !navigator.onLine) offlineBase(); }); t.on("tileload", () => { tileErr = 0; }); };
+  hookTiles(tiles);
   if (!navigator.onLine) offlineBase();
   /* Save / remove the offline street map. One file, fetched only when the person asks for it. */
   if ("caches" in window) (async () => {
