@@ -1,0 +1,72 @@
+<!doctype html><html lang="ne"><head>
+<meta charset="utf-8"><script>/* first paint: theme before CSS applies */try{var t=localStorage.getItem("gati-theme-pref")||localStorage.getItem("gati-theme")||"paper";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(["paper","light","dark"].indexOf(t)<0)t="light";document.documentElement.dataset.theme=t}catch(e){}try{document.documentElement.lang=localStorage.getItem("gati-lang")==="en"?"en":"ne"}catch(e){document.documentElement.lang="ne"}</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>/* The home page is the default view on every device; the Feed is one tap away and is never opened automatically. Old ?home=1, ?view=dashboard and index.html links still work and are cleaned from the address bar. */
+(function(){try{var q=new URLSearchParams(location.search),cl=false,p=location.pathname;
+if(q.has("home")){q.delete("home");cl=true;}
+if(q.get("view")==="dashboard"){q.delete("view");cl=true;}
+if(/\/index\.html$/.test(p)){p=p.replace(/index\.html$/,"");cl=true;}
+if(cl){var s=q.toString();history.replaceState(null,"",p+(s?"?"+s:"")+location.hash);}
+}catch(e){}})();</script>
+
+<title>Gati | सही सूचना, सही समयमा ।</title>
+<meta name="description" content="नेपाल अहिले | Nepal Now: Nepal alerts, flood warnings, river levels and road status in one place. सही सूचना, सही समयमा । The right alert, right on time. Gati relays verified official disaster alerts for Nepal (CAP 1.2).">
+<meta name="keywords" content="Nepal Now, नेपाल अहिले, गति, Nepal alerts, Nepal flood, flood warning, river level, Nepal road status, highway status, बाढी, सडक अवस्था, विपद् सूचना, DHM, NDRRMA">
+<meta property="og:title" content="Gati | सही सूचना, सही समयमा ।">
+<meta property="og:description" content="नेपाल अहिले | Nepal Now: Nepal alerts, flood warnings, river levels and road status in one place. सही सूचना, सही समयमा । The right alert, right on time. Gati relays verified official disaster alerts for Nepal (CAP 1.2).">
+<meta property="og:image" content="https://gatialerts.com/assets/img/brand/og-cover.png?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://gatialerts.com/old/">
+<meta name="twitter:title" content="Gati | सही सूचना, सही समयमा ।">
+<meta name="twitter:description" content="नेपाल अहिले | Nepal Now: Nepal alerts, flood warnings, river levels and road status in one place. सही सूचना, सही समयमा । The right alert, right on time. Gati relays verified official disaster alerts for Nepal (CAP 1.2).">
+<meta name="theme-color" content="#0B1424">
+<link rel="icon" href="../assets/img/brand/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="../assets/img/brand/favicon-64.png" sizes="64x64" type="image/png"><link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="preload" href="../assets/fonts/mukta-latin-bef5c820.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/inter-latin-f11d729b.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/mukta-devanagari-5591b6d0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/mukta-devanagari-7cefa967.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/atom+xml" title="Gati CAP feed" href="../atom.xml">
+<link rel="stylesheet" href="../assets/css/gati.css">
+
+<link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
+<meta property="og:site_name" content="Gati">
+<meta property="og:image:alt" content="गति Gati: सही सूचना, सही समयमा । The right alert, right on time.">
+<meta name="twitter:image" content="https://gatialerts.com/assets/img/brand/og-cover.png?v=2">
+</head><body data-page="home" data-root="../"><script>/* Opening animation: once per session, skipped with reduced motion. A fixed overlay added before the page content; it never blocks parsing of the alerts and removes itself after about 1 s. */
+(function(){try{if(sessionStorage.getItem("gati-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;sessionStorage.setItem("gati-intro","1");}catch(e){return}
+var d=document.createElement("div");d.id="gintro";d.setAttribute("aria-hidden","true");
+d.innerHTML='<svg viewBox="0 0 120 120" width="112" height="112"><rect class="gi-sq" x="6" y="6" width="108" height="108" rx="26"/><path class="gi-a gi-a1" d="M80 47a16 16 0 0 1 0 26"/><path class="gi-a gi-a2" d="M89 39a28 28 0 0 1 0 42"/><path class="gi-a gi-a3" d="M98 31a40 40 0 0 1 0 58"/></svg><img class="gi-m" src="../assets/img/brand/mark-192.png" alt="" width="112" height="112">';
+document.body.appendChild(d);setTimeout(function(){d.remove()},1100);})();</script>
+<main id="main" class="wrap dash home homev3">
+<p class="oldbar" id="oldbar"><span><span class="ne-only">यो गतिको पहिलेको गृहपृष्ठ हो। सबै कुरा पहिले जस्तै चल्छ।</span><span class="en-only">This is Gati's earlier homepage. Everything here works as before.</span></span> <a href="../"><span class="ne-only">नयाँ गृहपृष्ठ</span><span class="en-only">New homepage</span> →</a></p>
+  <a id="hstat" class="hstat" href="#hmap" hidden></a>
+  <div id="services" class="hfeatures"></div>
+  <div class="hhead"><h1 class="hh1"><span class="ne-only">नेपाल अहिले</span><span class="en-only">Nepal Now</span></h1><p class="hsub">सही सूचना, सही समयमा । The right alert, right on time.</p></div><section class="card hmap" id="hmap" aria-label="जिल्लाअनुसार आधिकारिक सूचना · Official alerts by district"><div class="hmw"></div></section><section class="hviz" id="hviz" aria-label="नेपाल एक नजरमा · Nepal at a glance"></section><section class="hinfo" id="hinfo" aria-label="नेपाल अहिलेको जानकारी · Nepal Now info"><div class="htrav"><div class="hib hiq" data-b="quick"></div><section class="card nowcards hplan" id="hplan" aria-label="मेरो यात्रा योजना · Plan my trip" hidden></section></div><!--HI--></section>
+  <div id="htop"></div>
+  <div class="hdist"><div class="mydist" id="mydist"></div></div>
+  <section class="card nowcards" id="nowcards" aria-label="नेपाल अहिले: सेयर कार्ड · Nepal Now: share cards"></section>
+  <div class="hcols">
+    <div class="hleft">
+      <details class="tdfold"><summary><span class="ne-only">आजको अवस्था शब्दमा, सुन्न मिल्ने</span><span class="en-only">Today in words, with Listen</span></summary><div id="today" class="htoday"></div></details>
+      <div class="hdist hdsl" id="afslider"></div>
+      <div class="halerts"><div id="fresh" class="fresh" role="status"></div>
+      <section aria-labelledby="hlist"><div class="sechead"><h2 id="hlist"><span class="ne-only">सक्रिय आधिकारिक सूचना</span><span class="en-only">Active official alerts</span> <span id="nActive" class="count"></span></h2><a class="more" href="../alerts/"><span class="ne-only">सबै सूचना →</span><span class="en-only">All alerts →</span></a></div>
+    <div id="active"></div></section></div>
+    </div>
+    <aside class="hright" aria-label="Summary / सारांश">
+      <section class="card hcard"><div class="sechead"><h2><span class="ne-only">मौसम</span><span class="en-only">Weather</span></h2><a class="more" href="../weather/"><span class="ne-only">पूरा मौसम →</span><span class="en-only">Full weather →</span></a></div><div id="wxhome"></div></section>
+      <section class="card hcard"><div class="sechead"><h2><span class="ne-only">सडक</span><span class="en-only">Roads</span></h2><a class="more" href="../roads/"><span class="ne-only">सबै सडक →</span><span class="en-only">All roads →</span></a></div><div id="roadhi"></div></section>
+      <section class="card hcard" id="watch" aria-labelledby="wh"><div class="sechead"><h2 id="wh"><span class="ne-only">मेरो निगरानी सूची</span><span class="en-only">My watchlist</span></h2></div><div id="watchbody"></div></section>
+    </aside>
+  </div>
+  <div class="hextra" hidden><section class="card hcard"><div class="sechead"><h2><span class="ne-only">नक्सा</span><span class="en-only">Map</span></h2><a class="more" href="../map/"><span class="ne-only">पूरा नक्सा →</span><span class="en-only">Full map →</span></a></div>
+      <a href="../map/" class="mapprev" aria-label="Open map"><div id="map" class="mini" aria-hidden="true"></div></a><p class="meta" id="mapNote" hidden></p></section>
+    <section class="card hcard"><div class="sechead"><h2><span class="ne-only">नदी</span><span class="en-only">Rivers</span></h2><a class="more" href="../rivers/"><span class="ne-only">सबै नदी →</span><span class="en-only">All rivers →</span></a></div><div id="rivhi"></div></section>
+    
+    
+    
+    <section class="card hcard" id="week"></section></div>
+  <div hidden><section id="nepal-now" aria-labelledby="hglance"><h2 id="hglance" class="vh"><span class="ne-only">नेपाल अहिलेको झलक</span><span class="en-only">Nepal Now at a glance</span></h2>
+    <div class="glance" id="glance"></div>
+    <div class="kpis" id="kpis"></div></section></div>
+  <a class="sdgstrip" href="../about/#sdg"><span class="sdgicons"><img src="../assets/sdg/sdg-11.webp" width="32" height="32" loading="lazy" alt="SDG 11"><img src="../assets/sdg/sdg-13.webp" width="32" height="32" loading="lazy" alt="SDG 13"><img src="../assets/sdg/sdg-01.webp" width="32" height="32" loading="lazy" alt="SDG 1"><img src="../assets/sdg/sdg-09.webp" width="32" height="32" loading="lazy" alt="SDG 9"><img src="../assets/sdg/sdg-16.webp" width="32" height="32" loading="lazy" alt="SDG 16"></span><span class="ew4b">Early Warnings for All</span><span class="sdgtxt"><span class="ne-only">दिगो विकास लक्ष्य र संयुक्त राष्ट्रसंघको "सबैका लागि पूर्वचेतावनी" सँग तालमेल →</span><span class="en-only">Aligned with the SDGs and the UN's Early Warnings for All →</span></span></a>
+</main>
+<script src="../assets/js/bs.js"></script><script src="../assets/js/common.js"></script><script src="../assets/js/dash.js"></script>
+<script src="../assets/vendor/leaflet/leaflet.js"></script>
+<script src="../assets/js/district.js"></script><script src="../assets/js/nearby.js"></script><script src="../assets/js/home.js"></script><script src="../assets/js/homemap.js"></script><script src="../assets/js/viz.js"></script><script src="../assets/js/flights.js"></script><script src="../assets/js/travelcard.js"></script><script src="../assets/js/homeinfo.js"></script><script src="../assets/js/affectcore.js"></script><script src="../assets/js/services.js"></script><script src="../assets/js/homeviz.js"></script><script src="../assets/js/nowcards.js"></script><script src="../assets/js/homeme.js"></script><script src="../assets/js/homenow.js"></script><script src="../assets/js/todaycard.js"></script><script src="../assets/js/watch.js"></script>
+</body></html>
