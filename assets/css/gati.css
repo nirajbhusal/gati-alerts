@@ -3584,3 +3584,44 @@ main.mxpage:not(.vp) .mxside .mxdet{position:static!important;max-height:none!im
 .gvsoon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
 .gvsc{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:18px;border:1.5px dashed var(--line);border-radius:20px;background:var(--surface)}.gvsc b{font-size:1.05rem}.gvsc small{color:var(--slate);font-size:.88rem;line-height:1.45}
 @media(max-width:820px){.gvsoon{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){.gvsoon{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Nepal Now: a blinking mark for what is in force, and a simpler panel ---------- */
+.mxlive{display:inline-grid;place-items:center;width:22px;height:22px;background:none;border:0;vertical-align:middle}
+.mxlive>i{position:relative;display:block;width:12px;height:12px;border-radius:50%;background:var(--c,#DC2626);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.mxlive>i::after{content:"";position:absolute;inset:-2px;border-radius:50%;background:var(--c,#DC2626);animation:mxlv 1.6s ease-out infinite;z-index:-1}
+@keyframes mxlv{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.4);opacity:0}}
+.leaflet-marker-icon.mxlive{cursor:pointer}
+.mxblk{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:.8rem;color:var(--slate)}
+@media(prefers-reduced-motion:reduce){.mxlive>i::after{animation:none;opacity:.3;transform:scale(1.9)}}
+.mxside{gap:12px;padding:16px 18px 24px}
+.mxside .mxsbrand{text-align:left;padding:0}
+.mxside .mxsttl{display:flex;align-items:center;gap:6px;margin:2px 0 2px;font-size:1.3rem}
+.mxside .mxssub{font-size:.84rem;line-height:1.4}
+.mxshow{margin:0;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface2)}
+.mxshow h2{margin:0 0 8px;font:700 .78rem/1.2 Inter,Mukta,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}
+.mxshow .mxchipbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0}
+.mxshow .mxchipbar button{min-height:48px;gap:8px;padding:6px 8px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font-size:.86rem;font-weight:600}
+.mxshow .mxchipbar button i{width:28px;height:28px}
+.mxshow .mxchipbar button b{background:none;padding:0;font-size:.82rem;color:var(--slate);min-width:1ch;text-align:right}
+.mxshow .mxchipbar button[aria-checked=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface))}
+.mxshow .mxchipbar button[aria-checked=true] b{color:var(--ink)}
+.mxshow .mxchipbar button[aria-checked=false]{color:var(--slate)}
+.mxshow .mxchipbar button[aria-checked=false] span{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--slate) 55%,transparent)}
+.mxshow .mxchipbar .mxmorel{grid-column:1/-1;min-height:40px;justify-content:center;border-style:dashed;background:none}
+.mxside .hntop{text-align:left;padding:12px 14px!important;border-radius:14px}.mxside .hnline{font-size:1rem!important}
+.mxside .hncards{display:none!important}
+@media(max-width:860px){
+  .mxside{height:252px;padding:24px 14px 20px}
+  .mxside:not(.open) .mxsbrand{display:block}.mxside .mxssub{display:none}.mxside.open .mxssub{display:block}
+  .mxside .mxsttl{font-size:1.1rem;margin:0}
+  .mxshow{padding:10px}.mxshow .mxchipbar{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .mxshow .mxchipbar button{flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:6px 4px;font-size:.74rem;text-align:center;line-height:1.15}
+  .mxshow .mxchipbar button b{position:absolute;display:none}
+  .mxside:not(.open) .mxshow .mxmorel{display:none}
+  .mxrb{bottom:266px}
+}
+/* welcome: the two pages about Gati itself */
+.wlfeats.wl2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.wlfeats.wl2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){body[data-page=map] .aqfab{bottom:calc(env(safe-area-inset-bottom,0px) + 356px)!important;right:10px!important;transform:scale(.8);transform-origin:right bottom}.mxside{height:268px}.mxrb{bottom:440px}}
+@media(max-width:860px){main.mxpage:not(.vp) .mxreport{bottom:282px!important}.mxrb{bottom:344px}body[data-page=map] .aqfab{bottom:calc(env(safe-area-inset-bottom,0px) + 500px)!important}}
