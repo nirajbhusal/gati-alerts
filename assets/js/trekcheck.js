@@ -12,7 +12,7 @@
     S = { tk, ti, pm, meta: tm_, al: al ? al.alerts : [], ar, ta, rd, ds }; if (!tk || !ti) { box.innerHTML = `<p class="meta">${T("पदमार्ग जानकारी लोड भएन।", "Could not load trek data.")}</p>`; return; }
     draw(); G.onLang(draw);
   });
-  function setP(k, v) { if (v) P.set(k, v); else P.delete(k); history.replaceState(null, "", location.pathname + "?" + P.toString() + location.hash); draw(); }
+  function setP(k, v) { if (v) P.set(k, v); else P.delete(k); history.replaceState(null, "", location.pathname + (P.toString() ? "?" + P.toString() : "") + location.hash); draw(); }
   function profile(info, rev) {
     const pr = info.profile.filter((p) => p[1] != null); if (pr.length < 2) return "";
     const L = info.length_km, W = 640, H = 170, pad = 34, mn = Math.min(...pr.map((p) => p[1])), mx = Math.max(...pr.map((p) => p[1]));

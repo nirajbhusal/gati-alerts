@@ -5,9 +5,9 @@
   "use strict";
   const G = window.Gati, main = document.querySelector("main.mxpage"), bar = document.getElementById("mxchipbar"), wrap = document.querySelector(".mxwrap"), side = document.getElementById("mxside"); if (!G || !main || !bar || !wrap || !side) return;
   const T = (ne, en) => (G.lang === "ne" ? ne : en), N = (v) => G.num(String(v)), $ = (id) => document.getElementById(id);
-  const HZ = [["alerts", "alerts", "सूचना", "Alerts", "#DC2626"], ["wx", "weather", "मौसम चेतावनी (DHM)", "Weather warnings (DHM)", "#0F7C86"], ["rd", "roads", "समस्या भएका सडक", "Roads with trouble", "#EA7A0C"], ["rv", "rivers", "चेतावनी तह नाघेका नदी", "Rivers above warning", "#2B7BD6"], ["eq", "earthquakes", "भूकम्प", "Earthquakes", "#7C3AED"], ["fire", "safety", "आगो (भू-उपग्रह)", "Fires (satellite)", "#B45309"]];
+  const HZ = [["alerts", "alerts", "सूचना", "Alerts", "#DC2626"], ["wx", "weather", "मौसम चेतावनी", "Weather warnings", "#0F7C86"], ["rd", "roads", "बन्द सडक", "Road trouble", "#EA7A0C"], ["rv", "rivers", "नदी चेतावनी", "River warnings", "#2B7BD6"], ["eq", "earthquakes", "भूकम्प", "Earthquakes", "#7C3AED"], ["fire", "safety", "आगो", "Fires", "#B45309"]];
   const src = (k) => document.querySelector(`.mxpanel .mxchip[data-g="L"][data-v="${k}"]`);
-  function draw() { bar.innerHTML = HZ.map(([k, ic, ne, en, c]) => { const s = src(k), n = s && s.querySelector(".mxn"); return `<button type="button" role="switch" data-k="${k}" aria-checked="${s ? s.getAttribute("aria-pressed") : "false"}" style="--c:${c}"><i>${G.MIC ? G.MIC(ic, 18) : ""}</i><span>${T(ne, en)}</span>${n ? `<b>${n.textContent}</b>` : ""}<u aria-hidden="true"></u></button>`; }).join("") + `<button type="button" class="mxmorel" data-k="more">${T("थप तह र फिल्टर", "More layers and filters")} →</button>`; }
+  function draw() { bar.innerHTML = HZ.map(([k, ic, ne, en, c]) => { const s = src(k), n = s && s.querySelector(".mxn"); return `<button type="button" role="switch" data-k="${k}" aria-checked="${s ? s.getAttribute("aria-pressed") : "false"}" style="--c:${c}"><i>${G.MIC ? G.MIC(ic, 18) : ""}</i><span>${T(ne, en)}</span><b>${n ? n.textContent : ""}</b></button>`; }).join("") + `<button type="button" class="mxmorel" data-k="more">${T("थप तह र फिल्टर", "More layers and filters")} →</button>`; }
   const filters = () => $("mxsheetbtn").click();
   bar.addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (!b) return; if (b.dataset.k === "more") return filters(); const s = src(b.dataset.k); if (s) s.click(); });
   const body = document.querySelector(".mxpanel .mxbody"); if (body && window.MutationObserver) new MutationObserver(() => { draw(); find(); }).observe(body, { childList: true });
@@ -34,7 +34,7 @@
   /* the map takes what is left of the screen under the header */
   const fitH = () => { if (main.classList.contains("vp")) return; const top = wrap.getBoundingClientRect().top + window.scrollY, h = Math.max(phone() ? 440 : 500, innerHeight - Math.min(top, innerHeight * 0.4) - (phone() ? 62 : 0)); wrap.style.setProperty("--mxh", h + "px"); if (G._mxmap) G._mxmap.invalidateSize(); };
   fitH(); addEventListener("resize", fitH); setTimeout(fitH, 400); setTimeout(fitH, 1500);
-  const frame = () => { const m = G._mxmap; if (!m || /(^|[#&])(d|pr)=/.test(location.hash)) return; m.invalidateSize(); m.fitBounds(G.country.map.bounds, phone() ? { paddingTopLeft: [8, 60], paddingBottomRight: [8, 250] } : { paddingTopLeft: [16, 64], paddingBottomRight: [16, 90] }); };
+  const frame = () => { const m = G._mxmap; if (!m || /(^|[#&])(d|pr)=/.test(location.hash)) return; m.invalidateSize(); m.fitBounds(G.country.map.bounds, phone() ? { paddingTopLeft: [8, 60], paddingBottomRight: [8, 340] } : { paddingTopLeft: [16, 64], paddingBottomRight: [16, 90] }); };
   let tries = 0; const wait = setInterval(() => { if (G._mxmap || ++tries > 40) { clearInterval(wait); fitH(); frame(); setTimeout(frame, 900); } }, 150);
   draw(); find(); G.onLang(() => { draw(); find(); drawPill(); });
 })();
