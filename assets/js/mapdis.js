@@ -7,9 +7,20 @@
   const T = (ne, en) => (G.lang === "ne" ? ne : en), N = (v) => G.num(String(v)), $ = (id) => document.getElementById(id);
   const HZ = [["alerts", "alerts", "सूचना", "Alerts", "#DC2626"], ["wx", "weather", "मौसम चेतावनी", "Weather warnings", "#0F7C86"], ["rd", "roads", "बन्द सडक", "Road trouble", "#EA7A0C"], ["rv", "rivers", "नदी चेतावनी", "River warnings", "#2B7BD6"], ["eq", "earthquakes", "भूकम्प", "Earthquakes", "#7C3AED"], ["fire", "safety", "आगो", "Fires", "#B45309"]];
   const src = (k) => document.querySelector(`.mxpanel .mxchip[data-g="L"][data-v="${k}"]`);
-  function draw() { bar.innerHTML = HZ.map(([k, ic, ne, en, c]) => { const s = src(k), n = s && s.querySelector(".mxn"); return `<button type="button" role="switch" data-k="${k}" aria-checked="${s ? s.getAttribute("aria-pressed") : "false"}" style="--c:${c}"><i>${G.MIC ? G.MIC(ic, 18) : ""}</i><span>${T(ne, en)}</span><b>${n ? n.textContent : ""}</b></button>`; }).join("") + `<button type="button" class="mxmorel" data-k="more">${T("थप तह र फिल्टर", "More layers and filters")} →</button>`; }
+  /* the other layers: same switches, kept one tap away so the six hazards stay in view */
+  const MORE = [["aq", "हावा (AQI)", "Air quality (AQI)"], ["sat", "भू-उपग्रह वर्षा", "Satellite rain"], ["air", "विमानस्थलको मौसम", "Airport weather"], ["hos", "अस्पताल", "Hospitals"], ["heli", "हेलिप्याड", "Helipads"], ["lab", "ठाउँका नाम", "Place names"]];
+  const TM = [["24h", "२४ घण्टा", "24 hours"], ["7d", "७ दिन", "7 days"], ["30d", "३० दिन", "30 days"], ["all", "सबै", "All"]];
+  const any = (g, v) => document.querySelector(`.mxpanel .mxchip[data-g="${g}"][data-v="${v}"]`);
+  let moreOpen = false;
+  const tile = (k, ne, en, c, ic) => { const s = src(k), n = s && s.querySelector(".mxn"); return `<button type="button" role="switch" data-k="${k}" aria-checked="${s ? s.getAttribute("aria-pressed") : "false"}"${c ? ` style="--c:${c}"` : ""}>${ic ? `<i>${G.MIC ? G.MIC(ic, 18) : ""}</i>` : ""}<span>${T(ne, en)}</span><b>${n ? n.textContent : ""}</b><u aria-hidden="true"></u></button>`; };
+  function draw() { const on = MORE.filter(([k]) => { const s = src(k); return s && s.getAttribute("aria-pressed") === "true"; }).length;
+    bar.innerHTML = HZ.map(([k, ic, ne, en, c]) => tile(k, ne, en, c, ic)).join("")
+      + `<details class="mxmore"${moreOpen ? " open" : ""}><summary>${T("थप तह", "More layers")}${on ? ` <b>${N(on)}</b>` : ""}</summary><div class="mxmoreg">${MORE.map(([k, ne, en]) => tile(k, ne, en)).join("")}</div></details>`
+      + `<div class="mxtm" role="group" aria-label="${T("समय", "Time")}"><span>${T("समय", "Time")}</span>${TM.map(([v, ne, en]) => { const s = any("tm", v); return `<button type="button" data-tm="${v}" aria-pressed="${s ? s.getAttribute("aria-pressed") : "false"}">${T(ne, en)}</button>`; }).join("")}</div>`
+      + `<button type="button" class="mxmorel" data-k="more">${T("साँघुरो पार्नुहोस्: गम्भीरता, निकाय, अवस्था", "Narrow down: severity, agency, status")} →</button>`;
+    const dt = bar.querySelector(".mxmore"); if (dt) dt.addEventListener("toggle", () => { moreOpen = dt.open; }); }
   const filters = () => $("mxsheetbtn").click();
-  bar.addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (!b) return; if (b.dataset.k === "more") return filters(); const s = src(b.dataset.k); if (s) s.click(); });
+  bar.addEventListener("click", (e) => { const t = e.target.closest("button[data-tm]"); if (t) { const s = any("tm", t.dataset.tm); if (s) s.click(); return; } const b = e.target.closest("button[data-k]"); if (!b) return; if (b.dataset.k === "more") return filters(); const s = src(b.dataset.k); if (s) s.click(); });
   const body = document.querySelector(".mxpanel .mxbody"); if (body && window.MutationObserver) new MutationObserver(() => { draw(); find(); }).observe(body, { childList: true });
   /* find a district: the same choice as the Filters panel */
   const fd = $("mxfind");
