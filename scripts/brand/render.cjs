@@ -51,7 +51,8 @@ function banner({ w, h, theme = "navy", layout = "center", safe, url = true, hea
   const web = url ? `<div style="font-size:${u * 0.22}px;letter-spacing:.04em;color:${t.sub};opacity:.85;margin-top:${u * 0.45}px">${SITE}</div>` : "";
   /* link previews carry the Octoverse mention in place of the address, which every platform prints under the image anyway */
   const B64 = (f) => "data:image/png;base64," + fs.readFileSync(path.join(__dirname, f)).toString("base64");
-  const rec = recog ? `<div style="display:inline-flex;align-items:center;gap:${u * 0.13}px;margin-top:${u * 0.3}px;padding:${u * 0.11}px ${u * 0.34}px ${u * 0.13}px ${u * 0.26}px;border-radius:99px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.22);font:700 ${u * 0.215}px Sora;color:#fff;white-space:nowrap"><span style="color:${C.orange};font-size:${u * 0.28}px;line-height:1">★</span>Top Open Source Project of the Year 2026<span style="width:2px;height:${u * 0.3}px;background:rgba(255,255,255,.35);margin:0 ${u * 0.05}px"></span><img alt="" src="${B64("github-logo-white.png")}" style="height:${u * 0.34}px;display:block"><img alt="" src="${B64("octoverse-2026-text-white.png")}" style="height:${u * 0.24}px;display:block"></div>` : "";
+  const lt = theme === "light";
+  const rec = recog ? `<div style="display:inline-flex;align-items:center;gap:${u * 0.13}px;margin-top:${u * 0.3}px;padding:${u * 0.11}px ${u * 0.34}px ${u * 0.13}px ${u * 0.26}px;border-radius:99px;background:${lt ? "#fff" : "rgba(255,255,255,.1)"};border:1.5px solid ${lt ? C.mist : "rgba(255,255,255,.22)"};font:700 ${u * 0.215}px Sora;color:${lt ? C.navy : "#fff"};white-space:nowrap"><span style="color:${C.orange};font-size:${u * 0.28}px;line-height:1">★</span>Top Open Source Project of the Year 2026<span style="width:2px;height:${u * 0.3}px;background:${lt ? C.mist : "rgba(255,255,255,.35)"};margin:0 ${u * 0.05}px"></span><img alt="" src="${B64("github-logo-white.png")}" style="${lt ? "filter:invert(1) brightness(.35);" : ""}height:${u * 0.34}px;display:block"><img alt="" src="${B64("octoverse-2026-text-white.png")}" style="${lt ? "filter:invert(1) brightness(.35);" : ""}height:${u * 0.24}px;display:block"></div>` : "";
   const hd = head ? `<div class="ne" style="font-weight:700;font-size:${u * 0.95}px;line-height:1.15;color:${t.fg};margin-top:${u * 0.55}px;white-space:nowrap">${head[0]}</div>
 <div style="font-weight:600;font-size:${u * 0.36}px;line-height:1.3;color:${t.sub};margin-top:${u * 0.2}px;max-width:${sw * 0.84}px">${head[1]}</div>` : "";
   const inner = layout === "wide"
@@ -79,7 +80,7 @@ const SOCIAL = [
   ["social/covers/github-social-preview-1280x640", { w: 1280, h: 640 }],
   ["social/covers/telegram-viber-cover-1280x720", { w: 1280, h: 720 }],
   ["social/covers/share-cover-1200x630", { w: 1200, h: 630, recog: true }],
-  ["social/covers/share-cover-light-1200x630", { w: 1200, h: 630, theme: "light" }],
+  ["social/covers/share-cover-light-1200x630", { w: 1200, h: 630, theme: "light", recog: true }],
   ["social/covers/presentation-title-1920x1080", { w: 1920, h: 1080 }],
   /* thumbnails */
   ["social/thumbnails/youtube-thumbnail-1280x720", { w: 1280, h: 720, head: HEAD, url: false }],
