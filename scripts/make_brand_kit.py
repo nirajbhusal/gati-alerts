@@ -54,7 +54,7 @@ SITE_COPIES = {
     "icons/app-icon-180.png": ["assets/img/brand/apple-touch-icon.png"],
     "icons/favicon-32.png": ["assets/img/brand/favicon-32.png"],
     "icons/favicon-64.png": ["assets/img/brand/favicon-64.png"],
-    "social/covers/share-cover-1200x630.png": ["assets/img/brand/og-cover.png"],
+    "social/covers/share-cover-light-1200x630.png": ["assets/img/brand/og-cover.png"],  # link previews use the light cover
 }
 
 GROUPS = [

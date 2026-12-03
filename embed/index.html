@@ -2,35 +2,37 @@
 <title>गति Gati · embed</title><meta name="robots" content="noindex">
 <link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="preload" href="../assets/fonts/mukta-latin-bef5c820.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/inter-latin-f11d729b.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/mukta-devanagari-5591b6d0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/mukta-devanagari-7cefa967.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--navy:#0B1424;--teal:#0F7C86;--mist:#D5DEE7;--slate:#4A5A6A;--ink:#14202B}
-*{box-sizing:border-box}body{margin:0;font-family:"Mukta","Inter",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.45}
+:root{--bg:#fff;--card:#F6F8FA;--line:#DDE3EA;--ink:#14202B;--slate:#4A5A6A;--link:#1D55C4;--hd:#fff}
+html[data-theme=dark]{--bg:#0B1424;--card:#152033;--line:#26344a;--ink:#EEF2F6;--slate:#A9B6C4;--link:#8AB4FF;--hd:#0B1424}
+*{box-sizing:border-box}body{margin:0;font-family:"Mukta","Inter",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45}
 html[lang=en] body{font-family:"Inter","Mukta",system-ui,sans-serif}
-.w{border:1px solid var(--mist);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;height:100vh}
-.hd{background:var(--navy);color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.hd h1{font-size:1rem;margin:0}.hd span{font-size:.8rem;color:#7FD1D8}
-.ls{flex:1;overflow:auto;padding:8px 10px;margin:0;list-style:none}
-.it{border-left:5px solid #8F9BB3;padding:6px 8px;margin:0 0 8px;background:#F7F9FB;border-radius:6px}
-.it h3{font-size:.95rem;margin:2px 0 4px;line-height:1.3}.m{font-size:.8rem;color:var(--slate)}.m a{color:#1D55C4;text-decoration:underline;position:relative}.m a::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
-.chip{display:inline-block;font-size:.8rem;font-weight:700;padding:0 6px;border-radius:999px;margin-right:4px;color:#14202B}
-.tr{display:inline-block;font-size:.8rem;padding:0 6px;border-radius:999px;border:1px solid var(--mist);color:var(--navy)}
-.ft{flex-wrap:wrap;border-top:1px solid var(--mist);padding:6px 10px;font-size:.8rem;color:var(--slate);display:flex;justify-content:space-between;gap:8px;align-items:center}
-.badge{min-height:44px;display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:#fff!important;background:var(--navy);border-radius:999px;padding:3px 9px;font-weight:600;white-space:nowrap}
-.badge img{width:14px;height:14px}.empty{padding:12px;color:var(--slate);font-size:.88rem}
+.w{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;height:100vh;background:var(--bg)}
+.hd{background:var(--hd);border-bottom:1px solid var(--line);padding:10px 12px;display:flex;align-items:center;gap:8px}
+.hd img{width:26px;height:26px;border-radius:7px;flex:none}.hd h1{font-size:1rem;margin:0;line-height:1.1}
+.hd span{margin-left:auto;font-size:.8rem;font-weight:700;color:var(--slate);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.ls{flex:1;overflow:auto;padding:10px;margin:0;list-style:none}
+.it{border:1px solid var(--line);border-left:5px solid #8F9BB3;padding:8px 10px;margin:0 0 8px;background:var(--card);border-radius:10px}
+.it h3{font-size:.95rem;margin:4px 0;line-height:1.3}.m{font-size:.8rem;color:var(--slate)}.m a{color:var(--link);text-decoration:underline;position:relative}.m a::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
+.chip{display:inline-block;font-size:.76rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;color:#fff}
+.tr{display:inline-block;font-size:.76rem;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.ft{flex-wrap:wrap;border-top:1px solid var(--line);padding:6px 10px;font-size:.78rem;color:var(--slate);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.badge{min-height:44px;display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:var(--ink)!important;font-weight:700;white-space:nowrap}
+.badge img{width:16px;height:16px;border-radius:4px}.empty{padding:12px;color:var(--slate);font-size:.88rem}
 .s .it h3{font-size:.88rem}.s .ls{padding:6px}
 </style><meta property="og:title" content="गति Gati · embed">
 <meta property="og:description" content="सही सूचना, सही समयमा । The right alert, right on time. Gati relays official disaster alerts for Nepal with source and time.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gatialerts.com/embed/">
 <meta property="og:site_name" content="Gati">
-<meta property="og:image" content="https://gatialerts.com/assets/img/brand/og-cover.png">
+<meta property="og:image" content="https://gatialerts.com/assets/img/brand/og-cover.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="गति Gati: सही सूचना, सही समयमा । The right alert, right on time.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="गति Gati · embed">
 <meta name="twitter:description" content="सही सूचना, सही समयमा । The right alert, right on time. Gati relays official disaster alerts for Nepal with source and time.">
-<meta name="twitter:image" content="https://gatialerts.com/assets/img/brand/og-cover.png">
+<meta name="twitter:image" content="https://gatialerts.com/assets/img/brand/og-cover.png?v=2">
 </head>
-<body><div class="w" id="w"><div class="hd"><h1 id="ttl">गति</h1><span id="dn"></span></div><ul class="ls" id="ls"></ul>
-<div class="ft"><span id="disc"></span><a class="badge" id="badge" href="https://gatialerts.com/" target="_blank" rel="noopener"><img src="../assets/img/brand/mark-192.png" alt="">Powered by Gati</a></div></div>
+<body><div class="w" id="w"><div class="hd"><img src="../assets/img/brand/mark-192.png" alt=""><h1 id="ttl">गति</h1><span id="dn"></span></div><ul class="ls" id="ls"></ul>
+<div class="ft"><span id="disc"></span><a class="badge" id="badge" href="https://gatialerts.com/" target="_blank" rel="noopener">Powered by Gati →</a></div></div>
 <script src="../assets/js/embed.js"></script></body></html>
