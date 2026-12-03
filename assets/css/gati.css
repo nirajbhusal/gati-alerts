@@ -3762,3 +3762,41 @@ body:has(.mxside.open) .aqfab{display:none!important}
 .mxb-terrain{background:radial-gradient(circle at 30% 35%,#c9b48c 0 18%,transparent 19%),radial-gradient(circle at 65% 65%,#b9a27a 0 22%,transparent 23%),linear-gradient(135deg,#cfe3bd,#e9dfc3)}
 .mxb-sat{background:radial-gradient(circle at 70% 30%,#f2f4f5 0 14%,transparent 15%),linear-gradient(135deg,#2f4a2e,#5b6b3a 55%,#8a7a55)}
 .mxbase small{font-size:.74rem;line-height:1.35;color:var(--slate);margin:2px 2px 0}
+
+/* ---------- Welcome hero: livelier ---------- */
+.ghero:not(.home){align-items:stretch}.ghero:not(.home) .ghmain{display:flex;flex-direction:column;justify-content:center}
+.ghero h1 em{font-style:normal;background:linear-gradient(90deg,#E2362B,#F28C1E);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme=dark] .ghero h1 em{background:linear-gradient(90deg,#FF8A7A,#FFC078);-webkit-background-clip:text;background-clip:text}
+.ghhz{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.ghhz a,.ghhz a:visited{--c:#0F7C86;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px 0 6px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)!important;font-weight:700;font-size:.86rem;text-decoration:none!important;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.ghhz a .mic{box-sizing:content-box;padding:5px;border-radius:50%;background:var(--c);color:#fff;margin:0;opacity:1}
+.ghhz a:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 8px 18px color-mix(in srgb,var(--c) 22%,transparent)}
+.ghrec{margin:16px 0 0}
+.ghrec a,.ghrec a:visited{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink)!important;text-decoration:none!important;font-size:.84rem;font-weight:700}
+.ghrec b{color:#F28C1E;font-size:1.05rem;line-height:1}.ghrec i{font-style:normal;font-weight:600;color:var(--slate);padding-left:8px;border-left:1px solid var(--line)}
+.ghrec a:hover{border-color:var(--ink)}
+.ghhz a:focus-visible,.ghrec a:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+  .ghero.ghin .ghmain>*{animation:ghup .6s cubic-bezier(.2,.7,.2,1) both}
+  .ghero.ghin .ghmain>:nth-child(2){animation-delay:.07s}.ghero.ghin .ghmain>:nth-child(3){animation-delay:.14s}.ghero.ghin .ghmain>:nth-child(4){animation-delay:.21s}.ghero.ghin .ghmain>:nth-child(5){animation-delay:.28s}.ghero.ghin .ghmain>:nth-child(n+6){animation-delay:.35s}
+  .ghero.ghin .ghnow{animation:ghcard .7s cubic-bezier(.2,.7,.2,1) .12s both}
+  @keyframes ghup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes ghcard{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+  .ghero:not(.home) .ghlive i{animation:ghdot 1.8s ease-out infinite}
+  @keyframes ghdot{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--k) 55%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+}
+/* ---------- Welcome: trust labels, and the recognition inside Impact ---------- */
+.wltr{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.wltr li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);font-size:.9rem;line-height:1.45}
+.wltr .trust{white-space:nowrap}
+.wlrec{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:center;margin-top:12px;padding:18px;border-radius:22px;border:1px solid var(--line);background:var(--surface)}
+.wlrec img{width:100%;height:auto;border-radius:14px;display:block}
+.wlreck{margin:0 0 4px;font:800 .76rem/1.2 Inter,Mukta,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#C2261C}html[data-theme=dark] .wlreck{color:#FFB4A8}
+.wlrec h3{margin:0 0 8px;font-size:1.25rem;line-height:1.25}.wlrec h3 span[aria-hidden]{color:#F28C1E}
+.wlrec p{margin:0 0 8px;line-height:1.5}.wlrec .wlrecl{margin:0;font-weight:700}
+@media(max-width:720px){.wlrec{grid-template-columns:minmax(0,1fr)}}
+.ghhz a span,.ghhz a span span,.ghrec a span,.ghrec a span span{color:var(--ink)!important;text-decoration:none!important}
+.ghrec a i{color:var(--slate)!important;text-decoration:none!important}
+main p.ghhz a,main p.ghrec a,#ghero p.ghhz a,#ghero p.ghrec a,.ghero p.ghhz a,.ghero p.ghrec a{color:var(--ink)!important;text-decoration:none!important}
+/* the trust explainer on Welcome names all three labels, so the Official chip is shown here */
+.wltr .trust.t-Official{display:inline-flex!important}
