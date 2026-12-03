@@ -39,7 +39,15 @@
   side.addEventListener("click", (e) => { if (phone() && !side.classList.contains("open") && !e.target.closest("a,button,select,summary")) sheet(true); });
   wrap.addEventListener("click", (e) => { if (e.target.closest(".mxitem")) sheet(false); });   /* an item was chosen: show it on the map */
   /* round buttons on the map, and the calendar */
-  if ($("mxlayers")) $("mxlayers").onclick = filters;
+  /* the layers button chooses the background map */
+  const lb = $("mxlayers"), BASE = [["street", "सडक", "Street"], ["terrain", "भू-बनोट", "Terrain"], ["sat", "भू-उपग्रह", "Satellite"]];
+  if (lb) { const pop = document.createElement("div"); pop.className = "mxbase"; pop.id = "mxbase"; pop.hidden = true; pop.setAttribute("role", "radiogroup"); lb.parentNode.appendChild(pop); lb.setAttribute("aria-haspopup", "true"); lb.setAttribute("aria-expanded", "false"); lb.setAttribute("aria-label", "Background map / पृष्ठभूमि नक्सा"); lb.title = "Background map / पृष्ठभूमि नक्सा";
+    const paint = () => { const cur = G._mxbase ? G._mxbase() : "street"; pop.innerHTML = `<p>${T("पृष्ठभूमि नक्सा", "Background map")}</p>` + BASE.map(([k, ne, en]) => `<button type="button" role="radio" data-b="${k}" aria-checked="${k === cur}"><i class="mxb-${k}"></i>${T(ne, en)}</button>`).join("") + `<small>${T("भू-उपग्रह तस्विर सन् २०१६ को बादलरहित मोज्याक हो, अहिलेको होइन।", "Satellite is a cloud-free mosaic from 2016, not a current picture.")}</small>`; };
+    const show = (v) => { pop.hidden = !v; lb.setAttribute("aria-expanded", String(v)); if (v) paint(); };
+    lb.onclick = (e) => { e.stopPropagation(); show(pop.hidden); };
+    pop.addEventListener("click", (e) => { e.stopPropagation(); const b = e.target.closest("button[data-b]"); if (!b || !G._mxbase) return; G._mxbase(b.dataset.b); paint(); });
+    document.addEventListener("click", () => show(false)); document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !pop.hidden) { show(false); lb.focus(); } });
+    G.onLang(() => { if (!pop.hidden) paint(); }); }
   if ($("mxlocate")) $("mxlocate").onclick = () => { const b = document.querySelector(".mxpanel .mxmine"); if (b) b.click(); };
   if ($("mxspatro")) $("mxspatro").onclick = () => { const b = document.querySelector('#mpsw button[data-v="patro"]'); if (b) b.click(); scrollTo(0, 0); };
   /* the map takes what is left of the screen under the header */

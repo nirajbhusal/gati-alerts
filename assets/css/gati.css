@@ -3747,3 +3747,18 @@ body:has(.mxside.open) .aqfab{display:none!important}
 .mxshow .mxchipbar button b:empty{display:none}
 @media(min-width:861px){.mxshow .mxchipbar button[role=switch] span{overflow-wrap:normal}}
 .mxshow .mxchipbar .mxtm button{white-space:nowrap;font-size:.76rem}
+
+/* ---------- Nepal Now: background map choice ---------- */
+#mxmap[data-base=terrain] .leaflet-tile-pane{filter:saturate(.75) contrast(.95)}html[data-theme=dark] #mxmap[data-base=terrain] .leaflet-tile-pane{filter:saturate(.6) brightness(.8)}
+#mxmap[data-base=sat] .leaflet-tile-pane,html[data-theme=dark] #mxmap[data-base=sat] .leaflet-tile-pane{filter:saturate(.85) brightness(.95)}
+.mxrb{justify-items:end}
+.mxbase{position:absolute;right:50px;bottom:0;width:220px;padding:10px;border-radius:16px;border:1px solid var(--line);background:var(--surface);box-shadow:0 8px 28px rgba(0,0,0,.22);display:grid;gap:6px}
+.mxbase[hidden]{display:none}
+.mxbase p{margin:0 2px 2px;font:700 .76rem/1.2 Inter,Mukta,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}
+.mxrb .mxbase button{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;height:auto;min-height:46px;padding:5px 10px 5px 5px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 .9rem/1.2 Inter,Mukta,sans-serif;box-shadow:none;cursor:pointer;text-align:left}
+.mxrb .mxbase button[aria-checked=true]{border-color:var(--ink);background:var(--surface2);font-weight:800}
+.mxbase i{flex:none;width:36px;height:36px;border-radius:8px;border:1px solid rgba(0,0,0,.12)}
+.mxb-street{background:linear-gradient(135deg,#eceff1 0 40%,#fff 40% 48%,#dfe3e7 48% 70%,#fff 70% 76%,#eceff1 76%)}
+.mxb-terrain{background:radial-gradient(circle at 30% 35%,#c9b48c 0 18%,transparent 19%),radial-gradient(circle at 65% 65%,#b9a27a 0 22%,transparent 23%),linear-gradient(135deg,#cfe3bd,#e9dfc3)}
+.mxb-sat{background:radial-gradient(circle at 70% 30%,#f2f4f5 0 14%,transparent 15%),linear-gradient(135deg,#2f4a2e,#5b6b3a 55%,#8a7a55)}
+.mxbase small{font-size:.74rem;line-height:1.35;color:var(--slate);margin:2px 2px 0}
