@@ -374,7 +374,7 @@
     $("expired").innerHTML = exp.map(card).join("");
     const gx = document.querySelector(".g-exp"); if (gx) gx.hidden = !showExp.checked;
     $("gen").textContent = T("सूचना अद्यावधिक: ", "Feed built: ") + G.npt(data.generated);
-    const u = new URL(location); d ? u.searchParams.set("district", (DN[d] || {}).id || d) : u.searchParams.delete("district"); history.replaceState(null, "", u);
+    const u = new URL(location); if (u.searchParams.has("district")) { u.searchParams.delete("district"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
   }
   /* 'My district': saved in this browser only (localStorage), never sent anywhere. */
   /* Restored (pre c78c01a): 'My district' button with the 'Am I affected?' verdict chip, just above the At a glance slider */

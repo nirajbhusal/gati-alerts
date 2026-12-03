@@ -21,7 +21,7 @@
   const LISTS = ["hz", "sv", "ag", "tr", "L", "rvs", "rds"];
   let S = JSON.parse(JSON.stringify(DEF));
   const readHash = () => { const q = new URLSearchParams(location.hash.slice(1)); S = JSON.parse(JSON.stringify(DEF)); q.forEach((v, k) => { if (!(k in S)) return; S[k] = LISTS.includes(k) ? (v ? v.split(",") : []) : v; }); };
-  const writeHash = () => { const q = new URLSearchParams(); Object.keys(S).forEach((k) => { const a = LISTS.includes(k) ? S[k].join(",") : S[k], b = LISTS.includes(k) ? DEF[k].join(",") : DEF[k]; if (a !== b) q.set(k, a); }); history.replaceState(null, "", "#" + q.toString()); };
+  const writeHash = () => { const q = new URLSearchParams(); Object.keys(S).forEach((k) => { const a = LISTS.includes(k) ? S[k].join(",") : S[k], b = LISTS.includes(k) ? DEF[k].join(",") : DEF[k]; if (a !== b) q.set(k, a); }); const h = q.toString(); history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); };
   readHash();
   /* ---- map ---- */
   const map = L.map("mxmap", { zoomSnap: 0.25, minZoom: 6, maxBounds: G.country.map.maxBounds }).fitBounds(G.country.map.bounds); G._mxmap = map;   /* live citizen reports draw their dots on this map (assets/js/live.js) */

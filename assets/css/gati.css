@@ -3625,3 +3625,16 @@ main.mxpage:not(.vp) .mxside .mxdet{position:static!important;max-height:none!im
 @media(max-width:560px){.wlfeats.wl2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){body[data-page=map] .aqfab{bottom:calc(env(safe-area-inset-bottom,0px) + 356px)!important;right:10px!important;transform:scale(.8);transform-origin:right bottom}.mxside{height:268px}.mxrb{bottom:440px}}
 @media(max-width:860px){main.mxpage:not(.vp) .mxreport{bottom:282px!important}.mxrb{bottom:344px}body[data-page=map] .aqfab{bottom:calc(env(safe-area-inset-bottom,0px) + 500px)!important}}
+
+/* ---------- contact page ---------- */
+.ctform{display:grid;gap:6px}
+.ctform label{font-weight:700;font-size:.92rem;margin-top:10px}
+.ctform input,.ctform select,.ctform textarea{width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.ctform textarea{resize:vertical;line-height:1.5}
+.ctform input:focus-visible,.ctform select:focus-visible,.ctform textarea:focus-visible{outline:3px solid var(--saffron);outline-offset:1px;border-color:var(--saffron)}
+.ctform .controls{margin-top:14px}.ctform .meta{margin:10px 0 0}
+.cterr{margin:4px 0 0;color:#B91C1C;font-weight:700;font-size:.9rem}
+.ctways{margin:0;padding-left:1.1em;display:grid;gap:8px}
+
+.cthp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.ctok{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#16a34a 12%,var(--surface));border:1.5px solid #16a34a;font-weight:700}

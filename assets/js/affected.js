@@ -43,7 +43,7 @@
     const h0 = new URLSearchParams(location.hash.slice(1)); if (h0.get("d")) inp.querySelector("#afd").value = h0.get("d"); if (h0.get("r")) inp.querySelector("#afr").value = h0.get("r"); tab(curTab);
   }
   buildInput();
-  function go(q) { history.replaceState(null, "", "#" + new URLSearchParams(Object.entries(q).filter(([, v]) => v)).toString()); render(q); }
+  function go(q) { const h = new URLSearchParams(Object.entries(q).filter(([, v]) => v)).toString(); history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); render(q); }
   /* ---- result ---- */
   const N = (x) => G.num(String(x));
   const line = (icon, title, body, src, time, trust) => `<li class="afl"><span class="afi" aria-hidden="true">${icon}</span><div><h3>${title}</h3>${body}<p class="afsrc">${T("स्रोत", "Source")}: ${src}${time ? ` · ${time}` : ""} ${trust || ""}</p></div></li>`;
