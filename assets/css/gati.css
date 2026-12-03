@@ -3800,3 +3800,11 @@ html[data-theme=dark] .ghero h1 em{background:linear-gradient(90deg,#FF8A7A,#FFC
 main p.ghhz a,main p.ghrec a,#ghero p.ghhz a,#ghero p.ghrec a,.ghero p.ghhz a,.ghero p.ghrec a{color:var(--ink)!important;text-decoration:none!important}
 /* the trust explainer on Welcome names all three labels, so the Official chip is shown here */
 .wltr .trust.t-Official{display:inline-flex!important}
+
+/* ---------- The earlier homepage lives at old/; links to and from it ---------- */
+.oldbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:10px 0 12px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);font-size:.9rem}
+.oldbar a,.oldbar a:visited{font-weight:700;white-space:nowrap}
+.ghfree a.gholdl,.ghfree a.gholdl:visited{color:var(--ink)!important;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}
+.foldl{margin:0 0 10px;font-weight:700}
+.wlcta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.wlbtn.alt,.wlbtn.alt:visited{background:var(--surface)!important;color:var(--ink)!important;border:1.5px solid var(--line);box-shadow:none}
