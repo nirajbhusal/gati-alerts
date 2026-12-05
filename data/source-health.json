@@ -1,64 +1,64 @@
 {
  "sources": {
   "dhm-hydrology": {
-   "lastSuccess": "2026-12-05T10:33:55Z",
-   "lastChecked": "2026-12-05T10:33:55Z",
+   "lastSuccess": "2026-12-05T20:20:59Z",
+   "lastChecked": "2026-12-05T20:20:59Z",
    "lastResult": "HTTP 200",
    "status": "ok"
   },
   "dhm-mfd": {
-   "lastSuccess": "2026-12-05T10:34:07Z",
-   "lastChecked": "2026-12-05T10:34:07Z",
+   "lastSuccess": "2026-12-05T20:21:05Z",
+   "lastChecked": "2026-12-05T20:21:05Z",
    "lastResult": "HTTP 200",
    "status": "ok"
   },
   "neoc": {
-   "lastSuccess": null,
-   "lastChecked": "2026-11-27T03:29:01+00:00",
-   "lastResult": "HTTPError: Internal Server Error",
-   "status": "down"
+   "lastSuccess": "2026-12-05T20:21:06Z",
+   "lastChecked": "2026-12-05T20:21:06Z",
+   "lastResult": "HTTP 200",
+   "status": "ok"
   },
   "ndrrma": {
-   "lastSuccess": "2026-11-27T03:29:01+00:00",
-   "lastChecked": "2026-11-27T03:29:01+00:00",
+   "lastSuccess": "2026-12-05T20:21:10Z",
+   "lastChecked": "2026-12-05T20:21:10Z",
    "lastResult": "HTTP 200",
-   "status": "stale"
+   "status": "ok"
   },
   "nepal-police": {
-   "lastSuccess": "2026-11-27T03:29:03+00:00",
-   "lastChecked": "2026-11-27T03:29:03+00:00",
+   "lastSuccess": "2026-12-05T20:21:11Z",
+   "lastChecked": "2026-12-05T20:21:11Z",
    "lastResult": "HTTP 200",
-   "status": "stale"
+   "status": "ok"
   },
   "bipad": {
-   "lastSuccess": "2026-11-27T03:29:06+00:00",
-   "lastChecked": "2026-11-27T03:29:06+00:00",
+   "lastSuccess": "2026-12-05T20:21:15Z",
+   "lastChecked": "2026-12-05T20:21:15Z",
    "lastResult": "HTTP 200",
-   "status": "stale"
+   "status": "ok"
   },
   "nsc": {
    "lastSuccess": "2026-11-27T03:29:08+00:00",
-   "lastChecked": "2026-11-27T03:29:08+00:00",
-   "lastResult": "HTTP 200",
+   "lastChecked": "2026-12-05T20:21:16Z",
+   "lastResult": "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'seismonepal.gov.np'. (_ssl.c:1011)",
    "status": "stale"
   },
   "usgs": {
-   "lastSuccess": "2026-11-27T03:29:11+00:00",
-   "lastChecked": "2026-11-27T03:29:11+00:00",
+   "lastSuccess": "2026-12-05T20:21:19Z",
+   "lastChecked": "2026-12-05T20:21:19Z",
    "lastResult": "HTTP 200",
-   "status": "stale"
+   "status": "ok"
   },
   "doe-air": {
    "lastSuccess": null,
-   "lastChecked": "2026-11-27T03:29:11+00:00",
-   "lastResult": "URLError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)",
+   "lastChecked": "2026-12-05T20:21:19Z",
+   "lastResult": "URLError: [Errno 111] Connection refused",
    "status": "down"
   },
   "edcd": {
-   "lastSuccess": "2026-11-27T03:29:19+00:00",
-   "lastChecked": "2026-11-27T03:29:19+00:00",
+   "lastSuccess": "2026-12-05T20:21:35Z",
+   "lastChecked": "2026-12-05T20:21:35Z",
    "lastResult": "HTTP 200",
-   "status": "stale"
+   "status": "ok"
   },
   "lightning": {
    "lastSuccess": null,
@@ -181,7 +181,7 @@
    "status": "live"
   }
  },
- "checkedAt": "2026-12-05T10:34:08Z",
+ "checkedAt": "2026-12-05T20:21:37Z",
  "note": "Checked by GitHub Actions runners (outside Nepal). Some .gov.np sites block or time out for such servers even when they are up for people in Nepal.",
- "writtenAt": "2026-12-05T10:34:08Z"
+ "writtenAt": "2026-12-05T20:21:37Z"
 }
