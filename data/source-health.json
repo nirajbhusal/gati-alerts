@@ -1,14 +1,14 @@
 {
  "sources": {
   "dhm-hydrology": {
-   "lastSuccess": "2026-12-05T20:20:59Z",
-   "lastChecked": "2026-12-05T20:20:59Z",
+   "lastSuccess": "2026-12-06T03:10:22Z",
+   "lastChecked": "2026-12-06T03:10:22Z",
    "lastResult": "HTTP 200",
    "status": "ok"
   },
   "dhm-mfd": {
-   "lastSuccess": "2026-12-05T20:21:05Z",
-   "lastChecked": "2026-12-05T20:21:05Z",
+   "lastSuccess": "2026-12-06T03:10:27Z",
+   "lastChecked": "2026-12-06T03:10:27Z",
    "lastResult": "HTTP 200",
    "status": "ok"
   },
@@ -16,25 +16,25 @@
    "lastSuccess": "2026-12-05T20:21:06Z",
    "lastChecked": "2026-12-05T20:21:06Z",
    "lastResult": "HTTP 200",
-   "status": "ok"
+   "status": "stale"
   },
   "ndrrma": {
    "lastSuccess": "2026-12-05T20:21:10Z",
    "lastChecked": "2026-12-05T20:21:10Z",
    "lastResult": "HTTP 200",
-   "status": "ok"
+   "status": "stale"
   },
   "nepal-police": {
    "lastSuccess": "2026-12-05T20:21:11Z",
    "lastChecked": "2026-12-05T20:21:11Z",
    "lastResult": "HTTP 200",
-   "status": "ok"
+   "status": "stale"
   },
   "bipad": {
    "lastSuccess": "2026-12-05T20:21:15Z",
    "lastChecked": "2026-12-05T20:21:15Z",
    "lastResult": "HTTP 200",
-   "status": "ok"
+   "status": "stale"
   },
   "nsc": {
    "lastSuccess": "2026-11-27T03:29:08+00:00",
@@ -46,7 +46,7 @@
    "lastSuccess": "2026-12-05T20:21:19Z",
    "lastChecked": "2026-12-05T20:21:19Z",
    "lastResult": "HTTP 200",
-   "status": "ok"
+   "status": "stale"
   },
   "doe-air": {
    "lastSuccess": null,
@@ -58,7 +58,7 @@
    "lastSuccess": "2026-12-05T20:21:35Z",
    "lastChecked": "2026-12-05T20:21:35Z",
    "lastResult": "HTTP 200",
-   "status": "ok"
+   "status": "stale"
   },
   "lightning": {
    "lastSuccess": null,
@@ -181,7 +181,7 @@
    "status": "live"
   }
  },
- "checkedAt": "2026-12-05T20:21:37Z",
+ "checkedAt": "2026-12-06T03:10:29Z",
  "note": "Checked by GitHub Actions runners (outside Nepal). Some .gov.np sites block or time out for such servers even when they are up for people in Nepal.",
- "writtenAt": "2026-12-05T20:21:37Z"
+ "writtenAt": "2026-12-06T03:10:29Z"
 }
