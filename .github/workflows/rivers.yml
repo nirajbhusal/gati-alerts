@@ -1,0 +1,56 @@
+# Read the river gauge levels from DHM's river watch every hour and publish the small result on the
+# bot/live branch, which the site reads on top of the copy it ships with. Nothing is committed to main and
+# the site is not redeployed. These are readings, never alerts. Failures are recorded in the file, never fatal.
+
+name: River levels
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # hourly (GitHub cron is UTC; :02 past the hour NPT)
+  workflow_dispatch:
+
+env:
+  TZ: Asia/Kathmandu   # Gati runs on Nepal time (UTC+5:45)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-branch-rivers
+  cancel-in-progress: true
+
+jobs:
+  rivers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Open the live branch (created empty the first time)
+        run: |
+          git config user.name "gati-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin bot/live >/dev/null 2>&1; then
+            git fetch -q origin bot/live:bot/live
+            git worktree add -q live bot/live
+          else
+            git worktree add -q --orphan -b bot/live live
+          fi
+      - name: Read the gauges
+        run: python scripts/fetch_rivers.py live
+      - name: Publish if anything changed
+        run: |
+          git -C live add -A
+          git -C live diff --cached --quiet && { echo "No change."; exit 0; }
+          git -C live commit -q -m "River levels $(date '+%Y-%m-%d %H:%M') NPT"
+          # the airport weather job writes to the same branch; take its commits first if it got there before us
+          for i in 1 2 3; do
+            git -C live push -q origin bot/live && exit 0
+            git -C live pull -q --rebase origin bot/live || true
+            sleep 5
+          done
+          echo "::warning::Could not publish the river levels this hour."

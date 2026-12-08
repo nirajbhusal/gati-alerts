@@ -3894,3 +3894,22 @@ html[data-theme=dark] .rvsec .rvlt.w{fill:#FFC078}html[data-theme=dark] .rvsec .
 @media(max-width:640px){.rvboard{padding:14px}.rvlist{grid-template-columns:minmax(0,1fr)}.rvmap{padding:8px 6px 8px}}
 .rvh{grid-template-columns:auto minmax(0,1fr)}.rvh .rvst{grid-column:2;justify-self:start}
 .rvsec .rvlt{font-size:12px}
+
+/* River levels: flat / 3D terrain switch and the 3D view (rivers3d.js) */
+.rvmode{display:inline-flex;gap:4px;margin:0 0 10px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,var(--surface));border:1px solid var(--line)}
+.rvmode button{border:0;background:transparent;color:var(--slate);font:700 .9rem/1 Inter,Mukta,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.rvmode button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.rvmode button:focus-visible{outline:3px solid var(--river);outline-offset:2px}
+.rvmap.is3d{padding:6px 6px 10px}
+.rv3map{height:min(64vh,520px);min-height:340px;border-radius:15px;overflow:hidden;background:#dfe7e2}
+.rv3map .maplibregl-canvas{outline:none}
+.rv3info{margin:8px 6px 0;font-size:.93rem;line-height:1.5;color:var(--ink)}.rv3info .rvno{display:inline-grid;width:24px;height:24px;font-size:.8rem;vertical-align:middle}
+.rv3note{margin:8px 6px 0}.rv3err{margin:6px 6px 0}
+.rv3pin button{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2.5px solid #fff;color:#fff;font:800 .95rem/1 Inter,Mukta,sans-serif;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.35);padding:0}
+.rv3pin button>*{transform:rotate(45deg)}.rv3pin button{text-indent:0}.rv3pin button:focus-visible{outline:3px solid #111;outline-offset:2px}
+.rv3peak span{display:block;text-align:center;font:800 .72rem/1.15 Inter,Mukta,sans-serif;color:#2b2b33;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff;white-space:nowrap;pointer-events:none}
+.rv3peak small{display:block;font-weight:700;font-size:.66rem;color:#4a4a55}
+.rv3name span{font:800 .78rem/1 Inter,Mukta,sans-serif;color:#124a94;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff;white-space:nowrap;pointer-events:none}
+main .rv3map .maplibregl-ctrl-attrib a{color:#333!important;text-decoration:underline!important}
+.rv3name,.rv3peak{pointer-events:none!important}.rv3pin{z-index:3}
+@media(max-width:560px){.rv3peak small{display:none}.rv3peak span{font-size:.66rem}.rv3name span{font-size:.7rem}.rv3pin button{width:30px;height:30px;font-size:.85rem}.rv3map{height:min(58vh,440px)}}
