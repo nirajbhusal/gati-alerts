@@ -55,3 +55,7 @@ Everything here uses the Python standard library unless a row says otherwise. Ru
 ## Daily card
 
 `render.py` also writes `share/today.png` (1200×630) and `share/today-square.png` (1080×1080): the "Nepal today" infographic with the district map, DHM's five-day warning, rivers, roads and measured rain. It is redrawn on every build, so it is as fresh as the data files.
+
+## River levels
+
+`fetch_rivers.py [OUT_DIR]` reads the gauge levels from DHM's river watch (the same request DHM's page makes) for the gauges listed in `data/rivers.json`, each matched by `dhm_id`. It copies the level, the reading time and DHM's warning and danger levels, and keeps 72 hours of readings in `river-history.json`. A gauge DHM did not report keeps its previous reading. The "River levels" workflow runs it every hour and publishes to the `bot/live` branch; the site (`common.js`) uses that copy when it is newer than the one it shipped with. These are readings, never alerts.

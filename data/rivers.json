@@ -1,7 +1,7 @@
 {
- "as_of": "2026-11-10",
- "as_of_ne": "नोभेम्बर १० (कात्तिक २४), बिहान ८:४० देखि ८:५० NPT बीचको पठन",
- "as_of_en": "10 Nov (Kartik 24), readings 8:40 to 8:50 AM NPT",
+ "as_of": "2026-12-08",
+ "as_of_ne": "डिसेम्बर ८, दिउँसो १२:१० देखि दिउँसो १२:३० NPT बीचको पठन",
+ "as_of_en": "8 Dec, readings 12:10 PM to 12:30 PM NPT",
  "source_ne": "जल तथा मौसम विज्ञान विभाग (DHM) नदी निगरानी, dhm.gov.np/hydrology/river-watch",
  "source_en": "DHM river watch, dhm.gov.np/hydrology/river-watch",
  "url": "https://dhm.gov.np/hydrology/river-watch",
@@ -9,62 +9,79 @@
   {
    "ne": "नारायणी · देवघाट",
    "en": "Narayani at Devghat",
+   "dhm_id": 265,
    "district": "chitwan",
    "ll": [
     27.71,
     84.43
    ],
-   "level": 3.4,
+   "level": 3.21,
    "warning": 7.3,
-   "danger": 9.0
+   "danger": 9.0,
+   "t": "2026-12-08T12:10+05:45",
+   "trend": "steady"
   },
   {
    "ne": "कर्णाली · चिसापानी",
    "en": "Karnali at Chisapani",
+   "dhm_id": 35,
    "district": "kailali",
    "ll": [
     28.65,
     81.29
    ],
-   "level": 4.19,
+   "level": 3.64,
    "warning": 10.0,
-   "danger": 10.8
+   "danger": 10.8,
+   "t": "2026-12-08T12:30+05:45",
+   "trend": "steady"
   },
   {
    "ne": "कन्काई · मैनाचुली",
    "en": "Kankai at Mainachuli",
+   "dhm_id": 238,
    "district": "ilam",
    "ll": [
     26.71,
     87.88
    ],
-   "level": 2.32,
+   "level": 2.28,
    "warning": 3.8,
-   "danger": 4.3
+   "danger": 4.3,
+   "t": "2026-12-08T12:30+05:45",
+   "trend": "steady"
   },
   {
    "ne": "बबई · चेपाङ",
    "en": "Babai at Chepang",
+   "dhm_id": 29,
    "district": "bardiya",
    "ll": [
     28.36,
     81.71
    ],
-   "level": 2.18,
+   "level": 2.05,
    "warning": 5.5,
-   "danger": 6.8
+   "danger": 6.8,
+   "t": "2026-12-08T12:30+05:45",
+   "trend": "steady"
   },
   {
    "ne": "महाकाली · परिगाउँ",
    "en": "Mahakali at Parigaon",
+   "dhm_id": 78,
    "district": "dadeldhura",
    "ll": [
     29.17,
     80.26
    ],
-   "level": 3.65,
+   "level": 3.43,
    "warning": 6.8,
-   "danger": 8.0
+   "danger": 8.0,
+   "t": "2026-12-08T12:30+05:45",
+   "trend": "steady"
   }
- ]
+ ],
+ "as_of_iso": "2026-12-08T12:30+05:45",
+ "checked": "2026-12-08T12:50:08+05:45"
 }
