@@ -524,11 +524,21 @@
      copy cannot affect another. The shared download is forgotten after 20 seconds, so later refreshes still fetch. */
   const JTXT = {};
   const rawText = (p) => { const hit = JTXT[p]; if (hit && Date.now() - hit.t < 20000) return hit.p;
-    const req = fetch(ROOT + p, { cache: "no-cache" }).then((r) => {
-      if (p === "data/alerts.json" && navigator.onLine) try { localStorage.setItem("gati-last-sync", new Date().toISOString()); } catch (e) {}
-      return r.text(); });
+    /* Hourly readings (scripts/fetch_rivers.py) are published on the bot/live branch. Use them when they can be reached
+       and are newer than the copy this site shipped with; otherwise the shipped copy, which states its own date. */
+    const live = LIVE[p] && navigator.onLine !== false ? Promise.all([shipped(p), liveText(LIVE[p])]).then(([own, lv]) => {
+      try { const a = JSON.parse(own), b = lv && JSON.parse(lv); if (!b || b.error) return own;
+        if (p === "data/rivers.json") return b.gauges && b.gauges.length && String(b.as_of_iso || "") > String(a.as_of_iso || a.as_of || "") ? lv : own;
+        return b.series && Object.keys(b.series).length ? lv : own; } catch (e) { return own; } }) : null;
+    const req = live || shipped(p);
     JTXT[p] = { t: Date.now(), p: req }; req.catch(() => { if (JTXT[p] && JTXT[p].p === req) delete JTXT[p]; });
     return req; };
+  const LIVE = { "data/rivers.json": "rivers.json", "data/river-history.json": "river-history.json" };
+  const liveText = (f) => { const c = new AbortController(), k = setTimeout(() => c.abort(), 4000);
+    return fetch("https://raw.githubusercontent.com/nirajbhusal/gati-alerts/bot/live/" + f, { cache: "no-store", signal: c.signal }).then((r) => (r.ok ? r.text() : null)).catch(() => null).finally(() => clearTimeout(k)); };
+  const shipped = (p) => fetch(ROOT + p, { cache: "no-cache" }).then((r) => {
+      if (p === "data/alerts.json" && navigator.onLine) try { localStorage.setItem("gati-last-sync", new Date().toISOString()); } catch (e) {}
+      return r.text(); });
   const rawJson = (p) => rawText(p).then((s) => JSON.parse(s));
   G.rawJson = rawJson;   /* the file as published, without the road overlay G.json adds to roads.json */
   /* DoR NAVIGATE overlay: data/navigate.json "routes" (resolved by scripts/fetch_navigate.py: newer report wins,
