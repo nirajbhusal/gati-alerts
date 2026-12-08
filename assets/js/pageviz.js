@@ -20,9 +20,7 @@
     rivers([rv]) { if (!rv || !rv.gauges) return ""; const g = rv.gauges, dg = g.filter((x) => x.level >= x.danger).length, wn = g.filter((x) => x.level >= x.warning && x.level < x.danger).length;
       return V.answer({ tone: dg ? "bad" : wn ? "warn" : "calm", word: dg ? T("खतरा", "Danger") : wn ? T("चेतावनी", "Warning") : T("सामान्य", "Normal"),
         say: dg ? T(N(dg) + " केन्द्र खतरा तहमाथि छन्।", dg + (dg === 1 ? " station is" : " stations are") + " above danger level.") : wn ? T(N(wn) + " केन्द्र चेतावनी तहमाथि छन्।", wn + (wn === 1 ? " station is" : " stations are") + " above warning level.") : T("तल देखाइएका सबै " + N(g.length) + " केन्द्र चेतावनी तहभन्दा तल छन्।", "All " + g.length + " stations shown below are under their warning level."),
-        sub: T("यी पढाइ पुराना हुन सक्छन्; समय तल हेर्नुहोस्।", "These readings can be old; check the time below."), source: T("DHM नदी निगरानी", "DHM river watch"), url: rv.url, time: E(T(rv.as_of_ne, rv.as_of_en)) })
-        + V.card({ title: T("नदीको तह, चेतावनी र खतरा तहसँग", "River levels against warning and danger"), body: V.tanks(g.map((x) => ({ name: T(x.ne, x.en).split(/ at | · /)[0], level: x.level, warning: x.warning, danger: x.danger }))),
-          source: T("DHM नदी निगरानी", "DHM river watch"), url: rv.url, time: E(T(rv.as_of_ne, rv.as_of_en)) }); },
+        sub: T("यी पढाइ पुराना हुन सक्छन्; समय तल हेर्नुहोस्।", "These readings can be old; check the time below."), source: T("DHM नदी निगरानी", "DHM river watch"), url: rv.url, time: E(T(rv.as_of_ne, rv.as_of_en)) }); },   /* the levels themselves are drawn by rivers.js, right below */
     weather([wx]) { if (!wx) return ""; const b5 = wx.bulletin5, out = [];
       if (b5 && b5.days) { const worst = ["red", "orange", "yellow"].find((l) => b5.days.some((d) => d.level === l)), L = V.LEVEL[worst || "green"], wdays = b5.days.filter((d) => d.level !== "green");
         out.push(V.answer({ tone: worst === "red" ? "bad" : worst ? "warn" : "calm", word: T(L[1], L[2]),

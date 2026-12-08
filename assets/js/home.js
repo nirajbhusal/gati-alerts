@@ -240,6 +240,7 @@
       <line x1="0" x2="${W}" y1="${wy}" y2="${wy}" stroke="#F28C1E" stroke-dasharray="3 3" stroke-width="1"/><polyline points="${xy}" fill="none" stroke="#0F7C86" stroke-width="2"/></svg>`;
   }
   function gaugesCard() {
+    if (PAGE === "rivers" && G.riverBoard) { G.riverBoard($("gauges"), { rv: gauges, geo: riverGeo, spark, dname: (g) => { const d = DS[g.district] || DN[g.district]; return d ? (ne() ? d.ne : d.en) : ""; } }); return; }   /* the Rivers page has its own layout (rivers.js) */
     $("gauges").innerHTML = `${G.staleChip(gauges.as_of + "T12:00:00" + G.tzIso) ? `<p class="gstale">${G.trustChip("Official")}${G.staleChip(gauges.as_of + "T12:00:00" + G.tzIso)}</p>` : ""}<ul class="gauges">${gauges.gauges.map((g) => `<li><p class="gname">${G.esc(T(g.ne, g.en))} <span class="meta">· ${G.esc(ne() ? (DS[g.district] || DN[g.district])?.ne : (DS[g.district] || DN[g.district])?.en)}</span></p>${gaugeBar(g)}${spark(g)}</li>`).join("")}</ul>
       <p class="meta">${T("बार = अहिलेको सतह; सुन्तला रेखा = चेतावनी तह; रातो रेखा = खतरा तह।", "Bar = current level; orange line = warning level; red line = danger level.")} ${T("स्रोत", "Source")}: <a href="${G.esc(gauges.url)}" target="_blank" rel="noopener">${G.esc(T(gauges.source_ne, gauges.source_en))}</a> · ${G.esc(T(gauges.as_of_ne, gauges.as_of_en))}</p>`;
   }
