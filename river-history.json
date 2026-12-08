@@ -1,0 +1,35 @@
+{
+ "series": {
+  "Narayani at Devghat": [
+   {
+    "t": "2026-12-09T00:50+05:45",
+    "v": 3.19
+   }
+  ],
+  "Karnali at Chisapani": [
+   {
+    "t": "2026-12-09T01:00+05:45",
+    "v": 3.59
+   }
+  ],
+  "Kankai at Mainachuli": [
+   {
+    "t": "2026-12-09T01:00+05:45",
+    "v": 2.26
+   }
+  ],
+  "Babai at Chepang": [
+   {
+    "t": "2026-12-09T01:00+05:45",
+    "v": 2.05
+   }
+  ],
+  "Mahakali at Parigaon": [
+   {
+    "t": "2026-12-09T01:00+05:45",
+    "v": 3.42
+   }
+  ]
+ },
+ "note": "Gauge readings from DHM's river watch for the last 72 hours, one point per reading time. Written by scripts/fetch_rivers.py."
+}
