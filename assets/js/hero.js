@@ -40,8 +40,16 @@
       <p class="ghchips">${chips.map(([t, l, h]) => `<a class="${t}" href="${R}${h}">${E(l)}</a>`).join("")}</p>
       <p class="ghgo">${a ? `<a class="ghbtn" href="${R}alerts/${E(a.identifier)}/">${T("सूचना हेर्नुहोस्", "See the notice")} →</a>` : ""}<a class="ghbtn alt" href="${home ? R + "map/" : "#wlnow"}">${home ? T("नेपाल अहिले", "Nepal Now") : T("नक्सामा हेर्नुहोस्", "See it on the map")} ${home ? "→" : "↓"}</a></p></div>`;
   }
+  /* a planned power cut notice from Nepal Electricity Authority (data/power.json), across the top of the hero from the day it
+     is published until its time window ends; the helpers are power.js's, and the hero shows nothing without them */
+  function power() {
+    const P = G.power, doc = D && D[4], now = Date.now(), n = P && doc ? P.current(doc, now) : null; if (!n) return "";
+    const sn = n.substations_named.map((x) => T(x.ne, x.en)), subs = sn.length > 1 ? sn.slice(0, -1).join(", ") + T(" र ", " and ") + sn[sn.length - 1] : sn.join("");
+    return `<a class="ghpw" href="${R}power/#${E(n.id)}"><span class="ghpwi">${P.bolt(26)}</span><span class="ghpwt"><span class="ghpwk">${T("बिजुली कटौती", "Power cut")} · ${E(T(n.agency.ne, n.agency.en))}</span><b class="ghpwh">${E(T(n.headline.ne, n.headline.en))}</b>
+      <span class="ghpws"><b>${E(P.status(n, now))}</b> · ${T(`प्रत्येक फिडर अधिकतम ${N(n.max_hours_per_feeder)} घण्टा, आलोपालो`, `at most ${n.max_hours_per_feeder} hours per feeder, in rotation`)} · ${E(T(`${subs} सबस्टेशनबाट बिजुली जाने ठाउँ`, `places supplied from the ${subs} substations`))}</span></span><span class="ghpwgo">${T("आफ्नो ठाउँ हेर्नुहोस्", "Check your area")} →</span></a>`;
+  }
   function draw() {
-    box.innerHTML = `${home ? "" : '<svg class="ghwaves" viewBox="0 0 700 600" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="M124 216A150 150 0 0 1 124 384"/><path d="M224 149A270 270 0 0 1 224 451"/><path d="M323 82A390 390 0 0 1 323 518"/><path d="M423 15A510 510 0 0 1 423 585"/><path d="M522 -52A630 630 0 0 1 522 652"/></svg>'}<div class="ghmain"><p class="ghk">${T("नेपालका आधिकारिक विपद्, मौसम र सडक सूचना", "Nepal's official disaster, weather and road notices")}</p>
+    box.innerHTML = `${home ? "" : '<svg class="ghwaves" viewBox="0 0 700 600" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="M124 216A150 150 0 0 1 124 384"/><path d="M224 149A270 270 0 0 1 224 451"/><path d="M323 82A390 390 0 0 1 323 518"/><path d="M423 15A510 510 0 0 1 423 585"/><path d="M522 -52A630 630 0 0 1 522 652"/></svg>'}${power()}<div class="ghmain"><p class="ghk">${T("नेपालका आधिकारिक विपद्, मौसम र सडक सूचना", "Nepal's official disaster, weather and road notices")}</p>
       <h1>${T("सही सूचना,<br><em>सही समयमा ।</em>", "The right alert,<br><em>right on time.</em>")}</h1><p class="ghq">${T("ढिलो आएको चेतावनी समाचार मात्र हो।", "A warning that arrives late is only news.")}</p>
       <p class="ghcta">${home ? `<a class="ghbtn" href="${R}affected/">${T("म प्रभावित छु?", "Am I affected?")} →</a><a class="ghbtn alt" href="${R}route/">${T("मार्ग जाँच", "Route check")}</a>` : `<a class="ghbtn" href="${R}alerts/">${T("सूचना हेर्नुहोस्", "See the alerts")} →</a><a class="ghbtn alt" href="${R}map/">${T("नेपाल अहिले", "Nepal Now")} →</a>`}</p>
       ${home ? "" : `<p class="ghhz" aria-label="${T("प्रकोपअनुसार हेर्नुहोस्", "Look by hazard")}">${HZ.map(([k, p, ne, en, c]) => `<a href="${R}${p}" style="--c:${c}">${G.MIC ? G.MIC(k, 18) : ""}<span>${T(ne, en)}</span></a>`).join("")}</p>`}
@@ -52,5 +60,5 @@
   }
   draw();
   const J = (p) => G.json(p).catch(() => null);
-  Promise.all([J("data/alerts.json"), J("data/roads.json"), J("data/weather.json"), G.brkMarks ? G.brkMarks().catch(() => []) : []]).then((d) => { D = d; draw(); G.onLang(draw); setInterval(draw, 60000); });
+  Promise.all([J("data/alerts.json"), J("data/roads.json"), J("data/weather.json"), G.brkMarks ? G.brkMarks().catch(() => []) : [], J("data/power.json")]).then((d) => { D = d; draw(); G.onLang(draw); setInterval(draw, 60000); });
 })();

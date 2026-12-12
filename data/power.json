@@ -1,0 +1,1274 @@
+{
+ "source_ne": "नेपाल विद्युत प्राधिकरण",
+ "source_en": "Nepal Electricity Authority (NEA)",
+ "source_url": "https://nea.org.np/",
+ "note": "Planned power interruption notices relayed as NEA published them. Nepali text and place names are copied as printed; English place names are Gati's transliteration. Not CAP messages: nothing here is broadcast.",
+ "notices": [
+  {
+   "id": "nea-2083-08-26-syuchatar",
+   "trust": "Official",
+   "agency": {
+    "ne": "नेपाल विद्युत प्राधिकरण",
+    "en": "Nepal Electricity Authority (NEA)"
+   },
+   "office": {
+    "ne": "आयोजना व्यवस्थापन निर्देशनालय, १३२ के.भी. प्रसारण कण्डक्टर अपग्रेडिङ्ग आयोजना, मातातीर्थ, काठमाडौं",
+    "en": "Project Management Directorate, 132 kV Transmission Conductor Upgrading Project, Matatirtha, Kathmandu"
+   },
+   "title": {
+    "ne": "विद्युत लाईन अवरुद्ध हुने बारे अत्यन्त जरुरी सूचना ।",
+    "en": "Very urgent notice about interruption of the power line"
+   },
+   "headline": {
+    "ne": "काठमाडौं उपत्यकाका केही ठाउँमा बिजुली आलोपालो अवरुद्ध हुने",
+    "en": "Power to be interrupted in rotation in parts of the Kathmandu Valley"
+   },
+   "url": "https://nea.org.np/detail/vathayata-liina-avarathathha-hana-bra-atayanata-jarara-sacana-1",
+   "published": "2026-12-11",
+   "checked": "2026-12-12T10:41+05:45",
+   "start": "2026-12-12T10:00:00+05:45",
+   "end": "2026-12-12T16:00:00+05:45",
+   "bs": {
+    "y": 2083,
+    "m": 8,
+    "d": 26
+   },
+   "date_printed": "२०८३ मंसिर २६ गते शनिवार",
+   "max_hours_per_feeder": 2,
+   "region": {
+    "ne": "काठमाडौं उपत्यका",
+    "en": "Kathmandu Valley"
+   },
+   "body": {
+    "ne": "काठमाडौं उपत्यकामा हाल बढ्दै गईरहेको चिसो मौसमका कारण बढ्दो विद्युत मागलाई ध्यानमा राखी भरपर्दो तथा नियमित विद्युत आपूर्ति गर्नका लागि नेपाल विद्युत प्राधिकरण अन्तर्गत सञ्चालित १३२ के.भी. प्रसारण कण्डक्टर अपग्रेडिङ्ग आयोजनाबाट सञ्चालित स्तरोन्नति एवम् मर्मत सम्भार कार्य मध्ये गत हप्ता सम्पन्न हुन बाँकी रहेका स्थानमा उक्त अत्यन्त जरुरी कार्यहरु सम्पन्न गर्न स्यूचाटार, टेकु, पाटन, के-२, के-३ र बालाजु सब-स्टेशन बाट वितरित तपशिल बमोजिमका स्थानहरुमा २०८३ मंसिर २६ गते शनिवार विहान १०:०० बजेदेखि अपरान्ह ४:०० बजेसम्म आवश्यकता अनुसार आलोपालो गरी प्रत्येक फिडर अधिकतम २ घण्टा सम्मका लागि विद्युत आपूर्ति अवरुद्ध एवं प्रभावित हुन जाने भएकोले सम्पूर्ण ग्राहक तथा सर्वसाधारणको जानकारीको लागि यो सूचना प्रकाशित गरिएको छ।",
+    "en": "In view of the rising demand for electricity caused by the increasingly cold weather in the Kathmandu Valley, and in order to supply electricity reliably and regularly, the 132 kV Transmission Conductor Upgrading Project run under Nepal Electricity Authority is carrying out upgrading and maintenance work. To complete this very urgent work at the places where it was left unfinished last week, electricity supply will be interrupted and affected at the places listed below, which are supplied from the Syuchatar, Teku, Patan, K-2, K-3 and Balaju substations, on Saturday, Mangsir 26, 2083, from 10:00 in the morning to 4:00 in the afternoon, in rotation as needed, for at most 2 hours per feeder. This notice is published for the information of all customers and the general public."
+   },
+   "substations_named": [
+    {
+     "ne": "स्यूचाटार",
+     "en": "Syuchatar"
+    },
+    {
+     "ne": "टेकु",
+     "en": "Teku"
+    },
+    {
+     "ne": "पाटन",
+     "en": "Patan"
+    },
+    {
+     "ne": "के-२",
+     "en": "K-2"
+    },
+    {
+     "ne": "के-३",
+     "en": "K-3"
+    },
+    {
+     "ne": "बालाजु",
+     "en": "Balaju"
+    }
+   ],
+   "pages_shown": 1,
+   "complete": false,
+   "image": {
+    "src": "assets/img/power/nea-2083-08-26-p1.jpg",
+    "w": 1260,
+    "h": 1626,
+    "page": 1
+   },
+   "groups": [
+    {
+     "substation": {
+      "ne": "स्युचाटार सबस्टेशन",
+      "en": "Syuchatar Substation"
+     },
+     "centres": {
+      "ne": "कुलेश्वर वितरण केन्द्र र कीर्तिपुर वितरण केन्द्र",
+      "en": "Kuleshwor Distribution Centre and Kirtipur Distribution Centre"
+     },
+     "rows": [
+      {
+       "feeders": [
+        {
+         "ne": "सीता पाइला",
+         "en": "Sita Paila"
+        }
+       ],
+       "places": [
+        {
+         "ne": "बाफल",
+         "en": "Baphal"
+        },
+        {
+         "ne": "सोल्टी दोबाटो",
+         "en": "Soaltee Dobato"
+        },
+        {
+         "ne": "बुढाथोकी कोल्ड स्टोर",
+         "en": "Budhathoki Cold Store"
+        },
+        {
+         "ne": "सिभिल होम",
+         "en": "Civil Home"
+        },
+        {
+         "ne": "अलकत्रा",
+         "en": "Alkatra"
+        },
+        {
+         "ne": "शरणपुर",
+         "en": "Sharanpur"
+        },
+        {
+         "ne": "थापाचोक",
+         "en": "Thapa Chowk"
+        },
+        {
+         "ne": "ह्वाइट गुम्बा",
+         "en": "White Gumba"
+        },
+        {
+         "ne": "सिङ्गल ट्री",
+         "en": "Single Tree"
+        },
+        {
+         "ne": "इचङ्गुनारायण मन्दिर",
+         "en": "Ichangu Narayan Temple"
+        },
+        {
+         "ne": "पाँचधारा मोड",
+         "en": "Panchdhara Mod"
+        },
+        {
+         "ne": "थापाचोक",
+         "en": "Thapa Chowk"
+        },
+        {
+         "ne": "भैरब खानेपानी",
+         "en": "Bhairab Khanepani"
+        },
+        {
+         "ne": "छगडोल हाइट",
+         "en": "Chhagdol Height"
+        },
+        {
+         "ne": "वडा कार्यालय",
+         "en": "Ward Office"
+        }
+       ]
+      },
+      {
+       "feeders": [
+        {
+         "ne": "बाफल",
+         "en": "Baphal"
+        }
+       ],
+       "places": [
+        {
+         "ne": "बाफल",
+         "en": "Baphal"
+        },
+        {
+         "ne": "ज्ञानोदय",
+         "en": "Gyanodaya"
+        },
+        {
+         "ne": "गाई बाच्छा पाटी",
+         "en": "Gai Bachchha Pati"
+        },
+        {
+         "ne": "स्वयम्भु",
+         "en": "Swayambhu"
+        },
+        {
+         "ne": "सानो भ-याङ्ग",
+         "en": "Sano Bharyang"
+        },
+        {
+         "ne": "बारुदखाना",
+         "en": "Barudkhana"
+        },
+        {
+         "ne": "भगवानपाउ",
+         "en": "Bhagwan Pau"
+        },
+        {
+         "ne": "चख्खुखोला",
+         "en": "Chakhkhu Khola"
+        }
+       ]
+      },
+      {
+       "feeders": [
+        {
+         "ne": "बलम्बु",
+         "en": "Balambu"
+        }
+       ],
+       "places": [
+        {
+         "ne": "बलम्बु",
+         "en": "Balambu"
+        },
+        {
+         "ne": "ढुङ्गेअड्डा",
+         "en": "Dhunge Adda"
+        },
+        {
+         "ne": "नैकाप",
+         "en": "Naikap"
+        },
+        {
+         "ne": "सतुङ्गल",
+         "en": "Satungal"
+        },
+        {
+         "ne": "बोसीगाउँ",
+         "en": "Bosigaun"
+        }
+       ]
+      },
+      {
+       "feeders": [
+        {
+         "ne": "खड्का गाउँ",
+         "en": "Khadka Gaun"
+        },
+        {
+         "ne": "थानकोट",
+         "en": "Thankot"
+        }
+       ],
+       "places": [
+        {
+         "ne": "सबस्टेशन गेट",
+         "en": "Substation Gate"
+        },
+        {
+         "ne": "शालिक चोक",
+         "en": "Shalik Chowk"
+        },
+        {
+         "ne": "एल आर आई",
+         "en": "LRI"
+        },
+        {
+         "ne": "खड्का गाउँ",
+         "en": "Khadka Gaun"
+        },
+        {
+         "ne": "न्यू डाइमण्ड",
+         "en": "New Diamond"
+        },
+        {
+         "ne": "पुरानो नैकाप",
+         "en": "Purano Naikap (Old Naikap)"
+        },
+        {
+         "ne": "पुरानो हिमशिखर",
+         "en": "Purano Himshikhar (Old Himshikhar)"
+        },
+        {
+         "ne": "फुटबल ग्राउण्ड",
+         "en": "Football Ground"
+        },
+        {
+         "ne": "थानेटार",
+         "en": "Thanetar"
+        },
+        {
+         "ne": "भाँडा कारखाना",
+         "en": "Bhanda Karkhana"
+        },
+        {
+         "ne": "मितेरीचोक",
+         "en": "Miteri Chowk"
+        },
+        {
+         "ne": "पञ्चकन्या स्कुल",
+         "en": "Panchakanya School"
+        },
+        {
+         "ne": "सिर्जना चोक",
+         "en": "Sirjana Chowk"
+        },
+        {
+         "ne": "ईन्द्रथान",
+         "en": "Indrathan"
+        },
+        {
+         "ne": "गुर्जुधारा",
+         "en": "Gurjudhara"
+        },
+        {
+         "ne": "हाई भिजन कोलोनी",
+         "en": "High Vision Colony"
+        }
+       ]
+      },
+      {
+       "feeders": [
+        {
+         "ne": "हसनटार",
+         "en": "Hasantar"
+        }
+       ],
+       "places": [
+        {
+         "ne": "सबस्टेशन अगाडि",
+         "en": "In front of the substation"
+        },
+        {
+         "ne": "पाटीचोक",
+         "en": "Pati Chowk"
+        },
+        {
+         "ne": "अमरज्योति",
+         "en": "Amarjyoti"
+        },
+        {
+         "ne": "पुरानो हेल्थ पोष्ट",
+         "en": "Old Health Post"
+        },
+        {
+         "ne": "कृष्ण मन्दिर",
+         "en": "Krishna Mandir"
+        },
+        {
+         "ne": "नाग मन्दिर",
+         "en": "Nag Mandir"
+        },
+        {
+         "ne": "गौतम गाउँ",
+         "en": "Gautam Gaun"
+        },
+        {
+         "ne": "हसनटार",
+         "en": "Hasantar"
+        },
+        {
+         "ne": "कंकाली",
+         "en": "Kankali"
+        },
+        {
+         "ne": "पहेँलो गुम्बा",
+         "en": "Pahenlo Gumba (Yellow Gumba)"
+        },
+        {
+         "ne": "गोदामथोक",
+         "en": "Godamthok"
+        },
+        {
+         "ne": "महांकाल",
+         "en": "Mahankal"
+        },
+        {
+         "ne": "सिताराम स्कुल",
+         "en": "Sitaram School"
+        },
+        {
+         "ne": "पद्मा तेश्रो",
+         "en": "Padma Tesro"
+        },
+        {
+         "ne": "फस्कु",
+         "en": "Phasku"
+        },
+        {
+         "ne": "जयन्तीगाउँ",
+         "en": "Jayantigaun"
+        },
+        {
+         "ne": "रामकोट",
+         "en": "Ramkot"
+        },
+        {
+         "ne": "पुरीगाउँ",
+         "en": "Purigaun"
+        },
+        {
+         "ne": "खत्रीगाउँ",
+         "en": "Khatrigaun"
+        },
+        {
+         "ne": "भिमढुङ्गा",
+         "en": "Bhimdhunga"
+        },
+        {
+         "ne": "छत्रे देउराली",
+         "en": "Chhatre Deurali"
+        }
+       ]
+      },
+      {
+       "feeders": [
+        {
+         "ne": "कालिमाटी",
+         "en": "Kalimati"
+        }
+       ],
+       "places": [
+        {
+         "ne": "दुर्गानगर",
+         "en": "Durganagar"
+        },
+        {
+         "ne": "मकालु",
+         "en": "Makalu"
+        },
+        {
+         "ne": "कलंकी चोक",
+         "en": "Kalanki Chowk"
+        },
+        {
+         "ne": "कलंकी मन्दिर",
+         "en": "Kalanki Mandir"
+        },
+        {
+         "ne": "रविभवन",
+         "en": "Rabi Bhawan"
+        },
+        {
+         "ne": "सन्तोषी माता",
+         "en": "Santoshi Mata"
+        },
+        {
+         "ne": "ज्ञानोदय स्कुल",
+         "en": "Gyanodaya School"
+        },
+        {
+         "ne": "बाफल",
+         "en": "Baphal"
+        },
+        {
+         "ne": "गाई बाच्छापाटी",
+         "en": "Gai Bachchhapati"
+        },
+        {
+         "ne": "गरिबी निवारण",
+         "en": "Garibi Niwaran"
+        },
+        {
+         "ne": "कोहीनुर ब्याङ्क्वेट पछाडि",
+         "en": "Behind Kohinoor Banquet"
+        },
+        {
+         "ne": "सोल्टी होटेल पछाडि",
+         "en": "Behind Soaltee Hotel"
+        }
+       ]
+      },
+      {
+       "feeders": [
+        {
+         "ne": "कलंकी",
+         "en": "Kalanki"
+        }
+       ],
+       "places": [
+        {
+         "ne": "मालपोत",
+         "en": "Malpot"
+        },
+        {
+         "ne": "खसीबजार",
+         "en": "Khasibazar"
+        },
+        {
+         "ne": "सुनारगाउँ",
+         "en": "Sunargaun"
+        },
+        {
+         "ne": "बल्खु",
+         "en": "Balkhu"
+        },
+        {
+         "ne": "हानागुलु",
+         "en": "Hanagulu"
+        },
+        {
+         "ne": "कुलेश्वर आवास क्षेत्र",
+         "en": "Kuleshwor Awas Kshetra (housing area)"
+        },
+        {
+         "ne": "लिकमार्ग",
+         "en": "Likmarg"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "statement": {
+    "trust": "Reported",
+    "checked": "2026-12-12T10:41+05:45",
+    "sources": [
+     {
+      "name": "Onlinekhabar",
+      "url": "https://www.onlinekhabar.com/2026/12/2075283/power-outages-to-occur-in-various-areas-of-kathmandu-and-lalitpur-on-saturday"
+     },
+     {
+      "name": "Arthik Pati",
+      "url": "https://www.arthikpati.com/content/2026/12/11/153480"
+     },
+     {
+      "name": "KTM Voice",
+      "url": "https://www.ktmvoice.com/news/125126.html/"
+     }
+    ],
+    "more": {
+     "ne": "प्राधिकरणको भनाइ उद्धृत गर्दै समाचारले यो पनि लेखेका छन्: मौसम प्रतिकूल भए कार्यतालिका फेरिन सक्छ, र काम निर्धारित समयअघि सकिए बिजुली तुरुन्त सुचारु गरिन्छ।",
+     "en": "Quoting the Authority, the reports also say: the schedule may change in bad weather, and power will be restored right away if the work finishes early."
+    },
+    "centres": [
+     {
+      "centre": {
+       "ne": "कुलेश्वर तथा कीर्तिपुर वितरण केन्द्र",
+       "en": "Kuleshwor and Kirtipur distribution centres"
+      },
+      "district": {
+       "ne": "काठमाडौं",
+       "en": "Kathmandu"
+      },
+      "places": [
+       {
+        "ne": "कलंकी",
+        "en": "Kalanki"
+       },
+       {
+        "ne": "रविभवन",
+        "en": "Rabi Bhawan"
+       },
+       {
+        "ne": "लाम्पाटी",
+        "en": "Lampati"
+       },
+       {
+        "ne": "गाई बाच्छापाटी",
+        "en": "Gai Bachchhapati"
+       },
+       {
+        "ne": "स्युचाटार सबस्टेसन गेट",
+        "en": "Syuchatar substation gate"
+       },
+       {
+        "ne": "शालिक चोक",
+        "en": "Shalik Chowk"
+       },
+       {
+        "ne": "खड्का गाउँ",
+        "en": "Khadka Gaun"
+       },
+       {
+        "ne": "पुरानो नैकाप",
+        "en": "Purano Naikap (Old Naikap)"
+       },
+       {
+        "ne": "मितेरीचोक",
+        "en": "Miteri Chowk"
+       },
+       {
+        "ne": "सिर्जना चोक",
+        "en": "Sirjana Chowk"
+       },
+       {
+        "ne": "इन्द्रथान",
+        "en": "Indrathan"
+       },
+       {
+        "ne": "गुर्जुधारा",
+        "en": "Gurjudhara"
+       },
+       {
+        "ne": "हाई भिजन कोलोनी",
+        "en": "High Vision Colony"
+       },
+       {
+        "ne": "बाफल",
+        "en": "Baphal"
+       },
+       {
+        "ne": "सिभिल होम",
+        "en": "Civil Home"
+       },
+       {
+        "ne": "थापाचोक",
+        "en": "Thapa Chowk"
+       },
+       {
+        "ne": "इचङ्गुनारायण मन्दिर",
+        "en": "Ichangu Narayan Temple"
+       },
+       {
+        "ne": "पाँचधारा मोड",
+        "en": "Panchdhara Mod"
+       },
+       {
+        "ne": "स्वयम्भू",
+        "en": "Swayambhu"
+       },
+       {
+        "ne": "सानो भर्‍याङ",
+        "en": "Sano Bharyang"
+       },
+       {
+        "ne": "भगवानपाउ",
+        "en": "Bhagwan Pau"
+       },
+       {
+        "ne": "गौतम गाउँ",
+        "en": "Gautam Gaun"
+       },
+       {
+        "ne": "हसनटार",
+        "en": "Hasantar"
+       },
+       {
+        "ne": "गोदामथोक",
+        "en": "Godamthok"
+       },
+       {
+        "ne": "महांकाल",
+        "en": "Mahankal"
+       },
+       {
+        "ne": "सीताराम स्कुल",
+        "en": "Sitaram School"
+       },
+       {
+        "ne": "फस्कु",
+        "en": "Phasku"
+       },
+       {
+        "ne": "जयन्तीगाउँ",
+        "en": "Jayantigaun"
+       },
+       {
+        "ne": "रामकोट",
+        "en": "Ramkot"
+       },
+       {
+        "ne": "खत्रीगाउँ",
+        "en": "Khatrigaun"
+       },
+       {
+        "ne": "भीमढुङ्गा",
+        "en": "Bhimdhunga"
+       },
+       {
+        "ne": "छत्रे देउराली",
+        "en": "Chhatre Deurali"
+       },
+       {
+        "ne": "बलम्बु",
+        "en": "Balambu"
+       },
+       {
+        "ne": "ढुङ्गेअड्डा",
+        "en": "Dhunge Adda"
+       },
+       {
+        "ne": "नैकाप",
+        "en": "Naikap"
+       },
+       {
+        "ne": "सतुङ्गल",
+        "en": "Satungal"
+       },
+       {
+        "ne": "बोसीगाउँ",
+        "en": "Bosigaun"
+       },
+       {
+        "ne": "प्राधिकरण मार्ग",
+        "en": "Pradhikaran Marg"
+       },
+       {
+        "ne": "सुनारगाउँ",
+        "en": "Sunargaun"
+       },
+       {
+        "ne": "कालिमाटी",
+        "en": "Kalimati"
+       },
+       {
+        "ne": "सोल्टीमोड",
+        "en": "Soaltee Mod"
+       },
+       {
+        "ne": "छाउनी",
+        "en": "Chhauni"
+       },
+       {
+        "ne": "टेलिकम",
+        "en": "Telecom"
+       },
+       {
+        "ne": "आर्मी हस्पिटल",
+        "en": "Army Hospital"
+       },
+       {
+        "ne": "टंकेश्वर",
+        "en": "Tankeshwor"
+       },
+       {
+        "ne": "डल्लु",
+        "en": "Dallu"
+       },
+       {
+        "ne": "बिजेश्वरी",
+        "en": "Bijeshwori"
+       },
+       {
+        "ne": "चःमती",
+        "en": "Chamati"
+       },
+       {
+        "ne": "खसीबजार",
+        "en": "Khasibazar"
+       },
+       {
+        "ne": "बल्खु",
+        "en": "Balkhu"
+       },
+       {
+        "ne": "कुलेश्वर आवास क्षेत्र",
+        "en": "Kuleshwor Awas Kshetra (housing area)"
+       },
+       {
+        "ne": "सीता पेट्रोल पम्प",
+        "en": "Sita Petrol Pump"
+       },
+       {
+        "ne": "मैत्रीनगर",
+        "en": "Maitrinagar"
+       },
+       {
+        "ne": "ट्याङ्लाफाँट",
+        "en": "Tyanglaphant"
+       },
+       {
+        "ne": "कीर्तिपुर",
+        "en": "Kirtipur"
+       },
+       {
+        "ne": "नयाँ बजार",
+        "en": "Naya Bazaar"
+       },
+       {
+        "ne": "सल्यानस्थान",
+        "en": "Salyansthan"
+       },
+       {
+        "ne": "पाङ्गा दोबाटो",
+        "en": "Panga Dobato"
+       },
+       {
+        "ne": "चोभार",
+        "en": "Chobhar"
+       },
+       {
+        "ne": "भाजङ्गल",
+        "en": "Bhajangal"
+       },
+       {
+        "ne": "आदिनाथ",
+        "en": "Adinath"
+       },
+       {
+        "ne": "भूतखेल",
+        "en": "Bhutkhel"
+       },
+       {
+        "ne": "टौदह",
+        "en": "Taudaha"
+       },
+       {
+        "ne": "त्रिवि परिसर",
+        "en": "Tribhuvan University campus"
+       }
+      ]
+     },
+     {
+      "centre": {
+       "ne": "रत्नपार्क वितरण केन्द्र",
+       "en": "Ratnapark distribution centre"
+      },
+      "district": {
+       "ne": "काठमाडौं",
+       "en": "Kathmandu"
+      },
+      "places": [
+       {
+        "ne": "रत्नपार्क",
+        "en": "Ratnapark"
+       },
+       {
+        "ne": "भोटाहिटी",
+        "en": "Bhotahiti"
+       },
+       {
+        "ne": "जमल",
+        "en": "Jamal"
+       },
+       {
+        "ne": "असनचोक",
+        "en": "Asan Chowk"
+       },
+       {
+        "ne": "इन्द्रचोक",
+        "en": "Indra Chowk"
+       },
+       {
+        "ne": "क्षेत्रपाटी",
+        "en": "Chhetrapati"
+       },
+       {
+        "ne": "भीमसेनस्थान",
+        "en": "Bhimsensthan"
+       },
+       {
+        "ne": "खिचापोखरी",
+        "en": "Khichapokhari"
+       },
+       {
+        "ne": "हनुमानढोका",
+        "en": "Hanuman Dhoka"
+       },
+       {
+        "ne": "वसन्तपुर",
+        "en": "Basantapur"
+       },
+       {
+        "ne": "महाबौद्ध",
+        "en": "Mahabouddha"
+       },
+       {
+        "ne": "न्युरोड",
+        "en": "New Road"
+       },
+       {
+        "ne": "वीर/ट्रमा हस्पिटल",
+        "en": "Bir Hospital and Trauma Centre"
+       },
+       {
+        "ne": "सुन्धारा",
+        "en": "Sundhara"
+       },
+       {
+        "ne": "सिंहदरबार",
+        "en": "Singha Durbar"
+       },
+       {
+        "ne": "डिल्लीबजार",
+        "en": "Dillibazar"
+       },
+       {
+        "ne": "पुतलीसडक",
+        "en": "Putalisadak"
+       },
+       {
+        "ne": "कमलादी",
+        "en": "Kamaladi"
+       },
+       {
+        "ne": "कमलपोखरी",
+        "en": "Kamalpokhari"
+       },
+       {
+        "ne": "ज्ञानेश्वर",
+        "en": "Gyaneshwor"
+       },
+       {
+        "ne": "प्रदर्शनी मार्ग",
+        "en": "Pradarshani Marg"
+       },
+       {
+        "ne": "पद्मोदय मोड",
+        "en": "Padmodaya Mod"
+       },
+       {
+        "ne": "अनामनगर",
+        "en": "Anamnagar"
+       },
+       {
+        "ne": "घट्टेकुलो",
+        "en": "Ghattekulo"
+       },
+       {
+        "ne": "मैतीदेवी",
+        "en": "Maitidevi"
+       },
+       {
+        "ne": "थापाथली",
+        "en": "Thapathali"
+       },
+       {
+        "ne": "प्रसूतिगृह",
+        "en": "Prasuti Griha (Maternity Hospital)"
+       },
+       {
+        "ne": "माइतीघर",
+        "en": "Maitighar"
+       },
+       {
+        "ne": "वन विभाग",
+        "en": "Department of Forests"
+       },
+       {
+        "ne": "राष्ट्र बैंक",
+        "en": "Rastra Bank"
+       },
+       {
+        "ne": "त्रिपुरेश्वर",
+        "en": "Tripureshwor"
+       },
+       {
+        "ne": "टेकु",
+        "en": "Teku"
+       },
+       {
+        "ne": "स्वास्थ्य सेवा विभाग कालिमाटी",
+        "en": "Department of Health Services, Kalimati"
+       },
+       {
+        "ne": "विष्णुमती करिडोर",
+        "en": "Bishnumati Corridor"
+       },
+       {
+        "ne": "सोह्रखुट्टे",
+        "en": "Sorhakhutte"
+       }
+      ]
+     },
+     {
+      "centre": {
+       "ne": "बालाजु वितरण केन्द्र",
+       "en": "Balaju distribution centre"
+      },
+      "district": {
+       "ne": "काठमाडौं",
+       "en": "Kathmandu"
+      },
+      "places": [
+       {
+        "ne": "खरिबोट",
+        "en": "Kharibot"
+       },
+       {
+        "ne": "बोहोराटार",
+        "en": "Bohoratar"
+       },
+       {
+        "ne": "ढुङ्गेधारा",
+        "en": "Dhungedhara"
+       },
+       {
+        "ne": "राधाकृष्ण",
+        "en": "Radhakrishna"
+       },
+       {
+        "ne": "चःमती",
+        "en": "Chamati"
+       },
+       {
+        "ne": "बालाजु चोक",
+        "en": "Balaju Chowk"
+       },
+       {
+        "ne": "माछापोखरी",
+        "en": "Machhapokhari"
+       },
+       {
+        "ne": "बाइपास",
+        "en": "Bypass"
+       },
+       {
+        "ne": "नेपालटार",
+        "en": "Nepaltar"
+       },
+       {
+        "ne": "नागार्जुन",
+        "en": "Nagarjun"
+       },
+       {
+        "ne": "गोलढुङ्गा",
+        "en": "Goldhunga"
+       },
+       {
+        "ne": "लगनखेल",
+        "en": "Lagankhel"
+       },
+       {
+        "ne": "तिनपिप्ले",
+        "en": "Tinpiple"
+       },
+       {
+        "ne": "बालाजु औद्योगिक क्षेत्र",
+        "en": "Balaju Industrial Area"
+       }
+      ]
+     },
+     {
+      "centre": {
+       "ne": "लगनखेल वितरण केन्द्र",
+       "en": "Lagankhel distribution centre"
+      },
+      "district": {
+       "ne": "ललितपुर",
+       "en": "Lalitpur"
+      },
+      "places": [
+       {
+        "ne": "सातदोबाटो",
+        "en": "Satdobato"
+       },
+       {
+        "ne": "हात्तीवन",
+        "en": "Hattiban"
+       },
+       {
+        "ne": "हरिसिद्धि",
+        "en": "Harisiddhi"
+       },
+       {
+        "ne": "कृष्ण मन्दिर",
+        "en": "Krishna Mandir"
+       },
+       {
+        "ne": "इमाडोल",
+        "en": "Imadol"
+       },
+       {
+        "ne": "चाङ्गाथली",
+        "en": "Changathali"
+       },
+       {
+        "ne": "टिकाथली",
+        "en": "Tikathali"
+       },
+       {
+        "ne": "मिलनचोक",
+        "en": "Milan Chowk"
+       },
+       {
+        "ne": "नखिपोट",
+        "en": "Nakhipot"
+       },
+       {
+        "ne": "सानागाउँ",
+        "en": "Sanagaun"
+       },
+       {
+        "ne": "कमलपोखरी",
+        "en": "Kamalpokhari"
+       },
+       {
+        "ne": "ढोलाहिटी",
+        "en": "Dholahiti"
+       },
+       {
+        "ne": "सुनाकोठी",
+        "en": "Sunakothi"
+       },
+       {
+        "ne": "ठेचो",
+        "en": "Thecho"
+       },
+       {
+        "ne": "चापागाउँ",
+        "en": "Chapagaun"
+       },
+       {
+        "ne": "झरुवाबेसी",
+        "en": "Jharuwabesi"
+       },
+       {
+        "ne": "गोदावरी",
+        "en": "Godawari"
+       },
+       {
+        "ne": "बडिखेल",
+        "en": "Badikhel"
+       },
+       {
+        "ne": "विशंखुनारायण",
+        "en": "Bishankhunarayan"
+       },
+       {
+        "ne": "टौखेल",
+        "en": "Taukhel"
+       },
+       {
+        "ne": "ठैब",
+        "en": "Thaiba"
+       },
+       {
+        "ne": "पिलांछे",
+        "en": "Pilanchhe"
+       },
+       {
+        "ne": "बंगलामुखी",
+        "en": "Bangalamukhi"
+       },
+       {
+        "ne": "पाटन",
+        "en": "Patan"
+       },
+       {
+        "ne": "हस्पिटल",
+        "en": "Hospital"
+       },
+       {
+        "ne": "औद्योगिक क्षेत्र",
+        "en": "Industrial Area"
+       },
+       {
+        "ne": "लगनखेल",
+        "en": "Lagankhel"
+       },
+       {
+        "ne": "जाउलाखेल",
+        "en": "Jawalakhel"
+       },
+       {
+        "ne": "धापाखेल",
+        "en": "Dhapakhel"
+       },
+       {
+        "ne": "एकान्तकुना",
+        "en": "Ekantakuna"
+       },
+       {
+        "ne": "महालक्ष्मीस्थान",
+        "en": "Mahalaxmisthan"
+       },
+       {
+        "ne": "लुँभु",
+        "en": "Lubhu"
+       },
+       {
+        "ne": "लामाटार",
+        "en": "Lamatar"
+       },
+       {
+        "ne": "लाकुरीभञ्ज्याङ",
+        "en": "Lakuri Bhanjyang"
+       },
+       {
+        "ne": "लेले",
+        "en": "Lele"
+       },
+       {
+        "ne": "ललितपुरका वडा नम्बर ५, १७, २३, २४, २८ र २९",
+        "en": "Lalitpur wards 5, 17, 23, 24, 28 and 29"
+       }
+      ]
+     },
+     {
+      "centre": {
+       "ne": "पुल्चोक वितरण केन्द्र",
+       "en": "Pulchowk distribution centre"
+      },
+      "district": {
+       "ne": "ललितपुर",
+       "en": "Lalitpur"
+      },
+      "places": [
+       {
+        "ne": "नख्खु चोक",
+        "en": "Nakkhu Chowk"
+       },
+       {
+        "ne": "बागडोल",
+        "en": "Bagdol"
+       },
+       {
+        "ne": "धोबीघाट",
+        "en": "Dhobighat"
+       },
+       {
+        "ne": "आफलडोल",
+        "en": "Aphaldol"
+       },
+       {
+        "ne": "भैंसेपाटी",
+        "en": "Bhaisepati"
+       },
+       {
+        "ne": "सिद्धिविनायक टोल",
+        "en": "Siddhivinayak Tol"
+       },
+       {
+        "ne": "बल्खु",
+        "en": "Balkhu"
+       },
+       {
+        "ne": "सानेपा",
+        "en": "Sanepa"
+       },
+       {
+        "ne": "झम्सीखेल",
+        "en": "Jhamsikhel"
+       },
+       {
+        "ne": "पुल्चोक",
+        "en": "Pulchowk"
+       },
+       {
+        "ne": "हरिहर भवन",
+        "en": "Harihar Bhawan"
+       },
+       {
+        "ne": "बखुन्डोल",
+        "en": "Bakhundol"
+       },
+       {
+        "ne": "जावलाखेल",
+        "en": "Jawalakhel"
+       },
+       {
+        "ne": "पाटन ढोका",
+        "en": "Patan Dhoka"
+       },
+       {
+        "ne": "कृष्ण मन्दिर",
+        "en": "Krishna Mandir"
+       },
+       {
+        "ne": "बंगलामुखी",
+        "en": "Bangalamukhi"
+       },
+       {
+        "ne": "पाटन",
+        "en": "Patan"
+       },
+       {
+        "ne": "मेडिसिटी",
+        "en": "Mediciti"
+       },
+       {
+        "ne": "चुनिखेल",
+        "en": "Chunikhel"
+       },
+       {
+        "ne": "छम्पी",
+        "en": "Chhampi"
+       },
+       {
+        "ne": "ढुकुछाप",
+        "en": "Dhukuchhap"
+       },
+       {
+        "ne": "टिकाभैरव",
+        "en": "Tika Bhairab"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

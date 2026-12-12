@@ -70,6 +70,7 @@
     ["trek", "trek/", "पदमार्ग", "Trekking"],
     ["flights", "flights/", "उडान", "Flights"],
     ["health", "health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood"],
+    ["power", "power/", "बिजुली कटौती", "Power cuts"],
     ["safety", "safety/", "के गर्ने", "What to do"],
     ["sources", "sources/", "स्रोत", "Sources"],
     ["log", "log/", "परिवर्तन लग", "Change log"],
@@ -77,7 +78,7 @@
   ];
   /* Areas: pages that belong together. Used for the phone menu groups, the bottom bar highlight and the strip of sibling links. */
   const AREAS = [
-    ["alerts", "सूचना", "Alerts", [["alerts", "alerts/", "सबै सूचना", "All alerts"], ["stories", "feed/", "फिड", "Feed"], ["notifications", "notifications/", "मेरा लागि", "For me"], ["affected", "affected/", "के म प्रभावित छु?", "Am I affected?"], ["map", "map/", "नेपाल अहिले", "Nepal Now"]]],
+    ["alerts", "सूचना", "Alerts", [["alerts", "alerts/", "सबै सूचना", "All alerts"], ["stories", "feed/", "फिड", "Feed"], ["notifications", "notifications/", "मेरा लागि", "For me"], ["affected", "affected/", "के म प्रभावित छु?", "Am I affected?"], ["map", "map/", "नेपाल अहिले", "Nepal Now"], ["power", "power/", "बिजुली कटौती", "Power cuts"]]],
     ["hazards", "मौसम र जोखिम", "Hazards", [["weather", "weather/", "मौसम र हावा", "Weather & air"], ["rivers", "rivers/", "नदी", "Rivers"], ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes"]]],
     ["travel", "यात्रा", "Travel", [["roads", "roads/", "सडक", "Roads"], ["route", "route/", "मार्ग जाँच", "Route check"], ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"]]],
     ["help", "सहायता", "Help", [["contacts", "contacts/", "आपतकालीन नम्बर", "Emergency numbers"], ["health", "health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood"], ["safety", "safety/", "के गर्ने", "What to do"]]],
@@ -120,6 +121,7 @@
     route: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/>',
     trek: '<path d="m3 19.5 6.5-11 4 6 2.5-3.5 5 8.5z"/><path d="m8 11 1.5 1.5L11 11"/>',
     health: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',
+    power: '<path d="M13 2.5 5.5 13.5H11l-1 8 7.5-11.5H12z"/>',
     fuel: '<path d="M5 20.5V5.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M4 20.5h12M7.5 7.5h5v4h-5z"/><path d="M15 10h2a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 0 3 0V9l-3-3"/>',
     contacts: '<path d="M6.5 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>',
     safety: '<path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6z"/><path d="m9 12 2 2 4-4"/>',
@@ -726,7 +728,7 @@
    keep their own tops. The colour is also handed to the page (--pc) so card headings can carry it. */
 (function () {
   const G = window.Gati, pg = document.body.dataset.page, main = document.getElementById("main"); if (!G || !main || !pg || /^(home|stories|map|welcome)$/.test(pg) || main.querySelector(".phd")) return;
-  const PC = { alerts: "#DC2626", notifications: "#DC2626", weather: "#0F7C86", rivers: "#2B7BD6", earthquakes: "#7C3AED", roads: "#EA7A0C", route: "#EA7A0C", flights: "#0EA5E9", trek: "#0F7C86", contacts: "#E11D48", health: "#E11D48", safety: "#16a34a", affected: "#0F7C86", report: "#EA7A0C", reports: "#EA7A0C", ask: "#0B1424" };
+  const PC = { alerts: "#DC2626", notifications: "#DC2626", weather: "#0F7C86", rivers: "#2B7BD6", earthquakes: "#7C3AED", roads: "#EA7A0C", route: "#EA7A0C", flights: "#0EA5E9", trek: "#0F7C86", contacts: "#E11D48", health: "#E11D48", power: "#D97706", safety: "#16a34a", affected: "#0F7C86", report: "#EA7A0C", reports: "#EA7A0C", ask: "#0B1424" };
   const IC = { flights: "route", privacy: "about", reports: "report", settings: "me" };
   const h1 = main.querySelector("h1"); if (!h1 || h1.classList.contains("vh")) return;
   const pc = PC[pg] || "#334155"; document.body.style.setProperty("--pc", pc);

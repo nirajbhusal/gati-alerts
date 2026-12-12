@@ -33,6 +33,7 @@ It is a parallel project to the verified [Rasuwa–Bhotekoshi bulletin](https://
 | `worker/` | Optional Cloudflare Worker: Ask Gati and the no-account report intake. See [worker/README.md](worker/README.md). |
 | `data/country.json`, `scripts/country.py` | Country facts for this deployment, shared by scripts and pages. See [docs/FORKING.md](docs/FORKING.md). |
 | `data/offline/`, `scripts/make_offline_map.py` | Offline street map of Nepal (about 36 MB) that people can save from the map page. |
+| `power/`, `data/power.json`, `assets/js/power.js` | Planned power cut notices from Nepal Electricity Authority, relayed by hand with the notice text, time window, feeders and places. Not CAP: nothing here is broadcast. The current notice also shows in the homepage hero until its window ends. |
 | `privacy/`, `*.ne.md` | Privacy page on the site in Nepali and English; Nepali versions of the policy files. |
 | `data/i18n/`, `assets/js/locale.js` | Regional interface languages over Nepali. See [docs/LANGUAGES.md](docs/LANGUAGES.md). |
 | `.github/ISSUE_TEMPLATE/report.yml` | Citizen report issue form |
