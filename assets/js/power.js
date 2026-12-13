@@ -5,7 +5,9 @@
    G.power (window state, day label, clock, the day strip and the icons) is shared with the hero (hero.js), which loads
    this file's data too. The page is laid out like the site's other sections: an answer strip from the shared chart kit
    (viz.js), then cards. Its drawings (the day strip, the ring, the substation line diagram) are pictures of the notice's
-   own words and numbers; none is a map or a measurement. */
+   own words and numbers; none is a map or a measurement.
+   The cards answer a tap: a substation shows what Gati holds for it, and a distribution centre or a feeder opens its
+   places. Every one is a real button, so the keyboard and a screen reader get the same page. */
 (function () {
   "use strict";
   const G = window.Gati; if (!G) return;
@@ -46,7 +48,8 @@
     info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.800v.1"/>',
     pin: '<path d="M12 21s6.500-6 6.500-11a6.500 6.500 0 0 0-13 0c0 5 6.500 11 6.500 11Z"/><circle cx="12" cy="10" r="2.300"/>',
     sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800"/>',
-    moon: '<path d="M20 14.5A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500Z"/>' };
+    moon: '<path d="M20 14.5A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500Z"/>',
+    chev: '<path d="m6.500 9.500 5.500 5.500 5.500-5.500"/>', down: '<path d="M12 5v14M6.500 13.500 12 19l5.500-5.500"/>' };
   P.icon = (k, w) => `<svg class="pwic" viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON[k] || ""}</svg>`;
   /* the picture for the hero and the page head of a notice: a pylon with the bolt beside it */
   P.art = () => `<span class="pwart" aria-hidden="true">${P.icon("tower", 40)}<i>${P.bolt(18)}</i></span>`;
@@ -65,16 +68,24 @@
   G.power = P;
 
   const out = document.getElementById("pwout"); if (!out || document.body.dataset.page !== "power") return;
-  const V = G.viz, LIM = 12, open = new Set();
+  const V = G.viz, open = { c: "", f: "" }, shut = new Set(), sel = {};
+  const calm = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   let D = null, q = "", failed = false, last = "";
-  const norm = (s) => String(s).toLowerCase().replace(/[\u200c\u200d]/g, "").replace(/\s+/g, " ").trim();
+  const norm = (s) => String(s).toLowerCase().replace(/[‌‍]/g, "").replace(/\s+/g, " ").trim();
   const hit = (x) => !q || norm(x.ne).includes(q) || norm(x.en).includes(q);
   const place = (x) => `<li${q && hit(x) ? ' class="hit"' : ""}>${G.lang === "ne" ? E(x.ne) : `${E(x.en)} <i lang="ne">${E(x.ne)}</i>`}</li>`;
   const more = () => `<li class="more">${T("आसपासका क्षेत्रहरु", "and surrounding areas")}</li>`;
   const count = (k) => `<span class="pwcn"><b>${N(k)}</b>${T("ठाउँ", k === 1 ? "place" : "places")}</span>`;
-  /* the places of one card as pills: a long list opens in full on a tap; a search always shows every match */
-  function pills(key, pl, all) { const long = !q && all > LIM + 4, cut = long && !open.has(key);
-    return `<ul class="pwpl">${(cut ? pl.slice(0, LIM) : pl).map(place).join("")}${cut ? "" : more()}</ul>${long ? `<button type="button" class="pwmore" data-k="${E(key)}" aria-expanded="${!cut}">${cut ? T(`सबै ${N(all)} ठाउँ देखाउनुहोस्`, `Show all ${all} places`) : T("थोरै देखाउनुहोस्", "Show fewer")}</button>` : ""}`; }
+  /* the first three names and how many more, so a closed card still says what is inside it */
+  const peek = (pl) => { const r = pl.length - 3; return `<span class="pwpv">${pl.slice(0, 3).map((x) => E(T(x.ne, x.en))).join(", ")}${r > 0 ? `, <b>${T(`र अरू ${N(r)}`, `and ${r} more`)}</b>` : ""}</span>`; };
+  const isOpen = (grp, key) => (q ? !shut.has(key) : open[grp] === key);
+  /* one card of places. Its head is a button: a tap opens the places and a second tap closes them, one open card to a
+     list. A search opens every card that has a match and shows the matches only. o: id, node, lead, title, sub, pl */
+  function card(grp, key, o) { const on = isOpen(grp, key), bid = "pwb-" + key.replace(":", "-");
+    return `<li class="pwc${on ? " open" : ""}"${o.id ? ` id="${o.id}"` : ""}>${o.node || ""}<h4><button type="button" class="pwcb" data-g="${grp}" data-k="${key}" aria-expanded="${on}" aria-controls="${bid}">${o.lead || ""}<span class="pwct">${o.title}<small>${o.sub}</small></span>${count(o.pl.length)}<span class="pwchev" aria-hidden="true">${P.icon("chev", 20)}</span>${q ? "" : peek(o.pl)}</button></h4>
+      <div class="pwcbody" id="${bid}"${on ? "" : " hidden"}><p class="pwbt">${o.lead || ""}<b>${o.title}</b></p><ul class="pwpl">${o.pl.map(place).join("")}${more()}</ul></div></li>`; }
+  /* the groups of feeders Gati holds for a substation the notice names */
+  const groupsOf = (n, x) => n.groups.map((g, gi) => ({ g, gi })).filter((y) => y.g.substation.en.toLowerCase().startsWith(x.en.toLowerCase()));
   /* part 1: feeder by feeder, read from the notice itself, drawn as a line diagram: the substation, its feeders, their places */
   function feeders(n) {
     let shown = 0, k = 0;
@@ -82,10 +93,11 @@
       const rs = g.rows.map((r, ri) => {
         const fhit = r.feeders.some(hit), pl = r.places.filter((x) => fhit || hit(x)); k++; if (!pl.length) return "";
         shown += pl.length;
-        return `<li class="pwc" id="pwf-${E(n.id)}-${gi}-${ri}"><span class="pwtn" aria-hidden="true">${P.bolt(16)}</span><div class="pwch"><div><h4>${r.feeders.map((f, fi) => `<span>${E(T(f.ne, f.en))}${G.lang === "ne" ? "" : ` <i lang="ne">${E(f.ne)}</i>`}${fi < r.feeders.length - 1 ? "," : ""}</span>`).join(" ")}</h4><p>${T(r.feeders.length > 1 ? "फिडरहरू" : "फिडर", r.feeders.length > 1 ? "Feeders" : "Feeder")} ${N(k)}</p></div>${count(pl.length)}</div>
-          ${pills(`f${gi}-${ri}`, pl, r.places.length)}</li>`;
+        return card("f", `${E(n.id)}:f${gi}-${ri}`, { id: `pwf-${E(n.id)}-${gi}-${ri}`, node: `<span class="pwtn" aria-hidden="true">${P.bolt(16)}</span>`,
+          title: r.feeders.map((f, fi) => `<span>${E(T(f.ne, f.en))}${G.lang === "ne" ? "" : ` <i lang="ne">${E(f.ne)}</i>`}${fi < r.feeders.length - 1 ? "," : ""}</span>`).join(" "),
+          sub: `${T(r.feeders.length > 1 ? "फिडरहरू" : "फिडर", r.feeders.length > 1 ? "Feeders" : "Feeder")} ${N(k)}`, pl });
       }).join("");
-      return rs ? `<div class="pwtree"><div class="pwtsub"><span class="pwti" aria-hidden="true">${P.icon("tower", 26)}</span><div><b>${E(T(g.substation.ne, g.substation.en))}</b><small>${T("वितरण केन्द्र", "Distribution centres")}: ${E(T(g.centres.ne, g.centres.en))}</small></div></div><ol class="pwtfd">${rs}</ol></div>` : "";
+      return rs ? `<div class="pwtree" id="pwt-${E(n.id)}-${gi}"><div class="pwtsub"><span class="pwti" aria-hidden="true">${P.icon("tower", 26)}</span><div><b>${E(T(g.substation.ne, g.substation.en))}</b><small>${T("वितरण केन्द्र", "Distribution centres")}: ${E(T(g.centres.ne, g.centres.en))}</small></div></div><ol class="pwtfd">${rs}</ol></div>` : "";
     }).join("");
     return { html, shown };
   }
@@ -95,26 +107,32 @@
     const html = st.centres.map((c, i) => {
       const chit = hit(c.centre), pl = c.places.filter((x) => chit || hit(x)); if (!pl.length) return "";
       shown += pl.length;
-      return `<li class="pwc"><div class="pwch"><b class="pwno">${N(i + 1)}</b><div><h4>${E(T(c.centre.ne, c.centre.en))}</h4><p>${P.icon("pin", 14)}${E(T(c.district.ne, c.district.en))}</p></div>${count(pl.length)}</div>
-        ${pills(`c${i}`, pl, c.places.length)}</li>`;
+      return card("c", `${E(n.id)}:c${i}`, { lead: `<b class="pwno">${N(i + 1)}</b>`, title: E(T(c.centre.ne, c.centre.en)), sub: `${P.icon("pin", 14)}${E(T(c.district.ne, c.district.en))}`, pl });
     }).join("");
-    return { html: html ? `<ol class="pwcards">${html}</ol>` : "", shown };
+    return { html: html ? `<ol class="pwcards${q ? " q" : ""}">${html}</ol>` : "", shown };
   }
   const parthead = (ic, h, sub, trust) => `<div class="pwph"><span class="pwhi s" aria-hidden="true">${P.icon(ic, 20)}</span><div><h3>${h}</h3><p>${sub}</p></div><span class="pwtr">${G.trustChip(trust)}</span></div>`;
+  const tap = () => `<p class="pwtap">${T("कुनै कार्डमा थिच्दा त्यसका सबै ठाउँ खुल्छन्।", "Tap a card to open all its places.")}</p>`;
   function list(n) {
     const a = feeders(n), b = centres(n), st = n.statement, nf = P.feeders(n).length, np1 = n.groups.reduce((x, g) => x + g.rows.reduce((y, r) => y + r.places.length, 0), 0), nc = st ? st.centres.length : 0, np2 = st ? st.centres.reduce((x, c) => x + c.places.length, 0) : 0;
     const none = q && !a.shown && !b.shown;
     const srcs = st ? st.sources.map((s) => `<a href="${E(s.url)}" target="_blank" rel="noopener">${E(s.name)}</a>`).join(", ") : "";
     return `${q ? `<p class="pwcount${none ? " none" : ""}" role="status">${none ? T("यो नाम दुवै सूचीमा भेटिएन। यसको अर्थ हजुरको ठाउँमा बिजुली जाँदैन भन्ने होइन: हरेक सूचीको अन्त्यमा \"आसपासका क्षेत्रहरु\" पनि भनिएको छ।", "That name is in neither list. That does not mean your area is unaffected: every list also ends with \"and surrounding areas\".") : T(`मिल्ने ${N(a.shown + b.shown)} ठाउँ देखाइएको`, `${a.shown + b.shown} matching place${a.shown + b.shown === 1 ? "" : "s"} shown`)}</p>` : ""}
       ${st && (!q || b.shown) ? `<section class="pwpart">${parthead("hub", T("वितरण केन्द्रअनुसार सबै ठाउँ", "All places, by distribution centre"), T(`${N(nc)} वितरण केन्द्र · ${N(np2)} ठाउँ`, `${nc} distribution centres · ${np2} places`), st.trust)}
-        <p class="meta pwfrom">${T(`प्राधिकरणको विज्ञप्तिलाई उद्धृत गर्ने समाचारबाट: ${srcs}। गतिले जाँचेको ${G.npt(st.checked)}।`, `From news reports that carry the Authority's statement: ${srcs}. Checked by Gati ${G.npt(st.checked)}.`)}</p>${b.html}<p class="pwhow">${P.icon("info", 18)}<span>${E(T(st.more.ne, st.more.en))}</span></p></section>` : ""}
+        <p class="meta pwfrom">${T(`प्राधिकरणको विज्ञप्तिलाई उद्धृत गर्ने समाचारबाट: ${srcs}। गतिले जाँचेको ${G.npt(st.checked)}।`, `From news reports that carry the Authority's statement: ${srcs}. Checked by Gati ${G.npt(st.checked)}.`)}</p>${q ? "" : tap()}${b.html}<p class="pwhow">${P.icon("info", 18)}<span>${E(T(st.more.ne, st.more.en))}</span></p></section>` : ""}
       ${!q || a.shown ? `<section class="pwpart">${parthead("tower", T(`फिडरअनुसार: सूचनाको पृष्ठ ${N(n.pages_shown)}`, `By feeder: page ${n.pages_shown} of the notice`), T(`${N(nf)} फिडर · ${N(np1)} ठाउँ`, `${nf} feeders · ${np1} places`), n.trust)}
-        <p class="meta pwfrom">${T("प्राधिकरणको सूचनाबाटै पढिएको।", "Read from the Authority's notice itself.")}${n.complete ? "" : " " + T(`गतिसँग सूचनाको पृष्ठ ${N(n.pages_shown)} मात्र छ; अरू पृष्ठका फिडर यहाँ छैनन्।`, `Gati holds page ${n.pages_shown} of the notice only; feeders on its other pages are not here.`)} ${T("यो रेखाचित्र हो, नक्सा होइन।", "This is a line diagram, not a map.")}</p>${a.html}</section>` : ""}`;
+        <p class="meta pwfrom">${T("प्राधिकरणको सूचनाबाटै पढिएको।", "Read from the Authority's notice itself.")}${n.complete ? "" : " " + T(`गतिसँग सूचनाको पृष्ठ ${N(n.pages_shown)} मात्र छ; अरू पृष्ठका फिडर यहाँ छैनन्।`, `Gati holds page ${n.pages_shown} of the notice only; feeders on its other pages are not here.`)} ${T("यो रेखाचित्र हो, नक्सा होइन।", "This is a line diagram, not a map.")}</p>${q ? "" : tap()}${a.html}</section>` : ""}`;
   }
-  /* the substations the notice names, as a row of pylons; the ones whose feeders Gati holds are filled in */
-  function subs(n) { const have = n.groups.map((g) => g.substation.en.toLowerCase());
-    return `<div class="pwsubs"><p>${T(`सूचनामा नाम आएका ${N(n.substations_named.length)} सबस्टेशन`, `The ${n.substations_named.length} substations the notice names`)}</p><ul>${n.substations_named.map((x) => { const on = have.some((h) => h.startsWith(x.en.toLowerCase()));
-      return `<li${on ? ' class="on"' : ""}>${P.icon("tower", 22)}<b>${E(T(x.ne, x.en))}</b>${on ? `<small>${T("फिडर तल छन्", "feeders below")}</small>` : ""}</li>`; }).join("")}</ul></div>`; }
+  /* the substations the notice names, as a row of pylons; the ones whose feeders Gati holds are filled in. A tap on one
+     says under the row what Gati holds for it, counted from the notice's own rows, and nothing the notice does not say */
+  function subs(n) { const s = sel[n.id], src = `<a href="${E(n.url)}" target="_blank" rel="noopener">${E(T(n.agency.ne, n.agency.en))}</a>`;
+    let panel = "";
+    if (s != null && n.substations_named[s]) { const x = n.substations_named[s], gs = groupsOf(n, x);
+      if (gs.length) { const g = gs[0].g, nf = gs.reduce((a, y) => a + y.g.rows.reduce((b, r) => b + r.feeders.length, 0), 0), np0 = gs.reduce((a, y) => a + y.g.rows.reduce((b, r) => b + r.places.length, 0), 0);
+        panel = `<div class="pwsd"><span class="pwti" aria-hidden="true">${P.icon("tower", 24)}</span><div><b>${E(T(g.substation.ne, g.substation.en))}</b><p>${T(`${N(nf)} फिडर · ${N(np0)} ठाउँ · सूचनाको पृष्ठ ${N(n.pages_shown)} बाट`, `${nf} feeders · ${np0} places · from page ${n.pages_shown} of the notice`)}</p></div><a class="pwgo" href="#pwt-${E(n.id)}-${gs[0].gi}">${T("फिडर हेर्नुहोस्", "See its feeders")}${P.icon("down", 18)}</a></div>`; }
+      else panel = `<div class="pwsd none"><span class="pwti" aria-hidden="true">${P.icon("tower", 24)}</span><div><b>${E(T(x.ne + " सबस्टेशन", x.en + " substation"))}</b><p>${n.complete ? T("सूचनामा यस सबस्टेशनका फिडर दिइएको छैन।", "The notice gives no feeders for this substation.") : T(`गतिसँग सूचनाको पृष्ठ ${N(n.pages_shown)} मात्र छ, र त्यसमा यस सबस्टेशनका फिडर छैनन्।`, `Gati holds page ${n.pages_shown} of the notice only, and this substation's feeders are not on it.`)}${n.statement ? " " + T("ठाउँहरू तल वितरण केन्द्रअनुसारको सूचीमा छन्।", "The places are in the list by distribution centre below.") : ""} ${T("पूरा सूचना प्राधिकरणको साइटमा:", "The full notice is on the Authority's site:")} ${src}</p></div></div>`; }
+    return `<p>${T(`सूचनामा नाम आएका ${N(n.substations_named.length)} सबस्टेशन। विवरण हेर्न थिच्नुहोस्।`, `The ${n.substations_named.length} substations the notice names. Tap one for details.`)}</p><ul>${n.substations_named.map((x, i) => { const on = groupsOf(n, x).length > 0;
+      return `<li><button type="button" class="pwsb${on ? " on" : ""}" data-s="${i}" aria-pressed="${s === i}">${P.icon("tower", 22)}<b>${E(T(x.ne, x.en))}</b>${on ? `<small>${T("फिडर तल छन्", "feeders below")}</small>` : ""}</button></li>`; }).join("")}</ul>${panel}`; }
   function notice(n, now) {
     const st = P.state(n, now), s = Date.parse(n.start), e = Date.parse(n.end), frac = Math.max(0, Math.min(1, n.max_hours_per_feeder / ((e - s) / 3600000)));
     const src = `<a href="${E(n.url)}" target="_blank" rel="noopener">${E(T(n.agency.ne, n.agency.en))}</a>`, win = T(`${P.clock(s)} बजेदेखि ${P.clock(e)} बजेसम्म`, `${P.clock(s)} to ${P.clock(e)}`);
@@ -122,7 +140,7 @@
     return `<article class="pwn ${st}" id="${E(n.id)}">
       ${V ? `<div class="pviz pwans">${V.answer({ tone: st === "done" ? "calm" : "warn", word: P.word(n, now), say: E(P.status(n, now)), sub: E(`${P.date(s)} · ${win} · ${T("प्रत्येक फिडर", "each feeder")} ${each}`), source: E(T(n.agency.ne, n.agency.en)), url: n.url, time: `${T("गतिले जाँचेको", "checked by Gati")} ${G.npt(n.checked)}` })}</div>` : `<p class="pwst ${st}"><i></i>${E(P.status(n, now))}</p>`}
       <section class="card pwcard">
-        <header class="pwh">${P.art()}<div><h2>${E(T(n.headline.ne, n.headline.en))}</h2><p>${E(T(n.agency.ne, n.agency.en))} · ${E(T(n.region.ne, n.region.en))}</p></div><span class="pwchip ${st}"><i></i>${P.word(n, now)}</span></header>
+        <header class="pwhd">${P.art()}<div><h2>${E(T(n.headline.ne, n.headline.en))}</h2><p>${E(T(n.agency.ne, n.agency.en))} · ${E(T(n.region.ne, n.region.en))}</p></div><span class="pwchip ${st}"><i></i>${P.word(n, now)}</span></header>
         <p class="pwsrc"><span class="pwtr">${G.trustChip(n.trust)}</span> <span class="meta">${T("स्रोत", "Source")}: ${src} · ${T("प्रकाशित", "published")} ${E(P.date(Date.parse(n.published + "T12:00:00" + G.tzIso), true))} · ${T("गतिले जाँचेको", "checked by Gati")} ${G.npt(n.checked)}</span></p>
         ${P.day(n, now)}
         <div class="pwfacts"><div><span class="pwfi" aria-hidden="true">${P.icon("cal", 22)}</span><p><small>${T("मिति", "Date")}</small><b>${E(P.date(s))}</b></p></div>
@@ -131,13 +149,13 @@
         <p class="pwhow">${P.icon("info", 18)}<span>${T("सूचनाले समयको अवधि मात्र दिएको छ। कुन फिडर कति बजे काटिन्छ भनेर सूचनामा लेखिएको छैन, त्यसैले गतिले कुनै ठाउँमा अहिले बिजुली छ वा छैन भन्दैन।", "The notice gives the time window only. It does not say at what time each feeder is cut, so Gati does not say whether a given place has power right now.")}</span></p>
       </section>
       <section class="card pwcard">
-        <header class="pwh"><span class="pwhi" aria-hidden="true">${P.icon("home", 24)}</span><div><h2>${T("कहाँ कहाँ बिजुली जान सक्छ", "Where power may go off")}</h2><p>${T("आफ्नो ठाउँ खोज्नुहोस्, वा तलका सूची हेर्नुहोस्।", "Search for your place, or read the lists below.")}</p></div></header>
-        ${subs(n)}
+        <header class="pwhd"><span class="pwhi" aria-hidden="true">${P.icon("home", 24)}</span><div><h2>${T("कहाँ कहाँ बिजुली जान सक्छ", "Where power may go off")}</h2><p>${T("आफ्नो ठाउँ खोज्नुहोस्, वा तलका सूची हेर्नुहोस्।", "Search for your place, or read the lists below.")}</p></div></header>
+        <div class="pwsubs" id="pws-${E(n.id)}">${subs(n)}</div>
         <label class="pwfind"><span>${T("आफ्नो ठाउँ, फिडर वा वितरण केन्द्र खोज्नुहोस्", "Find your place, feeder or distribution centre")}</span><span class="pwfbox">${P.icon("find", 20)}<input id="pwq-${E(n.id)}" data-n="${E(n.id)}" type="search" autocomplete="off" value="${E(q)}" placeholder="${T("जस्तै: नैकाप", "e.g. Naikap")}"></span></label>
         <div class="pwlist" id="pwl-${E(n.id)}" data-n="${E(n.id)}">${list(n)}</div>
       </section>
       <section class="card pwcard pwfull">
-        <header class="pwh"><span class="pwhi" aria-hidden="true">${P.icon("doc", 24)}</span><div><h2>${T("सूचनाको पूरा पाठ", "Full text of the notice")}</h2><p>${E(T(n.agency.ne, n.agency.en))}${n.image ? ` · ${T(`पृष्ठ ${N(n.image.page)}`, `page ${n.image.page}`)}` : ""}</p></div></header>
+        <header class="pwhd"><span class="pwhi" aria-hidden="true">${P.icon("doc", 24)}</span><div><h2>${T("सूचनाको पूरा पाठ", "Full text of the notice")}</h2><p>${E(T(n.agency.ne, n.agency.en))}${n.image ? ` · ${T(`पृष्ठ ${N(n.image.page)}`, `page ${n.image.page}`)}` : ""}</p></div></header>
         <div class="pwdoc">${n.image ? `<figure><a class="pwimg" href="${R}${E(n.image.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${R}${E(n.image.src)}" width="${n.image.w}" height="${n.image.h}" alt="${E(T(`नेपाल विद्युत प्राधिकरणको सूचना, पृष्ठ ${N(n.image.page)}`, `Nepal Electricity Authority notice, page ${n.image.page}`))}"></a><figcaption class="meta">${T(`मूल सूचना, पृष्ठ ${N(n.image.page)}। ठूलो हेर्न थिच्नुहोस्।`, `The original notice, page ${n.image.page}. Tap to see it larger.`)}${n.complete ? "" : " " + T("बाँकी पृष्ठ प्राधिकरणको साइटमा छन्:", "The remaining pages are on the Authority's site:") + " " + src}</figcaption></figure>` : ""}
           <div class="pwtxt"><p class="pwoff">${E(T(n.agency.ne, n.agency.en))}<br>${E(T(n.office.ne, n.office.en))}</p><p class="pwttl">${E(T(n.title.ne, n.title.en))}</p>
             <p lang="ne">${E(n.body.ne)}</p>${G.lang === "ne" ? "" : `<p class="pwtrn"><b>Gati's translation (not the Authority's wording):</b> ${E(n.body.en)}</p>`}</div></div>
@@ -153,11 +171,17 @@
     last = states(now);
     out.innerHTML = l.length ? l.map((n) => notice(n, now)).join("") : `<p class="hmnone">${T("अहिले कुनै बिजुली कटौतीको सूचना छैन।", "There is no power cut notice right now.")}</p>`;
   }
-  const relist = (id) => { const n = D && D.notices.find((x) => x.id === id), box = n && document.getElementById("pwl-" + n.id); if (box) box.innerHTML = list(n); return box; };
-  out.addEventListener("input", (e) => { const el = e.target; if (!el.matches || !el.matches(".pwfind input")) return; q = norm(el.value); relist(el.dataset.n); });
-  out.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".pwmore"); if (!b) return; const k = b.dataset.k, box = b.closest(".pwlist");
-    if (open.has(k)) open.delete(k); else open.add(k);
-    const nb = box && relist(box.dataset.n), again = nb && [...nb.querySelectorAll(".pwmore")].find((x) => x.dataset.k === k); if (again) again.focus(); });
+  const find = (id) => D && D.notices.find((x) => x.id === id);
+  const relist = (id) => { const n = find(id), box = n && document.getElementById("pwl-" + n.id); if (box) box.innerHTML = list(n); return box; };
+  out.addEventListener("input", (e) => { const el = e.target; if (!el.matches || !el.matches(".pwfind input")) return; q = norm(el.value); shut.clear(); relist(el.dataset.n); });
+  out.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".pwcb,.pwsb"); if (!b) return;
+    if (b.classList.contains("pwsb")) { const art = b.closest(".pwn"), n = art && find(art.id), box = n && document.getElementById("pws-" + n.id), i = +b.dataset.s; if (!box) return;
+      sel[n.id] = sel[n.id] === i ? null : i; box.innerHTML = subs(n); const again = box.querySelector(`.pwsb[data-s="${i}"]`); if (again) again.focus(); return; }
+    const g = b.dataset.g, k = b.dataset.k, box = b.closest(".pwlist");
+    if (q) { if (shut.has(k)) shut.delete(k); else shut.add(k); } else open[g] = open[g] === k ? "" : k;
+    const nb = box && relist(box.dataset.n), again = nb && [...nb.querySelectorAll(".pwcb")].find((x) => x.dataset.k === k); if (!again) return;
+    again.focus(); const body = document.getElementById(again.getAttribute("aria-controls"));
+    if (body && !body.hidden && body.scrollIntoView) body.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" }); });
   G.rawJson("data/power.json").then((d) => { D = d; draw(); }, () => { failed = true; draw(); });
   G.onLang(draw);
   /* every minute: the line at the present time moves along the day strip; the whole page is drawn again only when a
