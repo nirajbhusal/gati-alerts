@@ -4335,7 +4335,9 @@ html:root body[data-page=map] main.mxpage:not(.vp) .mxside{height:auto;max-heigh
 html:root body[data-page=map] main.mxpage:not(.vp) .mxside.open{max-height:82%}
 html:root body[data-page=map] main.mxpage:not(.vp) .mxside:not(.open)>.mxshow~*{display:none}
 /* the buttons on the map sit just above the closed sheet: the report button with the chat button beside it, the two round buttons above */
-html:root body[data-page=map] main.mxpage:not(.vp) #mxmap .leaflet-bottom{bottom:calc(var(--gams) + 2px)}
+/* the map itself ends where the closed sheet begins (it runs on under the sheet's round corners), so the country sits in the middle of the part that shows */
+html:root body[data-page=map] main.mxpage:not(.vp) #mxmap{inset:0 0 calc(var(--gams) - 26px) 0}
+html:root body[data-page=map] main.mxpage:not(.vp) #mxmap .leaflet-bottom{bottom:28px}
 html:root body[data-page=map] main.mxpage:not(.vp) .mxreport{bottom:calc(var(--gams) + 32px)!important;left:calc(50% - 28px);white-space:nowrap}
 html:root body[data-page=map] main.mxpage:not(.vp) .mxrb{bottom:calc(var(--gams) + 92px)}
 html:root body[data-page=map]:has(main.mxpage:not(.vp)) .aqfab{bottom:calc(var(--gams) + 32px)!important;right:10px!important}
