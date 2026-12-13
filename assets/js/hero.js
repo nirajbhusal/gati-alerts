@@ -41,12 +41,14 @@
       <p class="ghgo">${a ? `<a class="ghbtn" href="${R}alerts/${E(a.identifier)}/">${T("सूचना हेर्नुहोस्", "See the notice")} →</a>` : ""}<a class="ghbtn alt" href="${home ? R + "map/" : "#wlnow"}">${home ? T("नेपाल अहिले", "Nepal Now") : T("नक्सामा हेर्नुहोस्", "See it on the map")} ${home ? "→" : "↓"}</a></p></div>`;
   }
   /* a planned power cut notice from Nepal Electricity Authority (data/power.json), across the top of the hero from the day it
-     is published until its time window ends; the helpers are power.js's, and the hero shows nothing without them */
+     is published until its time window ends: a card in the hero's own style, with the pylon picture, the day strip and
+     chips. The helpers are power.js's, and the hero shows nothing without them */
   function power() {
-    const P = G.power, doc = D && D[4], now = Date.now(), n = P && doc ? P.current(doc, now) : null; if (!n) return "";
+    const P = G.power, doc = D && D[4], now = Date.now(), n = P && P.day && doc ? P.current(doc, now) : null; if (!n) return "";
     const sn = n.substations_named.map((x) => T(x.ne, x.en)), subs = sn.length > 1 ? sn.slice(0, -1).join(", ") + T(" र ", " and ") + sn[sn.length - 1] : sn.join("");
-    return `<a class="ghpw" href="${R}power/#${E(n.id)}"><span class="ghpwi">${P.bolt(26)}</span><span class="ghpwt"><span class="ghpwk">${T("बिजुली कटौती", "Power cut")} · ${E(T(n.agency.ne, n.agency.en))}</span><b class="ghpwh">${E(T(n.headline.ne, n.headline.en))}</b>
-      <span class="ghpws"><b>${E(P.status(n, now))}</b> · ${T(`प्रत्येक फिडर अधिकतम ${N(n.max_hours_per_feeder)} घण्टा, आलोपालो`, `at most ${n.max_hours_per_feeder} hours per feeder, in rotation`)} · ${E(T(`${subs} सबस्टेशनबाट बिजुली जाने ठाउँ`, `places supplied from the ${subs} substations`))}</span></span><span class="ghpwgo">${T("आफ्नो ठाउँ हेर्नुहोस्", "Check your area")} →</span></a>`;
+    return `<a class="ghpw ${P.state(n, now)}" href="${R}power/#${E(n.id)}">${P.art()}<span class="ghpwt"><span class="ghpwk"><i></i>${T("बिजुली कटौती", "Power cut")} · ${E(T(n.agency.ne, n.agency.en))}</span><b class="ghpwh">${E(T(n.headline.ne, n.headline.en))}</b>
+      <span class="ghpws">${E(P.status(n, now))}</span>${P.day(n, now, true)}
+      <span class="ghpwc"><span>${P.icon("turn", 16)}${T(`प्रत्येक फिडर अधिकतम ${N(n.max_hours_per_feeder)} घण्टा, आलोपालो`, `At most ${n.max_hours_per_feeder} hours per feeder, in rotation`)}</span><span>${P.icon("tower", 16)}${E(T(`${subs} सबस्टेशन`, `${subs} substations`))}</span></span></span><span class="ghpwgo">${T("आफ्नो ठाउँ हेर्नुहोस्", "Check your area")} →</span></a>`;
   }
   function draw() {
     box.innerHTML = `${home ? "" : '<svg class="ghwaves" viewBox="0 0 700 600" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="M124 216A150 150 0 0 1 124 384"/><path d="M224 149A270 270 0 0 1 224 451"/><path d="M323 82A390 390 0 0 1 323 518"/><path d="M423 15A510 510 0 0 1 423 585"/><path d="M522 -52A630 630 0 0 1 522 652"/></svg>'}${power()}<div class="ghmain"><p class="ghk">${T("नेपालका आधिकारिक विपद्, मौसम र सडक सूचना", "Nepal's official disaster, weather and road notices")}</p>
