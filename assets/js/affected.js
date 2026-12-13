@@ -73,7 +73,7 @@
     const checked = G.npt(new Date().toISOString()), gen = AL ? G.npt(AL.generated) : "";
     /* weather */
     const b5 = WX && WX.bulletin5, prov = [...new Set(codes.map((c) => c.slice(0, 4)))];
-    const wxBody = b5 ? `<ol class="afwx">${b5.days.map((d) => { const hit = G.affect.dayHit(d, prov); const lvl = hit ? d.level : "green";
+    const wxBody = b5 ? `<ol class="afwx">${b5.days.map((d) => { const lvl = G.affect.dayLv(d, prov, codes);
       return `<li class="lv-${lvl}"><i></i><b>${E(G.lang === "ne" ? d.bs : new Date(d.ad + "T12:00:00" + G.tzIso).toLocaleDateString("en-GB", { day: "numeric", month: "short" }))}</b><span>${T(lvl === "green" ? "हरियो" : lvl === "yellow" ? "पहेँलो" : lvl === "orange" ? "सुन्तले" : lvl === "red" ? "रातो" : lvl, lvl === "green" ? "Green" : lvl[0].toUpperCase() + lvl.slice(1))}</span></li>`; }).join("")}</ol>${v.wx.length ? `<p>${E(T(v.wx[0].ne, v.wx[0].en))}</p>` : `<p>${T("यो क्षेत्रका लागि ५ दिनमा DHM चेतावनी छैन।", "No DHM warning for this area in the 5 days.")}</p>`}` : `<p>${T("DHM बुलेटिन अहिले उपलब्ध छैन।", "DHM bulletin not available right now.")}</p>`;
     /* rivers near */
     const cs = codes.map((c) => distF[c] && centre(distF[c].geometry)).filter(Boolean);

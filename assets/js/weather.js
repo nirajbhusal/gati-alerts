@@ -16,7 +16,7 @@
       if (!f24) cast.innerHTML = "";
       else {
         const c = f24.country, k = f24.kathmandu;
-        const deg = (a, b) => (a == null || b == null) ? "" : ` ${G.num(a)}-${G.num(b)}°C`;
+        const deg = (a, b) => (a == null) ? "" : b == null ? ` ${G.num(a)}°C` : ` ${G.num(a)}-${G.num(b)}°C`;
         const rain = k.day_rain_pct == null ? "" : ` · ${T("वर्षाको सम्भावना", "Rain chance")} ${G.num(k.day_rain_pct)}%`;
         const blob = [c.day_ne, c.day_en, c.night_ne, c.night_en, k.day_ne, k.day_en, k.night_ne, k.night_en].join("\n");
         cast.innerHTML = `<h2><span class="ne-only">DHM पूर्वानुमान, चेतावनी होइन</span><span class="en-only">DHM forecast, not a warning</span></h2>
@@ -29,6 +29,7 @@
             <p class="hisum">${T("देशको २४ घण्टा", "Country, 24 hours")}</p>
             <p class="hin"><b>${T("आज दिउँसो", "This afternoon")}. </b>${esc(T(c.day_ne, c.day_en))}</p>
             <p class="hin"><b>${T("आज राति", "Tonight")}. </b>${esc(T(c.night_ne, c.night_en))}</p>
+            ${c.en_note_en ? `<p class="meta wxenote">${esc(T(c.en_note_ne, c.en_note_en))}</p>${G.lang !== "ne" && c.dhm_day_en ? `<details class="wxmore"><summary>DHM's own English text</summary><p class="hin"><b>1. </b>${esc(c.dhm_day_en)}</p><p class="hin"><b>2. </b>${esc(c.dhm_night_en || "")}</p></details>` : ""}` : ""}
             <p class="meta"><a class="wxsrc" href="${esc(c.url)}" target="_blank" rel="noopener">${T("देशको पूर्वानुमान", "Country forecast")} ↗</a></p>
           </details>
           <p class="meta"><a class="wxsrc" href="${esc(k.url)}" target="_blank" rel="noopener">${T("सहरको पूर्वानुमान", "City forecast")} ↗</a></p>
@@ -36,7 +37,14 @@
       }
     }
     const fc = act[0] || items[0];
-    document.getElementById("wxfc").innerHTML = `<h2 style="margin-top:0">${T("पूर्वानुमान", "Forecast")}</h2>` + (fc ? `
+    const b5 = wx && wx.bulletin5, today = new Date(now + G.tzMs).toISOString().slice(0, 10), dT = b5 && b5.days ? b5.days.find((x) => x.ad === today) : null;
+    const WXLV = { green: ["हरियो: चेतावनी छैन", "Green: no warning"], yellow: ["पहेँलो: अद्यावधिक रहनुहोस्", "Yellow: be updated"], orange: ["सुन्तले: सतर्क रहनुहोस्", "Orange: be prepared"], red: ["रातो: कारबाही गर्नुहोस्", "Red: take action"] }, WXLC = { orange: "#f7941d", red: "#e2231a" };
+    /* No weather alert in force and a bulletin newer than the last alert: show the bulletin, not an expired alert. */
+    const newer = !act.length && b5 && (!fc || Date.parse(b5.issued) > Date.parse(fc.sent));
+    document.getElementById("wxfc").innerHTML = `<h2 style="margin-top:0">${T("पूर्वानुमान", "Forecast")}</h2>` + (newer ? `
+      <div class="ahead"><span class="tag live">${T("DHM ५ दिने चेतावनी", "DHM 5-day warning")}</span>${dT ? `<span class="tag wxlvt lv-${dT.level}">${T(...(WXLV[dT.level] || WXLV.green))}</span>` : ""}</div>
+      <p class="bigmsg">${esc(dT && dT.level !== "green" ? T(dT.head_ne || WXLV[dT.level][0], dT.head_en || WXLV[dT.level][1]) : dT ? T("आज DHM को मौसम चेतावनी छैन", "No DHM weather warning today") : T("आजको DHM बुलेटिन गतिमा छैन", "Gati does not hold DHM's bulletin for today"))}</p><p>${esc(T(b5.advisory_ne, b5.advisory_en))}</p>
+      <p class="meta">${T("स्रोत", "Source")}: <a href="${esc(b5.url)}" target="_blank" rel="noopener">${T("जल तथा मौसम विज्ञान विभाग", "DHM")}</a> · ${T("स्रोतको समय", "Source time")}: ${G.npt(b5.issued)} · ${G.trustChip(b5.trust)}</p>` : fc ? `
       <div class="ahead">${G.sevChip(fc.severity)}${Date.parse(fc.expires) > now ? `<span class="tag live">${T("चालु", "Active")}</span>` : `<span class="tag exp">${T("म्याद सकियो", "Expired")}</span>`}</div>
       <p class="bigmsg">${esc(fc.info[G.lang].headline)}</p><p>${esc(fc.info[G.lang].description)}</p>${src(fc)}`
       + act.filter((a) => a !== fc && a.info.en.params["gati:newerReference"]).map((a) => `<div class="na" style="margin-top:var(--s3)">${G.trustChip(a.trust)} ${esc(a.info[G.lang].headline)} <span class="meta">(${G.npt(a.info.en.params["gati:sourceTime"] || a.sent)})</span><br>${T("नयाँ सन्दर्भ", "Newer reference")}: <a href="${R}alerts/${esc(a.info.en.params["gati:newerReferenceId"])}/">${T("DHM को आधिकारिक ५ दिने बुलेटिन", "DHM official 5-day bulletin")}</a></div>`).join("")
@@ -47,30 +55,28 @@
       ? `<div class="na">${T("माथि \"मेरो जिल्ला\" छान्नुहोस्।", "Choose \"My district\" above.")}</div>`
       : mine.length ? `<p class="bigmsg">📍 ${esc(T(dn.ne, dn.en))}</p>` + mine.map((a) => `<p>${esc(a.info[G.lang].headline)}</p>${a.districts.length ? "" : `<p class="meta">${T("यो पूर्वानुमान देशभरका लागि हो; जिल्लाअनुसार छुट्टै छैन।", "This forecast is national; DHM text does not break it down by district.")}</p>`}${src(a)}`).join("")
       : `<div class="na"><strong>${esc(T(dn.ne, dn.en))}</strong>: ${T("यो जिल्लाका लागि गतिमा चालु पूर्वानुमान छैन। खतरा छैन भन्ने होइन।", "No active forecast in Gati for this district. That does not mean there is no risk.")}</div>`);
-    const b5 = wx && wx.bulletin5;
-    const WXLV = { green: ["हरियो: चेतावनी छैन", "Green: no warning"], yellow: ["पहेँलो: अद्यावधिक हुनुहोस्", "Yellow: be updated"], orange: ["सुन्तले: सतर्क हुनुहोस्", "Orange: be prepared"], red: ["रातो: कदम चाल्नुहोस्", "Red: take action"] }, WXLC = { orange: "#f7941d", red: "#e2231a" };
     /* Today, district by district: a district without a DHM warning says so, instead of showing nothing. */
     const dbox = document.getElementById("wxdist");
     if (dbox && D && b5) {
-      const today = new Date(now + G.tzMs).toISOString().slice(0, 10), d0 = b5.days.find((x) => x.ad === today);
+      const d0 = dT;
       const PV = { NP01: ["कोशी", "Koshi"], NP02: ["मधेश", "Madhesh"], NP03: ["बागमती", "Bagmati"], NP04: ["गण्डकी", "Gandaki"], NP05: ["लुम्बिनी", "Lumbini"], NP06: ["कर्णाली", "Karnali"], NP07: ["सुदूरपश्चिम", "Sudurpashchim"] };
       const LVW = { yellow: ["अद्यावधिक रहनुहोस्", "Be updated"], orange: ["सतर्क रहनुहोस्", "Be prepared"], red: ["कारबाही गर्नुहोस्", "Take action"] };
       const named = (c) => act.find((a) => a.districts.includes(c));
-      const lv = (d) => (d0 && d0.level !== "green" && (!d0.provinces || d0.provinces.includes(d.code.slice(0, 4))) ? d0.level : "green");
+      const lv = (d) => G.wxLevel(d0, d.code);
       const st = D.map((d) => ({ d, lv: lv(d), a: named(d.code) })), hot = st.filter((x) => x.lv !== "green" || x.a), calm = st.filter((x) => x.lv === "green" && !x.a);
       const nm = (d) => esc(T(d.ne, d.en)), by = (list) => Object.keys(PV).map((pv) => [pv, list.filter((x) => x.d.code.slice(0, 4) === pv)]).filter((g) => g[1].length);
       const mineRow = my && st.find((x) => x.d.code === my);
       const none = T("आज चेतावनी जारी छैन", "No warning issued today");
-      const line = (x) => (x.lv !== "green" ? T(...LVW[x.lv]) + " · " + T("DHM को आजको चेतावनीले यो प्रदेश समेट्छ", "DHM's warning today covers this province") : x.a ? esc(x.a.info[G.lang].headline) : none);
+      const line = (x) => (x.lv !== "green" ? T(...LVW[x.lv]) + " · " + (d0.areas ? T("DHM को आजको चेतावनी नक्सामा यो जिल्ला रङ्गिएको छ", "this district is coloured on DHM's warning map today") : T("DHM को आजको चेतावनीले यो प्रदेश समेट्छ", "DHM's warning today covers this province")) : x.a ? esc(x.a.info[G.lang].headline) : none);
       dbox.hidden = false;
       dbox.innerHTML = !d0 ? `<h2 style="margin-top:0">${T("आजको चेतावनी, जिल्लाअनुसार", "Today's warning, by district")}</h2><div class="na">${T("आजको DHM बुलेटिन गतिमा छैन। DHM मा हेर्नुहोस्।", "Gati does not hold DHM's bulletin for today. Check DHM.")} <a href="${esc(b5.url)}" target="_blank" rel="noopener">DHM ↗</a></div>`
         : `<h2 style="margin-top:0">${T("आजको चेतावनी, जिल्लाअनुसार", "Today's warning, by district")}</h2>
         ${mineRow ? `<p class="wxdmine ${mineRow.lv !== "green" || mineRow.a ? "hot" : "ok"}"><b>📍 ${nm(mineRow.d)}:</b> ${line(mineRow)}</p>` : ""}
         <p class="wxdsum"><b>${hot.length ? T(`${G.num(hot.length)} जिल्लामा आज चेतावनी छ; ${G.num(calm.length)} जिल्लामा छैन।`, `${hot.length} district${hot.length > 1 ? "s" : ""} under a warning today; none issued for the other ${calm.length}.`) : T("आज ७७ वटै जिल्लामा चेतावनी जारी छैन।", "No warning issued today in any of the 77 districts.")}</b></p>
-        ${hot.length ? `<ul class="wxdhot">${by(hot.filter((x) => x.lv !== "green")).map(([pv, l]) => `<li><b>${T(...PV[pv])} · ${T(...LVW[l[0].lv])}:</b> ${l.map((x) => nm(x.d)).join(", ")}</li>`).join("")}${hot.filter((x) => x.lv === "green").map((x) => `<li><b>${nm(x.d)}:</b> ${line(x)}</li>`).join("")}</ul>` : ""}
+        ${hot.length ? `<ul class="wxdhot">${["red", "orange", "yellow"].map((k) => by(hot.filter((x) => x.lv === k)).map(([pv, l]) => `<li class="lv-${k}"><b>${T(...PV[pv])} · ${T(...LVW[k])}:</b> ${l.map((x) => nm(x.d)).join(", ")}</li>`).join("")).join("")}${hot.filter((x) => x.lv === "green").map((x) => `<li><b>${nm(x.d)}:</b> ${line(x)}</li>`).join("")}</ul>` : ""}
         <details class="wxdall"><summary>${T(`चेतावनी नभएका ${G.num(calm.length)} जिल्ला हेर्नुहोस्`, `See the ${calm.length} districts with no warning`)}</summary>
         ${by(calm).map(([pv, l]) => `<p><b>${T(...PV[pv])}:</b> ${l.map((x) => nm(x.d)).join(", ")}</p>`).join("")}</details>
-        <p class="meta">${T("स्रोत", "Source")}: <a href="${esc(b5.url)}" target="_blank" rel="noopener">DHM</a> · ${T("जारी", "issued")} ${G.npt(b5.issued)}. ${T("चेतावनी नहुनु भनेको जोखिम नै छैन भन्ने होइन।", "No warning does not mean no risk.")}</p>`;
+        <p class="meta">${T("स्रोत", "Source")}: <a href="${esc(b5.url)}" target="_blank" rel="noopener">DHM</a> · ${T("जारी", "issued")} ${G.npt(b5.issued)}. ${d0.areas ? T("जिल्लाका नाम गतिले DHM को नक्साबाट पढेको हो। ", "Gati read the district names from DHM's map. ") : ""}${T("चेतावनी नहुनु भनेको जोखिम नै छैन भन्ने होइन।", "No warning does not mean no risk.")}</p>`;
     }
     const box5 = document.getElementById("wx5");
     if (box5 && b5) box5.innerHTML = `<div class="sechead" style="margin-top:0"><h2>${T("५ दिने चेतावनी समयरेखा", "5-day warning timeline")}</h2>${G.trustChip(b5.trust)}</div>
@@ -83,7 +89,14 @@
       map.attributionControl.setPrefix("").addAttribution("COD-AB, Survey Department / OCHA HDX · Open Knowledge Nepal");
       map.fitBounds([[26.35, 80.06], [30.48, 88.2]]);
     }
-    if (map) {
+    const byDist = dT && (dT.areas || dT.level === "green");
+    if (map && byDist) {
+      /* The bulletin covers today: colour each district at its own level, whether or not an alert was relayed for it. */
+      if (layer) map.removeLayer(layer);
+      const FL = { yellow: ["#b59a00", "#F5D90A"], orange: ["#b8650a", "#f7941d"], red: ["#9e1810", "#e2231a"] };
+      layer = L.geoJSON(geo, { style: (f) => { const c = FL[G.wxLevel(dT, f.properties.code)]; return c ? { color: c[0], weight: 1, fillOpacity: 0.9, fillColor: c[1] } : { color: "#c9d3dd", weight: 0.8, fillOpacity: 1, fillColor: "#7ED957" }; }, interactive: false }).addTo(map);
+      document.getElementById("wxmapnote").innerHTML = `${esc(G.bsDay(dT))}: ${dT.level === "green" ? T("DHM को ५ दिने चेतावनी नक्सामा आज सबै जिल्ला हरियो (चेतावनी छैन)।", "All districts are green (no warning) today on DHM's 5-day warning map.") : esc(T(b5.map_note_ne, b5.map_note_en))} <a href="${esc(b5.url)}" target="_blank" rel="noopener">DHM ↗</a> · ${T("जारी", "issued")} ${G.npt(b5.issued)}`;
+    } else if (map) {
       if (layer) map.removeLayer(layer);
       const live = w && Date.parse(w.expires) > now;
       const RANK = { yellow: 1, orange: 2, red: 3 }, wd = b5 && w && w.identifier === b5.id ? b5.days.filter((d) => RANK[d.level]).sort((a, b) => RANK[b.level] - RANK[a.level])[0] : null, yd = wd ? wd.provinces || [] : [], FILL = { yellow: ["#b59a00", "#F5D90A"], orange: ["#b8650a", "#f7941d"], red: ["#9e1810", "#e2231a"] }[wd ? wd.level : "yellow"];

@@ -56,7 +56,9 @@
   const provsIn = (txt) => { const t = String(txt || ""); const hit = PROVRX.filter(([, rx]) => rx.test(t)).map(([k]) => k); return hit.length ? hit : null; };
   const alertProvs = (a) => { const i = a.info.en || {}; return provsIn([i.headline, i.description, ...(a.areas || []).map((x) => x.en)].join(" ")); };
   const dayProvs = (x) => x.provinces || provsIn(x.en);
-  const dayHit = (x, prov) => x.level !== "green" && (!dayProvs(x) || dayProvs(x).some((p) => prov.includes(p)));
+  /* a day that lists districts by level (areas, read from DHM's map) is matched district by district, at that district's level */
+  const dayLv = (x, prov, codes) => (x.areas ? ["red", "orange", "yellow"].find((l) => (codes || []).some((c) => (x.areas[l] || []).includes(c))) || "green" : x.level !== "green" && (!dayProvs(x) || dayProvs(x).some((p) => prov.includes(p))) ? x.level : "green");
+  const dayHit = (x, prov, codes) => dayLv(x, prov, codes) !== "green";
   /* codes: district codes (NP0330); returns the verdict and the official alerts behind it */
   function verdict(codes0, d, r) {
     if (r === undefined) r = getR();
@@ -72,10 +74,10 @@
     const b5 = d.WX && d.WX.bulletin5;
     /* DHM's 5-day bulletin is listed, but its level comes from the day colours below: an all-green bulletin raises nothing */
     alerts.forEach((a) => { why.push(a); if (b5 && a.identifier === b5.id) return; const l = SV[a.severity] || 1; if (l > lv) lv = l; });
-    const wxd = b5 ? b5.days.filter((x) => dayHit(x, prov)) : [];
+    const wxd = b5 ? b5.days.filter((x) => dayHit(x, prov, codes)) : [];
     /* the bulletin itself is still shown when it was set aside as being about other provinces: it then reads as "no warning here" */
     if (b5 && !why.some((a) => a.identifier === b5.id)) { const k = elsewhere.findIndex((a) => a.identifier === b5.id); if (k >= 0) { why.push(elsewhere[k]); elsewhere.splice(k, 1); } }
-    wxd.forEach((x) => { const l = WL[x.level] || 1; if (l > lv) lv = l; });
+    wxd.forEach((x) => { const l = WL[dayLv(x, prov, codes)] || 1; if (l > lv) lv = l; });
     /* an official notice that ended in the last 24 hours and has no newer one after it: shown as ended, never as active */
     const now = Date.now(), ended = (d.AL ? d.AL.alerts : []).filter((a) => a.trust === "Official" && !a.supersededBy && a.hazard !== "earthquake" && a.districts.some((x) => codes.includes(x)) && Date.parse(a.expires) <= now && now - Date.parse(a.expires) < 864e5);
     return { lv, ...LV[lv], label: T(LV[lv].ne, LV[lv].en), alerts: why, ended, wx: wxd, b5, r, mode: A.mode, area: codes, base: codes0, elsewhere, partial, prov };
@@ -104,5 +106,5 @@
     document.body.append(t); const tm = setTimeout(() => t.remove(), 8000);
     t.querySelector("button").onclick = () => { clearTimeout(tm); K.forEach((k) => { try { if (old[k] != null) localStorage.setItem(k, old[k]); } catch (e) {} }); t.remove(); after && after(true); };
   }
-  G.affect = { reset, load, verdict, phrase, LV, isAct, sentences, getR, setR, RADII, area, label, note, radiusUI, bindRadius, dayHit, dayProvs, PROVN };
+  G.affect = { reset, load, verdict, phrase, LV, isAct, sentences, getR, setR, RADII, area, label, note, radiusUI, bindRadius, dayHit, dayLv, dayProvs, PROVN };
 })();

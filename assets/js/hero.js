@@ -1,6 +1,8 @@
 /* The Gati hero, shared by Home and the Welcome page: the tagline on one side and, on the other, what official
    sources say is in force right now, made hard to miss (severity colour, a live dot, the plain open/closed line for a
    timed road closure, and the way to the notice). Everything in the card is the same official data Nepal Now shows.
+   Under the status line sit the cards for today's main items (weather warning, rain, highways, power cut, rivers, alerts), each
+   from the site's own data files with the time it was checked, and marked old when that is more than a day ago.
    Used on the Welcome page (it fills #wlhero). Home does not load it: Home keeps its own Nepal Now sentence. */
 (function () {
   "use strict";
@@ -25,19 +27,58 @@
     const b5 = wx && wx.bulletin5, td = b5 && b5.days ? b5.days.find((x) => x.ad === today) : null;
     const m = (marks || [])[0], top = act.slice().sort((a, b) => (RK[b.severity] || 0) - (RK[a.severity] || 0) || b.sent.localeCompare(a.sent))[0], a = m ? m.alert : top;
     const head = (x) => { const i = x.info[G.lang] || x.info.ne; return G.headline ? G.headline(x, i) : i.headline; };
-    const col = a ? G.SEVCOLOR[a.severity] || "#F28C1E" : "#16a34a";
+    let col = a ? G.SEVCOLOR[a.severity] || "#F28C1E" : "#16a34a";
     let status = "";
     if (m && m.win) { const s = m.win.s, e = m.win.e, inside = nowM >= s && nowM < e;
       status = `<p class="ghst ${inside ? "c" : "o"}"><i></i>${inside ? T(`अहिले बाटो बन्द छ · ${clock(e)} बजे खुल्छ`, `Road is closed now · opens at ${clock(e)}`) : nowM < s ? T(`अहिले बाटो खुला छ · ${clock(s)} बजे बन्द हुन्छ`, `Road is open now · closes at ${clock(s)}`) : T(`अहिले बाटो खुला छ · भोलि ${clock(s)} बजे फेरि बन्द`, `Road is open now · closes again at ${clock(s)} tomorrow`)}</p>
         <div class="ghbar" role="img" aria-label="${E(T(`दैनिक ${clock(s)} देखि ${clock(e)} सम्म बन्द`, `Closed daily ${clock(s)} to ${clock(e)}`))}"><u style="left:${(s / 14.4).toFixed(2)}%;width:${((e - s) / 14.4).toFixed(2)}%"></u><b style="left:${(nowM / 14.4).toFixed(2)}%"></b></div>`; }
-    const WL = { green: ["ok", T("आज मौसम चेतावनी छैन", "No weather warning today")], yellow: ["warn", T("मौसम: ताजा जानकारी लिनुहोस्", "Weather: stay informed")], orange: ["warn", T("मौसम: तयार रहनुहोस्", "Weather: be prepared")], red: ["bad", T("मौसम: तुरुन्त सुरक्षित हुनुहोस्", "Weather: act now")] };
-    const chips = [[act.length ? "info" : "ok", T(`${N(act.length)} आधिकारिक सूचना चालु`, `${act.length} official notice${act.length === 1 ? "" : "s"} in force`), "alerts/"],
-      [blocked ? "bad" : oneway ? "warn" : "ok", blocked ? T(`${N(blocked)} सडक बन्द`, `${blocked} road${blocked === 1 ? "" : "s"} blocked`) : oneway ? T(`${N(oneway)} खण्ड एकतर्फी`, `${oneway} one-way`) : T("मुख्य सडक बन्द छैन", "No main road blocked"), "roads/"],
-      td && WL[td.level] ? [WL[td.level][0], WL[td.level][1], "weather/"] : null].filter(Boolean);
+    /* today's cards: one per item, drawn only from the data files, each with its source and the time it was checked */
+    const MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], MN = ["जनवरी", "फेब्रुअरी", "मार्च", "अप्रिल", "मे", "जुन", "जुलाई", "अगस्ट", "सेप्टेम्बर", "अक्टोबर", "नोभेम्बर", "डिसेम्बर"];
+    const loc = (iso) => new Date(Date.parse(iso) + G.tzMs), sday = (iso) => { const x = loc(iso); return T(`${MN[x.getUTCMonth()]} ${N(x.getUTCDate())}`, `${x.getUTCDate()} ${MO[x.getUTCMonth()]}`); };
+    const isToday = (iso) => !!iso && loc(iso).toISOString().slice(0, 10) === today;
+    const tm = (iso) => { const x = loc(iso), h = x.getUTCHours(), mi = String(x.getUTCMinutes()).padStart(2, "0"), h12 = h % 12 || 12; return T(`${h < 12 ? "बिहान" : h < 16 ? "दिउँसो" : h < 19 ? "साँझ" : "राति"} ${N(h12)}:${N(mi)}`, `${h12}:${mi} ${h < 12 ? "AM" : "PM"}`); };
+    const when = (iso) => (isToday(iso) ? T(`आज ${tm(iso)}`, `today ${tm(iso)}`) : sday(iso));
+    const old = (iso) => (G.isStale(iso, 24) ? `<b class="ghcold">${T("पुरानो", "old")}</b>` : "");
+    const tile = (tone, icon, href, label, value, sub, foot, stale) => `<a class="ghc ${tone}${stale ? " old" : ""}" href="${R}${href}"><span class="ghci">${icon}</span><span class="ghct"><span class="ghcl">${label}</span><b class="ghcv">${value}</b>${sub ? `<span class="ghcs">${sub}</span>` : ""}<span class="ghcf">${foot}${stale || ""}</span></span></a>`;
+    const ic = (k) => (G.MIC ? G.MIC(k, 20) : ""), svg = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
+    const RAIN = svg('<path d="M7 15a4 4 0 0 1 .6-8A5.5 5.5 0 0 1 18 8.6 3.3 3.3 0 0 1 17.5 15z"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/>');
+    const LVN = { yellow: ["पहेँलो", "Yellow"], orange: ["सुन्तले", "Orange"], red: ["रातो", "Red"] }, LVT = { yellow: "yel", orange: "warn", red: "bad" }, LVC = { yellow: "#CA8A04", orange: "#F28C1E", red: "#DC2626" };
+    const warn = td && td.level !== "green" && LVN[td.level] ? td : null, tiles = [];
+    /* weather warning: DHM's 5-day bulletin, today's day */
+    if (b5) { const src = T(`DHM · जारी ${when(b5.issued)}`, `DHM · issued ${when(b5.issued)}`), lab = T("मौसम चेतावनी", "Weather warning");
+      if (warn) { const parts = ["red", "orange", "yellow"].map((l) => [l, td.areas && td.areas[l] ? td.areas[l].length : 0]).filter((x) => x[1]).map(([l, n]) => T(`${LVN[l][0]}: ${N(n)} जिल्ला`, `${LVN[l][1]}: ${n} district${n === 1 ? "" : "s"}`));
+        tiles.push(tile(LVT[td.level], ic("weather"), "weather/", lab, parts.length ? parts.join(" · ") : T(`${LVN[td.level][0]} चेतावनी`, `${LVN[td.level][1]} warning`), E(T(td.head_ne || td.ne || "", td.head_en || td.en || "")), src, "")); }
+      else if (td) tiles.push(tile("ok", ic("weather"), "weather/", lab, T("आज चेतावनी छैन", "No warning today"), T("DHM को नक्सामा सबै जिल्ला हरियो", "All districts are green on DHM's map"), src, ""));
+      else tiles.push(tile("mute", ic("weather"), "weather/", lab, T("आजको बुलेटिन गतिमा छैन", "Gati does not hold today's bulletin"), T("DHM मा हेर्नुहोस्", "Check DHM for today"), T(`DHM · जारी ${sday(b5.issued)}`, `DHM · issued ${sday(b5.issued)}`), old(b5.issued))); }
+    /* rain today: DHM's Kathmandu forecast and the wettest station it measured, only while both are today's */
+    const kt = wx && wx.forecast24 && wx.forecast24.kathmandu, ob = wx && wx.station_obs;
+    if (kt && isToday(kt.issued)) { const wet = ob && isToday(ob.issued) && ob.stations ? ob.stations.filter((x) => x.rain_mm > 0).sort((x, y) => y.rain_mm - x.rain_mm)[0] : null;
+      const sub = [kt.day_rain_pct != null ? T(`वर्षाको सम्भावना ${N(kt.day_rain_pct)}%`, `Chance of rain ${kt.day_rain_pct}%`) : "", wet ? T(`नापिएको सबैभन्दा बढी: ${E(wet.ne)} ${N(wet.rain_mm)} मि.मि.`, `Most measured: ${E(wet.en)} ${wet.rain_mm} mm`) : ""].filter(Boolean).join(" · ");
+      tiles.push(tile("info", RAIN, "weather/", T(`आज वर्षा · ${E(kt.name_ne)}`, `Rain today · ${E(kt.name_en)}`), E(T(kt.day_ne, kt.day_en)), sub, T(`DHM पूर्वानुमान · ${when(kt.issued)}`, `DHM forecast · ${when(kt.issued)}`), "")); }
+    /* highways: the road list, with the day it was checked */
+    if (rd && rd.as_of) { const st = old(rd.as_of), nm = (r) => E(String(T(r.name_ne, r.name_en) || "").split(":")[0]), hit = routes.filter((r) => r.status === (blocked ? "blocked" : "oneway"));
+      tiles.push(tile(blocked ? "bad" : oneway ? "warn" : st ? "mute" : "ok", ic("roads"), "roads/", T("राजमार्ग", "Highways"),
+        blocked ? T(`${N(blocked)} सडक बन्द`, `${blocked} road${blocked === 1 ? "" : "s"} blocked`) : oneway ? T(`${N(oneway)} खण्ड एकतर्फी`, `${oneway} section${oneway === 1 ? "" : "s"} one-way`) : st ? T("जाँच्दा मुख्य सडक बन्द थिएन", "No main road was blocked when checked") : T("मुख्य सडक बन्द छैन", "No main road blocked"),
+        hit.slice(0, 2).map(nm).join(", ") + (hit.length > 2 ? T(` र अरू ${N(hit.length - 2)}`, ` and ${hit.length - 2} more`) : ""), T(`नेपाल प्रहरीको सूची · जाँचेको ${sday(rd.as_of)}`, `Nepal Police lists · checked ${sday(rd.as_of)}`), st)); }
+    /* power cut: the NEA notice in force or coming, else that the last one has ended */
+    const P = G.power, pw = D[4], pn = pw && pw.notices ? pw.notices.slice().sort((x, y) => Date.parse(y.end) - Date.parse(x.end)) : [];
+    if (P && P.current && pn.length) { const cur = P.current(pw, now), last = pn[0], chk = (cur || last).checked;
+      tiles.push(cur ? tile("warn", ic("power"), `power/#${E(cur.id)}`, T("बिजुली कटौती", "Power cut"), E(P.status(cur, now)), E(T(cur.headline.ne, cur.headline.en)), T(`NEA · जाँचेको ${sday(chk)}`, `NEA · checked ${sday(chk)}`), old(chk))
+        : tile("mute", ic("power"), "power/", T("बिजुली कटौती", "Power cut"), T("अहिले कुनै कटौती सूचना छैन", "No power cut notice right now"), T(`${sday(last.start)} को कटौती सकियो`, `The ${sday(last.start)} cut has ended`), T(`NEA · जाँचेको ${sday(chk)}`, `NEA · checked ${sday(chk)}`), old(chk))); }
+    /* rivers: DHM gauges against their warning levels */
+    const rv = D[5], gs = rv && rv.gauges ? rv.gauges.filter((g) => g.level != null && g.warning) : [];
+    if (gs.length) { const chk = rv.as_of_iso || rv.checked, dg = gs.filter((g) => g.danger && g.level >= g.danger).length, wn = gs.filter((g) => g.level >= g.warning).length, st = old(chk);
+      tiles.push(tile(dg ? "bad" : wn ? "warn" : st ? "mute" : "ok", ic("rivers"), "rivers/", T("नदी", "Rivers"),
+        dg ? T(`${N(dg)} केन्द्र खतराको तहमाथि`, `${dg} gauge${dg === 1 ? "" : "s"} above danger level`) : wn ? T(`${N(wn)} केन्द्र चेतावनी तहमाथि`, `${wn} gauge${wn === 1 ? "" : "s"} above warning level`) : T(`${N(gs.length)} वटै केन्द्र चेतावनी तहभन्दा तल`, `All ${gs.length} gauges below warning level`),
+        "", T(`DHM · जाँचेको ${sday(chk)}`, `DHM · checked ${sday(chk)}`), st)); }
+    /* emergency alerts: how many are active, and when the feed was last built */
+    if (al) tiles.push(tile(act.length ? "info" : "ok", ic("alerts"), "alerts/", T("आपत्कालीन सूचना", "Emergency alerts"), act.length ? T(`${N(act.length)} सूचना जारी`, `${act.length} alert${act.length === 1 ? "" : "s"} active`) : T("अहिले कुनै जारी छैन", "None active right now"), "", T(`गतिको फिड · अन्तिम अद्यावधिक ${sday(al.generated)}`, `Gati's feed · last built ${sday(al.generated)}`), old(al.generated)));
+    if (!a && warn) col = LVC[td.level];
     return `<div class="ghnow" style="--k:${col}"><p class="ghlive"><i></i>${T("अहिले · आधिकारिक स्रोतअनुसार", "Right now · per official sources")}</p>
       ${a ? `<p class="ghag">${G.sevChip ? G.sevChip(a.severity) : ""}<span>${E(G.agencyOf(a))} · ${G.npt(a.sent)}</span></p><h2><a href="${R}alerts/${E(a.identifier)}/">${E(head(a))}</a></h2>${status}`
-        : `<h2>${T("अहिले कुनै आधिकारिक सूचना चालु छैन", "No official notice is in force right now")}</h2><p class="ghquiet">${T("यसको अर्थ खतरा छैन भन्ने होइन।", "That is not an all clear.")}</p>`}
-      <p class="ghchips">${chips.map(([t, l, h]) => `<a class="${t}" href="${R}${h}">${E(l)}</a>`).join("")}</p>
+        : warn ? `<h2><a href="${R}weather/">${T("आज DHM को मौसम चेतावनी लागू छ", "A DHM weather warning is in force today")}</a></h2><p class="ghquiet">${T("अरू कुनै आपत्कालीन सूचना अहिले जारी छैन। आजका मुख्य कुरा तल छन्।", "No other emergency alert is active right now. Today's key updates are below.")}</p>`
+        : `<h2>${T("अहिले कुनै आपत्कालीन सूचना जारी छैन", "No emergency alert is active right now")}</h2><p class="ghquiet">${T("तैपनि यात्रा अघि आजका मुख्य कुरा तल हेर्नुहोस्।", "Still, check today's key updates below before you travel.")}</p>`}
+      ${tiles.length ? `<div class="ghcards" role="group" aria-label="${T("आजका मुख्य कुरा", "Today's key updates")}">${tiles.join("")}</div>` : ""}
       <p class="ghgo">${a ? `<a class="ghbtn" href="${R}alerts/${E(a.identifier)}/">${T("सूचना हेर्नुहोस्", "See the notice")} →</a>` : ""}<a class="ghbtn alt" href="${home ? R + "map/" : "#wlnow"}">${home ? T("नेपाल अहिले", "Nepal Now") : T("नक्सामा हेर्नुहोस्", "See it on the map")} ${home ? "→" : "↓"}</a></p></div>`;
   }
   /* a planned power cut notice from Nepal Electricity Authority (data/power.json), across the top of the hero from the day it
@@ -62,5 +103,5 @@
   }
   draw();
   const J = (p) => G.json(p).catch(() => null);
-  Promise.all([J("data/alerts.json"), J("data/roads.json"), J("data/weather.json"), G.brkMarks ? G.brkMarks().catch(() => []) : [], J("data/power.json")]).then((d) => { D = d; draw(); G.onLang(draw); setInterval(draw, 60000); });
+  Promise.all([J("data/alerts.json"), J("data/roads.json"), J("data/weather.json"), G.brkMarks ? G.brkMarks().catch(() => []) : [], J("data/power.json"), J("data/rivers.json")]).then((d) => { D = d; draw(); G.onLang(draw); setInterval(draw, 60000); });
 })();

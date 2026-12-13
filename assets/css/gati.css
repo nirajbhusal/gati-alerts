@@ -3368,6 +3368,18 @@ html[data-theme=dark] .ghero{background:radial-gradient(120% 140% at 0 0,#1B2F4D
 .ghbar{position:relative;height:10px;border-radius:5px;background:var(--line);margin:10px 0 0}.ghbar u{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--k)}.ghbar b{position:absolute;top:-5px;width:4px;height:20px;border-radius:2px;background:var(--ink);margin-left:-2px}
 .ghchips{margin:14px 0 0;display:flex;gap:6px;flex-wrap:wrap}.ghchips a,.ghchips a:visited{--c:#64748B;padding:6px 12px;border-radius:99px;font-size:.8rem;font-weight:700;text-decoration:none!important;color:var(--ink)!important;background:color-mix(in srgb,var(--c) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 35%,var(--line))}
 .ghchips a.ok{--c:#16a34a}.ghchips a.warn{--c:#F28C1E}.ghchips a.bad{--c:#DC2626}.ghchips a.info{--c:#2B7BD6}
+/* the hero's cards for today's main items: icon, what it is, the plain answer, the source and the day it was checked */
+.ghcards{margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ghc,.ghc:visited{--c:#64748B;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:16px;text-decoration:none!important;color:var(--ink)!important;background:color-mix(in srgb,var(--c) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 34%,var(--line));transition:transform .15s ease}
+.ghc:hover{transform:translateY(-2px)}.ghc:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.ghct{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ghci{flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--c) 20%,var(--surface));color:color-mix(in srgb,var(--c) 82%,var(--ink))}
+.ghcl{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 62%,var(--ink))}html[lang=ne] .ghcl{letter-spacing:0;font-size:.82rem}
+.ghcv{font-size:.98rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.ghcs{font-size:.82rem;line-height:1.4;color:var(--slate)}
+.ghcf{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;font-size:.74rem;color:var(--slate)}
+.ghcold{padding:1px 8px;border-radius:99px;font-size:.7rem;font-weight:800;background:#FFEFD9;color:#8A4500;border:1px solid #F3C98F}html[data-theme=dark] .ghcold{background:#3A2A12;color:#FFD9A8;border-color:#6B4A1A}
+.ghc.ok{--c:#16a34a}.ghc.warn{--c:#F28C1E}.ghc.yel{--c:#CA8A04}.ghc.bad{--c:#DC2626}.ghc.info{--c:#2B7BD6}.ghc.mute{--c:#64748B}.ghc.old{border-style:dashed}
+@media(max-width:560px){.ghcards{grid-template-columns:minmax(0,1fr);gap:6px}.ghc,.ghc:visited{padding:9px 11px}}
 .homev3.hashero>#hnow{display:none!important}
 @media(max-width:820px){.ghero{grid-template-columns:minmax(0,1fr);border-radius:24px;padding:16px}.ghero .ghnow{order:-1}.ghero.home .ghq,.ghero.home .ghfree{display:none}.ghero.home h1{font-size:1.6rem}.ghero.home h1 br{display:none}.ghbtn{flex:1;justify-content:center;min-height:46px;padding:0 14px}.ghcta{margin-top:12px}}
 .ghbtn{white-space:nowrap}.ghero.home{padding:clamp(16px,2.4vw,26px) clamp(16px,3vw,34px);margin-bottom:10px}.ghero.home .ghnow h2{font-size:clamp(1.15rem,2.1vw,1.45rem)}
@@ -4007,3 +4019,33 @@ html[data-theme=dark] .pwn:not(.done),html[data-theme=dark] .ghpw:not(.done){--k
 .ghpwgo{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:99px;background:#B45309;color:#fff;font-weight:800;font-size:1rem;white-space:nowrap}
 @media(max-width:820px){.ghero .ghpw{order:-2;grid-template-columns:auto minmax(0,1fr);padding:14px 14px 14px 12px;border-radius:20px;border-left-width:7px;gap:12px 14px;align-items:start}.ghpw .pwart{width:52px;height:52px;border-radius:16px}.ghpw .pwart>.pwic{width:32px;height:32px}.ghpw .pwart i{width:26px;height:26px;right:-6px;bottom:-6px}.ghpwgo{grid-column:1/-1;justify-content:center}.ghpwc>span{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.ghpw{transition:none}.ghpw:hover{transform:none}}
+/* Weather notice bar (common.js; data/weather.json, notice): today's line from DHM's 5-day bulletin and the season's
+   general tips, as a card under the date bar. --k is the level colour, --kd its text shade, --kt the ink on it. */
+.wxn[hidden]{display:none}.wxn{padding:12px 0 2px}
+.wxnc{--k:#0F7C86;--kd:#0B5F67;--kt:#fff;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px 18px;padding:16px 54px 16px 18px;border-radius:22px;background:var(--surface);border:1px solid color-mix(in srgb,var(--k) 40%,var(--line));border-left:9px solid var(--k);color:var(--ink);box-shadow:0 12px 30px color-mix(in srgb,var(--k) 18%,rgba(11,20,36,.07))}
+.wxnc.lv-yellow{--k:#E5B800;--kd:#6B5300;--kt:#231D00}.wxnc.lv-orange{--k:#F28C1E;--kd:#9A4A06;--kt:#231300}.wxnc.lv-red{--k:#DC2626;--kd:#991B1B;--kt:#fff}.wxnc.lv-green{--k:#16A34A;--kd:#166534;--kt:#fff}
+html[data-theme=dark] .wxnc{--kd:#7FD1D8}html[data-theme=dark] .wxnc.lv-yellow{--kd:#F5D90A}html[data-theme=dark] .wxnc.lv-orange{--kd:#FBBF24}html[data-theme=dark] .wxnc.lv-red{--kd:#FCA5A5}html[data-theme=dark] .wxnc.lv-green{--kd:#86EFAC}
+.wxnart{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:19px;background:linear-gradient(145deg,color-mix(in srgb,var(--k) 78%,#fff) 0,var(--k) 100%);color:var(--kt);box-shadow:0 8px 18px color-mix(in srgb,var(--k) 28%,transparent)}
+.wxnt{min-width:0;display:flex;flex-direction:column;gap:4px}
+.wxnk{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--kd)}html[lang=ne] .wxnk{letter-spacing:0;font-size:.86rem}
+.wxnk i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--k);box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 25%,transparent)}
+.wxnk b{padding:2px 10px;border-radius:99px;background:var(--k);color:var(--kt);font-weight:800;letter-spacing:0;text-transform:none;font-size:.82rem;line-height:1.5}
+.wxnh{margin:0;font-size:clamp(1.1rem,2.1vw,1.4rem);font-weight:800;line-height:1.3}
+.wxns{margin:0;font-size:.98rem;line-height:1.5;color:var(--ink)}
+.wxnsrc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:2px;font-size:.84rem;color:var(--slate)}
+.wxnact{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.wxnbtn,.wxnbtn:visited{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:99px;background:var(--kd);color:var(--surface)!important;font-weight:800;font-size:1rem;white-space:nowrap;text-decoration:none!important}
+.wxnlink{align-self:center;font-size:.9rem;font-weight:700;white-space:nowrap}
+.wxntips{grid-column:1/-1;border-top:1px dashed color-mix(in srgb,var(--k) 35%,var(--line));padding-top:10px}
+.wxntips summary{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.86rem;font-weight:800;color:var(--kd);list-style:none}.wxntips summary::-webkit-details-marker{display:none}
+.wxntips summary::after{content:"+";margin-left:auto;font-size:1.15rem;line-height:1}.wxntips[open] summary::after{content:"\2212"}
+.wxntips ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.wxntips li{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;font-size:.86rem;font-weight:600;line-height:1.4;background:color-mix(in srgb,var(--k) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--k) 30%,var(--line))}
+.wxntips li .wxnic,.wxntips summary .wxnic{flex:none;color:var(--kd)}
+.wxnx{position:absolute;top:8px;right:10px;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--slate);font-size:1.5rem;line-height:1;cursor:pointer}.wxnx:hover{background:var(--surface2)}
+.wxnbtn:focus-visible,.wxnx:focus-visible,.wxntips summary:focus-visible{outline:2px solid #F28C1E;outline-offset:3px}
+@media(max-width:820px){.wxn{padding-top:10px}.wxnc{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:10px 12px;padding:14px 14px 14px 12px;border-radius:18px;border-left-width:7px}.wxnart{width:48px;height:48px;border-radius:15px}.wxnart .wxnic{width:28px;height:28px}.wxnk{padding-right:34px}.wxnact{grid-column:1/-1;flex-direction:row;align-items:center}.wxnbtn{flex:1}.wxntips li{border-radius:14px;width:100%}}
+/* Weather page: level tag on the forecast card, the note on DHM's English text, and level marks in the district list */
+.tag.wxlvt{font-weight:700}.tag.wxlvt.lv-green{background:#DDF3EA;color:#0B6B4A}.tag.wxlvt.lv-yellow{background:#F5D90A;color:#231D00}.tag.wxlvt.lv-orange{background:#F28C1E;color:#231300}.tag.wxlvt.lv-red{background:#DC2626;color:#fff}
+.wxenote{margin:8px 0;padding:8px 12px;border-radius:10px;border-left:4px solid #F28C1E;background:color-mix(in srgb,#F28C1E 10%,var(--surface))}
+.wxdhot li.lv-orange::marker{color:#F28C1E}.wxdhot li.lv-yellow::marker{color:#C9A800}.wxdhot li.lv-red::marker{color:#DC2626}

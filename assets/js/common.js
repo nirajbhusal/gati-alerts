@@ -249,6 +249,9 @@
   /* BS day label for bulletin days: Nepali as given, English as 'Kartik 12 (29 Oct)' */
   G.bsDay = (d) => { if (G.lang === "ne") return d.bs; const [y, m, dd] = d.ad.split("-").map(Number), MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], b = window.BS && BS.toBS(y, m, dd);
     return (b ? `${BS.ME[b.m - 1]} ${b.d}` : "") + ` (${dd} ${MO[m - 1]})`; };
+  /* DHM warning level for one district on one day of the 5-day bulletin. A day may list districts by level (areas,
+     read from DHM's map), or provinces, or neither (the whole country at the day's level). */
+  G.wxLevel = (d, code) => { if (!d || d.level === "green") return "green"; if (d.areas) return ["red", "orange", "yellow"].find((l) => (d.areas[l] || []).includes(code)) || "green"; return !d.provinces || d.provinces.includes(String(code).slice(0, 4)) ? d.level : "green"; };
   /* Stale chip: data whose source time is older than 24 h, in the Reported colour */
   G.isStale = (iso, h = 24) => !iso || Date.now() - Date.parse(iso) > h * 36e5;
   G.staleChip = (iso, h = 24) => { if (!G.isStale(iso, h)) return ""; const d = new Date(Date.parse(iso) + 345 * 6e4), MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], MN = ["जनवरी","फेब्रुअरी","मार्च","अप्रिल","मे","जुन","जुलाई","अगस्ट","सेप्टेम्बर","अक्टोबर","नोभेम्बर","डिसेम्बर"];
@@ -348,6 +351,49 @@
     try { const bl = document.getElementById("breakinglist"); localStorage.setItem(BRK_KEY, JSON.stringify({ t: Date.now(), l: G.lang, r: ROOT, h: brk.innerHTML, lh: bl ? bl.innerHTML : "" })); } catch (e) {}
   }).catch(() => { brk.hidden = true; }).then(() => document.body.classList.remove("brkwait"));
   if (document.body.dataset.page !== "embed") setTimeout(() => { drawBreaking(); G.onLang(drawBreaking); }, 0);
+  /* Weather notice bar: today's line from DHM's 5-day bulletin, with the season's general tips (data/weather.json,
+     notice). It is drawn from data only: a DHM warning shows as DHM's, with its level; a day without one says so; the
+     tips are labelled as Gati's general advice, never as DHM's words. No notice in the data, or outside its dates: no bar. */
+  const wxn = document.createElement("div"); wxn.className = "wxn"; wxn.hidden = true; brk.before(wxn);
+  const WXN_PAGES = ["welcome", "home", "alerts", "weather"], WXN_KEY = "gati-wxn-dismissed";
+  const WXN_IC = { snow: '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2M4.3 10.5l3-1.2-.5-3.2M19.7 13.5l-3 1.2.5 3.2M19.7 10.5l-3-1.2.5-3.2M4.3 13.5l3 1.2-.5 3.2"/>',
+    fog: '<path d="M7.5 13.5a4 4 0 1 1 .7-7.9 5.5 5.5 0 0 1 10.5 2.1 3 3 0 0 1-.7 5.8z"/><path d="M4 17h16M7 20.5h10"/>',
+    warm: '<path d="M10 13.5V5a2 2 0 1 1 4 0v8.5a4 4 0 1 1-4 0z"/><path d="M12 9.5v7"/><path d="M17.5 5.5h2M17.5 9h2"/>',
+    vent: '<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M12 3.5v17M4 12h16"/><path d="M14.5 9.5 17.5 6.5M14.5 6.5h3v3"/>',
+    peak: '<path d="m3 19.5 6.5-11 4 6 2.5-3.5 5 8.5z"/><path d="m8 11 1.5 1.5L11 11"/>',
+    phone: '<path d="M6.5 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>',
+    ok: '<path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    rain: '<path d="M7.5 14a4 4 0 1 1 .7-7.9 5.5 5.5 0 0 1 10.5 2.1 3 3 0 0 1-.7 5.8z"/><path d="M8.5 17.5l-1 3M12.5 17.5l-1 3M16.5 17.5l-1 3"/>' };
+  const wxnIc = (k, w) => `<svg class="wxnic" viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${WXN_IC[k] || WXN_IC.fog}</svg>`;
+  const drawWxNotice = () => !WXN_PAGES.includes(PAGE) ? Promise.resolve(wxn.hidden = true) : G.json("data/weather.json").then((wx) => {
+    const T = (ne, en) => (G.lang === "ne" ? ne : en), E = G.esc, nt = wx && wx.notice, now = Date.now();
+    if (!nt || now < Date.parse(nt.from) || (nt.until && now >= Date.parse(nt.until))) { wxn.hidden = true; wxn.innerHTML = ""; return; }
+    const b5 = wx.bulletin5, today = new Date(now + G.tzMs).toISOString().slice(0, 10), d0 = b5 && b5.days ? b5.days.find((x) => x.ad === today) : null;
+    const st = d0 && d0.level !== "green" ? "warn" : d0 ? "calm" : "season", id = today + ":" + st + ":" + (b5 ? b5.mfd_id || b5.issued : "");
+    let off = ""; try { off = sessionStorage.getItem(WXN_KEY) || ""; } catch (e) {}
+    if (off === id) { wxn.hidden = true; wxn.innerHTML = ""; return; }
+    const LVW = { yellow: ["पहेँलो: अद्यावधिक रहनुहोस्", "Yellow: be updated"], orange: ["सुन्तले: सतर्क रहनुहोस्", "Orange: be prepared"], red: ["रातो: कारबाही गर्नुहोस्", "Red: take action"] };
+    const lv = st === "warn" ? d0.level : st === "calm" ? "green" : "info", txt = st === "warn" ? d0.ne + " " + d0.en : "";
+    const icon = st === "warn" ? (/snow|हिमपात/i.test(txt) ? "snow" : /fog|कुहिरो|हुस्सु/i.test(txt) ? "fog" : "rain") : st === "calm" ? "ok" : "snow";
+    const kick = st === "warn" ? T("आजको मौसम चेतावनी", "Today's weather warning") : T(nt.kicker_ne, nt.kicker_en);
+    const head = st === "warn" ? T(d0.head_ne || "DHM मौसम चेतावनी", d0.head_en || "DHM weather warning") : st === "calm" ? T("आज DHM को मौसम चेतावनी छैन", "No DHM weather warning today") : T(nt.head_ne, nt.head_en);
+    const body = st === "warn" ? T(d0.ne, d0.en) + T("।", ".") + (d0.areas ? " " + T("जिल्लाका नाम गतिले DHM को नक्साबाट पढेको हो।", "Gati read the district names from DHM's map.") : "")
+      : T(nt.body_ne, nt.body_en) + (st === "season" ? " " + T("आजको DHM बुलेटिन गतिमा छैन; DHM मा हेर्नुहोस्।", "Gati does not hold DHM's bulletin for today; check DHM.") : "");
+    const src = b5 && st !== "season" ? `<span class="wxnsrc">${G.trustChip(b5.trust || "Official")}<span>${T("जल तथा मौसम विज्ञान विभाग", "DHM")} · ${T("जारी", "issued")} ${G.npt(b5.issued)}</span></span>` : "";
+    const tips = (nt.tips || []).map((t) => `<li>${wxnIc(t.icon, 18)}<span>${E(T(t.ne, t.en))}</span></li>`).join("");
+    wxn.hidden = false;
+    wxn.innerHTML = `<div class="wrap"><section class="wxnc lv-${lv}" aria-label="${E(T("मौसम सूचना", "Weather notice"))}">
+      <span class="wxnart" aria-hidden="true">${wxnIc(icon, 34)}</span>
+      <div class="wxnt"><p class="wxnk"><i aria-hidden="true"></i>${E(kick)}${st === "warn" ? `<b>${E(T(...(LVW[d0.level] || LVW.yellow)))}</b>` : ""}</p>
+        <p class="wxnh">${E(head)}</p><p class="wxns">${E(body)}</p>${src}</div>
+      <div class="wxnact">${PAGE === "weather" ? "" : `<a class="wxnbtn" href="${ROOT}weather/">${T("मौसम पृष्ठ", "Weather page")} →</a>`}${b5 ? `<a class="wxnlink" href="${E(b5.url)}" target="_blank" rel="noopener">${T("DHM स्रोत", "DHM source")} ↗</a>` : ""}</div>
+      ${tips ? `<details class="wxntips"><summary>${wxnIc("warm", 18)}<span>${E(T(nt.tips_label_ne, nt.tips_label_en))}</span></summary><ul>${tips}</ul></details>` : ""}
+      <button type="button" class="wxnx" aria-label="${E(T("यो सूचना बन्द गर्नुहोस्", "Close this notice"))}">×</button></section></div>`;
+    /* tips open on a wide screen, folded on a phone so the bar stays short */
+    const dt = wxn.querySelector(".wxntips"); if (dt && window.matchMedia && window.matchMedia("(min-width:821px)").matches) dt.open = true;
+    wxn.querySelector(".wxnx").onclick = () => { try { sessionStorage.setItem(WXN_KEY, id); } catch (e) {} wxn.hidden = true; wxn.innerHTML = ""; };
+  }).catch(() => { wxn.hidden = true; });
+  if (document.body.dataset.page !== "embed") setTimeout(() => { drawWxNotice(); G.onLang(drawWxNotice); }, 0);
   document.body.append(footer);
 
   const mb = header.querySelector(".menubtn"), nav = header.querySelector("nav");
