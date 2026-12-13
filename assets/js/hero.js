@@ -45,11 +45,11 @@
     const LVT = { yellow: "yel", orange: "warn", red: "bad" }, LVC = { yellow: "#CA8A04", orange: "#F28C1E", red: "#DC2626" };
     const warn = td && td.level !== "green" && LVT[td.level] ? td : null, tiles = [];
     /* weather warning: DHM's 5-day bulletin, today's day */
-    if (b5) { const src = T(`आधिकारिक · जारी ${when(b5.issued)}`, `Official · issued ${when(b5.issued)}`), lab = T("मौसम सतर्कता", "Weather warning");
+    if (b5) { const src = T(`आधिकारिक · ${when(b5.issued)}`, `Official · ${when(b5.issued)}`), lab = T("मौसम सतर्कता", "Weather warning");
       if (warn) { const parts = ["red", "orange", "yellow"].map((l) => [l, td.areas && td.areas[l] ? td.areas[l].length : 0]).filter((x) => x[1]).map(([l, n]) => T(`${N(n)} जिल्लामा ${G.wxSay(l, td)[0]}`, `${G.wxSay(l, td)[1]} in ${n} district${n === 1 ? "" : "s"}`));
         tiles.push(tile(LVT[td.level], ic("weather"), "weather/", lab, parts.length ? parts.join(" · ") : T(...G.wxSay(td.level, td)), E(T(td.head_ne || td.ne || "", td.head_en || td.en || "")), src, "")); }
       else if (td) tiles.push(tile("ok", ic("weather"), "weather/", lab, T("आज सतर्कता छैन", "No warning today"), T("सबै ७७ जिल्लामा सतर्कता छैन", "No warning in any of the 77 districts"), src, ""));
-      else tiles.push(tile("mute", ic("weather"), "weather/", lab, T("आजको बुलेटिन गतिमा छैन", "Gati does not hold today's bulletin"), T("मौसम विभागको साइटमा हेर्नुहोस्", "Check the weather department's site"), T(`आधिकारिक · जारी ${sday(b5.issued)}`, `Official · issued ${sday(b5.issued)}`), old(b5.issued))); }
+      else tiles.push(tile("mute", ic("weather"), "weather/", lab, T("आजको बुलेटिन गतिमा छैन", "Gati does not hold today's bulletin"), T("मौसम विभागको साइटमा हेर्नुहोस्", "Check the weather department's site"), T(`आधिकारिक · ${sday(b5.issued)}`, `Official · ${sday(b5.issued)}`), old(b5.issued))); }
     /* rain today: DHM's Kathmandu forecast and the wettest station it measured, only while both are today's */
     const kt = wx && wx.forecast24 && wx.forecast24.kathmandu, ob = wx && wx.station_obs;
     if (kt && isToday(kt.issued)) { const wet = ob && isToday(ob.issued) && ob.stations ? ob.stations.filter((x) => x.rain_mm > 0).sort((x, y) => y.rain_mm - x.rain_mm)[0] : null;
@@ -59,20 +59,20 @@
     if (rd && rd.as_of) { const st = old(rd.as_of), nm = (r) => E(String(T(r.name_ne, r.name_en) || "").split(":")[0]), hit = routes.filter((r) => r.status === (blocked ? "blocked" : "oneway"));
       tiles.push(tile(blocked ? "bad" : oneway ? "warn" : st ? "mute" : "ok", ic("roads"), "roads/", T("राजमार्ग", "Highways"),
         blocked ? T(`${N(blocked)} सडक बन्द`, `${blocked} road${blocked === 1 ? "" : "s"} blocked`) : oneway ? T(`${N(oneway)} खण्ड एकतर्फी`, `${oneway} section${oneway === 1 ? "" : "s"} one-way`) : st ? T("जाँच्दा मुख्य सडक बन्द थिएन", "No main road was blocked when checked") : T("मुख्य सडक बन्द छैन", "No main road blocked"),
-        hit.slice(0, 2).map(nm).join(", ") + (hit.length > 2 ? T(` र अरू ${N(hit.length - 2)}`, ` and ${hit.length - 2} more`) : ""), T(`नेपाल प्रहरीको सूची · जाँचेको ${sday(rd.as_of)}`, `Nepal Police lists · checked ${sday(rd.as_of)}`), st)); }
+        hit.slice(0, 2).map(nm).join(", ") + (hit.length > 2 ? T(` र अरू ${N(hit.length - 2)}`, ` and ${hit.length - 2} more`) : ""), T(`नेपाल प्रहरीको सूची · ${sday(rd.as_of)}`, `Nepal Police lists · ${sday(rd.as_of)}`), st)); }
     /* power cut: the NEA notice in force or coming, else that the last one has ended */
     const P = G.power, pw = D[4], pn = pw && pw.notices ? pw.notices.slice().sort((x, y) => Date.parse(y.end) - Date.parse(x.end)) : [];
     if (P && P.current && pn.length) { const cur = P.current(pw, now), last = pn[0], chk = (cur || last).checked;
-      tiles.push(cur ? tile("warn", ic("power"), `power/#${E(cur.id)}`, T("बिजुली कटौती", "Power cut"), E(P.status(cur, now)), E(T(cur.headline.ne, cur.headline.en)), T(`NEA · जाँचेको ${sday(chk)}`, `NEA · checked ${sday(chk)}`), old(chk))
-        : tile("mute", ic("power"), "power/", T("बिजुली कटौती", "Power cut"), T("अहिले कुनै कटौती सूचना छैन", "No power cut notice right now"), T(`${sday(last.start)} को कटौती सकियो`, `The ${sday(last.start)} cut has ended`), T(`NEA · जाँचेको ${sday(chk)}`, `NEA · checked ${sday(chk)}`), old(chk))); }
+      tiles.push(cur ? tile("warn", ic("power"), `power/#${E(cur.id)}`, T("बिजुली कटौती", "Power cut"), E(P.status(cur, now)), E(T(cur.headline.ne, cur.headline.en)), `NEA · ${sday(chk)}`, old(chk))
+        : tile("mute", ic("power"), "power/", T("बिजुली कटौती", "Power cut"), T("अहिले कुनै कटौती सूचना छैन", "No power cut notice right now"), T(`${sday(last.start)} को कटौती सकियो`, `The ${sday(last.start)} cut has ended`), `NEA · ${sday(chk)}`, old(chk))); }
     /* rivers: DHM gauges against their warning levels */
     const rv = D[5], gs = rv && rv.gauges ? rv.gauges.filter((g) => g.level != null && g.warning) : [];
     if (gs.length) { const chk = rv.as_of_iso || rv.checked, dg = gs.filter((g) => g.danger && g.level >= g.danger).length, wn = gs.filter((g) => g.level >= g.warning).length, st = old(chk);
       tiles.push(tile(dg ? "bad" : wn ? "warn" : st ? "mute" : "ok", ic("rivers"), "rivers/", T("नदी", "Rivers"),
         dg ? T(`${N(dg)} केन्द्र खतराको तहमाथि`, `${dg} gauge${dg === 1 ? "" : "s"} above danger level`) : wn ? T(`${N(wn)} केन्द्र सतर्कता तहमाथि`, `${wn} gauge${wn === 1 ? "" : "s"} above warning level`) : T(`${N(gs.length)} वटै केन्द्र सतर्कता तहभन्दा तल`, `All ${gs.length} gauges below warning level`),
-        "", T(`आधिकारिक · जाँचेको ${sday(chk)}`, `Official · checked ${sday(chk)}`), st)); }
+        "", T(`आधिकारिक · ${sday(chk)}`, `Official · ${sday(chk)}`), st)); }
     /* emergency alerts: how many are active, and when the feed was last built */
-    if (al) tiles.push(tile(act.length ? "info" : "ok", ic("alerts"), "alerts/", T("आपत्कालीन सूचना", "Emergency alerts"), act.length ? T(`${N(act.length)} सूचना जारी`, `${act.length} alert${act.length === 1 ? "" : "s"} active`) : T("अहिले कुनै जारी छैन", "None active right now"), "", T(`गतिको फिड · अन्तिम अद्यावधिक ${sday(al.generated)}`, `Gati's feed · last built ${sday(al.generated)}`), old(al.generated)));
+    if (al) tiles.push(tile(act.length ? "info" : "ok", ic("alerts"), "alerts/", T("आपत्कालीन सूचना", "Emergency alerts"), act.length ? T(`${N(act.length)} सूचना जारी`, `${act.length} alert${act.length === 1 ? "" : "s"} active`) : T("अहिले कुनै जारी छैन", "None active right now"), "", T(`गतिको फिड · ${sday(al.generated)}`, `Gati's feed · ${sday(al.generated)}`), old(al.generated)));
     if (!a && warn) col = LVC[td.level];
     return `<div class="ghnow" style="--k:${col}"><p class="ghlive"><i></i>${T("अहिले · आधिकारिक स्रोतअनुसार", "Right now · per official sources")}</p>
       ${a ? `<p class="ghag">${G.sevChip ? G.sevChip(a.severity) : ""}<span>${E(G.agencyOf(a))} · ${G.npt(a.sent)}</span></p><h2><a href="${R}alerts/${E(a.identifier)}/">${E(head(a))}</a></h2>${status}`
