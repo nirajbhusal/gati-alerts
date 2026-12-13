@@ -4309,3 +4309,16 @@ html:root body .gaproe{text-decoration:none;padding:2px 10px;margin-left:-10px;b
 /* report: emergency numbers as plain pills, not web links */
 html:root body[data-page=report] main .helplines a{color:var(--ink)!important;text-decoration:none!important;background:var(--gag3)!important;border:1px solid var(--gab)!important}
 }
+
+/* ---- phone app: second tidy-up round ---- */
+/* the "+" of the tips row in the weather notice sits at the end of the row (the tap-area rule had pulled it to the corner) */
+html:root body .wxntips summary::after{position:static;width:auto;height:auto;transform:none}
+@media(max-width:720px){
+/* on the weather page the notice keeps its headline and tips; the places and the source are in the page's own top card right under it */
+html:root body[data-page=weather] .wxn :is(.wxns,.wxnsrc,.wxnact){display:none}
+/* before, during, after: the chosen part stands out in the dark theme too */
+html[data-theme=dark]:root body .gaseg button[aria-selected=true]{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+/* the profile card is the top of the profile screen; the page title stays for screen readers */
+html:root body main.mepage>.phd{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html:root body main.mepage>.gapro{margin-top:6px}
+}
