@@ -6,6 +6,26 @@
   const R = G.root, E = G.esc, T = (ne, en) => (G.lang === "ne" ? ne : en), $ = (id) => document.getElementById(id);
   const seg = (k, opts, cur, lab) => `<div class="setseg" role="radiogroup" aria-label="${E(lab)}" data-k="${k}">${opts.map(([v, l]) => `<button type="button" role="radio" data-v="${v}" aria-checked="${v === cur}">${l}</button>`).join("")}</div>`;
   const watch = () => { try { const w = JSON.parse(localStorage.getItem("gati-watch") || "{}"); return (w.d || []).length + (w.r || []).length; } catch (e) { return 0; } };
+  /* The profile card at the top: a picture, the name the person gave this browser (optional, never sent anywhere), their district
+     and three counts. It is what makes the page read as a profile; the settings sit under it as groups. */
+  const NK = "gati-name", nm = () => { try { return (localStorage.getItem(NK) || "").slice(0, 30); } catch (e) { return ""; } };
+  const savedN = () => { try { return JSON.parse(localStorage.getItem("gati-saved") || "[]").length; } catch (e) { return 0; } };
+  const PERSON = '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 20c1.200-3.600 4-5.500 7-5.500s5.800 1.900 7 5.500"/></svg>';
+  let editing = false;
+  async function head() {
+    const box = $("me-head"); if (!box) return; const code = G.district.get(), n = nm();
+    let dn = ""; try { dn = code ? await G.district.name(code) : ""; } catch (e) {}
+    const first = n ? Array.from(n.trim())[0] || "" : "";
+    box.innerHTML = `<div class="gaprotop"><span class="gaproa${first ? " has" : ""}" aria-hidden="true">${first ? E(first) : PERSON}</span>
+        <div class="gaprot">${editing ? `<form class="gaprof" id="me-namef"><input id="me-name" maxlength="30" autocomplete="off" value="${E(n)}" aria-label="${T("नाम", "Name")}" placeholder="${T("तपाईंको नाम", "Your name")}"><button type="submit" class="btn">${T("राख्नुहोस्", "Save")}</button></form>`
+          : `<b class="gapron">${n ? E(n) : T("मेरो गति", "My Gati")}</b><button type="button" class="gaproe" id="me-nameb">${n ? T("नाम बदल्नुहोस्", "Change name") : T("नाम राख्नुहोस्", "Add your name")}</button>`}
+          <button type="button" class="gaprod" id="me-headpick"><span aria-hidden="true">📍</span> ${dn ? E(dn) : T("जिल्ला छान्नुहोस्", "Choose a district")}</button></div></div>
+      <div class="gapros"><a href="${R}affected/${code ? "#d=" + encodeURIComponent(code) : ""}"><b>${dn ? E(dn) : "–"}</b><span>${T("मेरो जिल्ला", "My district")}</span></a><a href="${R}old/#watch"><b>${G.num(String(watch()))}</b><span>${T("निगरानी सूची", "Watchlist")}</span></a><a href="${R}feed/"><b>${G.num(String(savedN()))}</b><span>${T("राखिएका सूचना", "Saved alerts")}</span></a></div>
+      <p class="gaprono">${T("खाता चाहिँदैन। नाम र छनोट यही ब्राउजरमा मात्र रहन्छन्।", "No account needed. Your name and choices stay in this browser only.")}</p>`;
+    const nb = $("me-nameb"); if (nb) nb.onclick = () => { editing = true; head().then(() => { const i = $("me-name"); if (i) i.focus(); }); };
+    const nf = $("me-namef"); if (nf) nf.onsubmit = (e) => { e.preventDefault(); const v = $("me-name").value.trim().slice(0, 30); try { v ? localStorage.setItem(NK, v) : localStorage.removeItem(NK); } catch (x) {} editing = false; head(); };
+    $("me-headpick").onclick = () => G.district.open(() => { head(); place(); });
+  }
   async function place() {
     const box = $("me-place"), code = G.district.get();
     let dn = ""; try { dn = code ? await G.district.name(code) : ""; } catch (e) {}
@@ -14,7 +34,7 @@
       <div id="me-rad">${G.affect ? G.affect.radiusUI(G.affect.getR()) : ""}</div>
       <p class="meta">${T("गृहपृष्ठ र 'के म प्रभावित छु?' मा प्रयोग हुन्छ।", "Used on Home and in 'Am I affected?'.")} <a href="${R}affected/${code ? "#d=" + encodeURIComponent(code) : ""}">${T("के म प्रभावित छु?", "Am I affected?")} →</a></p>
       <div class="merow2"><span class="melab">⭐ ${T("मेरो निगरानी सूची", "My watchlist")}</span><b class="meval">${G.num(String(watch()))}</b><a href="${R}old/#watch">${T("हेर्नुहोस्", "Open")}</a></div>`;
-    $("me-pick").onclick = () => G.district.open(() => place());
+    $("me-pick").onclick = () => G.district.open(() => { place(); head(); });
     if (G.affect) G.affect.bindRadius($("me-rad"), () => dispatchEvent(new Event("gati:radius")));
   }
   function alerts() {
@@ -36,7 +56,7 @@
       display(); const nb = box.querySelector(`[data-k="${k}"] [data-v="${v}"]`); if (nb) nb.focus(); }));
     G.bindTsize(box); G.setTextSize(G.textSize());
   }
-  let lastLang = G.lang; const all = () => { display(); return Promise.all([place(), alerts()]).catch(() => {}); };
+  let lastLang = G.lang; const all = () => { display(); return Promise.all([head(), place(), alerts()]).catch(() => {}); };
   G.onLang((l) => { if (l !== lastLang) { lastLang = l; all(); } });
   /* CLS: sections stay hidden (space kept by min-height on main) until every async part is filled, then show at once */
   const m = $("main"); m.classList.add("mewait"); const done = () => m.classList.remove("mewait"); setTimeout(done, 1500); all().then(done);

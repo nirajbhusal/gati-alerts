@@ -1,0 +1,85 @@
+/* The phone home screen (index.html, #gahome): Gati as an everyday app. On a phone it takes the place of the big hero and
+   the portfolio sections; a wide screen never shows it (gati.css hides #gahome above 720px).
+   From the top: my district, what is in force right now, four quick actions, today's cards in two columns, every service
+   as an icon grid, a card for people travelling in Nepal, what to open before, during and after a disaster, and a way to
+   put Gati on the home screen.
+   Nothing here is new data. The status line and today's cards are hero.js's own answer (G.today), so the phone and the
+   wide screen always say the same thing; every other tile is a link to a page Gati already has. */
+(function () {
+  "use strict";
+  const G = window.Gati, box = document.getElementById("gahome"); if (!G || !box) return;
+  const T = (ne, en) => (G.lang === "ne" ? ne : en), E = G.esc, R = G.root;
+  const ic = (k, w) => (G.MIC ? G.MIC(k, w || 24) : "");
+  const svg = (d, w) => `<svg viewBox="0 0 24 24" width="${w || 24}" height="${w || 24}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
+  const PLANE = '<path d="M12 3c.8 0 1.500 1 1.500 2.500V10l7 4v2l-7-2v4.500l2 1.500v1.500L12 20.500l-3.500 1V20l2-1.500V14l-7 2v-2l7-4V5.500C10.500 4 11.200 3 12 3z"/>';
+  const PIN = '<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.200-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/>';
+  const CHEV = svg('<path d="m9.500 6 6 6-6 6"/>', 18), OKI = svg('<path d="M12 3.500 5 6v5.500c0 4.300 3 7.600 7 9 4-1.400 7-4.700 7-9V6z"/><path d="m9 12 2 2 4-4"/>', 26), WARNI = svg('<path d="M12 4 2.500 20h19z"/><path d="M12 10v4.500M12 17.300v.200"/>', 26);
+  const INSTX = "gati-inst-x";
+  let seg = "", dname = "", dcode = "";
+  const code = () => (G.district && G.district.get ? G.district.get() : "");
+
+  /* every service Gati has, as one grid: the things people open on an ordinary day sit beside the disaster pages */
+  const SERVICES = [["route", "route/", "मार्ग जाँच", "Route check"], ["trek", "trek/", "पदमार्ग", "Trekking"], ["flights", "flights/", "उडान", "Flights"], ["fuel", "fuel/", "इन्धन", "Fuel"],
+    ["patro", "patro/", "पात्रो", "Patro"], ["air", "weather/#air", "हावा", "Air"], ["health", "health/", "अस्पताल", "Hospitals"], ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes"],
+    ["map", "map/", "नक्सा", "Map"], ["alerts", "alerts/", "सबै सूचना", "All alerts"], ["safety", "safety/", "के गर्ने", "What to do"], ["ask", "ask/", "सोध्नुहोस्", "Ask"]];
+  const STEPS = {
+    before: [["safety", "safety/", "के गर्ने, चित्रमा", "What to do, in pictures", "बाढी, पहिरो, भूकम्प र चट्याङका लागि", "For floods, landslides, earthquakes and lightning"],
+      ["notifications", "notifications/", "आफ्नो जिल्लाको सूचना खोल्नुहोस्", "Turn on alerts for your district", "कस्तो सूचना चाहिन्छ, आफैँ छान्नुहोस्", "Choose which alerts you want"],
+      ["contacts", "contacts/", "आपत्कालीन नम्बर", "Emergency numbers", "प्रहरी, एम्बुलेन्स, दमकल र उद्धार", "Police, ambulance, fire and rescue"]],
+    during: [["affected", "affected/", "के म प्रभावित छु?", "Am I affected?", "आफ्नो जिल्ला, स्थान वा मार्गका लागि", "For your district, location or route"],
+      ["alerts", "alerts/", "जारी सूचना हेर्नुहोस्", "See the alerts in force", "हरेक सूचनामा स्रोत र समय", "Each one with its source and time"],
+      ["map", "map/", "नक्सामा हेर्नुहोस्", "See it on the map", "नेपाल अहिले", "Nepal Now"],
+      ["contacts", "contacts/", "फोन गर्नुहोस्", "Call for help", "आपत्कालमा १००, १०१, १०२ वा १२३४", "In an emergency call 100, 101, 102 or 1234"]],
+    after: [["reports", "report/", "देखेको खतराबारे खबर गर्नुहोस्", "Report a hazard you saw", "बाढी, पहिरो, बाटो बन्द वा अरू", "A flood, landslide, blocked road or other"],
+      ["roads", "roads/", "बाटो खुल्यो कि हेर्नुहोस्", "Check whether the road has reopened", "मुख्य राजमार्गको अवस्था", "Status of the main highways"],
+      ["power", "power/", "बिजुलीको सूचना", "Power notices", "कटौतीको समय र ठाउँ", "Time and places of a cut"],
+      ["health", "health/", "अस्पताल बेड र रगत", "Hospital beds and blood", "अस्पताल र रक्त सञ्चार केन्द्र", "Hospitals and blood banks"]],
+  };
+  const SEGS = [["before", "अघि", "Before"], ["during", "बेलामा", "During"], ["after", "पछि", "After"]];
+
+  const head = (t) => { const h = t && t.head;
+    if (!h) return `<div class="gast k-wait"><span class="gasti">${OKI}</span><span class="gastt"><span class="gastk">${T("अहिले · आधिकारिक स्रोतअनुसार", "Right now · per official sources")}</span><b>…</b></span></div>`;
+    return `<a class="gast k-${h.kind}" href="${R}${h.href}" style="--k:${h.col}"><span class="gasti">${h.kind === "ok" ? OKI : WARNI}</span><span class="gastt"><span class="gastk"><i></i>${T("अहिले · आधिकारिक स्रोतअनुसार", "Right now · per official sources")}</span><b>${h.title}</b>${h.sub ? `<span class="gasts">${h.sub}</span>` : ""}</span><span class="gachev">${CHEV}</span></a>`; };
+  const tiles = (t) => (t && t.items.length ? t.items.map((x) => `<a class="gahc t-${x.tone}" href="${R}${x.href}"><span class="gahct"><span class="gahci">${x.icon}</span><span class="gahcl">${x.label}</span></span><b class="gahcv">${x.value}</b>${x.sub ? `<span class="gahcs">${x.sub}</span>` : ""}<span class="gahcf">${x.foot}</span></a>`).join("")
+    : Array.from({ length: 6 }, () => '<span class="gahc t-wait"><span class="gahct"><span class="gahci"></span><span class="gahcl">&nbsp;</span></span><b class="gahcv">&nbsp;</b><span class="gahcf">&nbsp;</span></span>').join(""));
+  const road = (t) => { const x = t && t.items.find((i) => i.href === "roads/"); return x ? x.value : ""; };
+  function install() {
+    const I = G.install; let gone = false; try { gone = localStorage.getItem(INSTX) === "1"; } catch (e) {}
+    if (!I || I.alone() || gone) return "";
+    const how = I.can() ? "" : I.ios() ? T("तलको Share बटन थिचेर 'Add to Home Screen' छान्नुहोस्।", "Tap Share below, then choose Add to Home Screen.") : T("ब्राउजरको मेनु खोलेर 'Add to Home screen' वा 'Install app' छान्नुहोस्।", "Open the browser menu and choose Add to Home screen or Install app.");
+    return `<section class="gains" aria-label="${T("होम स्क्रिनमा राख्नुहोस्", "Add to home screen")}"><img src="${R}assets/img/brand/apple-touch-icon.png" alt="" width="52" height="52"><div class="gainst"><b>${T("गतिलाई होम स्क्रिनमा राख्नुहोस्", "Put Gati on your home screen")}</b><span>${T("एप जस्तै पूरा स्क्रिनमा खुल्छ। खाता चाहिँदैन।", "It opens full screen, like an app. No account needed.")}</span>${how ? `<span class="gainsh">${how}</span>` : ""}</div>
+      ${I.can() ? `<button type="button" class="gabtn" data-ga="install">${T("राख्नुहोस्", "Install")}</button>` : ""}<button type="button" class="gainsx" data-ga="instx" aria-label="${T("बन्द गर्नुहोस्", "Dismiss")}">${svg('<path d="M6 6l12 12M18 6 6 18"/>', 18)}</button></section>`;
+  }
+  function draw() {
+    const t = G.today ? G.today.get() : null; dcode = code();
+    if (!seg) seg = t && t.head && t.head.kind !== "ok" ? "during" : "before";
+    const aff = `affected/${dcode ? "#d=" + encodeURIComponent(dcode) : ""}`, rd = road(t);
+    const QUICK = [["affected", aff, "म प्रभावित छु?", "Am I affected?", "q1"], ["stories", "feed/", "फिड", "Feed", "q2"], ["reports", "report/", "खबर गर्नुहोस्", "Report", "q3"], ["contacts", "contacts/", "फोन गर्नुहोस्", "Call for help", "q4"]];
+    box.innerHTML = `<h1 class="gavh">${T("गति: आजको अवस्था", "Gati: today at a glance")}</h1><div class="gatop"><button type="button" class="gaplace" data-ga="place">${svg(PIN, 18)}<b>${dcode && dname ? E(dname) : T("आफ्नो जिल्ला छान्नुहोस्", "Choose your district")}</b><span aria-hidden="true">▾</span></button>
+        ${G.lang === "ne" ? '<button type="button" class="galang" data-ga="en" lang="en">English</button>' : '<button type="button" class="galang" data-ga="ne" lang="ne">नेपाली</button>'}</div>
+      ${head(t)}
+      <nav class="gaquick" aria-label="${T("छिटो काम", "Quick actions")}">${QUICK.map(([k, h, ne, en, c]) => `<a class="gaq ${c}" href="${R}${h}"><span class="gaqi">${ic(k, 26)}</span><span class="gaql">${T(ne, en)}</span></a>`).join("")}</nav>
+      <h2 class="gah">${T("आजका मुख्य कुरा", "Today's key updates")}</h2>
+      <div class="gagrid">${tiles(t)}</div>
+      <section class="gatrav" aria-labelledby="gatravh"><div class="gatravt"><span class="gatravi">${ic("trek", 26)}</span><div><h2 id="gatravh">${T("नेपाल घुम्दै हुनुहुन्छ?", "Travelling in Nepal?")}</h2><p>${T("बाटो, पदमार्ग र उडान एकै ठाउँमा।", "Roads, trekking routes and flights in one place.")}</p></div></div>
+        <div class="gatravl"><a href="${R}roads/">${ic("roads", 20)}<span><b>${T("बाटो खुला छ?", "Is the road open?")}</b>${rd ? `<small>${rd}</small>` : ""}</span>${CHEV}</a><a href="${R}trek/">${ic("trek", 20)}<span><b>${T("पदमार्ग र यात्रा सूचना", "Trekking routes and travel notices")}</b></span>${CHEV}</a><a href="${R}flights/">${svg(PLANE, 20)}<span><b>${T("उडान र विमानस्थलको मौसम", "Flights and airport weather")}</b></span>${CHEV}</a></div></section>
+      <h2 class="gah">${T("सबै सेवा", "All services")}</h2>
+      <nav class="gasvc" aria-label="${T("सबै सेवा", "All services")}">${SERVICES.map(([k, h, ne, en]) => `<a class="gas" href="${R}${h}"><span class="gasi">${k === "flights" ? svg(PLANE, 24) : ic(k, 24)}</span><span class="gasl">${T(ne, en)}</span></a>`).join("")}</nav>
+      <section class="gawhen" aria-labelledby="gawhenh"><h2 class="gah" id="gawhenh">${T("विपद् अघि, बेलामा र पछि", "Before, during and after a disaster")}</h2>
+        <div class="gaseg" role="tablist">${SEGS.map(([k, ne, en]) => `<button type="button" role="tab" data-ga="seg" data-k="${k}" aria-selected="${k === seg}">${T(ne, en)}</button>`).join("")}</div>
+        <div class="galist" role="tabpanel">${STEPS[seg].map(([k, h, ne, en, sne, sen]) => `<a class="garow" href="${R}${k === "affected" ? aff : h}"><span class="garowi">${ic(k, 22)}</span><span class="garowt"><b>${T(ne, en)}</b><small>${T(sne, sen)}</small></span>${CHEV}</a>`).join("")}</div></section>
+      ${install()}`;
+  }
+  const name = () => { const c = code(); if (!c || !G.district) { dname = ""; return Promise.resolve(); } return G.district.name(c).then((n) => { dname = n || ""; }).catch(() => { dname = ""; }); };
+  const redraw = () => name().then(draw);
+  box.addEventListener("click", (e) => { const b = e.target.closest("[data-ga]"); if (!b) return; const a = b.dataset.ga;
+    if (a === "place" && G.district) G.district.open(redraw);
+    else if (a === "en" || a === "ne") G.setLang(a);
+    else if (a === "seg") { seg = b.dataset.k; draw(); const f = box.querySelector(`[data-ga=seg][data-k="${seg}"]`); if (f) f.focus(); }
+    else if (a === "install" && G.install) G.install.go().then(draw);
+    else if (a === "instx") { try { localStorage.setItem(INSTX, "1"); } catch (x) {} draw(); } });
+  draw(); redraw();
+  if (G.today) G.today.load().then(draw);
+  addEventListener("gati:today", draw); addEventListener("gati:install", draw); addEventListener("gati:district", redraw);
+  G.onLang(redraw);
+})();

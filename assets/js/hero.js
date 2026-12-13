@@ -6,19 +6,21 @@
    Used on the Welcome page (it fills #wlhero). Home does not load it: Home keeps its own Nepal Now sentence. */
 (function () {
   "use strict";
-  const G = window.Gati, pg = document.body.dataset.page; if (!G || !/^(home|welcome)$/.test(pg)) return;
+  const G = window.Gati, pg = document.body.dataset.page; if (!G) return;
+  /* Other pages (the feed, the phone home screen) load this file for today's items only (G.today); the hero itself is drawn on Home and Welcome. */
+  const page = /^(home|welcome)$/.test(pg);
   const T = (ne, en) => (G.lang === "ne" ? ne : en), N = (v) => G.num(String(v)), E = G.esc, R = G.root, home = pg === "home";
-  let box = document.getElementById("wlhero");
-  if (!box) { const main = document.getElementById("main"); if (!main) return; const w = document.createElement("div"); w.className = "wrap gherowrap"; box = document.createElement("section"); w.append(box); (document.querySelector(".breaking") || main).before(w); }
-  box.className = "ghero" + (home ? " home" : ""); box.setAttribute("aria-live", "polite");
+  let box = page ? document.getElementById("wlhero") : null;
+  if (page && !box) { const main = document.getElementById("main"); if (!main) return; const w = document.createElement("div"); w.className = "wrap gherowrap"; box = document.createElement("section"); w.append(box); (document.querySelector(".breaking") || main).before(w); }
+  if (box) { box.className = "ghero" + (home ? " home" : ""); box.setAttribute("aria-live", "polite"); }
   const RK = { Extreme: 4, Severe: 3, Moderate: 2, Minor: 1, Unknown: 0 };
-  let D = null, chimes = 0, chimeT = 0, first = true;
+  let D = null, chimes = 0, chimeT = 0, first = true, LAST = null;
   const HZ = [["affected", "affected/", "म प्रभावित छु?", "Am I affected?", "#DC143C"], ["rivers", "rivers/", "बाढी र नदी", "Floods and rivers", "#2B7BD6"], ["roads", "roads/", "सडक", "Roads", "#EA7A0C"], ["weather", "weather/", "मौसम", "Weather", "#0F7C86"], ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes", "#7C3AED"], ["safety", "safety/", "के गर्ने", "What to do", "#16a34a"]];
   const sndOn = () => !!(G.sound && G.sound.on());
   /* with sound on, the chime plays as the waves light up, a few times, then stays quiet */
   const chime = () => { clearInterval(chimeT); chimes = 0; if (!sndOn()) return; G.sound.test("signal"); chimeT = setInterval(() => { if (!sndOn() || document.hidden || ++chimes >= 4) return clearInterval(chimeT); G.sound.play("signal"); }, 3200); };
-  if (!home) document.addEventListener("pointerdown", (e) => { if (sndOn() && !(e.target.closest && e.target.closest(".ghsbtn"))) G.sound.test("signal"); }, { once: true, passive: true });   /* sound is on by default, but a browser only lets it start once the page has been touched: one chime then */
-  box.addEventListener("click", (e) => { const b = e.target.closest(".ghsbtn"); if (!b || !G.sound) return; G.sound.set(!G.sound.on()); draw(); chime(); });
+  if (page && !home) document.addEventListener("pointerdown", (e) => { if (sndOn() && !(e.target.closest && e.target.closest(".ghsbtn"))) G.sound.test("signal"); }, { once: true, passive: true });   /* sound is on by default, but a browser only lets it start once the page has been touched: one chime then */
+  if (box) box.addEventListener("click", (e) => { const b = e.target.closest(".ghsbtn"); if (!b || !G.sound) return; G.sound.set(!G.sound.on()); draw(); chime(); });
   const clock = (m) => { const h = Math.floor(m / 60), mm = m % 60, ap = h < 12 ? "AM" : "PM", h12 = h % 12 || 12; return G.lang === "ne" ? `${N(h12)}${mm ? ":" + N(String(mm).padStart(2, "0")) : ""} ${h < 12 ? "बिहान" : h < 16 ? "दिउँसो" : h < 19 ? "साँझ" : "राति"}` : `${h12}${mm ? ":" + String(mm).padStart(2, "0") : ""} ${ap}`; };
   function card() {
     const [al, rd, wx, marks] = D, now = Date.now(), d = new Date(now + G.tzMs), nowM = d.getUTCHours() * 60 + d.getUTCMinutes(), today = d.toISOString().slice(0, 10);
@@ -39,7 +41,9 @@
     const tm = (iso) => { const x = loc(iso), h = x.getUTCHours(), mi = String(x.getUTCMinutes()).padStart(2, "0"), h12 = h % 12 || 12; return T(`${h < 12 ? "बिहान" : h < 16 ? "दिउँसो" : h < 19 ? "साँझ" : "राति"} ${N(h12)}:${N(mi)}`, `${h12}:${mi} ${h < 12 ? "AM" : "PM"}`); };
     const when = (iso) => (isToday(iso) ? T(`आज ${tm(iso)}`, `today ${tm(iso)}`) : sday(iso));
     const old = (iso) => G.isStale(iso, 24);
-    const tile = (tone, icon, href, label, value, sub, foot, stale) => `<a class="ghc ${tone}${stale ? " old" : ""}" href="${R}${href}"><span class="ghci">${icon}</span><span class="ghct"><span class="ghcl">${label}</span><b class="ghcv">${value}</b>${sub ? `<span class="ghcs">${sub}</span>` : ""}<span class="ghcf">${foot}</span></span></a>`;
+    const items = [];
+    const tile = (tone, icon, href, label, value, sub, foot, stale) => { items.push({ tone, icon, href, label, value, sub, foot }); return tileHtml(tone, icon, href, label, value, sub, foot, stale); };
+    const tileHtml = (tone, icon, href, label, value, sub, foot, stale) => `<a class="ghc ${tone}${stale ? " old" : ""}" href="${R}${href}"><span class="ghci">${icon}</span><span class="ghct"><span class="ghcl">${label}</span><b class="ghcv">${value}</b>${sub ? `<span class="ghcs">${sub}</span>` : ""}<span class="ghcf">${foot}</span></span></a>`;
     const ic = (k) => (G.MIC ? G.MIC(k, 20) : ""), svg = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
     const RAIN = svg('<path d="M7 15a4 4 0 0 1 .6-8A5.5 5.5 0 0 1 18 8.6 3.3 3.3 0 0 1 17.5 15z"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/>');
     const LVT = { yellow: "yel", orange: "warn", red: "bad" }, LVC = { yellow: "#CA8A04", orange: "#F28C1E", red: "#DC2626" };
@@ -74,6 +78,10 @@
     /* emergency alerts: how many are active, and when the feed was last built */
     if (al) tiles.push(tile(act.length ? "info" : "ok", ic("alerts"), "alerts/", T("आपत्कालीन सूचना", "Emergency alerts"), act.length ? T(`${N(act.length)} सूचना जारी`, `${act.length} alert${act.length === 1 ? "" : "s"} active`) : T("अहिले कुनै जारी छैन", "None active right now"), "", T(`गतिको फिड · ${sday(al.generated)}`, `Gati's feed · ${sday(al.generated)}`), old(al.generated)));
     if (!a && warn) col = LVC[td.level];
+    /* the same answer in plain parts, for the phone home screen and the feed */
+    LAST = { items, head: a ? { kind: "alert", col, title: E(head(a)), sub: `${E(G.agencyOf(a))} · ${G.npt(a.sent)}`, href: `alerts/${E(a.identifier)}/` }
+      : warn ? { kind: "warn", col, title: T("आज मौसमको सतर्कता छ", "There is a weather warning today"), sub: E(T(td.where_ne || td.head_ne || "", td.where_en || td.head_en || "")), href: "weather/" }
+        : { kind: "ok", col, title: T("अहिले कुनै आपत्कालीन सूचना जारी छैन", "No emergency alert is active right now"), sub: "", href: "alerts/" } };
     return `<div class="ghnow" style="--k:${col}"><p class="ghlive"><i></i>${T("अहिले · आधिकारिक स्रोतअनुसार", "Right now · per official sources")}</p>
       ${a ? `<p class="ghag">${G.sevChip ? G.sevChip(a.severity) : ""}<span>${E(G.agencyOf(a))} · ${G.npt(a.sent)}</span></p><h2><a href="${R}alerts/${E(a.identifier)}/">${E(head(a))}</a></h2>${status}`
         : warn ? `<h2><a href="${R}weather/">${T("आज मौसमको सतर्कता छ", "There is a weather warning today")}</a></h2><p class="ghwx">${E(T(td.where_ne || td.head_ne || "", td.where_en || td.head_en || ""))}${T("।", ".")}</p><p class="ghquiet">${T("अरू कुनै आपत्कालीन सूचना अहिले जारी छैन। आजका मुख्य कुरा तल छन्।", "No other emergency alert is active right now. Today's key updates are below.")}</p>`
@@ -98,10 +106,14 @@
       ${home ? "" : `<p class="ghhz" aria-label="${T("प्रकोपअनुसार हेर्नुहोस्", "Look by hazard")}">${HZ.map(([k, p, ne, en, c]) => `<a href="${R}${p}" style="--c:${c}">${G.MIC ? G.MIC(k, 18) : ""}<span>${T(ne, en)}</span></a>`).join("")}</p>`}
       ${home ? "" : `<p class="ghsnd"><button type="button" class="ghsbtn" aria-pressed="${sndOn()}">${sndOn() ? "🔊" : "🔈"} <span>${sndOn() ? T("आवाज खुला", "Sound on") : T("आवाज", "Sound")}</span></button></p>`}<p class="ghfree">${T("निःशुल्क · खुला स्रोत · खाता चाहिँदैन", "Free · Open source · No account")}${home ? "" : ` · <a class="gholdl" href="${R}old/">${T("पुरानो गृहपृष्ठ", "Classic homepage")} →</a>`}</p>${home ? "" : `<p class="ghrec"><a href="${R}about/#recognition"><b aria-hidden="true">★</b><span>${T("२०२६ को शीर्ष ओपन सोर्स परियोजना", "Top Open Source Project of the Year 2026")}</span><i>GitHub Octoverse 2026</i></a></p>`}</div>${D ? card() : `<div class="ghnow"><p class="ghlive"><i></i>…</p></div>`}`;
     if (home) { const m = document.getElementById("main"); if (m) m.classList.add("hashero"); }
+    if (D) { try { dispatchEvent(new Event("gati:today")); } catch (e) {} }
     /* the parts rise into place once, on arrival; a later redraw (language, the minute tick) does not replay it */
     if (!home && first && D) { first = false; box.classList.add("ghin"); setTimeout(() => box.classList.remove("ghin"), 1600); }
   }
-  draw();
   const J = (p) => G.json(p).catch(() => null);
-  Promise.all([J("data/alerts.json"), J("data/roads.json"), J("data/weather.json"), G.brkMarks ? G.brkMarks().catch(() => []) : [], J("data/power.json"), J("data/rivers.json")]).then((d) => { D = d; draw(); G.onLang(draw); setInterval(draw, 60000); });
+  let LP = null; const load = () => LP || (LP = Promise.all([J("data/alerts.json"), J("data/roads.json"), J("data/weather.json"), G.brkMarks ? G.brkMarks().catch(() => []) : [], J("data/power.json"), J("data/rivers.json")]).then((d) => { D = d; return d; }));
+  G.today = { load, get: () => { if (!D) return null; try { card(); } catch (e) { return null; } return LAST; } };
+  if (!page) return;
+  draw();
+  load().then(() => { draw(); G.onLang(draw); setInterval(draw, 60000); });
 })();

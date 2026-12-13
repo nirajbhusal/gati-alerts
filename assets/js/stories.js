@@ -13,7 +13,19 @@
   const srcTime = (a, i) => i.params["gati:sourceTime"] || a.sent;
   let items = [], by = {};
   /* Cards view shows active alerts, then the "all seen" card; past alerts follow only when asked for. */
-  let showOld = false;
+  /* The feed never ends on an empty screen: after the active alerts come today's items (the same ones the home page shows:
+     weather, rain, highways, power, rivers), then the last 30 days' past alerts, each still marked as past. */
+  let showOld = true, TODAY = [];
+  const TONE = { ok: "#16a34a", info: "#2B7BD6", warn: "#F28C1E", yel: "#CA8A04", bad: "#DC2626", mute: "#64748B" };
+  const today = () => { const t = G.today && G.today.get(); if (!t) return;
+    TODAY = (t.head && t.head.kind !== "alert" ? [{ tone: t.head.kind === "ok" ? "ok" : "warn", icon: G.MIC ? G.MIC(t.head.kind === "ok" ? "safety" : "weather", 20) : "", href: t.head.href, label: T("अहिले · आधिकारिक स्रोतअनुसार", "Right now · per official sources"), value: t.head.title, sub: t.head.sub, foot: "" }] : []).concat(t.items); };
+  function todayCard(x, n) { const big = x.icon.replace(/width="20" height="20"/, 'width="160" height="160"'), av = x.icon;
+    return `<div class="gft" style="--k:${TONE[x.tone] || TONE.info}"><div class="gftbg"></div><div class="gftwm" aria-hidden="true">${big}</div>
+      <div class="gftcap"><p class="gftk"><span class="gftav" aria-hidden="true">${av}</span><span>${T("आज", "Today")}</span><small>${G.num(String(n + 1))}/${G.num(String(TODAY.length))}</small></p>
+        <p class="gftl">${x.label}</p><h2>${x.value}</h2>${x.sub ? `<p class="gfts">${x.sub}</p>` : ""}${x.foot ? `<p class="gftf">${x.foot}</p>` : ""}
+        <p><a class="gftgo" href="${R}${x.href}">${T("पूरा हेर्नुहोस्", "See it in full")} →</a></p></div>
+      <div class="gftrail"><a href="${R}affected/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.500-5.800-6.500-10.500a6.500 6.500 0 0 1 13 0C18.500 15.200 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.400"/></svg>${T("म प्रभावित?", "Affected?")}</a>
+        <button type="button" data-tshare="${esc(x.href)}">${G.SHAREICON || ""}${T("सेयर", "Share")}</button></div></div>`; }
   const nAct = () => items.filter(isActive).length;
   const url = (a) => (a.demo ? "?demo=0" : `${SITE}alerts/${a.identifier}/`);
 
@@ -139,7 +151,7 @@
     const a = items[+t.dataset.k]; if (t.dataset.act === "save") { toggleSave(a); return; }
     ({ share: shareSheet, qr: qrSheet, details: detailSheet, follow: followSheet })[t.dataset.act](a);
   });
-  { let lastTap = 0; const burst = (rl) => { const k = +rl.dataset.k; toggleSave(items[k], true); const bx = rl.querySelector(".rlburst"); if (bx) { bx.classList.remove("go"); void bx.offsetWidth; bx.classList.add("go"); } };
+  { let lastTap = 0; const burst = (rl) => { const k = +rl.dataset.k; if (!items[k]) return; toggleSave(items[k], true); const bx = rl.querySelector(".rlburst"); if (bx) { bx.classList.remove("go"); void bx.offsetWidth; bx.classList.add("go"); } };
     feed.addEventListener("dblclick", (e) => { const rl = e.target.closest(".rl"); if (rl && !e.target.closest(".rail,a,button")) burst(rl); });
     feed.addEventListener("touchend", (e) => { const rl = e.target.closest && e.target.closest(".rl"); if (!rl || e.target.closest(".rail,a,button")) return; const n = Date.now(); if (n - lastTap < 300) { burst(rl); lastTap = 0; } else lastTap = n; }, { passive: true }); }
   /* Lazy-load: each screen is an empty shell until it nears the viewport. */
@@ -148,6 +160,7 @@
   const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { fill(en.target); seen.observe(en.target); } }), { root: feed, rootMargin: "100% 0px" });
   function fill(el) {
     if (el.dataset.done) return; el.dataset.done = "1"; io.unobserve(el);
+    if (el.dataset.k[0] === "t") { const n = +el.dataset.k.slice(1); el.innerHTML = TODAY[n] ? todayCard(TODAY[n], n) : ""; return; }
     const k = +el.dataset.k; el.innerHTML = k < items.length ? card(items[k], k) : endCard(items.filter(isActive).length);
   }
   /* Compact view: a plain list grouped by day of source time (NPT), newest day first within active/older. Saved locally. */
@@ -227,6 +240,8 @@
   laneBox.addEventListener("click", (e) => { const b = e.target.closest("[data-lane]"); if (!b || b.dataset.lane === lane) return; lane = b.dataset.lane;
     try { const u = new URL(location.href); lane === "community" ? u.searchParams.set(LK, "community") : u.searchParams.delete(LK); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (x) {}
     draw(); if (lane === "official") feed.scrollTop = 0; });
+  feed.addEventListener("click", (e) => { const s = e.target.closest("[data-tshare]"); if (s) G.share({ url: new URL(R + s.dataset.tshare, location.href).href, title: document.title }); });
+  if (G.today) G.today.load().then(() => { if (lane === "official" && !compact) draw(); });
   feed.addEventListener("click", (e) => { const s = e.target.closest("[data-cact=share]"); if (s) G.share({ url: s.dataset.u, title: s.dataset.t, text: T("समुदायको रिपोर्ट (आधिकारिक सूचना होइन): ", "Community report (not an official warning): ") + s.dataset.t }); });
   function draw() {
     drawLane();
@@ -236,8 +251,9 @@
     if (compact) return drawList();
     feed.classList.remove("flist");
     const pos = feed.scrollTop;
-    const na = nAct(), order = items.map((a, k) => k).filter((k) => k < na).concat([items.length], showOld ? items.map((a, k) => k).filter((k) => k >= na) : []);
-    feed.innerHTML = order.map((k, n) => { const a = items[k]; return `<section class="fcard${a && !isActive(a) ? " old" : ""}${a ? "" : " fendc"}" data-k="${k}" style="--sc:${a ? G.SEVCOLOR[a.severity] || G.SEVCOLOR.Unknown : "#0F7C86"}"
+    today();
+    const na = nAct(), idx = items.map((a, k) => k), order = idx.filter((k) => k < na).concat(nF() ? [] : TODAY.map((x, n) => "t" + n), showOld ? idx.filter((k) => k >= na) : [], [items.length]);
+    feed.innerHTML = order.map((k, n) => { const td = typeof k === "string", a = td ? null : items[k]; return `<section class="fcard${a && !isActive(a) ? " old" : ""}${td ? " ftoday" : a ? "" : " fendc"}" data-k="${k}" style="--sc:${td ? TONE[TODAY[+k.slice(1)].tone] || TONE.info : a ? G.SEVCOLOR[a.severity] || G.SEVCOLOR.Unknown : "#0F7C86"}"
       aria-label="${G.num(n + 1)} / ${G.num(order.length)}"></section>`; }).join("");
     feed.querySelectorAll(".fcard").forEach((s) => io.observe(s));
     feed.scrollTop = pos;

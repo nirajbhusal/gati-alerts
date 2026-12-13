@@ -95,15 +95,8 @@
   G.PAGES = [...NAV, ...MORE, ["notifications", "notifications/", "सूचना र नोटिफिकेसन", "Alerts & notifications"], ["affected", "affected/", "के म प्रभावित छु?", "Am I affected?"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["report", "report/", "नागरिक रिपोर्ट", "Citizen reports"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["impact", "impact/", "प्रभाव", "Impact"], ["get-involved", "get-involved/", "सहभागी हुनुहोस्", "Get involved"], ["lite", "lite/", "गति Lite", "Gati Lite"]];
   /* Mobile bottom bar */
   /* Mobile bottom bar: Home, Alerts, Route, Feed, Map, Hazards. Line icons (24px, 1.8 stroke). */
-  const ICON = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
-  const TABS = [
-    ["home", "./", ICON('<path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5.5h4v5.5"/>'), "गृहपृष्ठ", "Home"],
-    ["alerts", "alerts/", ICON('<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'), "सूचना", "Alerts"],
-    ["route", "route/", ICON('<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/>'), "मार्ग जाँच", "Route check"],
-    ["stories", "feed/", ICON('<rect x="5" y="6" width="14" height="14.5" rx="2.5"/><path d="M8 3.5h8"/><path d="m10.5 10.5 4 2.75-4 2.75z"/>'), "फिड", "Feed"],
-    ["map", "map/", ICON('<path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/>'), "नेपाल अहिले", "Nepal Now"],
-    ["weather", "weather/", ICON('<path d="M7.5 16a4 4 0 0 1 .4-7.98A5.5 5.5 0 0 1 18.4 9.6 3.25 3.25 0 0 1 17.5 16z"/><path d="m9 18.5-.8 2M13 18.5l-.8 2M17 18.5l-.8 2"/>'), "जोखिम", "Hazards", "hazards"],
-  ];
+  /* The phone's bottom tab bar: the five places people open most. Icons come from the menu set (MI) below. */
+  const TABS = [["home", "./", "गृह", "Home"], ["weather", "weather/", "मौसम", "Weather"], ["power", "power/", "बिजुली", "Power"], ["rivers", "rivers/", "नदी", "Rivers"], ["roads", "roads/", "सडक", "Roads"]];
   /* Menu line icons: one set, 24 grid, 1.8 stroke, round caps (same as the tab bar) */
   const MI = {
     notifications: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><circle cx="18" cy="5.5" r="2.5"/>',
@@ -208,8 +201,8 @@
       <p class="fwho"><strong>${b("नीरज भुसाल", "Niraj Bhusal")}</strong><span>${b("सिर्जनाकर्ता र सम्पादक", "Creator and Maintainer")}</span></p>
       <nav class="flinks" aria-label="${G.lang === "ne" ? "थप लिङ्क" : "More links"}"><a href="https://nirajbhusal.github.io/rasuwa-flood-bulletin/">${b("रसुवा–भोटेकोशी बुलेटिन", "Rasuwa–Bhotekoshi bulletin")}</a><a href="${ROOT}report/">${b("रिपोर्ट गर्नुहोस्", "Report")}</a><a href="${ROOT}report/#verified">${b("नागरिक रिपोर्ट", "Reports")}</a><a href="${ROOT}contact/">${b("सम्पर्क", "Contact")}</a><a href="${ROOT}privacy/">${b("गोपनीयता", "Privacy")}</a><a href="${ROOT}lite/">${b("हल्का संस्करण", "Lite")}</a><a href="${ROOT}alerts/">${b("अभिलेख", "Archive")}</a>${G.country.channels && G.country.channels.telegram ? `<a href="${G.country.channels.telegram}" rel="noopener">Telegram</a>` : ""}<a href="${ROOT}atom.xml">${b("CAP Atom फिड", "CAP Atom feed")}</a><a href="${ROOT}data/alerts.json">JSON</a><a href="https://github.com/${G.country.repository}">GitHub</a></nav></div></div>`;
   const tabs = document.createElement("nav");
-  tabs.className = "tabbar"; tabs.setAttribute("aria-label", "Quick / छिटो");
-  tabs.innerHTML = TABS.map(([id, href, ic, ne, en, area]) => `<a href="${ROOT}${href}"${(id === "home" ? PAGE === "welcome" : id === PAGE) || (area ? (areaOf(PAGE) || [])[0] === area : id === "alerts" && PAGE !== "map" && PAGE !== "stories" && (areaOf(PAGE) || [])[0] === "alerts") ? ' aria-current="page"' : ""}><span class="tico">${ic.replace("<svg ", `<svg class="mic mic-${id === "stories" ? "feed" : id}" `)}</span><span class="tlab">${b(ne, en)}</span></a>`).join("");
+  tabs.className = "gatabs"; tabs.setAttribute("aria-label", "Quick / छिटो");
+  tabs.innerHTML = TABS.map(([id, href, ne, en]) => `<a class="gatab" href="${ROOT}${href}"${(id === "home" ? PAGE === "welcome" || PAGE === "home" : id === PAGE) ? ' aria-current="page"' : ""}><span class="gatabi">${MIC(id, 24)}</span><span class="gatabl">${b(ne, en)}</span></a>`).join("");
   document.body.classList.add("has-tabbar");
   document.body.append(tabs);
   document.body.prepend(header); document.body.classList.add("ghdr");
@@ -666,6 +659,14 @@
   scan(); speechSynthesis.getVoices(); addEventListener("pagehide", stop);
 })();
 (function () { const G = window.Gati; if (!G || G.push) return; const s = document.createElement("script"); s.src = G.root + "assets/js/push.js"; document.body.appendChild(s); if (!G.motion) { G.motion = 1; const m = document.createElement("script"); m.src = G.root + "assets/js/motion.js"; document.body.appendChild(m); } })();
+/* Home screen install: the browser's own prompt is kept so a page can offer it from a button (G.install). Nothing is shown here. */
+(function () { const G = window.Gati; if (!G) return; let ev = null;
+  const alone = () => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } };
+  if (alone()) document.documentElement.classList.add("ga-alone");
+  G.install = { alone, can: () => !!ev, ios: () => /iphone|ipad|ipod/i.test(navigator.userAgent || "") && !alone(), go: () => { if (!ev) return Promise.resolve(false); const e = ev; ev = null; e.prompt(); return e.userChoice.then((c) => c && c.outcome === "accepted").catch(() => false); } };
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); ev = e; try { dispatchEvent(new Event("gati:install")); } catch (x) {} });
+  addEventListener("appinstalled", () => { ev = null; document.documentElement.classList.add("ga-alone"); try { dispatchEvent(new Event("gati:install")); } catch (x) {} });
+})();
 /* Ask pop-up (loaded on every page that uses common.js) */
 (function () { const G = window.Gati; if (!G) return; const q = document.createElement("script"); q.src = G.root + "assets/js/search.js"; q.defer = true; document.body.appendChild(q); })();
 (function () { const G = window.Gati; if (!G) return; const s = document.createElement("script"); s.src = G.root + "assets/js/askpop.js"; s.defer = true; document.body.appendChild(s); })();

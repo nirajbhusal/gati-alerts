@@ -15,7 +15,25 @@
     $("district").innerHTML = `<option value="">—</option>` + [...districts].sort((a, b) => nm(a).localeCompare(nm(b), G.lang))
       .map((d) => `<option value="${d.id}">${G.esc(nm(d))}</option>`).join("");
     $("hazard").value = hv; $("district").value = dv;
+    chips();
   }
+  /* On a phone the hazard type is picked from a grid of picture buttons, not a drop-down list (gati.css shows the grid
+     and hides the list under 720px). The buttons only set the list's value, so the form sends exactly what it always did. */
+  const HI = (d) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const HZI = [G.MIC("rivers", 26), HI('<path d="M3 20h18"/><path d="M4 20 14 6l6 14"/><circle cx="7.500" cy="9" r="1.500"/><circle cx="10" cy="14.500" r="1.200"/>'), G.MIC("roads", 26),
+    HI('<path d="M3 17h18M3 11c3 4 15 4 18 0"/><path d="M7 13.500V17M12 14.500V17M17 13.500V17M3 8v12M21 8v12"/>'), G.MIC("weather", 26), G.MIC("trek", 26), G.MIC("earthquakes", 26),
+    HI('<path d="M12 3c1 3.500 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3.500 2-4.500.500 1.500 1.200 2 2 2 0-2.500.300-5 1-7.500z"/>'), G.MIC("power", 26), G.MIC("about", 26)];
+  function chips() {
+    let box = $("hzchips"); const sel = $("hazard"); if (!sel) return;
+    if (!box) { box = document.createElement("div"); box.id = "hzchips"; box.className = "gahz"; box.setAttribute("role", "group"); sel.before(box);
+      box.addEventListener("click", (e) => { const b = e.target.closest("button[data-h]"); if (!b) return; sel.value = b.dataset.h; mark(); });
+      sel.addEventListener("change", mark); }
+    const pick = (x) => (G.lang === "ne" ? x.split(" / ")[0] : x.split(" / ")[1]);
+    box.setAttribute("aria-label", G.lang === "ne" ? "कस्तो खतरा?" : "Hazard type");
+    box.innerHTML = HAZ.map((h, k) => `<button type="button" data-h="${h}" aria-pressed="false"><span class="gahzi">${HZI[k] || ""}</span><span>${pick(h)}</span></button>`).join("");
+    mark();
+  }
+  function mark() { const box = $("hzchips"); if (box) box.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.h === $("hazard").value ? "true" : "false")); }
   fill(); G.onLang(fill);
   const pad = (n) => String(n).padStart(2, "0"), n = new Date();
   $("when").value = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}T${pad(n.getHours())}:${pad(n.getMinutes())}`;
