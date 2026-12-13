@@ -21,19 +21,19 @@
      Details. A headline that starts with that same short name ("DHM: …") drops the repeat. */
   G.agencyFull = (i) => String((i && i.senderName) || "").split(" — ")[0].split(" · ")[0];
   /* DHM's five-day bulletin speaks in map colours ("yellow (be updated)"). For the public the same notice is said in
-     plain words: what may happen, where, on which days, and whether to stay informed, be prepared or act. Only the
+     plain words: what may happen, where, on which days, and, from the middle level up, whether to be prepared or act. Only the
      wording of the headline changes; the notice, its colour and DHM's own text stay in the details. An unfamiliar
      headline is shown as it is. */
-  const WXCOL = { ne: [["पहेँलो", "अद्यावधिक रहनुहोस्", "हुन सक्छ", "ताजा जानकारी लिइरहनुहोस्"], ["सुन्तले", "तयार रहनुहोस्", "हुने सम्भावना बढी छ", "तयार रहनुहोस्"], ["रातो", "प्रतिकार्य गर्नुहोस्", "हुँदै छ", "तुरुन्त सुरक्षित हुनुहोस्"]],
-    en: [["yellow", "be updated", "possible", "stay informed"], ["orange", "be prepared", "likely", "be prepared"], ["red", "take action", "expected", "act now to stay safe"]] };
+  const WXCOL = { ne: [["पहेँलो", "अद्यावधिक रहनुहोस्", "हुन सक्छ", ""], ["सुन्तले", "तयार रहनुहोस्", "हुने सम्भावना बढी छ", "तयार रहनुहोस्"], ["रातो", "प्रतिकार्य गर्नुहोस्", "हुँदै छ", "तुरुन्त सुरक्षित हुनुहोस्"]],
+    en: [["yellow", "be updated", "possible", ""], ["orange", "be prepared", "likely", "be prepared"], ["red", "take action", "expected", "act now to stay safe"]] };
   const wxPlain = (a, i, h) => { if (!/dhm-5day-bulletin/.test(a.identifier || "")) return null; const ne = /[ऀ-ॿ]/.test(h), d = String(i.description || ""), cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
     if (ne) { if (/देशभर कुनै मौसम चेतावनी छैन/.test(h)) return h.replace(/\s*\(हरियो\)/, "").replace("पाँचै दिन ", "") + "।";
       const hz = /हिमपात/.test(d) ? "हिमपात" : /वर्षा/.test(d) ? "भारी वर्षा" : /हावाहुरी|आँधी/.test(d) ? "हावाहुरी" : "मौसम खराब";
-      for (const c of WXCOL.ne) { const m = h.match(new RegExp("^(.*?)\\s+(मा|सम्म)\\s+(.*?)\\s*भाग\\s+" + c[0] + "\\s*\\([^)]*\\),?\\s*(.*)$")); if (m) return `${m[1]} ${m[2]} ${m[3]} भागमा ${hz} ${c[2]}; ${c[3]}।${m[4] ? " " + m[4].replace(/चेतावनी छैन$/, "मौसम चेतावनी छैन") + "।" : ""}`; }   /* "… मा" for named days, "… देखि … सम्म" for a run of days */
+      for (const c of WXCOL.ne) { const m = h.match(new RegExp("^(.*?)\\s+(मा|सम्म)\\s+(.*?)\\s*भाग\\s+" + c[0] + "\\s*\\([^)]*\\),?\\s*(.*)$")); if (m) return `${m[1]} ${m[2]} ${m[3]} भागमा ${hz} ${c[2]}${c[3] ? "; " + c[3] : ""}।${m[4] ? " " + m[4].replace(/चेतावनी छैन$/, "मौसम चेतावनी छैन") + "।" : ""}`; }   /* "… मा" for named days, "… देखि … सम्म" for a run of days */
       return null; }
     if (/no (weather )?warning anywhere|no warning .* (all|five) /i.test(h) && !/yellow|orange|red/i.test(h)) return cap(h.replace(/\s*\(green\)/i, "")) + ".";
     const hz = /snow/i.test(d) ? "Snow" : /rain/i.test(d) ? "Heavy rain" : /wind|storm/i.test(d) ? "Strong wind" : "Bad weather";
-    for (const c of WXCOL.en) { const m = h.match(new RegExp("^(.*?)\\s+" + c[0] + "\\s*\\([^)]*\\)\\s+(on|from)\\s+(.*?)(?:;\\s*(.*))?$", "i")); if (m) return `${hz} ${c[2]} in ${m[1]} ${m[2].toLowerCase()} ${m[3]}; ${c[3]}.${m[4] ? " " + cap(m[4]).replace(/^No warning/, "No weather warning") + "." : ""}`; }
+    for (const c of WXCOL.en) { const m = h.match(new RegExp("^(.*?)\\s+" + c[0] + "\\s*\\([^)]*\\)\\s+(on|from)\\s+(.*?)(?:;\\s*(.*))?$", "i")); if (m) return `${hz} ${c[2]} in ${m[1]} ${m[2].toLowerCase()} ${m[3]}${c[3] ? "; " + c[3] : ""}.${m[4] ? " " + cap(m[4]).replace(/^No warning/, "No weather warning") + "." : ""}`; }
     return null; };
   G.headline = (a, i) => { const h0 = String((i && i.headline) || ""), s0 = String(G.agencyOf(a) || ""), bare = /^[A-Z]{2,8}$/.test(s0) && h0.indexOf(s0 + ":") === 0 ? h0.slice(s0.length + 1).trim() : h0, px = i ? wxPlain(a, i, bare) : null; if (px) return px;
     const h = String((i && i.headline) || ""), s = String(G.agencyOf(a) || ""); return /^[A-Z]{2,8}$/.test(s) && h.indexOf(s + ":") === 0 ? h.slice(s.length + 1).trim().replace(/^[a-z]/, (c) => c.toUpperCase()) : h; };
@@ -256,7 +256,7 @@
      in the data and as a colour cue on the page, and is never used as wording. With a hazard on the day ("snow") the
      words say what may happen; without one they say what to do. Each returns [Nepali, English]. */
   G.WXHZ = { snow: ["हिमपात", "Snow"], rain: ["भारी वर्षा", "Heavy rain"], wind: ["हावाहुरी", "Strong wind"], fog: ["बाक्लो कुहिरो", "Dense fog"], cold: ["शीतलहर", "Cold wave"] };
-  G.wxDo = (lv) => ({ green: ["चेतावनी छैन", "No warning"], yellow: ["ताजा जानकारी लिइरहनुहोस्", "Stay informed"], orange: ["तयार रहनुहोस्", "Be prepared"], red: ["तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe"] }[lv] || ["", ""]);
+  G.wxDo = (lv) => ({ green: ["चेतावनी छैन", "No warning"], yellow: ["मौसम खराब हुन सक्छ", "Bad weather possible"], orange: ["तयार रहनुहोस्", "Be prepared"], red: ["तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe"] }[lv] || ["", ""]);
   G.wxSay = (lv, d) => { const h = G.WXHZ[d && d.hazard]; if (!h || lv === "green" || !G.wxDo(lv)[0]) return G.wxDo(lv);
     return { yellow: [h[0] + " हुन सक्छ", h[1] + " possible"], orange: [h[0] + "को सम्भावना बढी", h[1] + " likely"], red: [h[0] + " हुँदै छ", h[1] + " expected"] }[lv]; };
   /* Stale chip: data whose source time is older than 24 h, in the Reported colour */
@@ -383,7 +383,7 @@
     const icon = st === "warn" ? (/snow|हिमपात/i.test(txt) ? "snow" : /fog|कुहिरो|हुस्सु/i.test(txt) ? "fog" : "rain") : st === "calm" ? "ok" : "snow";
     const kick = st === "warn" ? T("आजको मौसम चेतावनी", "Today's weather warning") : T(nt.kicker_ne, nt.kicker_en);
     const head = st === "warn" ? T(d0.head_ne || G.wxSay(d0.level, d0)[0], d0.head_en || G.wxSay(d0.level, d0)[1]) : st === "calm" ? T("आज मौसम चेतावनी छैन", "No weather warning today") : T(nt.head_ne, nt.head_en);
-    const body = st === "warn" ? T(d0.ne, d0.en) + T("।", ".") + (d0.areas ? " " + T("जिल्लाका नाम गतिले आधिकारिक चेतावनी नक्साबाट पढेको हो।", "Gati read the district names from the official warning map.") : "")
+    const body = st === "warn" ? T(d0.ne, d0.en) + T("।", ".")
       : T(nt.body_ne, nt.body_en) + (st === "season" ? " " + T("आजको मौसम बुलेटिन गतिमा छैन; मौसम विभागको साइटमा हेर्नुहोस्।", "Gati does not hold today's weather bulletin; check the weather department's site.") : "");
     const src = b5 && st !== "season" ? `<span class="wxnsrc">${G.trustChip(b5.trust || "Official")}<span>${T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology")} · ${T("जारी", "issued")} ${G.npt(b5.issued)}</span></span>` : "";
     const tips = (nt.tips || []).map((t) => `<li>${wxnIc(t.icon, 18)}<span>${E(T(t.ne, t.en))}</span></li>`).join("");

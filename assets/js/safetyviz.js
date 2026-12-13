@@ -98,7 +98,7 @@
         <div class="svcap"><p class="svn">${G.num(String(tip + 1))} / ${G.num(String(h.tips.length))}</p><p class="svtxt" aria-live="polite">${h.tips[tip]}</p>
           <div class="svctl"><button type="button" class="svplay" aria-pressed="${play}">${play ? "❚❚ " + T("रोक्नुहोस्", "Pause") : "▶ " + T("चलाउनुहोस्", "Play")}</button></div></div></div>
       <div class="svstrip">${sc.map((s, i) => `<button type="button" data-t="${i}" aria-current="${i === tip}" style="--k:${KIND[s[0]][2]}">${svg(s[1], "svth")}${mark(s[0], 12)}</button>`).join("")}</div>
-      <div class="svsrc">${h.src}<p class="meta">${T("चित्र गतिका आफ्नै चित्रण हुन्, आधिकारिक कलाकृति होइनन्।", "The pictures are Gati's own illustrations, not official artwork.")}</p></div>`;
+      <div class="svsrc">${h.src}</div>`;
     if (!keep) { const b = stage.querySelector(".svtabs [aria-selected=true]"); if (b && b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "center" }); }
     tick();
   }

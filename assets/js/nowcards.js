@@ -11,7 +11,7 @@
   const EMER = () => ({ h: T("आपतकाल", "Emergency"), v: T("प्रहरी १०० · एम्बुलेन्स १०२", "Police 100 · Ambulance 102") });
   const RELAY = () => T("गतिले आधिकारिक सूचना मात्र फैलाउँछ; आफैँ चेतावनी जारी गर्दैन।", "Gati relays official notices. It does not issue warnings.");
   const WD = [["आइत", "Sun"], ["सोम", "Mon"], ["मङ्गल", "Tue"], ["बुध", "Wed"], ["बिही", "Thu"], ["शुक्र", "Fri"], ["शनि", "Sat"]];
-  const LV = { green: ["चेतावनी छैन", "No warning", GOOD, "#fff"], yellow: ["ताजा जानकारी लिइरहनुहोस्", "Stay informed", "#F2C94C", "#14202B"], orange: ["तयार रहनुहोस्", "Be prepared", WARN, "#14202B"], red: ["तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe", BAD, "#fff"] };
+  const LV = { green: ["चेतावनी छैन", "No warning", GOOD, "#fff"], yellow: ["मौसम खराब हुन सक्छ", "Bad weather possible", "#F2C94C", "#14202B"], orange: ["तयार रहनुहोस्", "Be prepared", WARN, "#14202B"], red: ["तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe", BAD, "#fff"] };
 
   const SPEC = {
     wx() { const b5 = WX && WX.bulletin5, ob = WX && WX.station_obs, today = new Date(Date.now() + G.tzMs).toISOString().slice(0, 10), d0 = b5 && b5.days.find((d) => d.ad === today), L0 = LV[(d0 || {}).level] || LV.green;

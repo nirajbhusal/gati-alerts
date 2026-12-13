@@ -8,7 +8,7 @@
   const T = (ne, en) => (G.lang === "ne" ? ne : en), E = G.esc, N = (v) => G.num(String(v));
   const box = document.createElement("section"); box.id = "wxhero"; box.className = "wxhero"; box.setAttribute("aria-live", "polite");
   const hero = main.querySelector(".phd") || main.querySelector(".hero"); (hero || main.firstElementChild).after(box);
-  const LV = { green: ["ok", "चेतावनी छैन", "No warning", "#16a34a"], yellow: ["warn", "ताजा जानकारी लिनुहोस्", "Stay informed", "#EAB308"], orange: ["warn2", "तयार रहनुहोस्", "Be prepared", "#F28C1E"], red: ["bad", "तुरुन्त सुरक्षित हुनुहोस्", "Act now", "#DC2626"] };
+  const LV = { green: ["ok", "चेतावनी छैन", "No warning", "#16a34a"], yellow: ["warn", "मौसम खराब हुन सक्छ", "Bad weather possible", "#EAB308"], orange: ["warn2", "तयार रहनुहोस्", "Be prepared", "#F28C1E"], red: ["bad", "तुरुन्त सुरक्षित हुनुहोस्", "Act now", "#DC2626"] };
   const S = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
   const IC = {
     sun: `<svg viewBox="0 0 48 48" ${S}><circle cx="24" cy="24" r="8" fill="#FBBF24" stroke="#F59E0B"/><g stroke="#F59E0B"><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.300 11.300l3.500 3.500M33.200 33.200l3.500 3.500M11.300 36.700l3.500-3.500M33.200 14.800l3.500-3.500"/></g></svg>`,

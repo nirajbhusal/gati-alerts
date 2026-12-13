@@ -109,7 +109,7 @@
       v: named.length ? T(N(named.length) + " जिल्लामा सक्रिय", named.length + " district" + (named.length > 1 ? "s" : "") + " under alert") : T("जिल्ला तोकिएको सूचना छैन", "No district alert"),
       n: named.length ? named.slice(0, 3).map(fname).join(", ") + (named.length > 3 ? " +" + N(named.length - 3) : "") : T("आधिकारिक निकायबाट", "from official agencies") });
     const b5 = S.wx && S.wx.bulletin5, d0 = b5 && b5.days && (b5.days.find((x) => x.ad === today) || null);
-    if (d0) { const LVN = { green: ["चेतावनी छैन", "No warning", GOOD], yellow: ["ताजा जानकारी लिइरहनुहोस्", "Stay informed", WARN], orange: ["तयार रहनुहोस्", "Be prepared", "#E8590C"], red: ["तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe", BAD] }[d0.level] || ["", "", GOOD];
+    if (d0) { const LVN = { green: ["चेतावनी छैन", "No warning", GOOD], yellow: ["मौसम खराब हुन सक्छ", "Bad weather possible", WARN], orange: ["तयार रहनुहोस्", "Be prepared", "#E8590C"], red: ["तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe", BAD] }[d0.level] || ["", "", GOOD];
       const nx = b5.days.find((x) => x.ad > today && x.level !== "green");
       rows.push({ href: R + "weather/", c: LVN[2], k: T("आजको मौसम चेतावनी", "Weather warning today"), v: T(...G.wxSay(d0.level, d0)), n: T("आधिकारिक", "Official") + " · " + (nx ? T("अर्को चेतावनी " + dm(nx.ad + "T12:00:00+05:45"), "next warning " + dm(nx.ad + "T12:00:00+05:45")) : T("५ दिनमा अरू चेतावनी छैन", "none in the 5-day outlook")) }); }
     if (S.rd && S.rd.routes) { const c = (st) => S.rd.routes.filter((r) => r.status === st).length, bl = c("blocked"), ow = c("oneway");
