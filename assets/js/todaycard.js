@@ -64,7 +64,7 @@
     /* roads */
     if (RD) { const c = { open: 0, oneway: 0, none: 0, blocked: 0 }; RD.routes.forEach((r) => (c[r.status] = (c[r.status] || 0) + 1)); const st = stale(RD.as_of, 30);
       const P = [{ n: c.open, c: "#16a34a", l: T("खुला", "Open") }, { n: c.oneway, c: "#f59e0b", l: T("एकतर्फी", "One-way") }, { n: c.none, c: "#86D8A0", l: T("पुष्टि छैन", "Not confirmed") }, { n: c.blocked, c: "#dc2626", l: T("अवरुद्ध", "Blocked") }];
-      rows.push(row("rd", "roads/", T("मुख्य सडक", "Main roads"), seg(P, "wide") + key(P), `${E(T("नेपाल प्रहरी", "Nepal Police"))} · ${st ? LC() : ""}${E(T(RD.as_of_ne, RD.as_of_en))} ${G.trustChip("Official")}${G.staleChip(RD.as_of)}`, st)); }
+      rows.push(row("rd", "roads/", T("मुख्य सडक", "Main roads"), seg(P, "wide") + key(P), `${E(T("नेपाल प्रहरी", "Nepal Police"))} · ${st ? LC() : ""}${E(T(RD.as_of_ne, RD.as_of_en))} ${G.trustChip("Official")}`, st)); }
     /* Feature 4: route line, Kathmandu to Pokhara, from the same Nepal Police road data */
     if (RD) { const segs = ["prithvi", "mugling-pokhara"].map((id) => RD.routes.find((r) => r.id === id)).filter(Boolean);
       if (segs.length === 2) { const c = {}; segs.forEach((r) => (c[r.status] = (c[r.status] || 0) + 1));
@@ -72,13 +72,13 @@
         const worst = c.blocked ? "blocked" : c.oneway ? "oneway" : c.open === segs.length ? "open" : c.open ? "open" : "none";
         const rest = Object.keys(c).filter((k) => k !== worst).map((k) => `${N(c[k])} ${T(L[k][0], L[k][1])}`).join(", ");
         const txt = `${T("काठमाडौं–पोखरा", "Kathmandu to Pokhara")}: <b style="color:${CC[worst]}">${T(L[worst][0], L[worst][1])}</b>${rest ? `, ${rest}` : ""}`;
-        rows.push(row("rt", "route/", T("मार्ग", "Route"), `<span class="tdtxt">${txt}</span>`, `${E(T("नेपाल प्रहरी", "Nepal Police"))} · ${E(T(RD.as_of_ne, RD.as_of_en))} ${G.trustChip("Official")}${G.staleChip(RD.as_of)}`, G.isStale(RD.as_of))); } }
+        rows.push(row("rt", "route/", T("मार्ग", "Route"), `<span class="tdtxt">${txt}</span>`, `${E(T("नेपाल प्रहरी", "Nepal Police"))} · ${E(T(RD.as_of_ne, RD.as_of_en))} ${G.trustChip("Official")}`, G.isStale(RD.as_of))); } }
     /* rivers: level vs warning and danger for the stations closest to danger */
     if (RV) { const st = stale(RV.as_of + "T23:59:00" + G.tzIso, 24), top = [...RV.gauges].sort((a, b) => b.level / b.danger - a.level / a.danger).slice(0, 3);
       const gauge = (g) => { const mx = g.danger * 1.15, col = g.level >= g.danger ? "#D93025" : g.level >= g.warning ? "#F28C1E" : "#2F6FED";
         return `<span class="tdgg"><span class="tdggn">${E(T(g.ne, g.en))}</span><span class="tdggb"><i style="width:${Math.min(100, g.level / mx * 100).toFixed(0)}%;background:${col}"></i><u style="left:${(g.warning / mx * 100).toFixed(0)}%" title="${T("सतर्कता", "Warning")}"></u><u class="d" style="left:${(g.danger / mx * 100).toFixed(0)}%" title="${T("खतरा", "Danger")}"></u></span><span class="tdggv">${N(g.level.toFixed(1))}/${N(g.danger.toFixed(1))} m</span></span>`; };
       rows.push(row("rv", "rivers/", T("नदी", "Rivers"), `<span class="tdggs">${top.map(gauge).join("")}</span><span class="tdkey"><span><u></u>${T("सतर्कता", "Warning")}</span><span><u class="d"></u>${T("खतरा तह", "Danger level")}</span></span>`,
-        `${st ? LC() : ""}${E(T(RV.as_of_ne, RV.as_of_en))} ${G.trustChip("Official")}${G.staleChip(RV.as_of + "T12:00:00" + G.tzIso)}`, st || G.isStale(RV.as_of + "T12:00:00" + G.tzIso))); }
+        `${st ? LC() : ""}${E(T(RV.as_of_ne, RV.as_of_en))} ${G.trustChip("Official")}`, st || G.isStale(RV.as_of + "T12:00:00" + G.tzIso))); }
     /* latest quake with magnitude chip */
     const q = AL ? AL.alerts.filter((a) => a.hazard === "earthquake").sort((a, b) => b.sent.localeCompare(a.sent))[0] : null;
     if (q) { const qi = q.info[G.lang] || q.info.ne, mg = ((q.info.en.params || {})["gati:magnitude"]) || "", mv = parseFloat(String(mg).replace(/^M\s*/i, "")) || 0, ar = q.areas[0] ? (q.areas[0][G.lang] || q.areas[0].en) : "";

@@ -38,8 +38,8 @@
     const isToday = (iso) => !!iso && loc(iso).toISOString().slice(0, 10) === today;
     const tm = (iso) => { const x = loc(iso), h = x.getUTCHours(), mi = String(x.getUTCMinutes()).padStart(2, "0"), h12 = h % 12 || 12; return T(`${h < 12 ? "बिहान" : h < 16 ? "दिउँसो" : h < 19 ? "साँझ" : "राति"} ${N(h12)}:${N(mi)}`, `${h12}:${mi} ${h < 12 ? "AM" : "PM"}`); };
     const when = (iso) => (isToday(iso) ? T(`आज ${tm(iso)}`, `today ${tm(iso)}`) : sday(iso));
-    const old = (iso) => (G.isStale(iso, 24) ? `<b class="ghcold">${T("पुरानो", "old")}</b>` : "");
-    const tile = (tone, icon, href, label, value, sub, foot, stale) => `<a class="ghc ${tone}${stale ? " old" : ""}" href="${R}${href}"><span class="ghci">${icon}</span><span class="ghct"><span class="ghcl">${label}</span><b class="ghcv">${value}</b>${sub ? `<span class="ghcs">${sub}</span>` : ""}<span class="ghcf">${foot}${stale || ""}</span></span></a>`;
+    const old = (iso) => G.isStale(iso, 24);
+    const tile = (tone, icon, href, label, value, sub, foot, stale) => `<a class="ghc ${tone}${stale ? " old" : ""}" href="${R}${href}"><span class="ghci">${icon}</span><span class="ghct"><span class="ghcl">${label}</span><b class="ghcv">${value}</b>${sub ? `<span class="ghcs">${sub}</span>` : ""}<span class="ghcf">${foot}</span></span></a>`;
     const ic = (k) => (G.MIC ? G.MIC(k, 20) : ""), svg = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
     const RAIN = svg('<path d="M7 15a4 4 0 0 1 .6-8A5.5 5.5 0 0 1 18 8.6 3.3 3.3 0 0 1 17.5 15z"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/>');
     const LVT = { yellow: "yel", orange: "warn", red: "bad" }, LVC = { yellow: "#CA8A04", orange: "#F28C1E", red: "#DC2626" };
