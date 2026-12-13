@@ -4,7 +4,7 @@
   const G = window.Gati; if (!G) return;
   const T = (ne, en) => (G.lang === "ne" ? ne : en);
   const LV = [
-    { ne: "चालु आधिकारिक चेतावनी छैन", en: "No active official alert", c: "#5f6670" },
+    { ne: "चालु आधिकारिक सूचना छैन", en: "No active official alert", c: "#5f6670" },
     { ne: "अद्यावधिक रहनुहोस्", en: "Be updated", c: G.SEVCOLOR.Minor },
     { ne: "तयार रहनुहोस्", en: "Be prepared", c: G.SEVCOLOR.Moderate },
     { ne: "तुरुन्तै कदम चाल्नुहोस्", en: "Take action", c: G.SEVCOLOR.Severe }];
@@ -90,7 +90,7 @@
     if (!v.alerts.length) return [...past, { text: T(`${place}का लागि चालु आधिकारिक सूचना छैन।`, `No active official alerts for ${place}.`), none: true }];
     const calm = (a) => v.b5 && a.identifier === v.b5.id && !v.wx.length;
     return v.alerts.slice().sort((a, b) => calm(a) - calm(b)).map((a) => { const i = a.info[G.lang] || a.info.ne;
-      if (calm(a)) return { a, calm: true, text: T(`${place}: पाँचै दिन मौसम चेतावनी छैन।`, `No weather warning for ${place} on any of the next five days.`), agency: G.agencyOf(a), sent: a.sent, web: i.web, perma: G.root + "alerts/" + a.identifier + "/" };
+      if (calm(a)) return { a, calm: true, text: T(`${place}: पाँचै दिन मौसम सतर्कता छैन।`, `No weather warning for ${place} on any of the next five days.`), agency: G.agencyOf(a), sent: a.sent, web: i.web, perma: G.root + "alerts/" + a.identifier + "/" };
       if (v.partial && v.partial.has(a.identifier)) { const pn = (alertProvs(a) || []).filter((x) => v.prov.includes(x)).map((x) => T(...PROVN[x])).join(", ");
         return { a, partial: true, text: T(`"${i.headline}" ले ${pn} प्रदेशका केही भाग भनेको छ, जिल्लाको नाम दिएको छैन। ${place} पर्छ कि पर्दैन, मूल सूचना हेर्नुहोस्।`, `"${i.headline}" names parts of ${pn} Province but lists no districts. See the original notice for whether ${place} is included.`), agency: G.agencyOf(a), sent: a.sent, web: i.web, perma: G.root + "alerts/" + a.identifier + "/" }; }
       if (v.r && v.base && !a.districts.some((x) => v.base.includes(x))) return { a, text: T(`"${i.headline}" हजुरको जिल्ला ${place}बाट ${G.num(String(v.r))} किमीभित्र छ।`, `"${i.headline}" is within ${v.r} km of your district, ${place}.`), agency: G.agencyOf(a), sent: a.sent, web: i.web, perma: G.root + "alerts/" + a.identifier + "/" };

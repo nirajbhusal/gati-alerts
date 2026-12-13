@@ -113,7 +113,7 @@ def format_long(alert):
         lines.append(f"आधिकारिक सूचना / Official notice: {ne['web']}")
     lines.append(f"गति / Gati: {permalink(alert)}")
     hl = helpline_text()
-    lines += ["", "गतिले आधिकारिक सूचना मात्र प्रसारण गर्छ; आफैं चेतावनी जारी गर्दैन। / Gati only relays official notices; it does not issue warnings."
+    lines += ["", "गतिले आधिकारिक सूचना मात्र प्रसारण गर्छ; आफैं सतर्कता जारी गर्दैन। / Gati only relays official notices; it does not issue warnings."
               + (f" आपत्काल / Emergency: {hl}" if hl else "")]
     return "\n".join(lines)
 
@@ -162,7 +162,7 @@ def send_viber(alert, post=http_post, text=None):
 
 
 TEST_TEXT = ("🧪 परीक्षण सन्देश / Test message\n\n"
-             "यो गतिको च्यानल जडान जाँच्ने परीक्षण मात्र हो। यो कुनै सूचना वा चेतावनी होइन।\n"
+             "यो गतिको च्यानल जडान जाँच्ने परीक्षण मात्र हो। यो कुनै सूचना होइन।\n"
              "This only checks that Gati's channel connection works. It is not an alert or a warning.\n\n")
 
 

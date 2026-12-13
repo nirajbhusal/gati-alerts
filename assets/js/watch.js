@@ -11,7 +11,7 @@
     const w = get();
     const drow = w.d.map((c) => { const d = D.find((x) => x.code === c); if (!d) return ""; const n = act.filter((a) => a.districts.includes(c));
       return `<li><span class="wn">📍 ${esc(T(d.ne, d.en))}</span><span class="${n.length ? "tag live" : "meta"}">${n.length ? `${G.num(n.length)} ${T("चालु सूचना", "active alerts")}` : T("चालु सूचना छैन", "no active alerts")}</span><button type="button" class="wx" data-t="d" data-k="${c}" aria-label="${T("हटाउनुहोस्", "Remove")} ${esc(T(d.ne, d.en))}">✕</button></li>`; }).join("");
-    const rrow = w.r.map((k) => { const g = G2.find((x) => x.en === k); if (!g) return ""; const st = g.level >= g.danger ? ["खतरा", "Danger", "tag sev-Extreme"] : g.level >= g.warning ? ["चेतावनी", "Warning", "tag sev-Severe"] : ["सामान्य", "Normal", "meta"];
+    const rrow = w.r.map((k) => { const g = G2.find((x) => x.en === k); if (!g) return ""; const st = g.level >= g.danger ? ["खतरा", "Danger", "tag sev-Extreme"] : g.level >= g.warning ? ["सतर्कता", "Warning", "tag sev-Severe"] : ["सामान्य", "Normal", "meta"];
       return `<li><span class="wn">💧 <a href="${R}rivers/">${esc(T(g.ne, g.en))}</a></span><span class="${st[2]}">${G.num(g.level)} ${T("मि.", "m")} · ${T(st[0], st[1])}</span><button type="button" class="wx" data-t="r" data-k="${esc(k)}" aria-label="${T("हटाउनुहोस्", "Remove")} ${esc(T(g.ne, g.en))}">✕</button></li>`; }).join("");
     const dop = D.filter((d) => !w.d.includes(d.code)).sort((a, b) => T(a.ne, a.en).localeCompare(T(b.ne, b.en))).map((d) => `<option value="${d.code}">${esc(T(d.ne, d.en))}</option>`).join("");
     const rop = G2.filter((g) => !w.r.includes(g.en)).map((g) => `<option value="${esc(g.en)}">${esc(T(g.ne, g.en))}</option>`).join("");

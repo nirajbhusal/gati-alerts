@@ -22,7 +22,7 @@
     c.fillStyle = "#9FB3C8"; c.font = F(500, 26); c.fillText(T("सही सूचना, सही समयमा ।", "The right alert, right on time."), P + 128, P + 92);
     let y = P + 190;
     const chip = (txt, bg, fg, x) => { c.font = F(800, 28); const w = c.measureText(txt).width + 44; c.fillStyle = bg; rr(c, x, y - 40, w, 56, 28); c.fill(); c.fillStyle = fg; c.fillText(txt, x + 22, y - 2); return x + w + 14; };
-    let x = chip(a._ongoing ? T("आज लागू", "IN FORCE TODAY") : T("ताजा चेतावनी", "BREAKING"), "#fff", "#B3261E", P); chip(T(...(G.SEV[a.severity] || G.SEV.Unknown)), sev, "#14202B", x);
+    let x = chip(a._ongoing ? T("आज लागू", "IN FORCE TODAY") : T("ताजा सूचना", "BREAKING"), "#fff", "#B3261E", P); chip(T(...(G.SEV[a.severity] || G.SEV.Unknown)), sev, "#14202B", x);
     const hd = String(i.headline || ""), k = hd.indexOf(":"), place = k > 0 ? hd.slice(0, k).trim() : hd, rest = k > 0 ? hd.slice(k + 1).trim() : "";
     y += 96; c.fillStyle = "#fff"; c.font = F(800, 76); y = wrap(c, place, P, y, W - 2 * P, 86, 2);
     if (rest) { c.fillStyle = "#D7E1EC"; c.font = F(500, 40); y = wrap(c, rest, P, y + 6, W - 2 * P, 54, 4); }
@@ -31,7 +31,7 @@
     if (i.instruction) { y += 26; c.font = F(500, 34); const top = y; c.fillStyle = "rgba(255,255,255,.08)"; rr(c, P, top, W - 2 * P, 250, 28); c.fill(); c.fillStyle = "#fff"; c.font = F(800, 32); c.fillText(T("के गर्ने", "What to do"), P + 30, top + 54); c.font = F(500, 32); c.fillStyle = "#E6EDF5"; wrap(c, i.instruction, P + 30, top + 104, W - 2 * P - 60, 44, 3); y = top + 250; }
     const src = (i.params && i.params["gati:sourceTime"]) || a.sent; c.fillStyle = "#fff"; c.font = F(800, 32); c.fillText(`${T("स्रोत", "Source")}: ${G.agencyOf(a)}`, P, H - 190); c.fillStyle = "#9FB3C8"; c.font = F(500, 28); c.fillText(`${T(...(G.TRUST[a.trust] || ["", a.trust]).slice(0, 2))} · ${G.npt(src)}`, P, H - 146);
     c.fillStyle = "rgba(255,255,255,.18)"; c.fillRect(P, H - 112, W - 2 * P, 2);
-    c.fillStyle = "#fff"; c.font = F(800, 30); c.fillText("gatialerts.com", P, H - 62); c.fillStyle = "#9FB3C8"; c.font = F(500, 24); c.textAlign = "right"; c.fillText(T("गतिले चेतावनी जारी गर्दैन; आधिकारिक सूचना फैलाउँछ।", "Gati does not issue warnings; it relays official notices."), W - P, H - 62); c.textAlign = "left";
+    c.fillStyle = "#fff"; c.font = F(800, 30); c.fillText("gatialerts.com", P, H - 62); c.fillStyle = "#9FB3C8"; c.font = F(500, 24); c.textAlign = "right"; c.fillText(T("गतिले सतर्कता जारी गर्दैन; आधिकारिक सूचना फैलाउँछ।", "Gati does not issue warnings; it relays official notices."), W - P, H - 62); c.textAlign = "left";
     return new Promise((ok) => cv.toBlob((b) => ok(b), "image/png"));
   };
   /* the same notice drawn as the banner itself: the 3D view on the left, the notice on the right, in the page's theme */
@@ -53,7 +53,7 @@
       if (mark) { c.save(); c.beginPath(); c.arc(px + 27, py + 26, 21, 0, 7); c.clip(); c.drawImage(mark, px + 6, py + 5, 42, 42); c.restore(); } c.fillStyle = "#14202B"; c.fillText(spot, px + 60, py + 35); }
     /* the notice */
     const TX = VX + VW + 48, TW = X + CW - 44 - TX; let y = VY + 36;
-    c.font = F(800, 22); c.fillStyle = "#B3261E"; const tag = a._ongoing ? T("आज लागू", "IN FORCE TODAY") : T("ताजा चेतावनी", "BREAKING"); c.fillText(tag, TX, y); let x = TX + c.measureText(tag).width + 18;
+    c.font = F(800, 22); c.fillStyle = "#B3261E"; const tag = a._ongoing ? T("आज लागू", "IN FORCE TODAY") : T("ताजा सूचना", "BREAKING"); c.fillText(tag, TX, y); let x = TX + c.measureText(tag).width + 18;
     const chip = (txt, bg, fg, st) => { c.font = F(700, 22); const w = c.measureText(txt).width + 34; rr(c, x, y - 28, w, 40, 20); if (bg) { c.fillStyle = bg; c.fill(); } if (st) { c.strokeStyle = st; c.lineWidth = 1.5; c.stroke(); } c.fillStyle = fg; c.fillText(txt, x + 17, y); x += w + 10; };
     chip("◆ " + T(...(G.SEV[a.severity] || G.SEV.Unknown)), sev, "#14202B"); if (o.win && x + 250 < TX + TW) chip(T("समय तोकिएको सडक बन्द", "Timed road closure"), panel, ink, lineC);
     y += 78; c.fillStyle = ink; c.font = F(800, 58); y = wrap(c, place, TX, y, TW, 64, 2); c.fillStyle = sub; c.font = F(500, 28); y = wrap(c, rest, TX, y - 6, TW, 38, 3);
@@ -67,7 +67,7 @@
     /* foot: the Gati mark and what it means */
     if (mark) { c.save(); rr(c, X + 8, H - 96, 64, 64, 16); c.clip(); c.drawImage(mark, X + 8, H - 96, 64, 64); c.restore(); }
     c.fillStyle = ink; c.font = F(800, 30); const bn = T("गति", "GATI"); c.fillText(bn, X + 90, H - 62); const bw = c.measureText(bn).width; c.fillStyle = sub; c.font = F(600, 22); c.fillText(T("सही सूचना, सही समयमा ।", "The right alert, right on time."), X + 90 + bw + 14, H - 64); c.fillStyle = "#B3261E"; c.font = F(700, 22); c.fillText("gatialerts.com", X + 90, H - 32);
-    c.fillStyle = sub; c.font = F(500, 22); c.textAlign = "right"; c.fillText(T("गतिले चेतावनी जारी गर्दैन; आधिकारिक सूचना फैलाउँछ।", "Gati does not issue warnings; it relays official notices."), W - X - 8, H - 62); c.fillText(T("दृश्य: वास्तविक सडक रेखा र उचाइ; पहिरो चित्रण मात्र।", "View: real road line and heights; the landslide is an illustration."), W - X - 8, H - 32); c.textAlign = "left";
+    c.fillStyle = sub; c.font = F(500, 22); c.textAlign = "right"; c.fillText(T("गतिले सतर्कता जारी गर्दैन; आधिकारिक सूचना फैलाउँछ।", "Gati does not issue warnings; it relays official notices."), W - X - 8, H - 62); c.fillText(T("दृश्य: वास्तविक सडक रेखा र उचाइ; पहिरो चित्रण मात्र।", "View: real road line and heights; the landslide is an illustration."), W - X - 8, H - 32); c.textAlign = "left";
     return new Promise((ok) => cv.toBlob((b) => ok(b), "image/png"));
   };
   /* share the picture where the device can, otherwise save it */

@@ -184,7 +184,7 @@
   const cpick = (o, start) => { const k = Object.keys(o).find((x) => x.startsWith(start)); return k ? o[k] : ""; };
   /* Defence in depth: never show contact details even if someone typed them into the public text. */
   const cscrub = (s) => String(s || "").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[…]").replace(/(\+?977[-\s]?)?\b9[678]\d{8}\b/g, "[…]").replace(/\b\d[\d\s-]{8,}\d\b/g, "[…]").replace(/!\[[^\]]*\]\([^)]*\)|<img[^>]*>/g, "").replace(/https?:\/\/\S+/g, "");
-  const CBAND = () => `<p class="cband" role="note">${T("समुदायको रिपोर्ट · आधिकारिक चेतावनी होइन", "Community report · not an official warning")}</p>`;
+  const CBAND = () => `<p class="cband" role="note">${T("समुदायको रिपोर्ट · आधिकारिक सूचना होइन", "Community report · not an official warning")}</p>`;
   function ccard(i, n, total) {
     const o = cparse(i.body), corrected = i.labels.some((l) => l.name.toLowerCase() === "corrected");
     const hz = cscrub(cpick(o, "जोखिम")).split(" / ")[G.lang === "ne" ? 0 : 1] || "";
@@ -227,7 +227,7 @@
   laneBox.addEventListener("click", (e) => { const b = e.target.closest("[data-lane]"); if (!b || b.dataset.lane === lane) return; lane = b.dataset.lane;
     try { const u = new URL(location.href); lane === "community" ? u.searchParams.set(LK, "community") : u.searchParams.delete(LK); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (x) {}
     draw(); if (lane === "official") feed.scrollTop = 0; });
-  feed.addEventListener("click", (e) => { const s = e.target.closest("[data-cact=share]"); if (s) G.share({ url: s.dataset.u, title: s.dataset.t, text: T("समुदायको रिपोर्ट (आधिकारिक चेतावनी होइन): ", "Community report (not an official warning): ") + s.dataset.t }); });
+  feed.addEventListener("click", (e) => { const s = e.target.closest("[data-cact=share]"); if (s) G.share({ url: s.dataset.u, title: s.dataset.t, text: T("समुदायको रिपोर्ट (आधिकारिक सूचना होइन): ", "Community report (not an official warning): ") + s.dataset.t }); });
   function draw() {
     drawLane();
     if (lane === "community") return drawCommunity();

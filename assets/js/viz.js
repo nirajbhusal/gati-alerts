@@ -7,7 +7,7 @@
   const E = G.esc, T = (ne, en) => (G.lang === "ne" ? ne : en), N = (v) => G.num(String(v));
   const V = {};
   /* DHM warning colours with the word that always goes with them */
-  V.LEVEL = { green: ["#2E8B57", "चेतावनी छैन", "No warning"], yellow: ["#F5D90A", "मौसम खराब हुन सक्छ", "Bad weather possible"], orange: ["#F28C1E", "तयार रहनुहोस्", "Be prepared"], red: ["#D93025", "तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe"] };
+  V.LEVEL = { green: ["#2E8B57", "सतर्कता छैन", "No warning"], yellow: ["#F5D90A", "मौसम खराब हुन सक्छ", "Bad weather possible"], orange: ["#F28C1E", "तयार रहनुहोस्", "Be prepared"], red: ["#D93025", "तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe"] };
   const darkText = (hex) => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (r * 299 + g * 587 + b * 114) / 1000 > 150; };
 
   /* card frame: title, optional link, the graphic, a one-line reading of it, then source and time */
@@ -26,10 +26,10 @@
 
   /* level gauge: where a reading sits against its warning and danger marks */
   V.gauge = ({ name, level, warning, danger, unit = "m" }) => { const max = danger * 1.15, pc = (v) => Math.max(0, Math.min(100, (v / max) * 100)).toFixed(1);
-    const st = level >= danger ? ["#D93025", T("खतरा तहमाथि", "Above danger")] : level >= warning ? ["#F28C1E", T("चेतावनी तहमाथि", "Above warning")] : ["#2F6FED", T("सामान्य", "Normal")];
+    const st = level >= danger ? ["#D93025", T("खतरा तहमाथि", "Above danger")] : level >= warning ? ["#F28C1E", T("सतर्कता तहमाथि", "Above warning")] : ["#2F6FED", T("सामान्य", "Normal")];
     return `<div class="vzg"><div class="vzgh"><b>${E(name)}</b><span>${N(level.toFixed(2))} ${unit} · <em class="vzs-${level >= danger ? "d" : level >= warning ? "w" : "n"}">${st[1]}</em></span></div>
-      <div class="vzgt" role="img" aria-label="${E(name)}: ${level} ${unit}, ${T("चेतावनी", "warning")} ${warning}, ${T("खतरा", "danger")} ${danger}"><i style="width:${pc(level)}%;background:${st[0]}"></i><u style="left:${pc(warning)}%" title="${T("चेतावनी", "Warning")} ${warning}"></u><u class="d" style="left:${pc(danger)}%" title="${T("खतरा", "Danger")} ${danger}"></u></div></div>`; };
-  V.gaugeKey = () => `<p class="vzgk"><span><u></u>${T("चेतावनी तह", "Warning level")}</span><span><u class="d"></u>${T("खतरा तह", "Danger level")}</span></p>`;
+      <div class="vzgt" role="img" aria-label="${E(name)}: ${level} ${unit}, ${T("सतर्कता", "warning")} ${warning}, ${T("खतरा", "danger")} ${danger}"><i style="width:${pc(level)}%;background:${st[0]}"></i><u style="left:${pc(warning)}%" title="${T("सतर्कता", "Warning")} ${warning}"></u><u class="d" style="left:${pc(danger)}%" title="${T("खतरा", "Danger")} ${danger}"></u></div></div>`; };
+  V.gaugeKey = () => `<p class="vzgk"><span><u></u>${T("सतर्कता तह", "Warning level")}</span><span><u class="d"></u>${T("खतरा तह", "Danger level")}</span></p>`;
 
   /* heat grid: rows = [{ name, cells: [{ n, sev }] }], cols = [{ top, sub, today }]. One row per agency; rows are never added together. */
   V.heat = (rows, cols) => `<div class="vzheatw"><table class="vzheat"><thead><tr><th></th>${cols.map((c) => `<th${c.today ? ' class="on"' : ""}><b>${E(c.top)}</b><span>${E(c.sub)}</span></th>`).join("")}</tr></thead><tbody>
@@ -54,15 +54,15 @@
   let uid = 0;
   /* river tanks: a column of water against its warning (dashed) and danger (solid) marks */
   V.tanks = (gs) => `<div class="vztanks">${gs.map((g) => { const max = g.danger * 1.15, y = (v) => (96 - Math.max(0, Math.min(1, v / max)) * 88).toFixed(1), id = "vzt" + (++uid);
-    const col = g.level >= g.danger ? "#D93025" : g.level >= g.warning ? "#F28C1E" : "#2F8FD8", word = g.level >= g.danger ? T("खतरा", "Danger") : g.level >= g.warning ? T("चेतावनी", "Warning") : T("सामान्य", "Normal"), ly = Number(y(g.level));
-    return `<figure class="vztank"><svg viewBox="0 0 64 104" role="img" aria-label="${E(g.name)}: ${g.level} m, ${T("चेतावनी", "warning")} ${g.warning} m, ${T("खतरा", "danger")} ${g.danger} m">
+    const col = g.level >= g.danger ? "#D93025" : g.level >= g.warning ? "#F28C1E" : "#2F8FD8", word = g.level >= g.danger ? T("खतरा", "Danger") : g.level >= g.warning ? T("सतर्कता", "Warning") : T("सामान्य", "Normal"), ly = Number(y(g.level));
+    return `<figure class="vztank"><svg viewBox="0 0 64 104" role="img" aria-label="${E(g.name)}: ${g.level} m, ${T("सतर्कता", "warning")} ${g.warning} m, ${T("खतरा", "danger")} ${g.danger} m">
       <defs><clipPath id="${id}"><rect x="14" y="8" width="36" height="88" rx="9"/></clipPath></defs>
       <rect x="14" y="8" width="36" height="88" rx="9" class="vztk"/>
       <g clip-path="url(#${id})"><path d="M14 ${ly} q4.500 -3.500 9 0 t9 0 t9 0 t9 0 V96 H14Z" fill="${col}"/><path d="M14 ${ly + 5} q4.500 -3 9 0 t9 0 t9 0 t9 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/></g>
       <path d="M8 ${y(g.warning)} H56" class="vzwl"/><path d="M8 ${y(g.danger)} H56" class="vzdl"/>
       <rect x="14" y="8" width="36" height="88" rx="9" fill="none" class="vztko"/></svg>
       <figcaption><b>${E(g.name)}</b><span>${N(g.level.toFixed(2))} m</span><em class="vzs-${g.level >= g.danger ? "d" : g.level >= g.warning ? "w" : "n"}">${word}</em></figcaption></figure>`; }).join("")}</div>
-    <p class="vzgk"><span><u></u>${T("चेतावनी तह", "Warning level")}</span><span><u class="d"></u>${T("खतरा तह", "Danger level")}</span></p>`;
+    <p class="vzgk"><span><u></u>${T("सतर्कता तह", "Warning level")}</span><span><u class="d"></u>${T("खतरा तह", "Danger level")}</span></p>`;
 
   /* rain gauges: a tube per station, filled to the amount that fell */
   V.raintubes = (rows, unit) => { const mx = Math.max(...rows.map((r) => r.v), 1);

@@ -40,7 +40,7 @@
     if (k === "river") {
       const v = await J("data/rivers.json"); if (!v) return na();
       const g = v.gauges.slice().sort((a, b) => b.level / b.warning - a.level / a.warning).slice(0, 5);
-      return `<p>${T("चेतावनी तहको नजिक रहेका केन्द्र:", "Gauges closest to their warning level:")}</p>` + g.map((x) => { const st = x.level >= x.danger ? ["खतरा", "Danger", "sev-Extreme"] : x.level >= x.warning ? ["चेतावनी", "Warning", "sev-Severe"] : ["सामान्य", "Normal", ""];
+      return `<p>${T("सतर्कता तहको नजिक रहेका केन्द्र:", "Gauges closest to their warning level:")}</p>` + g.map((x) => { const st = x.level >= x.danger ? ["खतरा", "Danger", "sev-Extreme"] : x.level >= x.warning ? ["सतर्कता", "Warning", "sev-Severe"] : ["सामान्य", "Normal", ""];
         return `<div class="aqitem aqrow"><span>💧 ${esc(T(x.ne, x.en))}</span><span class="meta">${G.num(x.level)} / ${G.num(x.warning)} ${T("मि.", "m")}</span>${st[2] ? `<span class="tag ${st[2]}">${T(st[0], st[1])}</span>` : `<span class="meta">${T(st[0], st[1])}</span>`}</div>`; }).join("") +
         `<div class="aqcite"><span class="trust t-Official">${T("आधिकारिक", "Official")}</span>${link(v.url, T(v.source_ne, v.source_en))}<span class="meta">${esc(T(v.as_of_ne, v.as_of_en))}</span></div><div class="aqacts"><a class="aqbtn" href="${R}rivers/">${T("नदी पृष्ठ", "Rivers page")}</a></div>`;
     }
@@ -96,13 +96,13 @@
     const rd = await J("data/roads.json"), al = await J("data/alerts.json"), A = al ? al.alerts.filter(live) : [];
     const bad = rd ? rd.routes.filter((x) => x.status === "blocked" || x.status === "oneway") : [];
     const roadQ = () => { bad.slice(0, 1).forEach((x) => add(`${x.name_ne} अहिले खुला छ?`, `Is ${x.name_en} open now?`)); add("काठमाडौँ–पोखरा सडक खुला छ?", "Is Kathmandu–Pokhara open?"); if (A.some((a) => a.hazard === "road")) add("अहिले कुन सडक अवरुद्ध छन्?", "Which roads are blocked right now?"); };
-    const wxQ = () => add("आउँदा ५ दिनमा मौसम चेतावनी छ?", "Any weather warning in the next 5 days?");
+    const wxQ = () => add("आउँदा ५ दिनमा मौसम सतर्कता छ?", "Any weather warning in the next 5 days?");
     if (PAGE === "route" || PAGE === "roads") roadQ();
     if (PAGE === "weather" || PAGE === "air") wxQ();
-    if (PAGE === "rivers") add("कुन नदी चेतावनी तहमाथि छ?", "Which river is above warning level?");
+    if (PAGE === "rivers") add("कुन नदी सतर्कता तहमाथि छ?", "Which river is above warning level?");
     if (PAGE === "trek") add("पदयात्रा रोकिएको छ?", "Is trekking suspended?");
     const my = G.district && G.district.get && G.district.get();
-    if (my) { try { const n = await G.district.name(my); add(`${n} मा अहिले चेतावनी छ?`, `Any alert in ${n} right now?`); } catch (e) {} }
+    if (my) { try { const n = await G.district.name(my); add(`${n} मा अहिले सतर्कता छ?`, `Any alert in ${n} right now?`); } catch (e) {} }
     roadQ(); wxQ(); add("विपद्मा कुन नम्बरमा फोन गर्ने?", "Which number do I call in a disaster?");
     return out;
   }
@@ -150,7 +150,7 @@
   const ago = (iso) => { const m = Math.round((Date.now() - Date.parse(iso)) / 6e4); if (!(m >= 0)) return ""; const n = (x) => G.num(String(x));
     if (m < 60) return T(`${n(Math.max(1, m))} मिनेट अघि`, `${Math.max(1, m)} min ago`); const h = Math.round(m / 60); if (h < 48) return T(`${n(h)} घण्टा अघि`, `${h} hour${h > 1 ? "s" : ""} ago`); const d = Math.round(h / 24); return T(`${n(d)} दिन अघि`, `${d} days ago`); };
   const when = (iso) => iso ? `<time datetime="${esc(iso)}">${ago(iso)} <span class="aqx2">(${esc(G.npt(iso))})</span></time>` : "";
-  const FOLLOW = { A: [["मेरो जिल्लामा चेतावनी छ?", "Any alert in my district?"]], R: [["अरू कुन सडक बन्द छन्?", "Which other roads are blocked?"], ["काठमाडौँ–पोखरा सडक खुला छ?", "Is Kathmandu–Pokhara open?"]], F: [["कुन जिल्लामा बाढीको उच्च जोखिम छ?", "Which districts have high flood risk?"], ["नदीको सतह कस्तो छ?", "How are river levels now?"]], V: [["कुन नदी खतराको सतहमा छ?", "Which river is above danger level?"]], T: [["पदयात्रा रोकिएको छ?", "Is trekking suspended?"]], P: [["TIMS कार्ड चाहिन्छ?", "Do I need a TIMS card?"], ["अन्नपूर्ण पदयात्राको शुल्क कति हो?", "What are the Annapurna permit fees?"]], C: [["विपद्मा कुन नम्बरमा फोन गर्ने?", "Which number do I call in a disaster?"]] };
+  const FOLLOW = { A: [["मेरो जिल्लामा सतर्कता छ?", "Any alert in my district?"]], R: [["अरू कुन सडक बन्द छन्?", "Which other roads are blocked?"], ["काठमाडौँ–पोखरा सडक खुला छ?", "Is Kathmandu–Pokhara open?"]], F: [["कुन जिल्लामा बाढीको उच्च जोखिम छ?", "Which districts have high flood risk?"], ["नदीको सतह कस्तो छ?", "How are river levels now?"]], V: [["कुन नदी खतराको सतहमा छ?", "Which river is above danger level?"]], T: [["पदयात्रा रोकिएको छ?", "Is trekking suspended?"]], P: [["TIMS कार्ड चाहिन्छ?", "Do I need a TIMS card?"], ["अन्नपूर्ण पदयात्राको शुल्क कति हो?", "What are the Annapurna permit fees?"]], C: [["विपद्मा कुन नम्बरमा फोन गर्ने?", "Which number do I call in a disaster?"]] };
   const follow = (c) => { const ks = [...new Set((c || []).map((x) => x.id[0]))]; const L = (ks.length ? ks : ["A", "R", "F"]).flatMap((k) => FOLLOW[k] || []).slice(0, 3); return L.map(([ne, en]) => `<button type="button" class="aqchip aqfq" data-fq="${esc(T(ne, en))}">${esc(T(ne, en))}</button>`).join(""); };
   function cardHtml(j) {
     const c = j.card, st = ST[c.status] || ST.no_info, cites = j.citations || [], byId = Object.fromEntries(cites.map((x, i) => [x.id, [x, i + 1]]));

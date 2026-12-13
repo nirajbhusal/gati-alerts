@@ -35,15 +35,15 @@
     bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>' };
   G.hic = (k) => `<svg class="hgi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k] || ""}</svg>`;
   const tile = (ic, ne, en, href, big, graphic, src) => `<a class="hgt" href="${href}"><span class="hgh">${G.hic(ic)}<b>${T(ne, en)}</b></span><span class="hgbig">${big}</span>${graphic}<span class="meta">${src}</span></a>`;
-  const LV = { green: ["#2E9E5B", "चेतावनी छैन", "No warning"], yellow: ["#E8B500", "सतर्क", "Be aware"], orange: ["#F28C1E", "तयार रहनुहोस्", "Be prepared"], red: ["#D7263D", "कदम चाल्नुहोस्", "Take action"] };
+  const LV = { green: ["#2E9E5B", "सतर्कता छैन", "No warning"], yellow: ["#E8B500", "सतर्क", "Be aware"], orange: ["#F28C1E", "तयार रहनुहोस्", "Be prepared"], red: ["#D7263D", "कदम चाल्नुहोस्", "Take action"] };
   B.agency = (D) => { const act = (f) => D.al.filter((a) => !a.expired && Date.parse(a.expires) > Date.now() && !a.supersededBy && f(a)), last = (xs) => xs.map((a) => a.sent).sort().pop();
     const out = [];
     const v = D.rv; if (v && v.gauges.length) { const g = v.gauges, ok = g.filter((x) => x.level < x.warning).length;
-      out.push(tile("river", "नदी", "Rivers", R + "rivers/", `${N(ok)}/${N(g.length)} <small>${T("गेज चेतावनी तहमुनि", "gauges below warning")}</small>`,
+      out.push(tile("river", "नदी", "Rivers", R + "rivers/", `${N(ok)}/${N(g.length)} <small>${T("गेज सतर्कता तहमुनि", "gauges below warning")}</small>`,
         `<span class="hgbars" aria-hidden="true">${g.map((x) => `<i style="--h:${Math.min(100, Math.round((x.level / x.danger) * 100))}%;--c:${x.level >= x.danger ? "#D7263D" : x.level >= x.warning ? "#F28C1E" : "#2E9E5B"}" title="${E(T(x.ne, x.en))}"></i>`).join("")}</span><span class="hgkey">${T("बार = सतह, खतरा तहको तुलनामा", "Bar = level against danger line")}</span>`,
         `${T("स्रोत", "Source")}: <span>${T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology")}</span> · ${E(T(v.as_of_ne, v.as_of_en))}`)); }
     const b5 = D.wx && D.wx.bulletin5; if (b5 && b5.days) { const worst = b5.days.reduce((m, d) => (["green", "yellow", "orange", "red"].indexOf(d.level) > ["green", "yellow", "orange", "red"].indexOf(m) ? d.level : m), "green"), lv = LV[worst] || LV.green;
-      out.push(tile("sun", "५ दिनको चेतावनी", "5-day warning", R + "weather/", `<small>${T(lv[1], lv[2])}</small>`,
+      out.push(tile("sun", "५ दिनको सतर्कता", "5-day warning", R + "weather/", `<small>${T(lv[1], lv[2])}</small>`,
         `<span class="hgdots" aria-hidden="true">${b5.days.map((d) => `<i style="--c:${(LV[d.level] || LV.green)[0]}"></i>`).join("")}</span>`,
         `${T("स्रोत", "Source")}: ${T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology")} · ${T("जारी", "issued")} ${tm(b5.issued)}`)); }
     const rd = D.rd; if (rd && rd.routes) { const c = { open: 0, oneway: 0, blocked: 0, none: 0 }; rd.routes.forEach((r) => (c[r.status] = (c[r.status] || 0) + 1)); const n = rd.routes.length, pc = (k) => ((c[k] || 0) / n) * 100;
@@ -56,7 +56,7 @@
     return `<h2 class="hgt0">${T("आजको झलक", "Today at a glance")}</h2><div class="hglg">${out.join("")}</div>`; };
   B.rivers = (D) => { const v = D.rv; if (!v) return ""; const hot = v.gauges.filter((g) => g.level >= g.warning); if (!hot.length) return "";
     const src = `<span class="meta">${T("स्रोत", "Source")}: <a href="${E(v.url)}" target="_blank" rel="noopener">${T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology")}</a> · ${E(T(v.as_of_ne, v.as_of_en))}</span>`;
-    return `<b>${T("नदी", "Rivers")}:</b> ` + (hot.length ? hot.map((g) => `${E(T(g.ne, g.en))} ${N(g.level)} m ${g.level >= g.danger ? `<span class="sev sev-Extreme">${T("खतरा तह", "danger level")}</span>` : `<span class="sev sev-Moderate">${T("चेतावनी तह", "warning level")}</span>`}`).join(" · ") : T("चेतावनी वा खतरा तहमा कुनै नदी मापन केन्द्र छैन।", "No river gauge at warning or danger level.")) + " " + src; };
+    return `<b>${T("नदी", "Rivers")}:</b> ` + (hot.length ? hot.map((g) => `${E(T(g.ne, g.en))} ${N(g.level)} m ${g.level >= g.danger ? `<span class="sev sev-Extreme">${T("खतरा तह", "danger level")}</span>` : `<span class="sev sev-Moderate">${T("सतर्कता तह", "warning level")}</span>`}`).join(" · ") : T("सतर्कता वा खतरा तहमा कुनै नदी मापन केन्द्र छैन।", "No river gauge at warning or danger level.")) + " " + src; };
   B.quake = (D) => { const q = D.al.filter((a) => a.sender === "seismonepal.gov.np" && parseFloat((a.info.en.params || {})["gati:magnitude"]) >= 4).sort((a, b) => (a.sent < b.sent ? 1 : -1))[0];
     if (!q) return `<b>${T("भूकम्प", "Earthquake")}:</b> ${T("NSC को M4 माथिको हालको भूकम्प छैन।", "No recent NSC quake above M4.")}`;
     const i = q.info[G.lang === "ne" ? "ne" : "en"] || q.info.en;
