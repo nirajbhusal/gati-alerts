@@ -4317,7 +4317,7 @@ html:root body .wxntips summary::after{position:static;width:auto;height:auto;tr
 /* on the weather page the notice keeps its headline and tips; the places and the source are in the page's own top card right under it */
 html:root body[data-page=weather] .wxn :is(.wxns,.wxnsrc,.wxnact){display:none}
 /* before, during, after: the chosen part stands out in the dark theme too */
-html[data-theme=dark]:root body .gaseg button[aria-selected=true]{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+html[data-theme=dark]:root body :is(.gaseg,.aftabs) button[aria-selected=true]{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
 /* the profile card is the top of the profile screen; the page title stays for screen readers */
 html:root body main.mepage>.phd{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html:root body main.mepage>.gapro{margin-top:6px}
