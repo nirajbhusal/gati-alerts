@@ -4329,6 +4329,7 @@ html:root body main.mepage>.gapro{margin-top:6px}
 html:root body[data-page=map]:has(main.mxpage:not(.vp)){padding-bottom:0;--gams:calc(316px + env(safe-area-inset-bottom))}
 html:root body[data-page=map]:has(main.mxpage:not(.vp)) :is(main>.pgshare,body>footer){display:none}
 html:root body[data-page=map] main.mxpage:not(.vp) .mxwrap{height:calc(var(--mxh,78vh) + 62px)}
+html:root body[data-page=map] main#main.mxpage:not(.vp){min-height:0}
 /* the sheet: closed, it shows its title and the layer tiles whole and nothing cut mid-line; its foot clears the tab bar */
 html:root body[data-page=map] main.mxpage:not(.vp) .mxside{height:auto;max-height:calc(400px + env(safe-area-inset-bottom));padding-bottom:calc(84px + env(safe-area-inset-bottom));transition:max-height .25s ease}
 html:root body[data-page=map] main.mxpage:not(.vp) .mxside.open{max-height:82%}
