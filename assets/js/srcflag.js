@@ -10,9 +10,9 @@
     const H = (h && h.sources) || {};
     const draw = () => {
       const T = (ne, en) => (G.lang === "ne" ? ne : en), R = document.body.dataset.root || "";
-      const prods = [[T("नदी", "Rivers"), "DHM", RV && RV.as_of && RV.as_of + (RV.as_of.length === 10 ? "T12:00:00" + G.tzIso : ""), "rivers/"],
+      const prods = [[T("नदी", "Rivers"), T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology"), RV && RV.as_of && RV.as_of + (RV.as_of.length === 10 ? "T12:00:00" + G.tzIso : ""), "rivers/"],
         [T("सडक", "Roads"), T("नेपाल प्रहरी", "Nepal Police"), RD && RD.as_of, "roads/"],
-        [T("मौसम", "Weather"), "DHM", WX && WX.bulletin5 && WX.bulletin5.issued, "weather/"]].filter((p) => p[2] && G.isStale(p[2]));
+        [T("मौसम", "Weather"), T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology"), WX && WX.bulletin5 && WX.bulletin5.issued, "weather/"]].filter((p) => p[2] && G.isStale(p[2]));
       const down = [...new Set(S.filter((s) => G.srcStatus(s, H[s.id]) === "down").map(short))];
       if (!prods.length && !down.length) { el.hidden = true; return; }
       const lines = prods.map(([k, ag, t, href]) => `<li><a href="${R}${href}">${k}: ${T(`${ag} ले अन्तिम पटक ${ago(t)} जवाफ दियो`, `${ag} last answered ${ago(t)}`)}</a> <span class="meta">(${k === T("नदी", "Rivers") && RV.as_of.length === 10 ? G.esc(T(RV.as_of_ne, RV.as_of_en)) : G.npt(t)})</span></li>`);

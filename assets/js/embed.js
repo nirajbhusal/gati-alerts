@@ -26,7 +26,7 @@
       .sort((x, y) => Object.keys(SEV).indexOf(x.severity) - Object.keys(SEV).indexOf(y.severity) || y.sent.localeCompare(x.sent));
     const ls = document.getElementById("ls");
     if (d) document.getElementById("badge").href = site + "old/?district=" + d.id;
-    if (!act.length) { ls.innerHTML = `<li class="empty">${T("अहिले यहाँका लागि गतिमा कुनै चालु सूचना छैन। यसको अर्थ खतरा छैन भन्ने होइन; DHM, NDRRMA र स्थानीय प्रशासनका सूचना पनि हेर्नुहोस्।", "No active item in Gati for this area right now. That does not mean there is no risk; also check DHM, NDRRMA and local administration.")}</li>`; return; }
+    if (!act.length) { ls.innerHTML = `<li class="empty">${T("अहिले यहाँका लागि गतिमा कुनै चालु सूचना छैन। यसको अर्थ खतरा छैन भन्ने होइन; मौसम विभाग, NDRRMA र स्थानीय प्रशासनका सूचना पनि हेर्नुहोस्।", "No active item in Gati for this area right now. That does not mean there is no risk; also check the weather department, NDRRMA and local administration.")}</li>`; return; }
     ls.innerHTML = act.slice(0, MAX).map((a) => { const i = a.info[lang], s = SEV[a.severity] || SEV.Unknown, t = TR[a.trust];
       const st = i.params["gati:sourceTime"] || a.sent;
       return `<li class="it" style="border-left-color:${s[3]}"><span class="chip" style="background:${s[3]}${s[3] === "#F2C94C" ? ";color:#0B1424" : ""}">${s[2]} ${T(s[0], s[1])}</span>${t ? `<span class="tr">${T(...t)}</span>` : ""}

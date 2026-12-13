@@ -279,8 +279,8 @@
     fresh.className = "fresh" + (act.length ? " on" : "");
     fresh.innerHTML = act.length
       ? T(`<strong>${G.num(act.length)} चालु सूचना।</strong> नक्सामा रङ लागेका जिल्ला थिचेर विवरण हेर्नुहोस्।`, `<strong>${act.length} active alert${act.length > 1 ? "s" : ""}.</strong> Tap a coloured district on the map for details.`)
-      : T(`<strong>अहिले गतिमा कुनै चालु सूचना छैन।</strong> नक्सा र चार्टले पछिल्ला सूचना देखाउँछन् (पछिल्लो: ${G.ago(latest)})। खतरा छैन भन्ने होइन — DHM, NDRRMA र स्थानीय प्रशासनका सूचना पनि हेर्नुहोस्।`,
-          `<strong>Gati has no active alert right now.</strong> The map and charts show recent items (newest: ${G.ago(latest)}). That does not mean there is no risk; also check DHM, NDRRMA and local administration.`);
+      : T(`<strong>अहिले गतिमा कुनै चालु सूचना छैन।</strong> नक्सा र चार्टले पछिल्ला सूचना देखाउँछन् (पछिल्लो: ${G.ago(latest)})। खतरा छैन भन्ने होइन; मौसम विभाग, NDRRMA र स्थानीय प्रशासनका सूचना पनि हेर्नुहोस्।`,
+          `<strong>Gati has no active alert right now.</strong> The map and charts show recent items (newest: ${G.ago(latest)}). That does not mean there is no risk; also check the weather department, NDRRMA and local administration.`);
   }
 
   /* ---------- charts (HTML/SVG, built here) ---------- */
@@ -370,8 +370,8 @@
     $("active").innerHTML = act.length ? act.map(card).join("") : PAGE === "home" ? `<div class="empty">${T(
       d ? "छानिएको जिल्लालाई नाम लिएर गतिमा अहिले कुनै सक्रिय आधिकारिक सूचना छैन। यसको अर्थ खतरा छैन भन्ने होइन।" : "गतिमा अहिले कुनै सक्रिय आधिकारिक सूचना छैन। यसको अर्थ खतरा छैन भन्ने होइन।", d ? "No active official alert in Gati names the chosen district right now. That does not mean there is no risk." : "Gati has no active official alert right now. That does not mean there is no risk.")}
       <br><span class="meta">${T("अन्तिम जाँच", "Last checked")}: ${G.npt(data.generated)} · <a href="${RT}sources/">${T("स्रोतको अवस्था", "Source health")}</a> · <a href="${RT}alerts/">${T("सबै सूचना", "All alerts")}</a></span></div>` : `<div class="empty">${T(
-      "अहिले यो ठाउँका लागि गतिमा कुनै चालु सूचना छैन। तर यसको अर्थ खतरा छैन भन्ने होइन — DHM, NDRRMA र स्थानीय प्रशासनका सूचना पनि हेर्नुहोस्।",
-      "Gati is not relaying any active notice for this area right now. That does not mean there is no risk; also check DHM, NDRRMA and your local administration.")}</div>`;
+      "अहिले यो ठाउँका लागि गतिमा कुनै चालु सूचना छैन। तर यसको अर्थ खतरा छैन भन्ने होइन; मौसम विभाग, NDRRMA र स्थानीय प्रशासनका सूचना पनि हेर्नुहोस्।",
+      "Gati is not relaying any active notice for this area right now. That does not mean there is no risk; also check the weather department, NDRRMA and your local administration.")}</div>`;
     $("expired").innerHTML = exp.map(card).join("");
     const gx = document.querySelector(".g-exp"); if (gx) gx.hidden = !showExp.checked;
     $("gen").textContent = T("सूचना अद्यावधिक: ", "Feed built: ") + G.npt(data.generated);
@@ -442,7 +442,7 @@
     const box = $("rivhi"); if (box === NIL) return;
     const gs = [...gauges.gauges].sort((a, b) => gaugePct(b) - gaugePct(a)).slice(0, 3);
     box.innerHTML = `<ul class="hilist">${gs.map((g) => `<li><span class="hin">${G.esc(T(g.ne, g.en))}</span> <span class="hiv" style="color:${GSC[gaugeState(g)]}">${G.num(g.level.toFixed(1))} ${T("मि.", "m")} · ${T(...GSW[gaugeState(g)])}</span></li>`).join("")}</ul>
-      <p class="meta">${T("स्रोत", "Source")}: <a href="${G.esc(gauges.url)}" target="_blank" rel="noopener">DHM</a> · ${G.esc(T(gauges.as_of_ne, gauges.as_of_en))} ${G.trustChip("Official")}${G.staleChip(gauges.as_of + "T12:00:00" + G.tzIso)}</p>`;
+      <p class="meta">${T("स्रोत", "Source")}: <a href="${G.esc(gauges.url)}" target="_blank" rel="noopener">${T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology")}</a> · ${G.esc(T(gauges.as_of_ne, gauges.as_of_en))} ${G.trustChip("Official")}${G.staleChip(gauges.as_of + "T12:00:00" + G.tzIso)}</p>`;
   }
   function roadHi() {
     const box = $("roadhi"); if (box === NIL) return;
@@ -460,7 +460,7 @@
     const blob = [c.day_ne, c.day_en, c.night_ne, c.night_en, k.day_ne, k.day_en, k.night_ne, k.night_en].join("\n");
     const deg = (a, b) => (a == null) ? "" : b == null ? ` ${G.num(a)}°C` : ` ${G.num(a)}-${G.num(b)}°C`;
     const rain = k.day_rain_pct == null ? "" : ` · ${T("वर्षाको सम्भावना", "Rain chance")} ${G.num(k.day_rain_pct)}%`;
-    return `<p class="hisum"><span class="ne-only">DHM पूर्वानुमान, चेतावनी होइन</span><span class="en-only">DHM forecast, not a warning</span></p>
+    return `<p class="hisum"><span class="ne-only">आधिकारिक पूर्वानुमान, चेतावनी होइन</span><span class="en-only">Official forecast, not a warning</span></p>
       <p class="hin">${G.esc(T(k.name_ne, k.name_en))}: ${G.esc(T(k.day_ne, k.day_en))}${deg(k.day_from_c, k.day_to_c)}${rain}</p>
       <p class="hin">${T("आज राति", "Tonight")}: ${G.esc(T(k.night_ne, k.night_en))}${deg(k.night_from_c, k.night_to_c)}</p>
       ${G.stormFlag(blob)}

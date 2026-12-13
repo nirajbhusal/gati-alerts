@@ -16,14 +16,14 @@
 
   /* each gap: what is missing, who fills it, and how to read their answer into short lines */
   const FILL = {
-    rivers: { miss: () => T("नदी: DHM को नाप पुरानो छ", "Rivers: DHM's readings are old"), by: "Copernicus GloFAS", via: T("Open-Meteo Flood API मार्फत", "through the Open-Meteo Flood API"), href: "https://global-flood.emergency.copernicus.eu/", trust: "Model",
+    rivers: { miss: () => T("नदी: आधिकारिक नाप पुरानो छ", "Rivers: the official readings are old"), by: "Copernicus GloFAS", via: T("Open-Meteo Flood API मार्फत", "through the Open-Meteo Flood API"), href: "https://global-flood.emergency.copernicus.eu/", trust: "Model",
       load: (C) => get(`https://flood-api.open-meteo.com/v1/flood?latitude=${C.gauges.map((g) => g.ll[0]).join(",")}&longitude=${C.gauges.map((g) => g.ll[1]).join(",")}&daily=river_discharge&past_days=1&forecast_days=5`).then((d) => {
         const arr = Array.isArray(d) ? d : [d];
         return arr.map((x, i) => { const g = C.gauges[i], t = (x.daily && x.daily.time) || [], q = (x.daily && x.daily.river_discharge) || []; let k = t.indexOf(day(0)); if (k < 0) k = Math.min(1, q.length - 1);
           const now = q[k], peak = Math.max(...q.slice(k + 1).filter((v) => v != null), -1); if (now == null || !g) return null;
           const tr = peak > now * 1.15 ? T("बढ्दो ↑", "rising ↑") : peak >= 0 && peak < now * 0.85 ? T("घट्दो ↓", "falling ↓") : T("स्थिर →", "steady →");
           return `<b>${E(T(g.ne, g.en))}</b>: ${T("करिब ", "about ")}${N(Math.round(now).toLocaleString("en-US"))} m³/s · ${T("आगामी ५ दिन ", "next 5 days ")}${tr}`; }).filter(Boolean); }),
-      note: () => T("यो नदीको बहावको मोडेल अनुमान हो, नाप होइन। DHM को चेतावनी र खतरा तहसँग दाँज्न मिल्दैन।", "This is a model estimate of river flow, not a gauge reading. It cannot be compared with DHM's warning and danger levels.") },
+      note: () => T("यो नदीको बहावको मोडेल अनुमान हो, नाप होइन। आधिकारिक चेतावनी र खतरा तहसँग दाँज्न मिल्दैन।", "This is a model estimate of river flow, not a gauge reading. It cannot be compared with the official warning and danger levels.") },
     air: { miss: () => T("हावाको गुणस्तर: वातावरण विभागको पोर्टलमा पहुँच छैन", "Air quality: the Department of Environment portal is not reachable"), by: "Copernicus CAMS", via: T("Open-Meteo मार्फत", "through Open-Meteo"), href: "https://open-meteo.com/en/docs/air-quality-api", trust: "Model",
       load: () => get(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${CITIES.map((c) => c[2]).join(",")}&longitude=${CITIES.map((c) => c[3]).join(",")}&current=us_aqi`).then((d) => (Array.isArray(d) ? d : [d]).map((x, i) => { const v = x.current && x.current.us_aqi, c = CITIES[i]; if (v == null || !c) return null; const b = AQ.find((a) => v <= a[0]);
         return `<b>${E(T(c[0], c[1]))}</b>: US AQI ${N(Math.round(v))} · ${E(T(b[1], b[2]))}`; }).filter(Boolean)),

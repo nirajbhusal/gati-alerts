@@ -80,7 +80,7 @@
     }
     if (tab === "wx") {
       const dhm = await answer("weather");
-      el.innerHTML = `<p class="aqsec">🏛 ${T("DHM (आधिकारिक स्रोत पहिले)", "DHM (official source first)")}</p>${dhm}<p class="aqsec">🧮 ${T("मोडेल: Open-Meteo", "Model: Open-Meteo")}</p><div id="aqwxm"><p class="meta">…</p></div>`;
+      el.innerHTML = `<p class="aqsec">🏛 ${T("आधिकारिक स्रोत पहिले", "Official source first")}</p>${dhm}<p class="aqsec">🧮 ${T("मोडेल: Open-Meteo", "Model: Open-Meteo")}</p><div id="aqwxm"><p class="meta">…</p></div>`;
       const q = "latitude=27.7172&longitude=85.324&timezone=Asia%2FKathmandu";
       const [f, a] = await Promise.all([fetch(`https://api.open-meteo.com/v1/forecast?${q}&current=temperature_2m,weather_code`).then((r) => r.json()).catch(() => null), fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?${q}&current=us_aqi,pm2_5`).then((r) => r.json()).catch(() => null)]);
       const m = el.querySelector("#aqwxm"); if (!m) return;
@@ -191,7 +191,7 @@
   }
   const ERR = { offline: ["हजुर अफलाइन हुनुहुन्छ।", "You are offline."], busy: ["धेरै प्रश्न आए, केही बेरपछि फेरि सोध्नुहोस्।", "Too many questions right now, try again shortly."], slow: ["जवाफ आउन धेरै समय लाग्यो।", "The answer took too long."], down: ["प्रत्यक्ष जवाफ अहिले उपलब्ध छैन।", "Live answers are unavailable right now."], cancel: ["हजुरले रोक्नुभयो।", "You stopped this answer."] };
   const note = (e, q) => `<p class="aqnote" role="note">${T(ERR[e][0] + " गतिमा सुरक्षित जानकारी देखाउँदै।", ERR[e][1] + " Showing Gati's saved information.")}${q && e !== "offline" ? ` <button type="button" class="aqbtn aqretry" data-retry="${esc(q)}">↻ ${T("फेरि प्रयास गर्नुहोस्", "Try again")}</button>` : ""}</p>`;
-  const STAGE = [[0, "आधिकारिक स्रोत हेर्दै…", "Checking official sources…"], [3, "नेपाल प्रहरी, DHM र NDRRMA का सूचना पढ्दै…", "Reading Nepal Police, DHM and NDRRMA items…"], [9, "उत्तर लेख्दै, स्रोत जोड्दै…", "Writing the answer and attaching sources…"], [18, "अझै काम गर्दै; ३० सेकेन्डसम्म लाग्न सक्छ।", "Still working; this can take up to 30 seconds."]];
+  const STAGE = [[0, "आधिकारिक स्रोत हेर्दै…", "Checking official sources…"], [3, "नेपाल प्रहरी, मौसम विभाग र NDRRMA का सूचना पढ्दै…", "Reading Nepal Police, weather department and NDRRMA items…"], [9, "उत्तर लेख्दै, स्रोत जोड्दै…", "Writing the answer and attaching sources…"], [18, "अझै काम गर्दै; ३० सेकेन्डसम्म लाग्न सक्छ।", "Still working; this can take up to 30 seconds."]];
   const WAIT = (ai) => `<span class="aqdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="aqwt">${T(STAGE[0][1], STAGE[0][2])}</span>${ai ? `<span class="aqprog" aria-hidden="true"><i></i></span><button type="button" class="aqbtn aqstop" data-cancel>${T("रोक्नुहोस्", "Stop")}</button>` : ""}`;
   async function ask(k, q, chip) {
     log.insertAdjacentHTML("beforeend", `<div class="aqmsg me">${esc(q)}</div><div class="aqmsg bot aqwait" aria-busy="true">${WAIT(!chip)}</div>`);

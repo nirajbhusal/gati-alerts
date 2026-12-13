@@ -24,7 +24,7 @@
     const lv = routeLv(D, f);
     return `<h3>${E(T(f.properties.ne, f.properties.en))}</h3><p>${T("कात्तिक " + N(D.bs), "Kartik " + D.bs)}: ${chip(lv)}</p>
       <ul class="tkdl">${f.properties.districts.map((s) => `<li>${E(dname(s))} ${chip(lvOf(D, s))}</li>`).join("")}</ul>
-      <p class="meta">${E(T("यो मार्गका लागि छुट्टै आधिकारिक पदयात्रा सूचना छैन; DHM को जिल्लागत आकस्मिक बाढी जोखिम मात्र देखाइएको।", "No separate official trekking notice for this route; only DHM's district flash flood risk is shown."))}</p>
+      <p class="meta">${E(T("यो मार्गका लागि छुट्टै आधिकारिक पदयात्रा सूचना छैन; जिल्लागत आधिकारिक आकस्मिक बाढी जोखिम मात्र देखाइएको।", "No separate official trekking notice for this route; only the official district flash flood risk is shown."))}</p>
       ${f.properties.osm ? `<p class="meta"><a href="${E(f.properties.osm)}" target="_blank" rel="noopener">${T("OpenStreetMap मा मार्ग", "Route on OpenStreetMap")}</a></p>` : ""}${src()}`;
   }
   function style() {
@@ -40,10 +40,10 @@
       <div class="tkgrid"><div id="tkmap" role="region" aria-label="${E(T("पदमार्ग नक्सा", "Trekking route map"))}"></div><div class="tkside"><p class="anDayT"><b>${T("कात्तिक " + N(D.bs) + " (" + D.wd_ne + ")", "Kartik " + D.bs + " (" + D.wd_en + ")")}</b> <span class="sev sev-${LV[D.level][0]}">${T(LV[D.level][1], LV[D.level][2])}</span></p><p>${E(T(D.ne, D.en))}</p><div id="tkdet" aria-live="polite">${detail()}</div></div></div>
       <div class="anLeg"><span><i style="background:var(--minor)"></i>${T("न्युन जोखिम", "Low risk")}</span><span><i style="background:var(--moderate)"></i>${T("मध्यम जोखिम", "Moderate risk")}</span><span><i style="background:var(--severe)"></i>${T("उच्च जोखिम", "High risk")}</span><span><i class="dash"></i>${T("यस दिन जिल्ला नक्सा छैन", "No district map this day")}</span></div>
       <div class="tklist" role="list">${TK.features.map((f) => { const lv = routeLv(D, f); return `<button type="button" role="listitem" class="tkr" data-r="${f.id}" aria-pressed="${sel === f.id}"><i style="background:${lv ? LV[lv][3] : "var(--line)"}"></i>${E(T(f.properties.ne, f.properties.en))}</button>`; }).join("")}</div>
-      <p class="meta">${E(T("मार्ग रङ: मार्ग पर्ने जिल्लामध्ये DHM ले तोकेको सबैभन्दा उच्च आकस्मिक बाढी जोखिम। मार्ग रेखा देखाउनका लागि मात्र, बाटो पत्ता लगाउन होइन।", "Route colour: the highest DHM flash flood risk among the districts the route passes. Lines are for display only, not for navigation."))}</p>`;
+      <p class="meta">${E(T("मार्ग रङ: मार्ग पर्ने जिल्लामध्ये आधिकारिक रूपमा तोकिएको सबैभन्दा उच्च आकस्मिक बाढी जोखिम। मार्ग रेखा देखाउनका लागि मात्र, बाटो पत्ता लगाउन होइन।", "Route colour: the highest official flash flood risk among the districts the route passes. Lines are for display only, not for navigation."))}</p>`;
     if (map) { map.remove(); map = null; }
     map = L.map("tkmap", { zoomSnap: 0.25, scrollWheelZoom: false, attributionControl: true, minZoom: 6, maxZoom: 13 });
-    map.attributionControl.setPrefix("").addAttribution("© OpenStreetMap contributors (ODbL) · COD-AB / OCHA HDX · Open Knowledge Nepal · DHM");
+    map.attributionControl.setPrefix("").addAttribution("© OpenStreetMap contributors (ODbL) · COD-AB / OCHA HDX · Open Knowledge Nepal · Dept. of Hydrology and Meteorology");
     dl = L.geoJSON(DG, { interactive: false }).addTo(map);
     if (PV) L.geoJSON(PV, { interactive: false, style: { color: css("var(--slate)"), weight: 1.2, fill: false, opacity: 0.6 } }).addTo(map);
     tl = L.featureGroup().addTo(map);

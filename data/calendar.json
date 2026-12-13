@@ -288,9 +288,9 @@
    "title_ne": "मनसुन (अनुमानित)",
    "title_en": "Monsoon (approximate)",
    "colour": "#2F6FED",
-   "source": "DHM: normal monsoon onset 13 June, normal withdrawal 2 October",
+   "source": "Dept. of Hydrology and Meteorology: normal monsoon onset 13 June, normal withdrawal 2 October",
    "sourceUrl": "https://www.dhm.gov.np/",
-   "source_ne": "DHM: मनसुन सामान्यतया जुन १३ मा भित्रिन्छ र अक्टोबर २ मा बाहिरिन्छ"
+   "source_ne": "जल तथा मौसम विज्ञान विभाग: मनसुन सामान्यतया जुन १३ मा भित्रिन्छ र अक्टोबर २ मा बाहिरिन्छ"
   },
   {
    "id": "fog",
@@ -300,9 +300,9 @@
    "title_ne": "जाडोको हुस्सु, तराई (अनुमानित)",
    "title_en": "Winter fog, Terai (approximate)",
    "colour": "#6B7A90",
-   "source": "DHM seasonal climate summaries (winter fog and cold wave in the Terai)",
+   "source": "Dept. of Hydrology and Meteorology seasonal climate summaries (winter fog and cold wave in the Terai)",
    "sourceUrl": "https://www.dhm.gov.np/",
-   "source_ne": "DHM का मौसमी जलवायु सारांश (तराईमा हिउँदे कुहिरो र शीतलहर)"
+   "source_ne": "जल तथा मौसम विज्ञान विभागका मौसमी जलवायु सारांश (तराईमा हिउँदे कुहिरो र शीतलहर)"
   },
   {
    "id": "avalanche",

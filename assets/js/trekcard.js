@@ -25,6 +25,6 @@
     const tr = TK.features.map((f) => `<path d="${lns(f.geometry)}" fill="none" stroke="#222" stroke-opacity=".7" stroke-width="3.2" stroke-linejoin="round"/><path d="${lns(f.geometry)}" fill="none" stroke="${LV[rl(f)][3]}" stroke-width="1.8" stroke-linejoin="round"/>`).join("");
     card.querySelector(".tkcm").innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${dist}${tr}</svg>`;
     const hi = TK.features.filter((f) => rl(f) === "high").length, mo = TK.features.filter((f) => rl(f) === "moderate").length;
-    card.querySelector("#tkcd").innerHTML = `${T("कात्तिक " + N(D.bs), "Kartik " + D.bs)} <span class="sev sev-${(LV[D.level] || LV.low)[0]}">${T((LV[D.level] || ["", "सामान्य"])[1], (LV[D.level] || ["", "", "Normal"])[2])}</span> · ${E(T(`DHM: ${N(TK.features.length)} मध्ये ${N(hi)} पदमार्ग उच्च, ${N(mo)} मध्यम जोखिमका जिल्लामा`, `DHM: of ${TK.features.length} routes, ${hi} in high and ${mo} in moderate risk districts`))}`;
+    card.querySelector("#tkcd").innerHTML = `${T("कात्तिक " + N(D.bs), "Kartik " + D.bs)} <span class="sev sev-${(LV[D.level] || LV.low)[0]}">${T((LV[D.level] || ["", "सामान्य"])[1], (LV[D.level] || ["", "", "Normal"])[2])}</span> · ${E(T(`${N(TK.features.length)} मध्ये ${N(hi)} पदमार्ग उच्च, ${N(mo)} मध्यम जोखिमका जिल्लामा`, `Of ${TK.features.length} routes, ${hi} in high and ${mo} in moderate risk districts`))}`;
   }
 })();

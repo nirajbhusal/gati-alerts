@@ -2,13 +2,13 @@
  "checked": "2026-12-13T11:45:00+05:45",
  "official": {
   "name_ne": "जल तथा मौसम विज्ञान विभाग, मौसम पूर्वानुमान महाशाखा",
-  "name_en": "DHM Meteorological Forecasting Division",
+  "name_en": "Dept. of Hydrology and Meteorology, Meteorological Forecasting Division",
   "url": "https://www.mfd.gov.np/",
   "warningUrl": "https://dhm.gov.np/mfd/#/weather/pages/weather-warning",
   "reachable": true
  },
- "note_ne": "DHM मौसम पूर्वानुमान महाशाखाको साइट dhm.gov.np/mfd खुल्यो; मंसिर २७ बिहान ८ बजे जारी ५ दिने मौसम चेतावनी (१२५०७) सबैभन्दा पछिल्लो हो। मंसिर २७ (१३ डिसेम्बर) मा ताप्लेजुङ, सङ्खुवासभा र सोलुखुम्बु सुन्तले (सतर्क रहनुहोस्; हिमपात) तथा मुस्ताङ, म्याग्दी, मनाङ, गोरखा, रसुवा, सिन्धुपाल्चोक र दोलखा पहेँलो (अद्यावधिक रहनुहोस्; हिमपात); मंसिर २८ देखि पुस २ (१४ देखि १७ डिसेम्बर) सम्म सबै जिल्ला हरियो। जिल्लाका नाम गतिले DHM को नक्साबाट पढेको हो। DHM को तराई हुस्सु/कुहिरो बुलेटिन (मंसिर २७ बिहान ९:३०, १२५०८) मा चेतावनी छैन। DHM को विशेष हिउँदे मौसम बुलेटिन १ (मंसिर २२ जारी) ले मंसिर २७ सम्मको अवधि समेटेको थियो। नदीको तह यस पटक पुनः जाँचिएको छैन; पछिल्लो अवस्था नदी पृष्ठमा हेर्नुहोस्।",
- "note_en": "DHM's forecasting site dhm.gov.np/mfd loaded; the 5-day weather warning issued at 8 AM Mangsir 27 (12507) is the latest. On Mangsir 27 (13 Dec) Taplejung, Sankhuwasabha and Solukhumbu are orange (be prepared; snow) and Mustang, Myagdi, Manang, Gorkha, Rasuwa, Sindhupalchok and Dolakha are yellow (be updated; snow); all districts are green from Mangsir 28 to Poush 2 (14 to 17 Dec). Gati read the district names from DHM's map. DHM's Terai mist and fog bulletin (9:30 AM Mangsir 27, 12508) carries no warning. DHM's Special Winter Weather Bulletin 1 (issued Mangsir 22) covered the period up to Mangsir 27. River levels were not re-checked in this pass; see the Rivers page for the latest.",
+ "note_ne": "जल तथा मौसम विज्ञान विभागको मौसम पूर्वानुमान महाशाखाको साइट dhm.gov.np/mfd खुल्यो; मंसिर २७ बिहान ८ बजे जारी ५ दिने मौसम चेतावनी (१२५०७) सबैभन्दा पछिल्लो हो। मंसिर २७ (१३ डिसेम्बर) मा ताप्लेजुङ, सङ्खुवासभा र सोलुखुम्बुमा हिमपातको सम्भावना बढी छ (तयार रहनुहोस्); मुस्ताङ, म्याग्दी, मनाङ, गोरखा, रसुवा, सिन्धुपाल्चोक र दोलखामा हिमपात हुन सक्छ (ताजा जानकारी लिइरहनुहोस्); मंसिर २८ देखि पुस २ (१४ देखि १७ डिसेम्बर) सम्म कुनै जिल्लामा चेतावनी छैन। जिल्लाका नाम गतिले विभागको नक्साबाट पढेको हो। विभागको तराई हुस्सु/कुहिरो बुलेटिन (मंसिर २७ बिहान ९:३०, १२५०८) मा चेतावनी छैन। विभागको विशेष हिउँदे मौसम बुलेटिन १ (मंसिर २२ जारी) ले मंसिर २७ सम्मको अवधि समेटेको थियो। नदीको तह यस पटक पुनः जाँचिएको छैन; पछिल्लो अवस्था नदी पृष्ठमा हेर्नुहोस्।",
+ "note_en": "The Department of Hydrology and Meteorology's forecasting site dhm.gov.np/mfd loaded; the 5-day weather warning issued at 8 AM Mangsir 27 (12507) is the latest. On Mangsir 27 (13 Dec) snow is likely in Taplejung, Sankhuwasabha and Solukhumbu (be prepared) and possible in Mustang, Myagdi, Manang, Gorkha, Rasuwa, Sindhupalchok and Dolakha (stay informed); no district has a warning from Mangsir 28 to Poush 2 (14 to 17 Dec). Gati read the district names from the department's map. The department's Terai mist and fog bulletin (9:30 AM Mangsir 27, 12508) carries no warning. The department's Special Winter Weather Bulletin 1 (issued Mangsir 22) covered the period up to Mangsir 27. River levels were not re-checked in this pass; see the Rivers page for the latest.",
  "rainfall": null,
  "rainfall_note_ne": "२४ घण्टाको स्टेसन वर्षा: उपलब्ध छैन।",
  "rainfall_note_en": "24 h station rainfall: not available.",
@@ -41,44 +41,47 @@
       "NP0322"
      ]
     },
-    "head_ne": "पूर्वी उच्च हिमाली जिल्लामा हिमपातको सुन्तले चेतावनी",
-    "head_en": "Orange snow warning for the eastern high mountain districts",
-    "ne": "DHM को नक्सामा ताप्लेजुङ, सङ्खुवासभा र सोलुखुम्बु सुन्तले (सतर्क रहनुहोस्; हिमपात); मुस्ताङ, म्याग्दी, मनाङ, गोरखा, रसुवा, सिन्धुपाल्चोक र दोलखा पहेँलो (अद्यावधिक रहनुहोस्; हिमपात); बाँकी जिल्ला हरियो",
-    "en": "On DHM's map Taplejung, Sankhuwasabha and Solukhumbu are orange (be prepared; snow); Mustang, Myagdi, Manang, Gorkha, Rasuwa, Sindhupalchok and Dolakha are yellow (be updated; snow); the other districts are green"
+    "hazard": "snow",
+    "head_ne": "पूर्वी उच्च हिमाली जिल्लामा हिमपातको सम्भावना बढी छ",
+    "where_ne": "ताप्लेजुङ, सङ्खुवासभा र सोलुखुम्बुमा हिमपातको सम्भावना बढी छ; मुस्ताङ, म्याग्दी, मनाङ, गोरखा, रसुवा, सिन्धुपाल्चोक र दोलखामा हिमपात हुन सक्छ",
+    "where_en": "Snow is likely in Taplejung, Sankhuwasabha and Solukhumbu, and possible in Mustang, Myagdi, Manang, Gorkha, Rasuwa, Sindhupalchok and Dolakha",
+    "head_en": "Snow is likely in the eastern high mountain districts",
+    "ne": "ताप्लेजुङ, सङ्खुवासभा र सोलुखुम्बुमा हिमपातको सम्भावना बढी छ (तयार रहनुहोस्); मुस्ताङ, म्याग्दी, मनाङ, गोरखा, रसुवा, सिन्धुपाल्चोक र दोलखामा हिमपात हुन सक्छ (ताजा जानकारी लिइरहनुहोस्); बाँकी जिल्लामा चेतावनी छैन",
+    "en": "Snow is likely in Taplejung, Sankhuwasabha and Solukhumbu (be prepared) and possible in Mustang, Myagdi, Manang, Gorkha, Rasuwa, Sindhupalchok and Dolakha (stay informed); no warning for the other districts"
    },
    {
     "bs": "मंसिर २८",
     "ad": "2026-12-14",
     "level": "green",
-    "ne": "DHM को नक्सामा सबै जिल्ला हरियो (चेतावनी छैन)",
-    "en": "All districts are green on DHM's map (no warning)"
+    "ne": "देशभर मौसम चेतावनी छैन",
+    "en": "No weather warning anywhere in the country"
    },
    {
     "bs": "मंसिर २९",
     "ad": "2026-12-15",
     "level": "green",
-    "ne": "DHM को नक्सामा सबै जिल्ला हरियो (चेतावनी छैन)",
-    "en": "All districts are green on DHM's map (no warning)"
+    "ne": "देशभर मौसम चेतावनी छैन",
+    "en": "No weather warning anywhere in the country"
    },
    {
     "bs": "पुस १",
     "ad": "2026-12-16",
     "level": "green",
-    "ne": "DHM को नक्सामा सबै जिल्ला हरियो (चेतावनी छैन)",
-    "en": "All districts are green on DHM's map (no warning)"
+    "ne": "देशभर मौसम चेतावनी छैन",
+    "en": "No weather warning anywhere in the country"
    },
    {
     "bs": "पुस २",
     "ad": "2026-12-17",
     "level": "green",
-    "ne": "DHM को नक्सामा सबै जिल्ला हरियो (चेतावनी छैन)",
-    "en": "All districts are green on DHM's map (no warning)"
+    "ne": "देशभर मौसम चेतावनी छैन",
+    "en": "No weather warning anywhere in the country"
    }
   ],
-  "advisory_ne": "मंसिर २७ (१३ डिसेम्बर) मा ताप्लेजुङ, सङ्खुवासभा र सोलुखुम्बु सुन्तले (सतर्क रहनुहोस्; हिमपात), मुस्ताङ, म्याग्दी, मनाङ, गोरखा, रसुवा, सिन्धुपाल्चोक र दोलखा पहेँलो (अद्यावधिक रहनुहोस्; हिमपात); मंसिर २८ देखि पुस २ (१४ देखि १७ डिसेम्बर) सम्म सबै जिल्ला हरियो। DHM का ती दिनका नक्सामा तराईमा कुहिरोको सङ्केत छ।",
-  "advisory_en": "On Mangsir 27 (13 Dec) Taplejung, Sankhuwasabha and Solukhumbu are orange (be prepared; snow) and Mustang, Myagdi, Manang, Gorkha, Rasuwa, Sindhupalchok and Dolakha are yellow (be updated; snow); all districts are green from Mangsir 28 to Poush 2 (14 to 17 Dec). DHM's maps for those days mark fog in the Terai.",
-  "map_note_ne": "DHM को ५ दिने चेतावनी नक्सामा ताप्लेजुङ, सङ्खुवासभा र सोलुखुम्बु सुन्तले तथा मुस्ताङ, म्याग्दी, मनाङ, गोरखा, रसुवा, सिन्धुपाल्चोक र दोलखा पहेँलो छन्; बाँकी जिल्ला हरियो। जिल्लाका रङ गतिले DHM को नक्साबाट पढेको हो; DHM ले जिल्लाको नाम लेखेको छैन।",
-  "map_note_en": "On DHM's 5-day warning map Taplejung, Sankhuwasabha and Solukhumbu are orange and Mustang, Myagdi, Manang, Gorkha, Rasuwa, Sindhupalchok and Dolakha are yellow; the other districts are green. Gati read the district colours from DHM's map; DHM does not name the districts in text.",
+  "advisory_ne": "मंसिर २७ (१३ डिसेम्बर) मा ताप्लेजुङ, सङ्खुवासभा र सोलुखुम्बुमा हिमपातको सम्भावना बढी छ (तयार रहनुहोस्); मुस्ताङ, म्याग्दी, मनाङ, गोरखा, रसुवा, सिन्धुपाल्चोक र दोलखामा हिमपात हुन सक्छ (ताजा जानकारी लिइरहनुहोस्)। मंसिर २८ देखि पुस २ (१४ देखि १७ डिसेम्बर) सम्म कुनै जिल्लामा चेतावनी छैन। ती दिनका आधिकारिक नक्सामा तराईमा कुहिरोको सङ्केत छ।",
+  "advisory_en": "On Mangsir 27 (13 Dec) snow is likely in Taplejung, Sankhuwasabha and Solukhumbu (be prepared) and possible in Mustang, Myagdi, Manang, Gorkha, Rasuwa, Sindhupalchok and Dolakha (stay informed). No district has a warning from Mangsir 28 to Poush 2 (14 to 17 Dec). The official maps for those days mark fog in the Terai.",
+  "map_note_ne": "५ दिने चेतावनी नक्साले ताप्लेजुङ, सङ्खुवासभा र सोलुखुम्बुलाई माथिल्लो तह (तयार रहनुहोस्) मा र मुस्ताङ, म्याग्दी, मनाङ, गोरखा, रसुवा, सिन्धुपाल्चोक र दोलखालाई पहिलो तह (ताजा जानकारी लिइरहनुहोस्) मा राखेको छ; बाँकी जिल्लामा चेतावनी छैन। जिल्लाको तह गतिले जल तथा मौसम विज्ञान विभागको नक्साबाट पढेको हो; विभागले जिल्लाको नाम लेखेको छैन।",
+  "map_note_en": "The 5-day warning map puts Taplejung, Sankhuwasabha and Solukhumbu at the higher level (be prepared) and Mustang, Myagdi, Manang, Gorkha, Rasuwa, Sindhupalchok and Dolakha at the first level (stay informed); the other districts have no warning. Gati read each district's level from the Department of Hydrology and Meteorology's map; the department does not name the districts in text.",
   "url_map": "https://dhm.gov.np/mfd/api/image/weather-map/2026/12/13/warning-map-day-1-1797128363646.png",
   "mfd_id": "12507"
  },
@@ -100,8 +103,8 @@
    "night_ne": "देशका हिमाली भू-भागमा साधारणतया बादल लाग्नेछ । कोशी प्रदेशको पहाडी र तराई क्षेत्र लगायत बाँकी पहाडी क्षेत्रमा आंशिक बादल लाग्नेछ। कोशी, गण्डकी र कर्णाली प्रदेशको हिमाली भू-भागका थोरै स्थानमा तथा बाँकी हिमाली भू-भागका एक-दुई स्थानमा मध्यमसम्मको वर्षा/हिमपातको सम्भावना छ। कोशी प्रदेशको पहाडी र तराईका भू-भागको एक-दुई स्थानमा हल्का वर्षाको सम्भावना छ। बिहानपख उपत्यका र खोँचहरूका साथै तराई भू-भागका धेरै स्थानमा हुस्सु/कुहिरो लाग्नेछ।",
    "night_en": "Generally cloudy in the Himalayan regions of the country. Partly cloudy in the remaining Hilly regions, including the Hilly and Terai regions of Koshi Province. Light to moderate rain/snowfall is likely at a few places in the Himalayan regions of Koshi, Gandaki and Karnali provinces and at one or two places in the remaining Himalayan regions. Light rain is likely at one or two places in the Hilly and Terai regions of Koshi Province. Mist/fog is likely at many places in the valleys and gorges, as well as in the Terai regions, during the early morning.",
    "en_by": "gati",
-   "en_note_ne": "आज DHM को आफ्नै अङ्ग्रेजी पाठ यसको नेपाली पाठसँग मिल्दैन। त्यसैले गतिले अङ्ग्रेजीमा DHM को नेपाली पाठको आफ्नै अनुवाद देखाएको छ।",
-   "en_note_en": "DHM's own English text does not match its Nepali text today. The English shown here is Gati's translation of DHM's Nepali text, not DHM's wording.",
+   "en_note_ne": "आज विभागको आफ्नै अङ्ग्रेजी पाठ यसको नेपाली पाठसँग मिल्दैन। त्यसैले गतिले अङ्ग्रेजीमा विभागको नेपाली पाठको आफ्नै अनुवाद देखाएको छ।",
+   "en_note_en": "The department's own English text does not match its Nepali text today. The English shown here is Gati's translation of the department's Nepali text, not the department's wording.",
    "dhm_day_en": "Partly cloudy conditions will prevail in the Himalayan and Hilly regions of the country, while the weather will remain mainly fair in the Terai regions. Light rainfall/snowfall is likely at one or two places in the Himalayan regions of Koshi, Gandaki and Sudurpaschim provinces. Mist/fog is likely at many places in the valleys and gorges, as well as in the Terai regions, during the early morning.",
    "dhm_night_en": "Generally cloudy conditions will prevail in the Himalayan regions of Koshi and Gandaki provinces. Partly cloudy conditions will prevail in the remaining Himalayan regions and the Hilly regions of Koshi, Bagmati, Gandaki and Lumbini provinces, while the weather will remain mainly fair in the remaining Hilly and Terai regions. Light rainfall/snowfall is likely at a few places in the Himalayan regions of Koshi and Gandaki provinces. Gusty winds are also likely at a few places in the Himalayan regions of Koshi and Gandaki provinces."
   },
@@ -376,10 +379,10 @@
   "kicker_en": "Winter notice",
   "head_ne": "हिउँद: बिहान हुस्सु/कुहिरो र चिसोमा सावधानी",
   "head_en": "Winter: take care in morning fog and cold",
-  "body_ne": "हिउँदमा तराई र उपत्यकामा बिहान हुस्सु/कुहिरो लाग्ने र उच्च हिमाली भेगमा हिमपात हुने गर्छ। यो गतिको सामान्य सूचना हो, DHM को चेतावनी होइन।",
-  "body_en": "In winter, morning mist and fog are common in the Terai and the valleys, and snow falls in the high mountains. This is a general note from Gati, not a DHM warning.",
-  "tips_label_ne": "सामान्य सुझाव (गतिका, DHM का शब्द होइनन्)",
-  "tips_label_en": "General tips (Gati's, not DHM's words)",
+  "body_ne": "हिउँदमा तराई र उपत्यकामा बिहान हुस्सु/कुहिरो लाग्ने र उच्च हिमाली भेगमा हिमपात हुने गर्छ। यो गतिको सामान्य सूचना हो, आधिकारिक चेतावनी होइन।",
+  "body_en": "In winter, morning mist and fog are common in the Terai and the valleys, and snow falls in the high mountains. This is a general note from Gati, not an official warning.",
+  "tips_label_ne": "सामान्य सुझाव (गतिका आफ्नै, आधिकारिक शब्द होइनन्)",
+  "tips_label_en": "General tips (Gati's own, not official wording)",
   "tips": [
    {
     "icon": "fog",
@@ -398,13 +401,13 @@
    },
    {
     "icon": "peak",
-    "ne": "उच्च हिमाली भेगको यात्रा अघि DHM को पूर्वानुमान हेर्नुहोस्",
-    "en": "Check DHM's forecast before travelling in the high mountains"
+    "ne": "उच्च हिमाली भेगको यात्रा अघि आधिकारिक पूर्वानुमान हेर्नुहोस्",
+    "en": "Check the official forecast before travelling in the high mountains"
    },
    {
     "icon": "phone",
-    "ne": "DHM को मौसम जानकारी फोन: ११५५",
-    "en": "DHM's weather information phone: 1155"
+    "ne": "मौसम जानकारी फोन: ११५५",
+    "en": "Weather information phone: 1155"
    }
   ]
  }

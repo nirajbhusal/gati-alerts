@@ -42,19 +42,19 @@
     const tile = (tone, icon, href, label, value, sub, foot, stale) => `<a class="ghc ${tone}${stale ? " old" : ""}" href="${R}${href}"><span class="ghci">${icon}</span><span class="ghct"><span class="ghcl">${label}</span><b class="ghcv">${value}</b>${sub ? `<span class="ghcs">${sub}</span>` : ""}<span class="ghcf">${foot}${stale || ""}</span></span></a>`;
     const ic = (k) => (G.MIC ? G.MIC(k, 20) : ""), svg = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
     const RAIN = svg('<path d="M7 15a4 4 0 0 1 .6-8A5.5 5.5 0 0 1 18 8.6 3.3 3.3 0 0 1 17.5 15z"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/>');
-    const LVN = { yellow: ["पहेँलो", "Yellow"], orange: ["सुन्तले", "Orange"], red: ["रातो", "Red"] }, LVT = { yellow: "yel", orange: "warn", red: "bad" }, LVC = { yellow: "#CA8A04", orange: "#F28C1E", red: "#DC2626" };
-    const warn = td && td.level !== "green" && LVN[td.level] ? td : null, tiles = [];
+    const LVT = { yellow: "yel", orange: "warn", red: "bad" }, LVC = { yellow: "#CA8A04", orange: "#F28C1E", red: "#DC2626" };
+    const warn = td && td.level !== "green" && LVT[td.level] ? td : null, tiles = [];
     /* weather warning: DHM's 5-day bulletin, today's day */
-    if (b5) { const src = T(`DHM · जारी ${when(b5.issued)}`, `DHM · issued ${when(b5.issued)}`), lab = T("मौसम चेतावनी", "Weather warning");
-      if (warn) { const parts = ["red", "orange", "yellow"].map((l) => [l, td.areas && td.areas[l] ? td.areas[l].length : 0]).filter((x) => x[1]).map(([l, n]) => T(`${LVN[l][0]}: ${N(n)} जिल्ला`, `${LVN[l][1]}: ${n} district${n === 1 ? "" : "s"}`));
-        tiles.push(tile(LVT[td.level], ic("weather"), "weather/", lab, parts.length ? parts.join(" · ") : T(`${LVN[td.level][0]} चेतावनी`, `${LVN[td.level][1]} warning`), E(T(td.head_ne || td.ne || "", td.head_en || td.en || "")), src, "")); }
-      else if (td) tiles.push(tile("ok", ic("weather"), "weather/", lab, T("आज चेतावनी छैन", "No warning today"), T("DHM को नक्सामा सबै जिल्ला हरियो", "All districts are green on DHM's map"), src, ""));
-      else tiles.push(tile("mute", ic("weather"), "weather/", lab, T("आजको बुलेटिन गतिमा छैन", "Gati does not hold today's bulletin"), T("DHM मा हेर्नुहोस्", "Check DHM for today"), T(`DHM · जारी ${sday(b5.issued)}`, `DHM · issued ${sday(b5.issued)}`), old(b5.issued))); }
+    if (b5) { const src = T(`आधिकारिक · जारी ${when(b5.issued)}`, `Official · issued ${when(b5.issued)}`), lab = T("मौसम चेतावनी", "Weather warning");
+      if (warn) { const parts = ["red", "orange", "yellow"].map((l) => [l, td.areas && td.areas[l] ? td.areas[l].length : 0]).filter((x) => x[1]).map(([l, n]) => T(`${N(n)} जिल्लामा ${G.wxSay(l, td)[0]}`, `${G.wxSay(l, td)[1]} in ${n} district${n === 1 ? "" : "s"}`));
+        tiles.push(tile(LVT[td.level], ic("weather"), "weather/", lab, parts.length ? parts.join(" · ") : T(...G.wxSay(td.level, td)), E(T(td.head_ne || td.ne || "", td.head_en || td.en || "")), src, "")); }
+      else if (td) tiles.push(tile("ok", ic("weather"), "weather/", lab, T("आज चेतावनी छैन", "No warning today"), T("सबै ७७ जिल्लामा चेतावनी छैन", "No warning in any of the 77 districts"), src, ""));
+      else tiles.push(tile("mute", ic("weather"), "weather/", lab, T("आजको बुलेटिन गतिमा छैन", "Gati does not hold today's bulletin"), T("मौसम विभागको साइटमा हेर्नुहोस्", "Check the weather department's site"), T(`आधिकारिक · जारी ${sday(b5.issued)}`, `Official · issued ${sday(b5.issued)}`), old(b5.issued))); }
     /* rain today: DHM's Kathmandu forecast and the wettest station it measured, only while both are today's */
     const kt = wx && wx.forecast24 && wx.forecast24.kathmandu, ob = wx && wx.station_obs;
     if (kt && isToday(kt.issued)) { const wet = ob && isToday(ob.issued) && ob.stations ? ob.stations.filter((x) => x.rain_mm > 0).sort((x, y) => y.rain_mm - x.rain_mm)[0] : null;
       const sub = [kt.day_rain_pct != null ? T(`वर्षाको सम्भावना ${N(kt.day_rain_pct)}%`, `Chance of rain ${kt.day_rain_pct}%`) : "", wet ? T(`नापिएको सबैभन्दा बढी: ${E(wet.ne)} ${N(wet.rain_mm)} मि.मि.`, `Most measured: ${E(wet.en)} ${wet.rain_mm} mm`) : ""].filter(Boolean).join(" · ");
-      tiles.push(tile("info", RAIN, "weather/", T(`आज वर्षा · ${E(kt.name_ne)}`, `Rain today · ${E(kt.name_en)}`), E(T(kt.day_ne, kt.day_en)), sub, T(`DHM पूर्वानुमान · ${when(kt.issued)}`, `DHM forecast · ${when(kt.issued)}`), "")); }
+      tiles.push(tile("info", RAIN, "weather/", T(`आज वर्षा · ${E(kt.name_ne)}`, `Rain today · ${E(kt.name_en)}`), E(T(kt.day_ne, kt.day_en)), sub, T(`आधिकारिक पूर्वानुमान · ${when(kt.issued)}`, `Official forecast · ${when(kt.issued)}`), "")); }
     /* highways: the road list, with the day it was checked */
     if (rd && rd.as_of) { const st = old(rd.as_of), nm = (r) => E(String(T(r.name_ne, r.name_en) || "").split(":")[0]), hit = routes.filter((r) => r.status === (blocked ? "blocked" : "oneway"));
       tiles.push(tile(blocked ? "bad" : oneway ? "warn" : st ? "mute" : "ok", ic("roads"), "roads/", T("राजमार्ग", "Highways"),
@@ -70,13 +70,13 @@
     if (gs.length) { const chk = rv.as_of_iso || rv.checked, dg = gs.filter((g) => g.danger && g.level >= g.danger).length, wn = gs.filter((g) => g.level >= g.warning).length, st = old(chk);
       tiles.push(tile(dg ? "bad" : wn ? "warn" : st ? "mute" : "ok", ic("rivers"), "rivers/", T("नदी", "Rivers"),
         dg ? T(`${N(dg)} केन्द्र खतराको तहमाथि`, `${dg} gauge${dg === 1 ? "" : "s"} above danger level`) : wn ? T(`${N(wn)} केन्द्र चेतावनी तहमाथि`, `${wn} gauge${wn === 1 ? "" : "s"} above warning level`) : T(`${N(gs.length)} वटै केन्द्र चेतावनी तहभन्दा तल`, `All ${gs.length} gauges below warning level`),
-        "", T(`DHM · जाँचेको ${sday(chk)}`, `DHM · checked ${sday(chk)}`), st)); }
+        "", T(`आधिकारिक · जाँचेको ${sday(chk)}`, `Official · checked ${sday(chk)}`), st)); }
     /* emergency alerts: how many are active, and when the feed was last built */
     if (al) tiles.push(tile(act.length ? "info" : "ok", ic("alerts"), "alerts/", T("आपत्कालीन सूचना", "Emergency alerts"), act.length ? T(`${N(act.length)} सूचना जारी`, `${act.length} alert${act.length === 1 ? "" : "s"} active`) : T("अहिले कुनै जारी छैन", "None active right now"), "", T(`गतिको फिड · अन्तिम अद्यावधिक ${sday(al.generated)}`, `Gati's feed · last built ${sday(al.generated)}`), old(al.generated)));
     if (!a && warn) col = LVC[td.level];
     return `<div class="ghnow" style="--k:${col}"><p class="ghlive"><i></i>${T("अहिले · आधिकारिक स्रोतअनुसार", "Right now · per official sources")}</p>
       ${a ? `<p class="ghag">${G.sevChip ? G.sevChip(a.severity) : ""}<span>${E(G.agencyOf(a))} · ${G.npt(a.sent)}</span></p><h2><a href="${R}alerts/${E(a.identifier)}/">${E(head(a))}</a></h2>${status}`
-        : warn ? `<h2><a href="${R}weather/">${T("आज DHM को मौसम चेतावनी लागू छ", "A DHM weather warning is in force today")}</a></h2><p class="ghquiet">${T("अरू कुनै आपत्कालीन सूचना अहिले जारी छैन। आजका मुख्य कुरा तल छन्।", "No other emergency alert is active right now. Today's key updates are below.")}</p>`
+        : warn ? `<h2><a href="${R}weather/">${T("आज मौसमको चेतावनी छ", "There is a weather warning today")}</a></h2><p class="ghwx">${E(T(td.where_ne || td.head_ne || "", td.where_en || td.head_en || ""))}${T("।", ".")}</p><p class="ghquiet">${T("अरू कुनै आपत्कालीन सूचना अहिले जारी छैन। आजका मुख्य कुरा तल छन्।", "No other emergency alert is active right now. Today's key updates are below.")}</p>`
         : `<h2>${T("अहिले कुनै आपत्कालीन सूचना जारी छैन", "No emergency alert is active right now")}</h2><p class="ghquiet">${T("तैपनि यात्रा अघि आजका मुख्य कुरा तल हेर्नुहोस्।", "Still, check today's key updates below before you travel.")}</p>`}
       ${tiles.length ? `<div class="ghcards" role="group" aria-label="${T("आजका मुख्य कुरा", "Today's key updates")}">${tiles.join("")}</div>` : ""}
       <p class="ghgo">${a ? `<a class="ghbtn" href="${R}alerts/${E(a.identifier)}/">${T("सूचना हेर्नुहोस्", "See the notice")} →</a>` : ""}<a class="ghbtn alt" href="${home ? R + "map/" : "#wlnow"}">${home ? T("नेपाल अहिले", "Nepal Now") : T("नक्सामा हेर्नुहोस्", "See it on the map")} ${home ? "→" : "↓"}</a></p></div>`;

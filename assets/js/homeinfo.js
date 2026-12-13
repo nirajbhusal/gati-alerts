@@ -22,8 +22,8 @@
     ${step(R + "route/", "plan", "#14202B", T("मेरो यात्रा योजना", "Plan my trip"), T("दिन, समय र सवारी राखेर कार्ड बनाउनुहोस्", "Set the day, time and vehicle, and make a card"))}</ol></section>`;
   /* what Gati holds from each agency and how old it is, read from the data files themselves */
   B.fresh = (D) => { const out = [], last = (f) => D.al.filter(f).reduce((m, a) => (a.sent > m ? a.sent : m), "");
-    if (D.wx && D.wx.bulletin5) out.push(`DHM ${T("मौसम", "weather")}: ${tm(D.wx.bulletin5.issued)}`);
-    if (D.rv) out.push(`DHM ${T("नदी", "rivers")}: ${E(T(D.rv.as_of_ne, D.rv.as_of_en))}`);
+    if (D.wx && D.wx.bulletin5) out.push(`${T("मौसम", "Weather")}: ${tm(D.wx.bulletin5.issued)}`);
+    if (D.rv) out.push(`${T("नदी", "Rivers")}: ${E(T(D.rv.as_of_ne, D.rv.as_of_en))}`);
     if (D.rd) out.push(`${T("सडक (प्रहरी, सडक विभाग)", "Roads (Police, DoR)")}: ${E(T(D.rd.as_of_ne, D.rd.as_of_en))}`);
     const pol = last((a) => a.sender === "nepalpolice.gov.np"), nsc = last((a) => a.sender === "seismonepal.gov.np");
     if (pol) out.push(`${T("नेपाल प्रहरी सूचना", "Nepal Police notice")}: ${tm(pol)}`);
@@ -41,11 +41,11 @@
     const v = D.rv; if (v && v.gauges.length) { const g = v.gauges, ok = g.filter((x) => x.level < x.warning).length;
       out.push(tile("river", "नदी", "Rivers", R + "rivers/", `${N(ok)}/${N(g.length)} <small>${T("गेज चेतावनी तहमुनि", "gauges below warning")}</small>`,
         `<span class="hgbars" aria-hidden="true">${g.map((x) => `<i style="--h:${Math.min(100, Math.round((x.level / x.danger) * 100))}%;--c:${x.level >= x.danger ? "#D7263D" : x.level >= x.warning ? "#F28C1E" : "#2E9E5B"}" title="${E(T(x.ne, x.en))}"></i>`).join("")}</span><span class="hgkey">${T("बार = सतह, खतरा तहको तुलनामा", "Bar = level against danger line")}</span>`,
-        `${T("स्रोत", "Source")}: <span>DHM</span> · ${E(T(v.as_of_ne, v.as_of_en))}`)); }
+        `${T("स्रोत", "Source")}: <span>${T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology")}</span> · ${E(T(v.as_of_ne, v.as_of_en))}`)); }
     const b5 = D.wx && D.wx.bulletin5; if (b5 && b5.days) { const worst = b5.days.reduce((m, d) => (["green", "yellow", "orange", "red"].indexOf(d.level) > ["green", "yellow", "orange", "red"].indexOf(m) ? d.level : m), "green"), lv = LV[worst] || LV.green;
       out.push(tile("sun", "५ दिनको चेतावनी", "5-day warning", R + "weather/", `<small>${T(lv[1], lv[2])}</small>`,
         `<span class="hgdots" aria-hidden="true">${b5.days.map((d) => `<i style="--c:${(LV[d.level] || LV.green)[0]}"></i>`).join("")}</span>`,
-        `${T("स्रोत", "Source")}: DHM · ${T("जारी", "issued")} ${tm(b5.issued)}`)); }
+        `${T("स्रोत", "Source")}: ${T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology")} · ${T("जारी", "issued")} ${tm(b5.issued)}`)); }
     const rd = D.rd; if (rd && rd.routes) { const c = { open: 0, oneway: 0, blocked: 0, none: 0 }; rd.routes.forEach((r) => (c[r.status] = (c[r.status] || 0) + 1)); const n = rd.routes.length, pc = (k) => ((c[k] || 0) / n) * 100;
       out.push(tile("road", "सडक", "Roads", R + "roads/", `${N(c.open)}/${N(n)} <small>${T("मुख्य सडक खुला", "main roads open")}</small>`,
         `<span class="hgstack" aria-hidden="true"><i style="width:${pc("open")}%;--c:#2E9E5B"></i><i style="width:${pc("oneway")}%;--c:#F28C1E"></i><i style="width:${pc("blocked")}%;--c:#D7263D"></i><i style="width:${pc("none")}%;--c:#C9D3DD"></i></span><span class="hgkey">${T("एकतर्फी", "One way")} ${N(c.oneway)} · ${T("बन्द", "Blocked")} ${N(c.blocked || 0)} · ${T("पुष्टि छैन", "Not confirmed")} ${N(c.none)}</span>`,
@@ -55,8 +55,8 @@
     out.push(`<a class="hgt" href="${R}alerts/"><span class="hgh">${G.hic("bell")}<b>${T("चालु सूचना, निकाय अनुसार", "Active notices by agency")}</b></span><ul class="hgag">${row("DHM", dhm.length, dhm.length ? tm(last(dhm)) : "")}${row("NDRRMA", nd.length, nd.length ? tm(last(nd)) : "")}${row(T("नेपाल प्रहरी", "Nepal Police"), pol.length, pol.length ? tm(last(pol)) : "")}${c ? row("CAAN", c.notices, T("जाँचेको", "checked") + " " + tm(c.checked)) : ""}</ul><span class="meta">${T("प्रत्येक निकायको संख्या छुट्टै; कहिल्यै जोडिँदैन।", "Each agency's count is separate; never added together.")}</span></a>`);
     return `<h2 class="hgt0">${T("आजको झलक", "Today at a glance")}</h2><div class="hglg">${out.join("")}</div>`; };
   B.rivers = (D) => { const v = D.rv; if (!v) return ""; const hot = v.gauges.filter((g) => g.level >= g.warning); if (!hot.length) return "";
-    const src = `<span class="meta">${T("स्रोत", "Source")}: <a href="${E(v.url)}" target="_blank" rel="noopener">DHM</a> · ${E(T(v.as_of_ne, v.as_of_en))}</span>`;
-    return `<b>${T("नदी", "Rivers")}:</b> ` + (hot.length ? hot.map((g) => `${E(T(g.ne, g.en))} ${N(g.level)} m ${g.level >= g.danger ? `<span class="sev sev-Extreme">${T("खतरा तह", "danger level")}</span>` : `<span class="sev sev-Moderate">${T("चेतावनी तह", "warning level")}</span>`}`).join(" · ") : T("चेतावनी वा खतरा तहमा कुनै DHM मापन केन्द्र छैन।", "No DHM gauge at warning or danger level.")) + " " + src; };
+    const src = `<span class="meta">${T("स्रोत", "Source")}: <a href="${E(v.url)}" target="_blank" rel="noopener">${T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology")}</a> · ${E(T(v.as_of_ne, v.as_of_en))}</span>`;
+    return `<b>${T("नदी", "Rivers")}:</b> ` + (hot.length ? hot.map((g) => `${E(T(g.ne, g.en))} ${N(g.level)} m ${g.level >= g.danger ? `<span class="sev sev-Extreme">${T("खतरा तह", "danger level")}</span>` : `<span class="sev sev-Moderate">${T("चेतावनी तह", "warning level")}</span>`}`).join(" · ") : T("चेतावनी वा खतरा तहमा कुनै नदी मापन केन्द्र छैन।", "No river gauge at warning or danger level.")) + " " + src; };
   B.quake = (D) => { const q = D.al.filter((a) => a.sender === "seismonepal.gov.np" && parseFloat((a.info.en.params || {})["gati:magnitude"]) >= 4).sort((a, b) => (a.sent < b.sent ? 1 : -1))[0];
     if (!q) return `<b>${T("भूकम्प", "Earthquake")}:</b> ${T("NSC को M4 माथिको हालको भूकम्प छैन।", "No recent NSC quake above M4.")}`;
     const i = q.info[G.lang === "ne" ? "ne" : "en"] || q.info.en;

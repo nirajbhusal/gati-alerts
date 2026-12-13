@@ -252,6 +252,13 @@
   /* DHM warning level for one district on one day of the 5-day bulletin. A day may list districts by level (areas,
      read from DHM's map), or provinces, or neither (the whole country at the day's level). */
   G.wxLevel = (d, code) => { if (!d || d.level === "green") return "green"; if (d.areas) return ["red", "orange", "yellow"].find((l) => (d.areas[l] || []).includes(code)) || "green"; return !d.provinces || d.provinces.includes(String(code).slice(0, 4)) ? d.level : "green"; };
+  /* A warning level said in plain words. The colour (yellow, orange, red) is the issuing department's indicator: it stays
+     in the data and as a colour cue on the page, and is never used as wording. With a hazard on the day ("snow") the
+     words say what may happen; without one they say what to do. Each returns [Nepali, English]. */
+  G.WXHZ = { snow: ["हिमपात", "Snow"], rain: ["भारी वर्षा", "Heavy rain"], wind: ["हावाहुरी", "Strong wind"], fog: ["बाक्लो कुहिरो", "Dense fog"], cold: ["शीतलहर", "Cold wave"] };
+  G.wxDo = (lv) => ({ green: ["चेतावनी छैन", "No warning"], yellow: ["ताजा जानकारी लिइरहनुहोस्", "Stay informed"], orange: ["तयार रहनुहोस्", "Be prepared"], red: ["तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe"] }[lv] || ["", ""]);
+  G.wxSay = (lv, d) => { const h = G.WXHZ[d && d.hazard]; if (!h || lv === "green" || !G.wxDo(lv)[0]) return G.wxDo(lv);
+    return { yellow: [h[0] + " हुन सक्छ", h[1] + " possible"], orange: [h[0] + "को सम्भावना बढी", h[1] + " likely"], red: [h[0] + " हुँदै छ", h[1] + " expected"] }[lv]; };
   /* Stale chip: data whose source time is older than 24 h, in the Reported colour */
   G.isStale = (iso, h = 24) => !iso || Date.now() - Date.parse(iso) > h * 36e5;
   G.staleChip = (iso, h = 24) => { if (!G.isStale(iso, h)) return ""; const d = new Date(Date.parse(iso) + 345 * 6e4), MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], MN = ["जनवरी","फेब्रुअरी","मार्च","अप्रिल","मे","जुन","जुलाई","अगस्ट","सेप्टेम्बर","अक्टोबर","नोभेम्बर","डिसेम्बर"];
@@ -372,21 +379,20 @@
     const st = d0 && d0.level !== "green" ? "warn" : d0 ? "calm" : "season", id = today + ":" + st + ":" + (b5 ? b5.mfd_id || b5.issued : "");
     let off = ""; try { off = sessionStorage.getItem(WXN_KEY) || ""; } catch (e) {}
     if (off === id) { wxn.hidden = true; wxn.innerHTML = ""; return; }
-    const LVW = { yellow: ["पहेँलो: अद्यावधिक रहनुहोस्", "Yellow: be updated"], orange: ["सुन्तले: सतर्क रहनुहोस्", "Orange: be prepared"], red: ["रातो: कारबाही गर्नुहोस्", "Red: take action"] };
     const lv = st === "warn" ? d0.level : st === "calm" ? "green" : "info", txt = st === "warn" ? d0.ne + " " + d0.en : "";
     const icon = st === "warn" ? (/snow|हिमपात/i.test(txt) ? "snow" : /fog|कुहिरो|हुस्सु/i.test(txt) ? "fog" : "rain") : st === "calm" ? "ok" : "snow";
     const kick = st === "warn" ? T("आजको मौसम चेतावनी", "Today's weather warning") : T(nt.kicker_ne, nt.kicker_en);
-    const head = st === "warn" ? T(d0.head_ne || "DHM मौसम चेतावनी", d0.head_en || "DHM weather warning") : st === "calm" ? T("आज DHM को मौसम चेतावनी छैन", "No DHM weather warning today") : T(nt.head_ne, nt.head_en);
-    const body = st === "warn" ? T(d0.ne, d0.en) + T("।", ".") + (d0.areas ? " " + T("जिल्लाका नाम गतिले DHM को नक्साबाट पढेको हो।", "Gati read the district names from DHM's map.") : "")
-      : T(nt.body_ne, nt.body_en) + (st === "season" ? " " + T("आजको DHM बुलेटिन गतिमा छैन; DHM मा हेर्नुहोस्।", "Gati does not hold DHM's bulletin for today; check DHM.") : "");
-    const src = b5 && st !== "season" ? `<span class="wxnsrc">${G.trustChip(b5.trust || "Official")}<span>${T("जल तथा मौसम विज्ञान विभाग", "DHM")} · ${T("जारी", "issued")} ${G.npt(b5.issued)}</span></span>` : "";
+    const head = st === "warn" ? T(d0.head_ne || G.wxSay(d0.level, d0)[0], d0.head_en || G.wxSay(d0.level, d0)[1]) : st === "calm" ? T("आज मौसम चेतावनी छैन", "No weather warning today") : T(nt.head_ne, nt.head_en);
+    const body = st === "warn" ? T(d0.ne, d0.en) + T("।", ".") + (d0.areas ? " " + T("जिल्लाका नाम गतिले आधिकारिक चेतावनी नक्साबाट पढेको हो।", "Gati read the district names from the official warning map.") : "")
+      : T(nt.body_ne, nt.body_en) + (st === "season" ? " " + T("आजको मौसम बुलेटिन गतिमा छैन; मौसम विभागको साइटमा हेर्नुहोस्।", "Gati does not hold today's weather bulletin; check the weather department's site.") : "");
+    const src = b5 && st !== "season" ? `<span class="wxnsrc">${G.trustChip(b5.trust || "Official")}<span>${T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology")} · ${T("जारी", "issued")} ${G.npt(b5.issued)}</span></span>` : "";
     const tips = (nt.tips || []).map((t) => `<li>${wxnIc(t.icon, 18)}<span>${E(T(t.ne, t.en))}</span></li>`).join("");
     wxn.hidden = false;
     wxn.innerHTML = `<div class="wrap"><section class="wxnc lv-${lv}" aria-label="${E(T("मौसम सूचना", "Weather notice"))}">
       <span class="wxnart" aria-hidden="true">${wxnIc(icon, 34)}</span>
-      <div class="wxnt"><p class="wxnk"><i aria-hidden="true"></i>${E(kick)}${st === "warn" ? `<b>${E(T(...(LVW[d0.level] || LVW.yellow)))}</b>` : ""}</p>
+      <div class="wxnt"><p class="wxnk"><i aria-hidden="true"></i>${E(kick)}${st === "warn" ? `<b>${E(T(...G.wxDo(d0.level)))}</b>` : ""}</p>
         <p class="wxnh">${E(head)}</p><p class="wxns">${E(body)}</p>${src}</div>
-      <div class="wxnact">${PAGE === "weather" ? "" : `<a class="wxnbtn" href="${ROOT}weather/">${T("मौसम पृष्ठ", "Weather page")} →</a>`}${b5 ? `<a class="wxnlink" href="${E(b5.url)}" target="_blank" rel="noopener">${T("DHM स्रोत", "DHM source")} ↗</a>` : ""}</div>
+      <div class="wxnact">${PAGE === "weather" ? "" : `<a class="wxnbtn" href="${ROOT}weather/">${T("मौसम पृष्ठ", "Weather page")} →</a>`}${b5 ? `<a class="wxnlink" href="${E(b5.url)}" target="_blank" rel="noopener">${T("आधिकारिक स्रोत", "Official source")} ↗</a>` : ""}</div>
       ${tips ? `<details class="wxntips"><summary>${wxnIc("warm", 18)}<span>${E(T(nt.tips_label_ne, nt.tips_label_en))}</span></summary><ul>${tips}</ul></details>` : ""}
       <button type="button" class="wxnx" aria-label="${E(T("यो सूचना बन्द गर्नुहोस्", "Close this notice"))}">×</button></section></div>`;
     /* tips open on a wide screen, folded on a phone so the bar stays short */

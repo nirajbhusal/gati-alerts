@@ -1,6 +1,6 @@
 <!doctype html><html lang="ne"><head><meta charset="utf-8"><script>/* first paint: theme before CSS applies */try{var t=localStorage.getItem("gati-theme-pref")||localStorage.getItem("gati-theme")||"paper";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(["paper","light","dark"].indexOf(t)<0)t="light";document.documentElement.dataset.theme=t}catch(e){}try{document.documentElement.lang=localStorage.getItem("gati-lang")==="en"?"en":"ne"}catch(e){document.documentElement.lang="ne"}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>मौसम र हावा · Weather &amp; air · गति Gati</title><meta name="description" content="Gati weather: DHM forecast and warnings with source and time, district warning map, rainfall and a 3-day outlook for your district.">
-<meta property="og:title" content="मौसम र हावा · Weather &amp; air · गति Gati"><meta property="og:description" content="Gati weather: DHM forecast and warnings with source and time, district warning map, rainfall and a 3-day outlook for your district."><meta property="og:type" content="website">
+<title>मौसम र हावा · Weather &amp; air · गति Gati</title><meta name="description" content="Gati weather: official forecast and warnings with source and time, district warning map, rainfall and a 3-day outlook for your district.">
+<meta property="og:title" content="मौसम र हावा · Weather &amp; air · गति Gati"><meta property="og:description" content="Gati weather: official forecast and warnings with source and time, district warning map, rainfall and a 3-day outlook for your district."><meta property="og:type" content="website">
 <meta property="og:url" content="https://gatialerts.com/weather/"><meta name="theme-color" content="#0B1424">
 <link rel="icon" href="../assets/img/brand/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="../assets/img/brand/favicon-64.png" sizes="64x64" type="image/png"><link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="preload" href="../assets/fonts/mukta-latin-bef5c820.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/inter-latin-f11d729b.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/mukta-devanagari-5591b6d0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/mukta-devanagari-7cefa967.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/gati.css"><link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
@@ -11,14 +11,14 @@
 <meta property="og:image:alt" content="गति Gati: सही सूचना, सही समयमा । The right alert, right on time.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="मौसम र हावा · Weather &amp; air · गति Gati">
-<meta name="twitter:description" content="Gati weather: DHM forecast and warnings with source and time, district warning map, rainfall and a 3-day outlook for your district.">
+<meta name="twitter:description" content="Gati weather: official forecast and warnings with source and time, district warning map, rainfall and a 3-day outlook for your district.">
 <meta name="twitter:image" content="https://gatialerts.com/assets/img/brand/og-cover.png?v=2">
 </head><body data-page="weather" data-root="../"><main id="main" class="wrap dash">
-<div class="hero"><h1><span class="ne-only">मौसम र हावा</span><span class="en-only">Weather and air</span></h1><p class="lead"><span class="ne-only">जल तथा मौसम विज्ञान विभागको पूर्वानुमान र चेतावनी, स्रोत र समयसहित।</span><span class="en-only">DHM forecasts and warnings, with source and time.</span></p></div>
+<div class="hero"><h1><span class="ne-only">मौसम र हावा</span><span class="en-only">Weather and air</span></h1><p class="lead"><span class="ne-only">जल तथा मौसम विज्ञान विभागको पूर्वानुमान र चेतावनी, स्रोत र समयसहित।</span><span class="en-only">Forecasts and warnings from the Department of Hydrology and Meteorology, with source and time.</span></p></div>
 
 <div class="mydist" id="mydist"></div>
-<section class="card wxdist" id="wxdist" aria-label="आजको DHM चेतावनी, जिल्लाअनुसार · Today's DHM warning by district" hidden></section>
-<div class="fgrid two wxpair"><section class="card wxcast" id="wxcast" aria-label="DHM पूर्वानुमान, चेतावनी होइन"></section><section class="card" id="wxmine"></section></div>
+<section class="card wxdist" id="wxdist" aria-label="आजको मौसम चेतावनी, जिल्लाअनुसार · Today's weather warning by district" hidden></section>
+<div class="fgrid two wxpair"><section class="card wxcast" id="wxcast" aria-label="आधिकारिक पूर्वानुमान, चेतावनी होइन"></section><section class="card" id="wxmine"></section></div>
 <section class="card" id="wxfc"></section>
 
 

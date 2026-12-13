@@ -39,7 +39,7 @@
       const city = k ? `<span class="tdtxt td24"><b>${E(T(k.name_ne, k.name_en))}</b> · ${T("दिउँसो", "Day")}: ${mark}${E(kd)}${k.day_rain_pct != null ? ` (${T("वर्षा", "rain")} ${N(k.day_rain_pct)}%)` : ""} · ${T("राति", "Night")}: ${E(kn)}</span>` : "";
       const land = cd ? `<span class="tdtxt td24c">${T("देशभर", "Country")}: ${E(cd)}</span>` : "";
       rows.push(row("f24" + (flag(kd) || flag(kn) ? " tdwarn" : ""), "weather/", T("आजको पूर्वानुमान", "Today's forecast"), city + land,
-        `DHM · ${st24 ? LC() : ""}${G.npt(iss)} ${G.trustChip("Official")} <span class="tdsep">${T("यो DHM को पूर्वानुमान हो, चेतावनी होइन।", "This is DHM's forecast, not a warning.")}</span>`, st24)); }
+        `${st24 ? LC() : ""}${G.npt(iss)} ${G.trustChip("Official")} <span class="tdsep">${T("यो आधिकारिक पूर्वानुमान हो, चेतावनी होइन।", "This is the official forecast, not a warning.")}</span>`, st24)); }
     if (nowc) { const w = WTXT(nowc.code), big = WRANK(nowc.code) >= 7;
       rows.push(row("nowc" + (big ? " tdmodel-hi" : ""), "weather/", T("अबको ३ घण्टा", "Next 3 hours"),
         `<span class="tdtxt"><b>${E(dn || T("काठमाडौँ", "Kathmandu"))}</b> · ${big ? '<span class="tdflag" aria-hidden="true">⚡</span> ' : ""}${T(w[0], w[1])}${nowc.prob != null ? ` · ${T("वर्षाको सम्भावना", "rain chance")} ${N(nowc.prob)}%` : ""}</span>`,
@@ -53,8 +53,8 @@
         return `<span class="tdday${d.ad === ad ? " now" : ""}"><span class="tddn">${E(d.ad === ad ? T("आज", "Today") : T(d.bs.split(" ").pop(), BS.WE[new Date(d.ad + "T12:00:00Z").getUTCDay()].slice(0, 3)))}</span><span class="tdwi" title="${E(T(d.ne, d.en))}">${ICO[icoOf(d)]}</span><i class="tdlv" style="background:${LVC[d.level] || LVC.green}"></i>`
           + (mx != null ? `<span class="tdtr"><b>${N(Math.round(mx))}°</b><span class="tdtb"><i style="bottom:${((mn - lo) / sp * 100).toFixed(0)}%;top:${((hi - mx) / sp * 100).toFixed(0)}%"></i></span><span>${N(Math.round(mn))}°</span></span><span class="tdrp" title="${T("वर्षाको सम्भावना", "Rain chance")}"><svg viewBox="0 0 10 12" width="8" height="10" aria-hidden="true"><path d="M5 1C3 4.5 1.5 6.3 1.5 8a3.5 3.5 0 0 0 7 0C8.5 6.3 7 4.5 5 1z" fill="#2F6FED"/></svg>${N(rp == null ? "-" : rp)}%</span>` : "") + `</span>`; }).join("")}</span>`;
       rows.push(row("wx", "weather/", T("मौसम", "Weather"), `<span class="tdtxt">${E(T(td.ne, td.en))}</span>${strip}`,
-        `DHM · ${st ? LC() : ""}${G.npt(b5.issued)} ${G.trustChip(b5.trust || "Official")}${fc ? ` <span class="tdsep">${T("तापक्रम, वर्षा सम्भावना", "Temp, rain chance")}: Open-Meteo${dn ? " · " + E(dn) : ""} · ${G.npt(fc.t)} ${G.trustChip("Model")}</span>` : ""}`, st)); }
-    else rows.push(row("wx", "weather/", T("मौसम", "Weather"), T("DHM बुलेटिन उपलब्ध छैन", "DHM bulletin not available"), WX && WX.checked ? LC() + G.npt(WX.checked) : "", true));
+        `${st ? LC() : ""}${G.npt(b5.issued)} ${G.trustChip(b5.trust || "Official")}${fc ? ` <span class="tdsep">${T("तापक्रम, वर्षा सम्भावना", "Temp, rain chance")}: Open-Meteo${dn ? " · " + E(dn) : ""} · ${G.npt(fc.t)} ${G.trustChip("Model")}</span>` : ""}`, st)); }
+    else rows.push(row("wx", "weather/", T("मौसम", "Weather"), T("मौसम बुलेटिन उपलब्ध छैन", "Weather bulletin not available"), WX && WX.checked ? LC() + G.npt(WX.checked) : "", true));
     /* alerts: one segmented bar per agency, never summed across agencies */
     const act = AL ? AL.alerts.filter(isAct) : [], by = {};
     act.forEach((a) => { const k = G.agencyOf(a); (by[k] = by[k] || {})[a.severity] = (by[k][a.severity] || 0) + 1; });
@@ -78,7 +78,7 @@
       const gauge = (g) => { const mx = g.danger * 1.15, col = g.level >= g.danger ? "#D93025" : g.level >= g.warning ? "#F28C1E" : "#2F6FED";
         return `<span class="tdgg"><span class="tdggn">${E(T(g.ne, g.en))}</span><span class="tdggb"><i style="width:${Math.min(100, g.level / mx * 100).toFixed(0)}%;background:${col}"></i><u style="left:${(g.warning / mx * 100).toFixed(0)}%" title="${T("चेतावनी", "Warning")}"></u><u class="d" style="left:${(g.danger / mx * 100).toFixed(0)}%" title="${T("खतरा", "Danger")}"></u></span><span class="tdggv">${N(g.level.toFixed(1))}/${N(g.danger.toFixed(1))} m</span></span>`; };
       rows.push(row("rv", "rivers/", T("नदी", "Rivers"), `<span class="tdggs">${top.map(gauge).join("")}</span><span class="tdkey"><span><u></u>${T("चेतावनी", "Warning")}</span><span><u class="d"></u>${T("खतरा तह", "Danger level")}</span></span>`,
-        `DHM · ${st ? LC() : ""}${E(T(RV.as_of_ne, RV.as_of_en))} ${G.trustChip("Official")}${G.staleChip(RV.as_of + "T12:00:00" + G.tzIso)}`, st || G.isStale(RV.as_of + "T12:00:00" + G.tzIso))); }
+        `${st ? LC() : ""}${E(T(RV.as_of_ne, RV.as_of_en))} ${G.trustChip("Official")}${G.staleChip(RV.as_of + "T12:00:00" + G.tzIso)}`, st || G.isStale(RV.as_of + "T12:00:00" + G.tzIso))); }
     /* latest quake with magnitude chip */
     const q = AL ? AL.alerts.filter((a) => a.hazard === "earthquake").sort((a, b) => b.sent.localeCompare(a.sent))[0] : null;
     if (q) { const qi = q.info[G.lang] || q.info.ne, mg = ((q.info.en.params || {})["gati:magnitude"]) || "", mv = parseFloat(String(mg).replace(/^M\s*/i, "")) || 0, ar = q.areas[0] ? (q.areas[0][G.lang] || q.areas[0].en) : "";

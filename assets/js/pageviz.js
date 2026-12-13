@@ -20,21 +20,21 @@
     rivers([rv]) { if (!rv || !rv.gauges) return ""; const g = rv.gauges, dg = g.filter((x) => x.level >= x.danger).length, wn = g.filter((x) => x.level >= x.warning && x.level < x.danger).length;
       return V.answer({ tone: dg ? "bad" : wn ? "warn" : "calm", word: dg ? T("खतरा", "Danger") : wn ? T("चेतावनी", "Warning") : T("सामान्य", "Normal"),
         say: dg ? T(N(dg) + " केन्द्र खतरा तहमाथि छन्।", dg + (dg === 1 ? " station is" : " stations are") + " above danger level.") : wn ? T(N(wn) + " केन्द्र चेतावनी तहमाथि छन्।", wn + (wn === 1 ? " station is" : " stations are") + " above warning level.") : T("तल देखाइएका सबै " + N(g.length) + " केन्द्र चेतावनी तहभन्दा तल छन्।", "All " + g.length + " stations shown below are under their warning level."),
-        sub: T("यी पढाइ पुराना हुन सक्छन्; समय तल हेर्नुहोस्।", "These readings can be old; check the time below."), source: T("DHM नदी निगरानी", "DHM river watch"), url: rv.url, time: E(T(rv.as_of_ne, rv.as_of_en)) }); },   /* the levels themselves are drawn by rivers.js, right below */
+        sub: T("यी पढाइ पुराना हुन सक्छन्; समय तल हेर्नुहोस्।", "These readings can be old; check the time below."), source: T("जल तथा मौसम विज्ञान विभाग, नदी निगरानी", "Dept. of Hydrology and Meteorology, river watch"), url: rv.url, time: E(T(rv.as_of_ne, rv.as_of_en)) }); },   /* the levels themselves are drawn by rivers.js, right below */
     weather([wx]) { if (!wx) return ""; const b5 = wx.bulletin5, out = [];
       if (b5 && b5.days) { const worst = ["red", "orange", "yellow"].find((l) => b5.days.some((d) => d.level === l)), L = V.LEVEL[worst || "green"], wdays = b5.days.filter((d) => d.level !== "green");
         out.push(V.answer({ tone: worst === "red" ? "bad" : worst ? "warn" : "calm", word: T(L[1], L[2]),
-          say: worst ? T("DHM को ५ दिने नक्सामा " + wdays.map((d) => d.bs).join(", ") + " मा चेतावनी छ।", "DHM's 5-day maps carry a warning on " + wdays.map((d) => G.bsDay(d)).join(", ") + ".") : T("DHM को ५ दिने नक्सामा पाँचै दिन देशभर कुनै मौसम चेतावनी छैन।", "DHM's 5-day maps show no weather warning anywhere on all five days."),
-          sub: E(T(b5.advisory_ne, b5.advisory_en) || ""), source: T("जल तथा मौसम विज्ञान विभाग", "DHM"), url: b5.url, time: T("जारी", "issued") + " " + G.npt(b5.issued) })); }
+          say: worst ? T(wdays.map((d) => d.bs).join(", ") + " मा मौसम चेतावनी छ।", "There is a weather warning on " + wdays.map((d) => G.bsDay(d)).join(", ") + ".") : T("पाँचै दिन देशभर कुनै मौसम चेतावनी छैन।", "No weather warning anywhere on all five days."),
+          sub: E(T(b5.advisory_ne, b5.advisory_en) || ""), source: T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology"), url: b5.url, time: T("जारी", "issued") + " " + G.npt(b5.issued) })); }
       if (b5 && b5.days) { const today = day(Date.now());
-        out.push(V.card({ title: T("DHM को ५ दिने मौसम चेतावनी", "DHM 5-day weather warning"), body: V.daystrip(b5.days.map((d) => ({ top: wd(d.ad), sub: G.lang === "ne" ? d.bs.replace(/^\S+\s/, "") : String(Number(d.ad.slice(8))), level: d.level, today: d.ad === today }))),
-          source: T("जल तथा मौसम विज्ञान विभाग", "DHM"), url: b5.url, time: T("जारी", "issued") + " " + G.npt(b5.issued) })); }
+        out.push(V.card({ title: T("५ दिने मौसम चेतावनी", "5-day weather warning"), body: V.daystrip(b5.days.map((d) => ({ top: wd(d.ad), sub: G.lang === "ne" ? d.bs.replace(/^\S+\s/, "") : String(Number(d.ad.slice(8))), level: d.level, today: d.ad === today }))),
+          source: T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology"), url: b5.url, time: T("जारी", "issued") + " " + G.npt(b5.issued) })); }
       const o = wx.station_obs;
       if (o && o.stations && o.stations.length) { const wet = o.stations.filter((s) => s.rain_mm > 0).sort((a, b) => b.rain_mm - a.rain_mm), dry = o.stations.length - wet.length, top = wet[0];
-        out.push(V.card({ title: T("DHM केन्द्रमा नापिएको वर्षा", "Rain measured at DHM stations"),
+        out.push(V.card({ title: T("मौसम केन्द्रमा नापिएको वर्षा", "Rain measured at weather stations"),
           say: top ? T(top.ne + " मा " + N(top.rain_mm) + " मि.मि.; " + N(dry) + " केन्द्रमा वर्षा भएन।", top.en + " recorded " + top.rain_mm + " mm; " + dry + " of " + o.stations.length + " stations recorded no rain.") : T("सबै " + N(o.stations.length) + " केन्द्रमा वर्षा भएन।", "None of the " + o.stations.length + " stations recorded rain."),
           body: wet.length ? V.raintubes(wet.slice(0, 8).map((s) => ({ name: T(s.ne, s.en), v: s.rain_mm })), T(" मि.मि.", " mm")) : "",
-          source: T("जल तथा मौसम विज्ञान विभाग, केन्द्रको अवलोकन", "DHM station observations"), url: o.url, time: T("अवलोकन", "observation of") + " " + G.npt(o.issued) + " · " + T("नापिएको, पूर्वानुमान होइन", "measured, not a forecast") })); }
+          source: T("जल तथा मौसम विज्ञान विभाग, केन्द्रको अवलोकन", "Dept. of Hydrology and Meteorology, station observations"), url: o.url, time: T("अवलोकन", "observation of") + " " + G.npt(o.issued) + " · " + T("नापिएको, पूर्वानुमान होइन", "measured, not a forecast") })); }
       return out.join(""); },
     roads([rd]) { if (!rd || !rd.routes) return ""; const c = (s) => rd.routes.filter((r) => r.status === s), bl = c("blocked"), ow = c("oneway"), nm = (r) => E(T(r.name_ne, r.name_en));
       return V.answer({ tone: bl.length ? "bad" : ow.length ? "warn" : "calm", word: bl.length ? T("अवरुद्ध", "Blocked") : ow.length ? T("एकतर्फी", "One-way") : T("अवरोध छैन", "No blockage"),

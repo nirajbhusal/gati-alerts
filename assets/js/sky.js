@@ -28,11 +28,11 @@
     let c = el.querySelector(":scope > .skycap");
     if (!S.on || el.matches("header.top")) { if (c) c.remove(); return; }
     const w = WXL[S.wx] || WXL.clear, src = S.src;
-    const who = !src ? T("DHM बुलेटिन उपलब्ध छैन", "DHM bulletin not available") : src.k === "preview" ? `${T("पूर्वावलोकन", "Preview")}, DHM ${hm(src.t)}` : `DHM${src.k === "observed" ? T(" अवलोकन", " observation") : ""}, ${hm(src.t)}`;
+    const who = !src ? T("मौसम बुलेटिन उपलब्ध छैन", "Weather bulletin not available") : src.k === "preview" ? `${T("पूर्वावलोकन", "Preview")}, ${T("आधिकारिक", "official")} ${hm(src.t)}` : `${T("आधिकारिक", "Official")}${src.k === "observed" ? T(" अवलोकन", " observation") : ""}, ${hm(src.t)}`;
     const dn = S.dist ? T(S.dist.ne, S.dist.en) : "";
     const txt = `${T("आकाशको झल्को", "Sky look")}: ${T(w[0], w[1])}${dn ? " · " + dn : ""} · ${who}`;
     if (!c) { c = document.createElement(el.matches(".tdrow") ? "span" : "p"); c.className = "skycap"; el.appendChild(c); }
-    if (c.textContent !== txt) { c.textContent = txt; c.title = T("यो रङ DHM को आधिकारिक मौसम र नेपाल समयअनुसार मात्र हो; सूचना होइन।", "This tint follows DHM's official weather and Nepal time only; it is not an alert."); }
+    if (c.textContent !== txt) { c.textContent = txt; c.title = T("यो रङ आधिकारिक मौसम र नेपाल समयअनुसार मात्र हो; सूचना होइन।", "This tint follows the official weather and Nepal time only; it is not an alert."); }
   }
   /* The header no longer takes the sky look; only the weather cards do. */
   function hosts() { return [document.querySelector("#today .td-wx"), document.getElementById("wx5")].filter(Boolean); }

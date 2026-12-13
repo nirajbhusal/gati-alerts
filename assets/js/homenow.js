@@ -1,12 +1,12 @@
 /* Nepal Now. On its own page (with the map and the Patro): one sentence for the day and a row of what is actually
    in force (largest first). On Home: the sentence only, leading to that page. On a quiet day the row is one calm line, not a wall of
    green cards. The steady numbers and charts follow in Nepal at a glance. Everything here is the official data Gati
-   already relays (alerts, roads, the DHM 5-day warning); nothing is inferred. */
+   already relays (alerts, roads, the 5-day warning); nothing is inferred. */
 (function () {
   const G = window.Gati, main = document.querySelector("main.homev3"), old = document.getElementById("hmap"), slot = document.getElementById("hnowslot"), page = !!slot; if (!G || (!page && (!main || !old))) return;
   const T = (ne, en) => (G.lang === "ne" ? ne : en), E = G.esc, N = (v) => G.num(String(v)), R = G.root;
   const box = slot || document.createElement("section"); if (!page) { box.id = "hnow"; box.className = "hnow"; old.before(box); } box.setAttribute("aria-live", "polite");
-  const RK = { Extreme: 4, Severe: 3, Moderate: 2, Minor: 1, Unknown: 0 }, WLC = { yellow: "#d4a100", orange: "#f28c1e", red: "#dc2626" }, WLN = { yellow: ["पहेँलो", "Yellow"], orange: ["सुन्तले", "Orange"], red: ["रातो", "Red"] };
+  const RK = { Extreme: 4, Severe: 3, Moderate: 2, Minor: 1, Unknown: 0 }, WLC = { yellow: "#d4a100", orange: "#f28c1e", red: "#dc2626" };
   let D = null;
   const ico = (id, col) => `<span class="hnico" style="--c:${col}" aria-hidden="true">${G.MIC ? G.MIC(id, 22) : ""}</span>`;
   const place = (a) => { const i = a.info[G.lang] || a.info.ne; if (/dhm-5day-bulletin/.test(a.identifier || "")) return [G.headline(a, i), ""]; const hd = String(i.headline || ""), k = hd.indexOf(":"); return [k > 0 ? hd.slice(0, k).trim() : hd, k > 0 ? hd.slice(k + 1).trim() : ""]; };
@@ -31,7 +31,7 @@
       cards.push(`<a class="hnc" href="${R}alerts/${a.identifier}/" style="--c:${c}">${ico("alerts", c)}<div><p class="hnk">${T(...(G.SEV[a.severity] || G.SEV.Unknown))}</p><b>${E(p[0])}</b><span>${E(p[1] || ds.slice(0, 4).join(", "))}</span><small>${E(G.agencyOf(a))} · ${G.npt(a.sent)}</small></div></a>`); });
     if (blocked.length || oneway.length) { const L = [...blocked, ...oneway], c = blocked.length ? "#dc2626" : "#f59e0b";
       cards.push(`<a class="hnc" href="${R}roads/" style="--c:${c}">${ico("roads", c)}<div><p class="hnk">${T("सडक", "Roads")}</p><b>${blocked.length ? T(`${N(blocked.length)} अवरुद्ध`, `${blocked.length} blocked`) + (oneway.length ? " · " : "") : ""}${oneway.length ? T(`${N(oneway.length)} एकतर्फी`, `${oneway.length} one-way`) : ""}</b><span>${E(L.slice(0, 2).map((r) => T(r.name_ne, r.name_en)).join("; "))}${L.length > 2 ? " +" + N(L.length - 2) : ""}</span><small>${E(T(D.rd.as_of_ne, D.rd.as_of_en))}</small></div></a>`); }
-    if (worst) cards.push(`<a class="hnc" href="${R}weather/" style="--c:${WLC[worst]}">${ico("weather", WLC[worst])}<div><p class="hnk">${T("DHM मौसम चेतावनी", "DHM weather warning")}</p><b>${T(...WLN[worst])}: ${wdays.map((x) => G.lang === "ne" ? x.bs : new Date(x.ad + "T12:00:00" + G.tzIso).toLocaleDateString("en-GB", { day: "numeric", month: "short" })).join(", ")}</b><span>${E(T(wdays[0].ne, wdays[0].en))}</span><i class="hndays">${b5.days.map((x) => `<u style="background:${x.level === "green" ? "#16a34a" : WLC[x.level]}"></u>`).join("")}</i><small>DHM · ${G.npt(b5.issued)}</small></div></a>`);
+    if (worst) cards.push(`<a class="hnc" href="${R}weather/" style="--c:${WLC[worst]}">${ico("weather", WLC[worst])}<div><p class="hnk">${T("मौसम चेतावनी", "Weather warning")}</p><b>${T(...G.wxSay(worst, wdays.find((x) => x.level === worst)))}: ${wdays.map((x) => G.lang === "ne" ? x.bs : new Date(x.ad + "T12:00:00" + G.tzIso).toLocaleDateString("en-GB", { day: "numeric", month: "short" })).join(", ")}</b><span>${E(T(wdays[0].ne, wdays[0].en))}</span><i class="hndays">${b5.days.map((x) => `<u style="background:${x.level === "green" ? "#16a34a" : WLC[x.level]}"></u>`).join("")}</i><small>${T("जारी", "issued")} ${G.npt(b5.issued)}</small></div></a>`);
     const nat = act.filter((a) => !a.districts || !a.districts.length).length;
     box.innerHTML = `${page ? "" : `<div class="hnhead"><h2>${T("नेपाल अहिले", "Nepal Now")}</h2></div>`}
       <div class="hntop" style="--vc:${col}"><div class="hnsay"><p class="hnk">${T("आधिकारिक स्रोतअनुसार, अहिले", "Per official sources, right now")}</p><p class="hnline">${E(line)}</p>

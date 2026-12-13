@@ -7,7 +7,7 @@
   const E = G.esc, T = (ne, en) => (G.lang === "ne" ? ne : en), N = (v) => G.num(String(v));
   const V = {};
   /* DHM warning colours with the word that always goes with them */
-  V.LEVEL = { green: ["#2E8B57", "चेतावनी छैन", "No warning"], yellow: ["#F5D90A", "अद्यावधिक रहनुहोस्", "Be updated"], orange: ["#F28C1E", "सतर्क रहनुहोस्", "Be prepared"], red: ["#D93025", "कारबाही गर्नुहोस्", "Take action"] };
+  V.LEVEL = { green: ["#2E8B57", "चेतावनी छैन", "No warning"], yellow: ["#F5D90A", "ताजा जानकारी लिइरहनुहोस्", "Stay informed"], orange: ["#F28C1E", "तयार रहनुहोस्", "Be prepared"], red: ["#D93025", "तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe"] };
   const darkText = (hex) => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (r * 299 + g * 587 + b * 114) / 1000 > 150; };
 
   /* card frame: title, optional link, the graphic, a one-line reading of it, then source and time */

@@ -29,35 +29,35 @@
         cards.push(V.card({ cls: "vzwide vzme", title: T("मेरो जिल्ला: ", "My district: ") + E(T(f.properties.ne, f.properties.en)), href: R + "affected/#d=" + E(f.properties.code), more: T("पूरा विवरण", "Full view"),
           say: mine.length ? T("यो जिल्लालाई नाम लिएर सक्रिय आधिकारिक सूचना: ", "Active official notices naming this district: ") + Object.entries(by).map(([k, v]) => E(k) + " " + N(v)).join(" · ") : T("यो जिल्लालाई नाम लिएर कुनै सक्रिय आधिकारिक सूचना छैन।", "No active official notice names this district."),
           body: `<div class="vzmini">${tile(T("सबैभन्दा गम्भीर सूचना", "Most severe notice"), top ? T(G.SEV[top][0], G.SEV[top][1]) : T("छैन", "None"), RK[top] >= 3 ? "bad" : RK[top] === 2 ? "warn" : top ? "" : "ok", "alert")}
-            ${tile(T("DHM मौसम चेतावनी, आज", "DHM weather warning, today"), T(L[1], L[2]), lvl === "red" ? "bad" : lvl !== "green" ? "warn" : "ok", "cloud")}
+            ${tile(T("मौसम चेतावनी, आज", "Weather warning, today"), T(L[1], L[2]), lvl === "red" ? "bad" : lvl !== "green" ? "warn" : "ok", "cloud")}
             ${st ? tile(T("नापिएको वर्षा", "Measured rain") + " · " + E(T(st[1].ne, st[1].en)) + " (" + N(Math.round(st[0])) + " km)", N(st[1].rain_mm) + T(" मि.मि.", " mm"), "", "drop") : ""}</div>
             ${gg ? `<div class="vzmg"><p class="vzf" style="padding:0">${T("सबैभन्दा नजिकको नदी केन्द्र", "Nearest river gauge")} (${N(Math.round(gg[0]))} km)</p>${V.gauge({ name: T(gg[1].ne, gg[1].en), level: gg[1].level, warning: gg[1].warning, danger: gg[1].danger })}</div>` : ""}
             <p><button type="button" class="vzmebtn alt vzpick">${T("जिल्ला फेर्नुहोस्", "Change district")}</button></p>`,
-          source: T("DHM र सम्बन्धित निकाय, गतिमार्फत", "DHM and the agencies named, relayed by Gati"), time: (wx && wx.station_obs ? T("वर्षा अवलोकन", "rain observation") + " " + G.npt(wx.station_obs.issued) : "") })); } }
+          source: T("आधिकारिक निकाय, गतिमार्फत", "Official agencies, relayed by Gati"), time: (wx && wx.station_obs ? T("वर्षा अवलोकन", "rain observation") + " " + G.npt(wx.station_obs.issued) : "") })); } }
     /* 1. DHM five-day warning */
     const b5 = wx && wx.bulletin5;
     if (b5 && b5.days && b5.days.length) { const days = b5.days.map((d) => ({ top: wd(d.ad), sub: G.lang === "ne" ? d.bs.replace(/^\S+\s/, "") : String(Number(d.ad.slice(8))), level: d.level, today: d.ad === today }));
       const worst = ["red", "orange", "yellow"].find((l) => b5.days.some((d) => d.level === l));
-      cards.push(V.card({ title: T("DHM को ५ दिने मौसम चेतावनी", "DHM 5-day weather warning"), href: R + "weather/", more: T("मौसम", "Weather"), body: V.daystrip(days),
+      cards.push(V.card({ title: T("५ दिने मौसम चेतावनी", "5-day weather warning"), href: R + "weather/", more: T("मौसम", "Weather"), body: V.daystrip(days),
         say: worst ? T("यी पाँच दिनमध्ये कुनै दिन चेतावनी छ। विवरण मौसम पृष्ठमा।", "At least one of these five days carries a warning. Details on the Weather page.") : T("पाँचै दिन देशभर कुनै मौसम चेतावनी छैन।", "No weather warning anywhere on all five days."),
-        source: T("जल तथा मौसम विज्ञान विभाग", "DHM"), url: b5.url, time: T("जारी", "issued") + " " + G.npt(b5.issued) })); }
+        source: T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology"), url: b5.url, time: T("जारी", "issued") + " " + G.npt(b5.issued) })); }
     /* 1b. DHM's forecast for the next 24 hours, as two tiles */
     const k24 = wx && wx.forecast24 && wx.forecast24.kathmandu;
-    if (k24) cards.push(V.card({ cls: "vzx", title: T("DHM पूर्वानुमान, २४ घण्टा: ", "DHM forecast, 24 hours: ") + E(T(k24.name_ne, k24.name_en)), href: R + "weather/", more: T("मौसम", "Weather"),
+    if (k24) cards.push(V.card({ cls: "vzx", title: T("पूर्वानुमान, २४ घण्टा: ", "Forecast, 24 hours: ") + E(T(k24.name_ne, k24.name_en)), href: R + "weather/", more: T("मौसम", "Weather"),
       body: `<div class="vzdn"><div>${V.icon("sun")}<span>${T("दिन", "Day")}</span><b>${k24.day_from_c != null ? N(k24.day_from_c) + "°" : "–"}</b><em>${E(T(k24.day_ne, k24.day_en))}</em>${k24.day_rain_pct != null ? `<i>${T("वर्षाको सम्भावना", "Rain chance")} ${N(k24.day_rain_pct)}%</i>` : ""}</div><div class="n">${V.icon("moon")}<span>${T("रात", "Night")}</span><b>${k24.night_from_c != null ? N(k24.night_from_c) + "°" : "–"}</b><em>${E(T(k24.night_ne, k24.night_en))}</em></div></div>`,
-      source: T("जल तथा मौसम विज्ञान विभाग", "DHM"), url: k24.url, time: T("जारी", "issued") + " " + G.npt(k24.issued) }));
+      source: T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology"), url: k24.url, time: T("जारी", "issued") + " " + G.npt(k24.issued) }));
     /* 1c. rain measured at DHM stations */
     const ob = wx && wx.station_obs;
     if (ob && ob.stations && ob.stations.length) { const wet = ob.stations.filter((x) => x.rain_mm > 0).sort((a, b) => b.rain_mm - a.rain_mm), dry = ob.stations.length - wet.length;
       cards.push(V.card({ cls: "vzx", title: T("नापिएको वर्षा", "Measured rain"), href: R + "weather/", more: T("मौसम", "Weather"),
         say: wet.length ? T(wet[0].ne + " मा " + N(wet[0].rain_mm) + " मि.मि.; " + N(dry) + " केन्द्रमा वर्षा भएन।", wet[0].en + " recorded " + wet[0].rain_mm + " mm; " + dry + " of " + ob.stations.length + " stations had no rain.") : T("सबै " + N(ob.stations.length) + " केन्द्रमा वर्षा भएन।", "None of the " + ob.stations.length + " stations recorded rain."),
         body: wet.length ? V.raintubes(wet.slice(0, 5).map((x) => ({ name: T(x.ne, x.en), v: x.rain_mm })), T(" मि.मि.", " mm")) : "",
-        source: T("DHM केन्द्रको अवलोकन", "DHM station observations"), url: ob.url, time: G.npt(ob.issued) + " · " + T("नापिएको, पूर्वानुमान होइन", "measured, not a forecast") })); }
+        source: T("जल तथा मौसम विज्ञान विभाग, केन्द्रको अवलोकन", "Dept. of Hydrology and Meteorology, station observations"), url: ob.url, time: G.npt(ob.issued) + " · " + T("नापिएको, पूर्वानुमान होइन", "measured, not a forecast") })); }
     /* 2. rivers against their warning and danger levels */
     if (rv && rv.gauges && rv.gauges.length) { const hot = rv.gauges.filter((g) => g.level >= g.warning).length;
       cards.push(V.card({ cls: "vzx", title: T("नदीको तह", "River levels"), href: R + "rivers/", more: T("नदी", "Rivers"), body: V.tanks(rv.gauges.map((g) => ({ name: T(g.ne, g.en).split(/ at | · /)[0], level: g.level, warning: g.warning, danger: g.danger }))),
         say: hot ? T(N(hot) + " केन्द्र चेतावनी तहमाथि छन्।", hot + (hot === 1 ? " station is" : " stations are") + " above warning level.") : T("देखाइएका सबै केन्द्र चेतावनी तहभन्दा तल छन्।", "Every station shown is below its warning level."),
-        source: T("DHM नदी निगरानी", "DHM river watch"), url: rv.url, time: E(T(rv.as_of_ne, rv.as_of_en)) })); }
+        source: T("जल तथा मौसम विज्ञान विभाग, नदी निगरानी", "Dept. of Hydrology and Meteorology, river watch"), url: rv.url, time: E(T(rv.as_of_ne, rv.as_of_en)) })); }
     /* 3. roads Gati follows, by status */
     if (rd && rd.routes) { const c = (s) => rd.routes.filter((r) => r.status === s).length, blocked = c("blocked"), one = c("oneway"), open = c("open"), none = c("none");
       cards.push(V.card({ title: T("मुख्य सडक", "Main roads"), href: R + "roads/", more: T("सडक", "Roads"),

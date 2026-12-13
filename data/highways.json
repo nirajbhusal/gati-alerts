@@ -1,8 +1,8 @@
 {
  "title_ne": "यात्रा अघि जान्नुहोस्",
  "title_en": "Know before you go",
- "rule_ne": "यहाँ आधिकारिक स्रोत मात्र: नेपाल प्रहरी, सडक विभाग, NDRRMA/NEOC र DHM। सामाजिक सञ्जाल वा सञ्चारमाध्यमका दाबी समावेश छैनन्। आधिकारिक खतरा सूचना नभेटिएको राजमार्गमा खतरा विवरण राखिएको छैन।",
- "rule_en": "Official sources only: Nepal Police, Department of Roads, NDRRMA/NEOC and DHM. No social media or news claims. Where no official hazard notice was found, no hazard line is shown.",
+ "rule_ne": "यहाँ आधिकारिक स्रोत मात्र: नेपाल प्रहरी, सडक विभाग, NDRRMA/NEOC र जल तथा मौसम विज्ञान विभाग। सामाजिक सञ्जाल वा सञ्चारमाध्यमका दाबी समावेश छैनन्। आधिकारिक खतरा सूचना नभेटिएको राजमार्गमा खतरा विवरण राखिएको छैन।",
+ "rule_en": "Official sources only: Nepal Police, Department of Roads, NDRRMA/NEOC and the Department of Hydrology and Meteorology. No social media or news claims. Where no official hazard notice was found, no hazard line is shown.",
  "geometry_note_ne": "रेखा: OpenStreetMap सडक डेटा (सरल पारिएको), आधार नक्सा मात्र।",
  "geometry_note_en": "Lines: OpenStreetMap road data (simplified), base map only.",
  "safety": {

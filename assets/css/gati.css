@@ -3363,6 +3363,7 @@ html[data-theme=dark] .ghero{background:radial-gradient(120% 140% at 0 0,#1B2F4D
 @media(prefers-reduced-motion:no-preference){.ghlive i{animation:ghpulse 1.6s ease-in-out infinite}@keyframes ghpulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--k) 6%,transparent)}}}
 .ghag{margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.8rem;color:var(--slate)}
 .ghnow h2{margin:0;font-size:clamp(1.25rem,2.5vw,1.7rem);line-height:1.25;letter-spacing:-.01em}.ghnow h2 a,.ghnow h2 a:visited{color:var(--ink)!important;text-decoration:none!important}
+.ghwx{margin:8px 0 0;font-weight:600;line-height:1.5;color:var(--ink)}
 .ghquiet{margin:6px 0 0;color:var(--slate)}
 .ghst{margin:12px 0 0;display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.05rem}.ghst i{flex:none;width:13px;height:13px;border-radius:50%;background:#16a34a}.ghst.c i{background:#DC2626}.ghst.c{color:#B91C1C}html[data-theme=dark] .ghst.c{color:#FF8A80}
 .ghbar{position:relative;height:10px;border-radius:5px;background:var(--line);margin:10px 0 0}.ghbar u{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--k)}.ghbar b{position:absolute;top:-5px;width:4px;height:20px;border-radius:2px;background:var(--ink);margin-left:-2px}
