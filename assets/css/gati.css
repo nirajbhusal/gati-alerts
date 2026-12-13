@@ -4344,3 +4344,16 @@ html:root body[data-page=map]:has(main.mxpage:not(.vp)) .aqfab{bottom:calc(var(-
 }
 @media(max-width:720px) and (prefers-reduced-motion:reduce){html:root body[data-page=map] main.mxpage:not(.vp) .mxside{transition:none}}
 @media(max-width:400px){html:root body[data-page=map] main.mxpage:not(.vp) .mxreport{padding:0 14px;gap:6px;font-size:.84rem}}
+/* ---- Nepal Now: seven tiles (trekking routes joined the six) ---- */
+/* the seventh tile takes two columns, so the tiles end in a full row: the whole width on a desktop, half of it on a phone */
+.mxshow .mxchipbar>button[data-k=trek]{grid-column:span 2}
+@media(max-width:860px){.mxshow .mxchipbar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){
+/* four to a row on a phone, every tile the same height whatever its label, so the closed sheet has one known height */
+html:root body[data-page=map] .mxshow .mxchipbar>button[role=switch]{height:68px;min-height:0;padding:5px 3px;overflow:hidden}
+html:root body[data-page=map] .mxshow .mxchipbar>button[role=switch] i{width:24px;height:24px}
+html:root body[data-page=map] .mxshow .mxchipbar>button[role=switch] span{flex:none;max-width:100%;overflow-wrap:anywhere}
+html:root body[data-page=map]:has(main.mxpage:not(.vp)){--gams:calc(328px + env(safe-area-inset-bottom))}
+html:root body[data-page=map] main.mxpage:not(.vp) .mxside{max-height:calc(412px + env(safe-area-inset-bottom))}
+html:root body[data-page=map] main.mxpage:not(.vp) .mxside.open{max-height:82%}
+}

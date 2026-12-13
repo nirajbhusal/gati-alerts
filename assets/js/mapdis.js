@@ -5,9 +5,9 @@
   "use strict";
   const G = window.Gati, main = document.querySelector("main.mxpage"), bar = document.getElementById("mxchipbar"), wrap = document.querySelector(".mxwrap"), side = document.getElementById("mxside"); if (!G || !main || !bar || !wrap || !side) return;
   const T = (ne, en) => (G.lang === "ne" ? ne : en), N = (v) => G.num(String(v)), $ = (id) => document.getElementById(id);
-  const HZ = [["alerts", "alerts", "सूचना", "Alerts", "#DC2626"], ["wx", "weather", "मौसम सतर्कता", "Weather warnings", "#0F7C86"], ["rd", "roads", "बन्द सडक", "Road trouble", "#EA7A0C"], ["rv", "rivers", "नदी सतर्कता", "River warnings", "#2B7BD6"], ["eq", "earthquakes", "भूकम्प", "Earthquakes", "#7C3AED"], ["fire", "safety", "आगो", "Fires", "#B45309"]];
+  const HZ = [["alerts", "alerts", "सूचना", "Alerts", "#DC2626"], ["wx", "weather", "मौसम सतर्कता", "Weather warnings", "#0F7C86"], ["rd", "roads", "बन्द सडक", "Road trouble", "#EA7A0C"], ["rv", "rivers", "नदी सतर्कता", "River warnings", "#2B7BD6"], ["eq", "earthquakes", "भूकम्प", "Earthquakes", "#7C3AED"], ["fire", "safety", "आगो", "Fires", "#B45309"], ["trek", "trek", "पदमार्ग", "Trekking routes", "#15803D"]];
   const src = (k) => document.querySelector(`.mxpanel .mxchip[data-g="L"][data-v="${k}"]`);
-  /* the other layers: same switches, kept one tap away so the six hazards stay in view */
+  /* the other layers: same switches, kept one tap away so the main tiles stay in view */
   const MORE = [["aq", "हावा (AQI)", "Air quality (AQI)"], ["sat", "भू-उपग्रह वर्षा", "Satellite rain"], ["air", "विमानस्थलको मौसम", "Airport weather"], ["hos", "अस्पताल", "Hospitals"], ["heli", "हेलिप्याड", "Helipads"], ["lab", "ठाउँका नाम", "Place names"]];
   const TM = [["24h", "२४ घण्टा", "24 hours"], ["7d", "७ दिन", "7 days"], ["30d", "३० दिन", "30 days"], ["all", "सबै", "All"]];
   const any = (g, v) => document.querySelector(`.mxpanel .mxchip[data-g="${g}"][data-v="${v}"]`);
