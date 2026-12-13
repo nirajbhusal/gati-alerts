@@ -4322,3 +4322,22 @@ html[data-theme=dark]:root body :is(.gaseg,.aftabs) button[aria-selected=true]{b
 html:root body main.mepage>.phd{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html:root body main.mepage>.gapro{margin-top:6px}
 }
+
+/* ---- phone app: the Nepal Now map is one full screen ---- */
+@media(max-width:720px){
+/* the map reaches the bottom of the screen and the page under it does not scroll, so nothing slides under the header or the floating buttons */
+html:root body[data-page=map]:has(main.mxpage:not(.vp)){padding-bottom:0;--gams:calc(316px + env(safe-area-inset-bottom))}
+html:root body[data-page=map]:has(main.mxpage:not(.vp)) :is(main>.pgshare,body>footer){display:none}
+html:root body[data-page=map] main.mxpage:not(.vp) .mxwrap{height:calc(var(--mxh,78vh) + 62px)}
+/* the sheet: closed, it shows its title and the layer tiles whole and nothing cut mid-line; its foot clears the tab bar */
+html:root body[data-page=map] main.mxpage:not(.vp) .mxside{height:auto;max-height:calc(400px + env(safe-area-inset-bottom));padding-bottom:calc(84px + env(safe-area-inset-bottom));transition:max-height .25s ease}
+html:root body[data-page=map] main.mxpage:not(.vp) .mxside.open{max-height:82%}
+html:root body[data-page=map] main.mxpage:not(.vp) .mxside:not(.open)>.mxshow~*{display:none}
+/* the buttons on the map sit just above the closed sheet: the report button with the chat button beside it, the two round buttons above */
+html:root body[data-page=map] main.mxpage:not(.vp) #mxmap .leaflet-bottom{bottom:calc(var(--gams) + 2px)}
+html:root body[data-page=map] main.mxpage:not(.vp) .mxreport{bottom:calc(var(--gams) + 32px)!important;left:calc(50% - 28px);white-space:nowrap}
+html:root body[data-page=map] main.mxpage:not(.vp) .mxrb{bottom:calc(var(--gams) + 92px)}
+html:root body[data-page=map]:has(main.mxpage:not(.vp)) .aqfab{bottom:calc(var(--gams) + 32px)!important;right:10px!important}
+}
+@media(max-width:720px) and (prefers-reduced-motion:reduce){html:root body[data-page=map] main.mxpage:not(.vp) .mxside{transition:none}}
+@media(max-width:400px){html:root body[data-page=map] main.mxpage:not(.vp) .mxreport{padding:0 14px;gap:6px;font-size:.84rem}}
