@@ -96,7 +96,7 @@
   /* Mobile bottom bar */
   /* Mobile bottom bar: Home, Alerts, Route, Feed, Map, Hazards. Line icons (24px, 1.8 stroke). */
   /* The phone's bottom tab bar: the five places people open most. Icons come from the menu set (MI) below. */
-  const TABS = [["home", "./", "गृह", "Home"], ["weather", "weather/", "मौसम", "Weather"], ["power", "power/", "बिजुली", "Power"], ["rivers", "rivers/", "नदी", "Rivers"], ["roads", "roads/", "सडक", "Roads"]];
+  const TABS = [["home", "./", "गृह", "Home"], ["weather", "weather/", "मौसम", "Weather"], ["roads", "roads/", "सडक", "Roads"], ["stories", "feed/", "फिड", "Feed"], ["affected", "affected/", "मेरो ठाउँ", "My area"]];
   /* Menu line icons: one set, 24 grid, 1.8 stroke, round caps (same as the tab bar) */
   const MI = {
     notifications: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><circle cx="18" cy="5.5" r="2.5"/>',

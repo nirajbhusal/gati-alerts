@@ -4288,3 +4288,24 @@ html:root body #rf .check{align-items:flex-start;gap:10px}html:root body #rf .ch
 }
 /* opened from the home screen: keep clear of the status bar and the home indicator */
 @media(display-mode:standalone) and (max-width:720px){html:root body header.top{padding-top:env(safe-area-inset-top)}}
+
+/* ---- phone app: colour and flow fixes after the first look on the live site ---- */
+/* an icon inside an app part takes the colour of the tile it sits on, not the site's own colour for that icon */
+html:root body :is(#gahome,.gatabs,.gahz,.gft,.gapro) svg.mic{color:inherit!important}
+/* feed slides: the site's "every link in a reel card is white" rule must not reach the white button or underline the rail */
+html:root body .feedwrap .fcard .gft a.gftgo{color:#14202B!important;text-decoration:none!important}
+html:root body .feedwrap .fcard .gft .gftrail a{color:#fff!important;text-decoration:none!important}
+@media(max-width:720px){
+/* the tab you are on, on the black feed bar */
+html:root body.storypage:has(.feed:not(.flist)) .gatab[aria-current=page]{color:#fff!important;background:rgba(255,255,255,.16)}
+html:root body .gatab[aria-current=page] .gatabl{font-weight:800}
+/* home: when the weather notice bar above already says today's caution, the status strip does not repeat it */
+html:root body:has(.wxn:not([hidden])) #gahome a.gast[href$="weather/"]{display:none}
+/* profile rows: one size of text, and pill buttons in place of web links */
+html:root body .mepage .merow2{font-size:.96rem;gap:8px}
+html:root body .mepage .merow2 .meval{font-size:.9rem;color:var(--slate)}
+html:root body .mepage .merow2 :is(a,.btn,button){flex:none;font:inherit;font-size:.86rem!important;font-weight:700;min-height:38px;padding:6px 16px!important;border-radius:99px!important;display:inline-flex;align-items:center;border:0!important;color:var(--gaac)!important;background:var(--gasel)!important;text-decoration:none!important;box-shadow:none!important}
+html:root body .gaproe{text-decoration:none;padding:2px 10px;margin-left:-10px;border-radius:99px;background:var(--gasel)}
+/* report: emergency numbers as plain pills, not web links */
+html:root body[data-page=report] main .helplines a{color:var(--ink)!important;text-decoration:none!important;background:var(--gag3)!important;border:1px solid var(--gab)!important}
+}

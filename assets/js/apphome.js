@@ -1,6 +1,6 @@
 /* The phone home screen (index.html, #gahome): Gati as an everyday app. On a phone it takes the place of the big hero and
    the portfolio sections; a wide screen never shows it (gati.css hides #gahome above 720px).
-   From the top: my district, what is in force right now, four quick actions, today's cards in two columns, every service
+   From the top: my district, what is in force right now, four quick actions (the ones the tab bar does not have), today's cards in two columns, every service
    as an icon grid, a card for people travelling in Nepal, what to open before, during and after a disaster, and a way to
    put Gati on the home screen.
    Nothing here is new data. The status line and today's cards are hero.js's own answer (G.today), so the phone and the
@@ -19,7 +19,7 @@
   const code = () => (G.district && G.district.get ? G.district.get() : "");
 
   /* every service Gati has, as one grid: the things people open on an ordinary day sit beside the disaster pages */
-  const SERVICES = [["route", "route/", "मार्ग जाँच", "Route check"], ["trek", "trek/", "पदमार्ग", "Trekking"], ["flights", "flights/", "उडान", "Flights"], ["fuel", "fuel/", "इन्धन", "Fuel"],
+  const SERVICES = [["trek", "trek/", "पदमार्ग", "Trekking"], ["flights", "flights/", "उडान", "Flights"], ["fuel", "fuel/", "इन्धन", "Fuel"], ["power", "power/", "बिजुली", "Power"],
     ["patro", "patro/", "पात्रो", "Patro"], ["air", "weather/#air", "हावा", "Air"], ["health", "health/", "अस्पताल", "Hospitals"], ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes"],
     ["map", "map/", "नक्सा", "Map"], ["alerts", "alerts/", "सबै सूचना", "All alerts"], ["safety", "safety/", "के गर्ने", "What to do"], ["ask", "ask/", "सोध्नुहोस्", "Ask"]];
   const STEPS = {
@@ -54,7 +54,7 @@
     const t = G.today ? G.today.get() : null; dcode = code();
     if (!seg) seg = t && t.head && t.head.kind !== "ok" ? "during" : "before";
     const aff = `affected/${dcode ? "#d=" + encodeURIComponent(dcode) : ""}`, rd = road(t);
-    const QUICK = [["affected", aff, "म प्रभावित छु?", "Am I affected?", "q1"], ["stories", "feed/", "फिड", "Feed", "q2"], ["reports", "report/", "खबर गर्नुहोस्", "Report", "q3"], ["contacts", "contacts/", "फोन गर्नुहोस्", "Call for help", "q4"]];
+    const QUICK = [["rivers", "rivers/", "नदी", "Rivers", "q1"], ["route", "route/", "मार्ग जाँच", "Route check", "q2"], ["reports", "report/", "खबर गर्नुहोस्", "Report", "q3"], ["contacts", "contacts/", "फोन गर्नुहोस्", "Call for help", "q4"]];
     box.innerHTML = `<h1 class="gavh">${T("गति: आजको अवस्था", "Gati: today at a glance")}</h1><div class="gatop"><button type="button" class="gaplace" data-ga="place">${svg(PIN, 18)}<b>${dcode && dname ? E(dname) : T("आफ्नो जिल्ला छान्नुहोस्", "Choose your district")}</b><span aria-hidden="true">▾</span></button>
         ${G.lang === "ne" ? '<button type="button" class="galang" data-ga="en" lang="en">English</button>' : '<button type="button" class="galang" data-ga="ne" lang="ne">नेपाली</button>'}</div>
       ${head(t)}
