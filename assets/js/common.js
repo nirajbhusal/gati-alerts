@@ -80,7 +80,7 @@
   const AREAS = [
     ["alerts", "सूचना", "Alerts", [["alerts", "alerts/", "सबै सूचना", "All alerts"], ["stories", "feed/", "फिड", "Feed"], ["notifications", "notifications/", "मेरा लागि", "For me"], ["affected", "affected/", "के म प्रभावित छु?", "Am I affected?"], ["map", "map/", "नेपाल अहिले", "Nepal Now"], ["power", "power/", "बिजुली कटौती", "Power cuts"]]],
     ["hazards", "मौसम र जोखिम", "Hazards", [["weather", "weather/", "मौसम र हावा", "Weather & air"], ["rivers", "rivers/", "नदी", "Rivers"], ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes"]]],
-    ["travel", "यात्रा", "Travel", [["roads", "roads/", "सडक", "Roads"], ["route", "route/", "मार्ग जाँच", "Route check"], ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"]]],
+    ["travel", "यात्रा", "Travel", [["travel", "travel/", "नेपाल घुम्दा", "Travelling in Nepal"], ["roads", "roads/", "सडक", "Roads"], ["route", "route/", "मार्ग जाँच", "Route check"], ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"]]],
     ["help", "सहायता", "Help", [["contacts", "contacts/", "आपतकालीन नम्बर", "Emergency numbers"], ["health", "health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood"], ["safety", "safety/", "के गर्ने", "What to do"]]],
     ["reports", "नागरिक रिपोर्ट", "Reports", [["report", "report/", "नागरिक रिपोर्ट", "Citizen reports"]]],
     ["about", "बारेमा र थप", "About and more", [["about", "about/", "बारेमा", "About"], ["impact", "impact/", "प्रभाव", "Impact"], ["get-involved", "get-involved/", "सहभागी हुनुहोस्", "Get involved"], ["sources", "sources/", "स्रोत", "Sources"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["log", "log/", "परिवर्तन लग", "Change log"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["lite", "lite/", "गति Lite", "Gati Lite"], ["contact", "contact/", "सम्पर्क", "Contact"]]],
@@ -88,7 +88,7 @@
   const DSHORT = { about: "About" };   /* shorter English group names for the desktop menu */
   const areaOf = (id) => AREAS.find((a) => a[3].some((x) => x[0] === id));
   /* shorter English labels for the desktop menu row only */
-  const SHORT = { fuel: "Fuel", notifications: "Notifications", trek: "Trekking", air: "Air", route: "Route", weather: "Weather", contacts: "Emergency", health: "Beds & blood", safety: "Safety", log: "Changes" };
+  const SHORT = { travel: "Travel", fuel: "Fuel", notifications: "Notifications", trek: "Trekking", air: "Air", route: "Route", weather: "Weather", contacts: "Emergency", health: "Beds & blood", safety: "Safety", log: "Changes" };
   /* A link to "page/#section": the header and late-drawn parts move the page after the browser has jumped, so go to the section again once things settle. A "#k=v" address is page state, not a section. */
   (function () { const land = () => { const h = decodeURIComponent(location.hash.slice(1)); if (!h || /[=&]/.test(h)) return; const el = document.getElementById(h); if (!el) return; if (el.tagName === "DETAILS") el.open = true; const d = el.closest("details"); if (d) d.open = true; el.scrollIntoView({ block: "start" }); };
     addEventListener("load", () => { setTimeout(land, 60); setTimeout(land, 700); }); addEventListener("hashchange", land); })();
@@ -113,6 +113,7 @@
     roads: '<path d="M8 3.5 5 20.5M16 3.5l3 17"/><path d="M12 5v2.5M12 11v2.5M12 17v2.5"/>',
     route: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/>',
     trek: '<path d="m3 19.5 6.5-11 4 6 2.5-3.5 5 8.5z"/><path d="m8 11 1.5 1.5L11 11"/>',
+    travel: '<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
     health: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',
     power: '<path d="M13 2.5 5.5 13.5H11l-1 8 7.5-11.5H12z"/>',
     fuel: '<path d="M5 20.5V5.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M4 20.5h12M7.5 7.5h5v4h-5z"/><path d="M15 10h2a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 0 3 0V9l-3-3"/>',
@@ -781,7 +782,7 @@
    keep their own tops. The colour is also handed to the page (--pc) so card headings can carry it. */
 (function () {
   const G = window.Gati, pg = document.body.dataset.page, main = document.getElementById("main"); if (!G || !main || !pg || /^(home|stories|map|welcome)$/.test(pg) || main.querySelector(".phd")) return;
-  const PC = { alerts: "#DC2626", notifications: "#DC2626", weather: "#0F7C86", rivers: "#2B7BD6", earthquakes: "#7C3AED", roads: "#EA7A0C", route: "#EA7A0C", flights: "#0EA5E9", trek: "#0F7C86", contacts: "#E11D48", health: "#E11D48", power: "#D97706", safety: "#16a34a", affected: "#0F7C86", report: "#EA7A0C", reports: "#EA7A0C", ask: "#0B1424" };
+  const PC = { alerts: "#DC2626", notifications: "#DC2626", weather: "#0F7C86", rivers: "#2B7BD6", earthquakes: "#7C3AED", roads: "#EA7A0C", route: "#EA7A0C", flights: "#0EA5E9", trek: "#0F7C86", travel: "#13867F", contacts: "#E11D48", health: "#E11D48", power: "#D97706", safety: "#16a34a", affected: "#0F7C86", report: "#EA7A0C", reports: "#EA7A0C", ask: "#0B1424" };
   const IC = { flights: "route", privacy: "about", reports: "report", settings: "me" };
   const h1 = main.querySelector("h1"); if (!h1 || h1.classList.contains("vh")) return;
   const pc = PC[pg] || "#334155"; document.body.style.setProperty("--pc", pc);
