@@ -42,6 +42,8 @@
       ["power", "power/", "बिजुलीको सूचना", "Power notices", "कटौतीको समय र ठाउँ", "Time and places of a cut"],
       ["health", "health/", "अस्पताल बेड र रगत", "Hospital beds and blood", "अस्पताल र रक्त सञ्चार केन्द्र", "Hospitals and blood banks"]],
   };
+  const TRAV = [["pokhara", "पोखरा", "Pokhara"], ["chitwan", "चितवन", "Chitwan"], ["lumbini", "लुम्बिनी", "Lumbini"], ["mustang", "मुस्ताङ", "Mustang"], ["everest", "सगरमाथा", "Everest"], ["langtang", "लाङटाङ", "Langtang"]];
+  const PHONE = '<path d="M6.500 3.500h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/>';
   const SEGS = [["before", "अघि", "Before"], ["during", "बेलामा", "During"], ["after", "पछि", "After"]];
 
   /* the day: the Bikram Sambat date large, the Gregorian date and Nepal time small; a tap opens the Patro */
@@ -115,8 +117,11 @@
       <nav class="gaquick" aria-label="${T("छिटो काम", "Quick actions")}">${QUICK.map(([k, h, ne, en, c]) => `<a class="gaq ${c}" href="${R}${h}"><span class="gaqi">${ic(k, 26)}</span><span class="gaql">${T(ne, en)}</span></a>`).join("")}</nav>
       <h2 class="gah">${T("सबै सेवा", "All services")}</h2>
       <nav class="gasvc" aria-label="${T("सबै सेवा", "All services")}">${SERVICES.map(([k, h, ne, en]) => `<a class="gas" href="${R}${h}"><span class="gasi">${k === "flights" ? svg(PLANE, 24) : ic(k, 24)}</span><span class="gasl">${T(ne, en)}</span></a>`).join("")}</nav>
-      <section class="gatrav" aria-labelledby="gatravh"><div class="gatravt"><span class="gatravi">${ic("trek", 26)}</span><div><h2 id="gatravh">${T("नेपाल घुम्दै हुनुहुन्छ?", "Travelling in Nepal?")}</h2><p>${T("बाटो, पदमार्ग र उडान एकै ठाउँमा।", "Roads, trekking routes and flights in one place.")}</p></div></div>
-        <div class="gatravl"><a href="${R}roads/">${ic("roads", 20)}<span><b>${T("बाटो खुला छ?", "Is the road open?")}</b>${rd ? `<small>${rd}</small>` : ""}</span>${CHEV}</a><a href="${R}trek/">${ic("trek", 20)}<span><b>${T("पदमार्ग र यात्रा सूचना", "Trekking routes and travel notices")}</b></span>${CHEV}</a><a href="${R}flights/">${svg(PLANE, 20)}<span><b>${T("उडान र विमानस्थलको मौसम", "Flights and airport weather")}</b></span>${CHEV}</a></div></section>
+      <section class="gatrav" aria-labelledby="gatravh"><div class="gatravt"><span class="gatravi">${ic("trek", 26)}</span><div><h2 id="gatravh">${T("नेपाल घुम्दै हुनुहुन्छ?", "Travelling in Nepal?")}</h2><p>${T("बाटो, मौसम, उडान र पदमार्ग एकै ठाउँमा।", "Roads, weather, flights and treks in one place.")}</p></div></div>
+        <div class="gatravk" id="gatravk">${T("कहाँ जाँदै हुनुहुन्छ?", "Where are you going?")}</div>
+        <nav class="gatravc" aria-labelledby="gatravk">${TRAV.map(([id, ne, en]) => `<a href="${R}travel/#to=${id}">${T(ne, en)}</a>`).join("")}<a class="more" href="${R}travel/#where">${T("अरू ठाउँ", "Other places")}</a></nav>
+        <div class="gatravl"><a href="${R}roads/">${ic("roads", 20)}<span><b>${T("बाटो खुला छ?", "Is the road open?")}</b>${rd ? `<small>${rd}</small>` : ""}</span>${CHEV}</a><a href="${R}trek/">${ic("trek", 20)}<span><b>${T("पदमार्ग र यात्रा सूचना", "Trekking routes and travel notices")}</b><small>${T("१७ पदमार्ग · अनुमति र शुल्क", "17 treks · permits and fees")}</small></span>${CHEV}</a><a href="${R}flights/">${svg(PLANE, 20)}<span><b>${T("उडान र विमानस्थलको मौसम", "Flights and airport weather")}</b><small>${T("काठमाडौँको आधिकारिक रिपोर्ट · १५ विमानस्थल", "Kathmandu's official report · 15 airports")}</small></span>${CHEV}</a></div>
+        <div class="gatravf"><a class="call" href="tel:1144">${svg(PHONE, 18)}<span>${T("पर्यटक प्रहरी ११४४", "Tourist Police 1144")}</span></a><a class="all" href="${R}travel/"><span>${T("सबै यात्रा जानकारी", "All travel info")}</span>${CHEV}</a></div></section>
       ${loud ? "" : when}
       <section class="gasos" aria-labelledby="gasosh"><h2 class="gah" id="gasosh">${T("आपत्कालमा फोन गर्नुहोस्", "In an emergency, call")}</h2><div class="gasosl">${SOS.map(([n, ne, en]) => `<a href="tel:${n}"><b>${N(n)}</b><span>${T(ne, en)}</span></a>`).join("")}</div></section>
       ${install()}`;
