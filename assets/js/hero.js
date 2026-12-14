@@ -15,6 +15,7 @@
   if (box) { box.className = "ghero" + (home ? " home" : ""); box.setAttribute("aria-live", "polite"); }
   const RK = { Extreme: 4, Severe: 3, Moderate: 2, Minor: 1, Unknown: 0 };
   let D = null, chimes = 0, chimeT = 0, first = true, LAST = null;
+  let TF = null;   /* data/traffic.json, once traffic.js has loaded it (the homepage only) */
   const HZ = [["affected", "affected/", "म प्रभावित छु?", "Am I affected?", "#DC143C"], ["rivers", "rivers/", "बाढी र नदी", "Floods and rivers", "#2B7BD6"], ["roads", "roads/", "सडक", "Roads", "#EA7A0C"], ["weather", "weather/", "मौसम", "Weather", "#0F7C86"], ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes", "#7C3AED"], ["safety", "safety/", "के गर्ने", "What to do", "#16a34a"]];
   const sndOn = () => !!(G.sound && G.sound.on());
   /* with sound on, the chime plays as the waves light up, a few times, then stays quiet */
@@ -64,6 +65,12 @@
       tiles.push(tile(blocked ? "bad" : oneway ? "warn" : st ? "mute" : "ok", ic("roads"), "roads/", T("राजमार्ग", "Highways"),
         blocked ? T(`${N(blocked)} सडक बन्द`, `${blocked} road${blocked === 1 ? "" : "s"} blocked`) : oneway ? T(`${N(oneway)} खण्ड एकतर्फी`, `${oneway} section${oneway === 1 ? "" : "s"} one-way`) : st ? T("जाँच्दा मुख्य सडक बन्द थिएन", "No main road was blocked when checked") : T("मुख्य सडक बन्द छैन", "No main road blocked"),
         hit.slice(0, 2).map(nm).join(", ") + (hit.length > 2 ? T(` र अरू ${N(hit.length - 2)}`, ` and ${hit.length - 2} more`) : ""), T(`नेपाल प्रहरीको सूची · ${sday(rd.as_of)}`, `Nepal Police lists · ${sday(rd.as_of)}`), st)); }
+    /* Valley traffic: where the clock stands against the rush hours the traffic police gave (traffic.js). Gati measures nothing here,
+       so the label says it goes by the clock. Drawn on the wide hero; the phone home screen and the feed read "traffic" from LAST */
+    let tfx = null; const X = G.traffic;
+    if (X && TF && TF.rush) { try { const s = X.status(TF, now), src = TF.rush.src;
+      tfx = { tone: s.k === "rush" ? "warn" : s.k === "calm" ? "ok" : "mute", icon: ic("traffic"), href: "traffic/", label: T("उपत्यकाको ट्राफिक · घडीअनुसार", "Valley traffic · by the clock"), value: E(s.head), sub: E(s.sub), foot: src ? `${E(T(src.ne, src.en))}${src.date && X.date ? " · " + X.date(src.date, now) : ""}` : "" };
+      tiles.push(tileHtml(tfx.tone, tfx.icon, tfx.href, tfx.label, tfx.value, tfx.sub, tfx.foot, "")); } catch (e) { tfx = null; } }
     /* power cut: the NEA notice in force or coming, else that the last one has ended */
     const P = G.power, pw = D[4], pn = pw && pw.notices ? pw.notices.slice().sort((x, y) => Date.parse(y.end) - Date.parse(x.end)) : [];
     if (P && P.current && pn.length) { const cur = P.current(pw, now), last = pn[0], chk = (cur || last).checked;
@@ -79,7 +86,7 @@
     if (al) tiles.push(tile(act.length ? "info" : "ok", ic("alerts"), "alerts/", T("आपत्कालीन सूचना", "Emergency alerts"), act.length ? T(`${N(act.length)} सूचना जारी`, `${act.length} alert${act.length === 1 ? "" : "s"} active`) : T("अहिले कुनै जारी छैन", "None active right now"), "", T(`गतिको फिड · ${sday(al.generated)}`, `Gati's feed · ${sday(al.generated)}`), old(al.generated)));
     if (!a && warn) col = LVC[td.level];
     /* the same answer in plain parts, for the phone home screen and the feed */
-    LAST = { items, head: a ? { kind: "alert", col, title: E(head(a)), sub: `${E(G.agencyOf(a))} · ${G.npt(a.sent)}`, href: `alerts/${E(a.identifier)}/` }
+    LAST = { items, traffic: tfx, wxday: td || null, notice: (wx && wx.notice) || null, head: a ? { kind: "alert", col, title: E(head(a)), sub: `${E(G.agencyOf(a))} · ${G.npt(a.sent)}`, href: `alerts/${E(a.identifier)}/` }
       : warn ? { kind: "warn", col, title: T("आज मौसमको सतर्कता छ", "There is a weather warning today"), sub: E(T(td.where_ne || td.head_ne || "", td.where_en || td.head_en || "")), href: "weather/" }
         : { kind: "ok", col, title: T("अहिले कुनै आपत्कालीन सूचना जारी छैन", "No emergency alert is active right now"), sub: "", href: "alerts/" } };
     return `<div class="ghnow" style="--k:${col}"><p class="ghlive"><i></i>${T("अहिले · आधिकारिक स्रोतअनुसार", "Right now · per official sources")}</p>
@@ -116,4 +123,5 @@
   if (!page) return;
   draw();
   load().then(() => { draw(); G.onLang(draw); setInterval(draw, 60000); });
+  if (G.traffic && G.traffic.load) G.traffic.load().then((t) => { TF = t; if (D) draw(); }).catch(() => {});
 })();

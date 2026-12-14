@@ -390,8 +390,8 @@
       <div class="wxnact">${PAGE === "weather" ? "" : `<a class="wxnbtn" href="${ROOT}weather/">${T("मौसम पृष्ठ", "Weather page")} →</a>`}${b5 ? `<a class="wxnlink" href="${E(b5.url)}" target="_blank" rel="noopener">${T("आधिकारिक स्रोत", "Official source")} ↗</a>` : ""}</div>
       ${tips ? `<details class="wxntips"><summary>${wxnIc("warm", 18)}<span>${E(T(nt.tips_label_ne, nt.tips_label_en))}</span></summary><ul>${tips}</ul></details>` : ""}
       <button type="button" class="wxnx" aria-label="${E(T("यो सूचना बन्द गर्नुहोस्", "Close this notice"))}">×</button></section></div>`;
-    /* tips open on a wide screen, folded on a phone so the bar stays short */
-    const dt = wxn.querySelector(".wxntips"); if (dt && window.matchMedia && window.matchMedia("(min-width:821px)").matches) dt.open = true;
+    /* tips open on a wide screen, folded on a phone so the bar stays short; on the homepage a day with no caution keeps them folded too, so the page starts on today's cards */
+    const dt = wxn.querySelector(".wxntips"); if (dt && !(PAGE === "welcome" && st === "calm") && window.matchMedia && window.matchMedia("(min-width:821px)").matches) dt.open = true;
     wxn.querySelector(".wxnx").onclick = () => { try { sessionStorage.setItem(WXN_KEY, id); } catch (e) {} wxn.hidden = true; wxn.innerHTML = ""; };
   }).catch(() => { wxn.hidden = true; });
   if (document.body.dataset.page !== "embed") setTimeout(() => { drawWxNotice(); G.onLang(drawWxNotice); }, 0);

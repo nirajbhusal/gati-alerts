@@ -1,27 +1,34 @@
 /* The phone home screen (index.html, #gahome): Gati as an everyday app. On a phone it takes the place of the big hero and
    the portfolio sections; a wide screen never shows it (gati.css hides #gahome above 720px).
-   From the top: my district, what is in force right now, four quick actions (the ones the tab bar does not have), today's cards in two columns, every service
-   as an icon grid, a card for people travelling in Nepal, what to open before, during and after a disaster, and a way to
-   put Gati on the home screen.
-   Nothing here is new data. The status line and today's cards are hero.js's own answer (G.today), so the phone and the
-   wide screen always say the same thing; every other tile is a link to a page Gati already has. */
+   From the top: the day (my district, the language, today's date and Nepal time), what is in force right now (one slim line
+   on a day with nothing in force, the full coloured card when there is an alert or a weather caution), today's tiles
+   (highways, Valley traffic and weather always; power, rivers and alerts only when something is in force, the loudest
+   first), the quiet ones as short rows, the season's tips, four quick actions (the ones the tab bar does not have), every
+   service as an icon grid, a card for people travelling in Nepal, what to open before, during and after a disaster, the
+   four emergency numbers, and a way to put Gati on the home screen.
+   Nothing here is new data. The status line and the tiles are hero.js's own answer (G.today), so the phone and the wide
+   screen always say the same thing; every other tile is a link to a page Gati already has. */
 (function () {
   "use strict";
   const G = window.Gati, box = document.getElementById("gahome"); if (!G || !box) return;
-  const T = (ne, en) => (G.lang === "ne" ? ne : en), E = G.esc, R = G.root;
+  const T = (ne, en) => (G.lang === "ne" ? ne : en), E = G.esc, R = G.root, N = (v) => G.num(String(v));
   const ic = (k, w) => (G.MIC ? G.MIC(k, w || 24) : "");
   const svg = (d, w) => `<svg viewBox="0 0 24 24" width="${w || 24}" height="${w || 24}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
   const PLANE = '<path d="M12 3c.8 0 1.500 1 1.500 2.500V10l7 4v2l-7-2v4.500l2 1.500v1.500L12 20.500l-3.500 1V20l2-1.500V14l-7 2v-2l7-4V5.500C10.500 4 11.200 3 12 3z"/>';
   const PIN = '<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.200-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/>';
   const CHEV = svg('<path d="m9.500 6 6 6-6 6"/>', 18), OKI = svg('<path d="M12 3.500 5 6v5.500c0 4.300 3 7.600 7 9 4-1.400 7-4.700 7-9V6z"/><path d="m9 12 2 2 4-4"/>', 26), WARNI = svg('<path d="M12 4 2.500 20h19z"/><path d="M12 10v4.500M12 17.300v.200"/>', 26);
+  const TIPI = svg('<path d="M10 13.500V5a2 2 0 1 1 4 0v8.500a4 4 0 1 1-4 0z"/><path d="M12 9.500v7"/><path d="M17.500 5.500h2M17.500 9h2"/>', 22);
   const INSTX = "gati-inst-x";
+  const GN = ["जनवरी", "फेब्रुअरी", "मार्च", "अप्रिल", "मे", "जुन", "जुलाई", "अगस्ट", "सेप्टेम्बर", "अक्टोबर", "नोभेम्बर", "डिसेम्बर"], GE = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const TONE = { bad: 0, warn: 1, yel: 2, info: 3, ok: 4, mute: 5 };
+  const SOS = [["100", "प्रहरी", "Police"], ["101", "दमकल", "Fire"], ["102", "एम्बुलेन्स", "Ambulance"], ["1234", "विपद्", "Disaster"]];
   let seg = "", dname = "", dcode = "", tdoc = null;
   const code = () => (G.district && G.district.get ? G.district.get() : "");
 
-  /* every service Gati has, as one grid: the things people open on an ordinary day sit beside the disaster pages */
-  const SERVICES = [["trek", "trek/", "पदमार्ग", "Trekking"], ["flights", "flights/", "उडान", "Flights"], ["fuel", "fuel/", "इन्धन", "Fuel"], ["power", "power/", "बिजुली", "Power"],
-    ["patro", "patro/", "पात्रो", "Patro"], ["air", "weather/#air", "हावा", "Air"], ["health", "health/", "अस्पताल", "Hospitals"], ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes"],
-    ["map", "map/", "नक्सा", "Map"], ["alerts", "alerts/", "सबै सूचना", "All alerts"], ["safety", "safety/", "के गर्ने", "What to do"], ["ask", "ask/", "सोध्नुहोस्", "Ask"]];
+  /* every service Gati has, as one grid: the things people open on an ordinary day come first, the disaster pages after them */
+  const SERVICES = [["patro", "patro/", "पात्रो", "Patro"], ["fuel", "fuel/", "इन्धन", "Fuel"], ["air", "weather/#air", "हावा", "Air"], ["power", "power/", "बिजुली", "Power"],
+    ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"], ["rivers", "rivers/", "नदी", "Rivers"], ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes"],
+    ["health", "health/", "अस्पताल", "Hospitals"], ["alerts", "alerts/", "सबै सूचना", "All alerts"], ["safety", "safety/", "के गर्ने", "What to do"], ["ask", "ask/", "सोध्नुहोस्", "Ask"]];
   const STEPS = {
     before: [["safety", "safety/", "के गर्ने, चित्रमा", "What to do, in pictures", "बाढी, पहिरो, भूकम्प र चट्याङका लागि", "For floods, landslides, earthquakes and lightning"],
       ["notifications", "notifications/", "आफ्नो जिल्लाको सूचना खोल्नुहोस्", "Turn on alerts for your district", "कस्तो सूचना चाहिन्छ, आफैँ छान्नुहोस्", "Choose which alerts you want"],
@@ -37,14 +44,45 @@
   };
   const SEGS = [["before", "अघि", "Before"], ["during", "बेलामा", "During"], ["after", "पछि", "After"]];
 
+  /* the day: the Bikram Sambat date large, the Gregorian date and Nepal time small; a tap opens the Patro */
+  const clock = () => { const t = new Date(Date.now() + G.tzMs), h = t.getUTCHours(), mi = String(t.getUTCMinutes()).padStart(2, "0"), h12 = h % 12 || 12;
+    return T(`${h < 4 ? "राति" : h < 12 ? "बिहान" : h < 17 ? "दिउँसो" : h < 20 ? "साँझ" : "राति"} ${N(h12)}:${N(mi)}`, `${h12}:${mi} ${h < 12 ? "AM" : "PM"}`); };
+  const day = () => { const t = new Date(Date.now() + G.tzMs), y = t.getUTCFullYear(), m = t.getUTCMonth(), d = t.getUTCDate(), w = t.getUTCDay(), B = window.BS; let b = null;
+    try { b = B && B.toBS ? B.toBS(y, m + 1, d) : null; } catch (e) { b = null; }
+    const bs = b ? T(`${B.WN[w]}, ${N(b.d)} ${B.MN[b.m - 1]} ${N(b.y)}`, `${B.WE[w]}, ${b.d} ${B.ME[b.m - 1]} ${b.y} BS`) : "", ad = T(`${N(d)} ${GN[m]} ${N(y)}`, `${d} ${GE[m]} ${y}`);
+    return `<a class="gadate" href="${R}patro/"><b>${bs || ad}</b><span>${bs ? ad + " · " : ""}<time id="gaclock">${clock()}</time></span></a>`; };
+  /* what is in force: an alert or a weather caution gets the full coloured card; a day with neither gets one slim line */
   const head = (t) => { const h = t && t.head;
-    if (!h) return `<div class="gast k-wait"><span class="gasti">${OKI}</span><span class="gastt"><span class="gastk">${T("अहिले · आधिकारिक स्रोतअनुसार", "Right now · per official sources")}</span><b>…</b></span></div>`;
-    return `<a class="gast k-${h.kind}" href="${R}${h.href}" style="--k:${h.col}"><span class="gasti">${h.kind === "ok" ? OKI : WARNI}</span><span class="gastt"><span class="gastk"><i></i>${T("अहिले · आधिकारिक स्रोतअनुसार", "Right now · per official sources")}</span><b>${h.title}</b>${h.sub ? `<span class="gasts">${h.sub}</span>` : ""}</span><span class="gachev">${CHEV}</span></a>`; };
-  const tiles = (t) => (t && t.items.length ? t.items.map((x) => `<a class="gahc t-${x.tone}" href="${R}${x.href}"><span class="gahct"><span class="gahci">${x.icon}</span><span class="gahcl">${x.label}</span></span><b class="gahcv">${x.value}</b>${x.sub ? `<span class="gahcs">${x.sub}</span>` : ""}<span class="gahcf">${x.foot}</span></a>`).join("")
-    : Array.from({ length: 6 }, () => '<span class="gahc t-wait"><span class="gahct"><span class="gahci"></span><span class="gahcl">&nbsp;</span></span><b class="gahcv">&nbsp;</b><span class="gahcf">&nbsp;</span></span>').join(""));
-  /* the Valley traffic board as a band: where the clock stands against the traffic police's rush hours (traffic.js) */
-  const traffic = () => { const X = G.traffic; if (!X) return ""; const s = tdoc ? X.status(tdoc, Date.now()) : null;
-    return `<a class="gatf k-${s ? s.k : "off"}" id="gatf" href="${R}traffic/"><span class="gatfi">${X.icon("light", 24)}</span><span class="gatft"><small>${T("उपत्यकाको ट्राफिक", "Valley traffic")}</small><b>${s ? E(s.head) : "…"}</b>${s ? `<span>${E(s.sub)}</span>` : ""}</span>${CHEV}</a>`; };
+    if (!h) return `<div class="gast k-wait gaslim"><span class="gasti">${OKI}</span><span class="gastt"><b>…</b></span></div>`;
+    if (h.kind === "ok") return `<a class="gast k-ok gaslim" href="${R}${h.href}" style="--k:${h.col}"><span class="gasti">${OKI}</span><span class="gastt"><b>${h.title}</b></span><span class="gachev">${CHEV}</span></a>`;
+    return `<a class="gast k-${h.kind}" href="${R}${h.href}" style="--k:${h.col}"><span class="gasti">${WARNI}</span><span class="gastt"><span class="gastk"><i></i>${T("अहिले · आधिकारिक स्रोतअनुसार", "Right now · per official sources")}</span><b>${h.title}</b>${h.sub ? `<span class="gasts">${h.sub}</span>` : ""}</span><span class="gachev">${CHEV}</span></a>`; };
+  /* Valley traffic as a tile: where the clock stands against the rush hours the traffic police gave (traffic.js). hero.js
+     gives the same parts as "traffic"; this is the same answer for a saved older copy of that file */
+  const ownTraffic = () => { const X = G.traffic; if (!X || !tdoc || !tdoc.rush) return null;
+    try { const s = X.status(tdoc, Date.now()), src = tdoc.rush.src;
+      return { tone: s.k === "rush" ? "warn" : s.k === "calm" ? "ok" : "mute", icon: ic("traffic", 22), href: "traffic/", label: T("उपत्यकाको ट्राफिक · घडीअनुसार", "Valley traffic · by the clock"), value: E(s.head), sub: E(s.sub), foot: src ? `${E(T(src.ne, src.en))}${src.date && X.date ? " · " + X.date(src.date) : ""}` : "" }; } catch (e) { return null; } };
+  /* my district on today's weather tile: its own line from the day's bulletin, when a district is chosen */
+  const mine = (t, x) => { const td = t.wxday; if (!td || !dcode || !dname) return x;
+    const a = td.areas || {}, lv = ["red", "orange", "yellow"].find((l) => (a[l] || []).includes(dcode)) || "green", nm = E(dname);
+    const say = lv === "green" ? (td.level === "green" ? T(`${nm} सहित सबै ७७ जिल्लामा सतर्कता छैन`, `None in ${nm} or any other district`) : T(`${nm}मा आज सतर्कता छैन`, `No warning for ${nm} today`)) : `${nm}: ${T(...G.wxSay(lv, td))}`;
+    return Object.assign({}, x, { sub: say }); };
+  /* today's parts, sorted: highways, traffic and weather are always tiles; power, rivers and alerts are tiles only while something
+     is in force and short rows otherwise; "no alert" is not repeated under a status line that already says it */
+  const sort = (t) => { const tiles = [], quiet = [], calm = t.head && t.head.kind === "ok"; let wx = false;
+    t.items.forEach((x) => { const k = String(x.href).split(/[/#]/)[0];
+      if (k === "weather" && !wx) { wx = true; tiles.push(mine(t, x)); }
+      else if (k === "roads" || k === "weather" || TONE[x.tone] < 4) tiles.push(x);
+      else if (!(k === "alerts" && calm)) quiet.push(x); });
+    const tf = t.traffic || ownTraffic(); if (tf) tiles.push(tf);
+    return { tiles: tiles.map((x, i) => [x, i]).sort((p, q) => (TONE[p[0].tone] - TONE[q[0].tone]) || p[1] - q[1]).map((p) => p[0]), quiet }; };
+  const tiles = (L) => (L ? L.map((x, i) => `<a class="gahc t-${x.tone}${i === 0 && L.length % 2 ? " wide" : ""}" href="${R}${x.href}"><span class="gahct"><span class="gahci">${x.icon}</span><span class="gahcl">${x.label}</span></span><b class="gahcv">${x.value}</b>${x.sub ? `<span class="gahcs">${x.sub}</span>` : ""}${x.foot ? `<span class="gahcf">${x.foot}</span>` : ""}</a>`).join("")
+    : Array.from({ length: 4 }, () => '<span class="gahc t-wait"><span class="gahct"><span class="gahci"></span><span class="gahcl">&nbsp;</span></span><b class="gahcv">&nbsp;</b><span class="gahcf">&nbsp;</span></span>').join(""));
+  const quiet = (L) => (L && L.length ? `<div class="galist gaquiet">${L.map((x) => `<a class="garow" href="${R}${x.href}"><span class="garowi">${x.icon}</span><span class="garowt"><b>${x.value}</b><small>${x.label}${x.foot ? " · " + x.foot : ""}</small></span>${CHEV}</a>`).join("")}</div>` : "");
+  /* the season's note and its general tips (data/weather.json, notice), as a row that opens. On a day with no weather caution
+     this row takes the place of the big notice bar above the page (gati.css), so the screen starts on the day and its tiles */
+  const tips = (t) => { const nt = t && t.notice, td = t && t.wxday, now = Date.now();
+    if (!nt || !td || td.level !== "green" || !(nt.tips || []).length || now < Date.parse(nt.from) || (nt.until && now >= Date.parse(nt.until))) return "";
+    return `<details class="gatips"><summary><span class="garowi">${TIPI}</span><span class="garowt"><b>${E(T(nt.kicker_ne, nt.kicker_en))}</b><small>${E(T(nt.tips_label_ne, nt.tips_label_en))}</small></span></summary><p>${E(T(nt.body_ne, nt.body_en))}</p><ul>${nt.tips.map((x) => `<li>${E(T(x.ne, x.en))}</li>`).join("")}</ul></details>`; };
   const road = (t) => { const x = t && t.items.find((i) => i.href === "roads/"); return x ? x.value : ""; };
   function install() {
     const I = G.install; let gone = false; try { gone = localStorage.getItem(INSTX) === "1"; } catch (e) {}
@@ -55,24 +93,34 @@
   }
   function draw() {
     const t = G.today ? G.today.get() : null; dcode = code();
-    if (!seg) seg = t && t.head && t.head.kind !== "ok" ? "during" : "before";
-    const aff = `affected/${dcode ? "#d=" + encodeURIComponent(dcode) : ""}`, rd = road(t);
-    const QUICK = [["rivers", "rivers/", "नदी", "Rivers", "q1"], ["route", "route/", "मार्ग जाँच", "Route check", "q2"], ["reports", "report/", "खबर गर्नुहोस्", "Report", "q3"], ["contacts", "contacts/", "फोन गर्नुहोस्", "Call for help", "q4"]];
-    box.innerHTML = `<h1 class="gavh">${T("गति: आजको अवस्था", "Gati: today at a glance")}</h1><div class="gatop"><button type="button" class="gaplace" data-ga="place">${svg(PIN, 18)}<b>${dcode && dname ? E(dname) : T("आफ्नो जिल्ला छान्नुहोस्", "Choose your district")}</b><span aria-hidden="true">▾</span></button>
-        ${G.lang === "ne" ? '<button type="button" class="galang" data-ga="en" lang="en">English</button>' : '<button type="button" class="galang" data-ga="ne" lang="ne">नेपाली</button>'}</div>
+    /* an emergency alert brings "what to do" up under the status; a weather caution puts it after today's parts; a quiet day leaves it near the end */
+    const hk = t && t.head ? t.head.kind : "ok", loud = hk !== "ok";
+    if (!seg) seg = loud ? "during" : "before";
+    const aff = `affected/${dcode ? "#d=" + encodeURIComponent(dcode) : ""}`, rd = road(t), L = t ? sort(t) : null;
+    const was = box.querySelector(".gatips"), open = !!(was && was.open);
+    const QUICK = [["route", "route/", "मार्ग जाँच", "Route check", "q2"], ["map", "map/", "नेपाल अहिले", "Nepal Now", "q1"], ["reports", "report/", "खबर गर्नुहोस्", "Report", "q3"], ["contacts", "contacts/", "फोन गर्नुहोस्", "Call for help", "q4"]];
+    const when = `<section class="gawhen" aria-labelledby="gawhenh"><h2 class="gah" id="gawhenh">${T("विपद् अघि, बेलामा र पछि", "Before, during and after a disaster")}</h2>
+        <div class="gaseg" role="tablist">${SEGS.map(([k, ne, en]) => `<button type="button" role="tab" data-ga="seg" data-k="${k}" aria-selected="${k === seg}">${T(ne, en)}</button>`).join("")}</div>
+        <div class="galist" role="tabpanel">${STEPS[seg].map(([k, h, ne, en, sne, sen]) => `<a class="garow" href="${R}${k === "affected" ? aff : h}"><span class="garowi">${ic(k, 22)}</span><span class="garowt"><b>${T(ne, en)}</b><small>${T(sne, sen)}</small></span>${CHEV}</a>`).join("")}</div></section>`;
+    box.innerHTML = `<h1 class="gavh">${T("गति: आजको अवस्था", "Gati: today at a glance")}</h1>
+      <div class="gaday"><div class="gatop"><button type="button" class="gaplace" data-ga="place">${svg(PIN, 18)}<b>${dcode && dname ? E(dname) : T("आफ्नो जिल्ला छान्नुहोस्", "Choose your district")}</b><span aria-hidden="true">▾</span></button>
+        ${G.lang === "ne" ? '<button type="button" class="galang" data-ga="en" lang="en">English</button>' : '<button type="button" class="galang" data-ga="ne" lang="ne">नेपाली</button>'}</div>${day()}</div>
       ${head(t)}
-      <nav class="gaquick" aria-label="${T("छिटो काम", "Quick actions")}">${QUICK.map(([k, h, ne, en, c]) => `<a class="gaq ${c}" href="${R}${h}"><span class="gaqi">${ic(k, 26)}</span><span class="gaql">${T(ne, en)}</span></a>`).join("")}</nav>
-      ${traffic()}
+      ${hk === "alert" ? when : ""}
       <h2 class="gah">${T("आजका मुख्य कुरा", "Today's key updates")}</h2>
-      <div class="gagrid">${tiles(t)}</div>
-      <section class="gatrav" aria-labelledby="gatravh"><div class="gatravt"><span class="gatravi">${ic("trek", 26)}</span><div><h2 id="gatravh">${T("नेपाल घुम्दै हुनुहुन्छ?", "Travelling in Nepal?")}</h2><p>${T("बाटो, पदमार्ग र उडान एकै ठाउँमा।", "Roads, trekking routes and flights in one place.")}</p></div></div>
-        <div class="gatravl"><a href="${R}roads/">${ic("roads", 20)}<span><b>${T("बाटो खुला छ?", "Is the road open?")}</b>${rd ? `<small>${rd}</small>` : ""}</span>${CHEV}</a><a href="${R}trek/">${ic("trek", 20)}<span><b>${T("पदमार्ग र यात्रा सूचना", "Trekking routes and travel notices")}</b></span>${CHEV}</a><a href="${R}flights/">${svg(PLANE, 20)}<span><b>${T("उडान र विमानस्थलको मौसम", "Flights and airport weather")}</b></span>${CHEV}</a></div></section>
+      <div class="gagrid">${tiles(L && L.tiles)}</div>
+      ${quiet(L && L.quiet)}
+      ${hk === "warn" ? when : ""}
+      ${tips(t)}
+      <nav class="gaquick" aria-label="${T("छिटो काम", "Quick actions")}">${QUICK.map(([k, h, ne, en, c]) => `<a class="gaq ${c}" href="${R}${h}"><span class="gaqi">${ic(k, 26)}</span><span class="gaql">${T(ne, en)}</span></a>`).join("")}</nav>
       <h2 class="gah">${T("सबै सेवा", "All services")}</h2>
       <nav class="gasvc" aria-label="${T("सबै सेवा", "All services")}">${SERVICES.map(([k, h, ne, en]) => `<a class="gas" href="${R}${h}"><span class="gasi">${k === "flights" ? svg(PLANE, 24) : ic(k, 24)}</span><span class="gasl">${T(ne, en)}</span></a>`).join("")}</nav>
-      <section class="gawhen" aria-labelledby="gawhenh"><h2 class="gah" id="gawhenh">${T("विपद् अघि, बेलामा र पछि", "Before, during and after a disaster")}</h2>
-        <div class="gaseg" role="tablist">${SEGS.map(([k, ne, en]) => `<button type="button" role="tab" data-ga="seg" data-k="${k}" aria-selected="${k === seg}">${T(ne, en)}</button>`).join("")}</div>
-        <div class="galist" role="tabpanel">${STEPS[seg].map(([k, h, ne, en, sne, sen]) => `<a class="garow" href="${R}${k === "affected" ? aff : h}"><span class="garowi">${ic(k, 22)}</span><span class="garowt"><b>${T(ne, en)}</b><small>${T(sne, sen)}</small></span>${CHEV}</a>`).join("")}</div></section>
+      <section class="gatrav" aria-labelledby="gatravh"><div class="gatravt"><span class="gatravi">${ic("trek", 26)}</span><div><h2 id="gatravh">${T("नेपाल घुम्दै हुनुहुन्छ?", "Travelling in Nepal?")}</h2><p>${T("बाटो, पदमार्ग र उडान एकै ठाउँमा।", "Roads, trekking routes and flights in one place.")}</p></div></div>
+        <div class="gatravl"><a href="${R}roads/">${ic("roads", 20)}<span><b>${T("बाटो खुला छ?", "Is the road open?")}</b>${rd ? `<small>${rd}</small>` : ""}</span>${CHEV}</a><a href="${R}trek/">${ic("trek", 20)}<span><b>${T("पदमार्ग र यात्रा सूचना", "Trekking routes and travel notices")}</b></span>${CHEV}</a><a href="${R}flights/">${svg(PLANE, 20)}<span><b>${T("उडान र विमानस्थलको मौसम", "Flights and airport weather")}</b></span>${CHEV}</a></div></section>
+      ${loud ? "" : when}
+      <section class="gasos" aria-labelledby="gasosh"><h2 class="gah" id="gasosh">${T("आपत्कालमा फोन गर्नुहोस्", "In an emergency, call")}</h2><div class="gasosl">${SOS.map(([n, ne, en]) => `<a href="tel:${n}"><b>${N(n)}</b><span>${T(ne, en)}</span></a>`).join("")}</div></section>
       ${install()}`;
+    if (open) { const now = box.querySelector(".gatips"); if (now) now.open = true; }
   }
   const name = () => { const c = code(); if (!c || !G.district) { dname = ""; return Promise.resolve(); } return G.district.name(c).then((n) => { dname = n || ""; }).catch(() => { dname = ""; }); };
   const redraw = () => name().then(draw);
@@ -84,8 +132,9 @@
     else if (a === "instx") { try { localStorage.setItem(INSTX, "1"); } catch (x) {} draw(); } });
   draw(); redraw();
   if (G.today) G.today.load().then(draw);
-  if (G.traffic) { G.traffic.load().then((d) => { tdoc = d; draw(); }).catch(() => {});
-    setInterval(() => { const el = document.getElementById("gatf"); if (el && tdoc && !document.hidden) el.outerHTML = traffic(); }, 60000); }
+  if (G.traffic && G.traffic.load) G.traffic.load().then((d) => { tdoc = d; draw(); }).catch(() => {});
+  /* the clock moves between redraws (hero.js redraws today's parts each minute, and this screen with them) */
+  setInterval(() => { const c = document.getElementById("gaclock"); if (c && !document.hidden) c.textContent = clock(); }, 20000);
   addEventListener("gati:today", draw); addEventListener("gati:install", draw); addEventListener("gati:district", redraw);
   G.onLang(redraw);
 })();
