@@ -1,5 +1,5 @@
 /* Valley traffic board (traffic/): the Kathmandu Valley's rush hours and busiest places, with one-tap links that open
-   live traffic and drive times in Google Maps (data/traffic.json).
+   live traffic and drive times in Google Maps, and the traffic police's own channels beside it (data/traffic.json).
    Gati measures no traffic itself, and this page never shows a travel time or a jam level of its own. What it holds:
    - the rush hours the Valley Traffic Police Office gave, set against the Nepal clock (a statement about the hour, not
      about the road);
@@ -8,7 +8,8 @@
    - links built from Google's documented Maps URLs (no key, no charge): a map with the traffic layer on, and driving
      directions, where Google shows the time on current traffic.
    The two drawings are OpenStreetMap roads from the site's own offline map; they show where the places are, not how
-   busy they are. G.traffic (status, links, icons) is shared with the phone home screen (apphome.js). */
+   busy they are. A place opens on a tap (its row or its pin). The only signals drawn here go by the clock (rush hour or
+   not, the radio's programme hours) and say so; the one thing marked live is Google's own map. G.traffic (status, links, icons) is shared with the phone home screen (apphome.js). */
 (function () {
   "use strict";
   const G = window.Gati; if (!G) return;
@@ -68,7 +69,7 @@
       <span class="tfdx">${[0, 6, 12, 18, 24].map((v) => `<s style="left:${pc(v)}%">${E(v === 0 || v === 24 ? T("राति १२", "12 AM") : v === 12 ? T("दिउँसो १२", "12 PM") : G.lang === "ne" ? `${v < 12 ? "बिहान" : "साँझ"} ${N(v % 12)}` : `${v % 12} ${v < 12 ? "AM" : "PM"}`)}</s>`).join("")}</span></div>`; };
   const svgRoads = (m, extra) => `<svg viewBox="0 0 ${m.w} ${m.h}" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
       ${["tertiary", "secondary", "primary", "trunk"].map((c) => (m.paths[c] ? `<path class="tfr tfr-${c}" d="${m.paths[c]}"/>` : "")).join("")}${extra}</svg>`;
-  const pin = (id, n, at, d) => { const p = d.places.find((x) => x.id === id); return `<a class="tfpin" href="#tf-${E(id)}" style="left:${(at[0] / d._w * 100).toFixed(2)}%;top:${(at[1] / d._h * 100).toFixed(2)}%" aria-label="${E(N(n) + ". " + T(p.ne, p.en))}"><b>${N(n)}</b><span>${E(T(p.ne, p.en))}</span></a>`; };
+  const pin = (id, n, at, d) => { const p = d.places.find((x) => x.id === id); return `<a class="tfpin${p.duty ? " duty" : ""}" data-id="${E(id)}" href="#tf-${E(id)}" style="left:${(at[0] / d._w * 100).toFixed(2)}%;top:${(at[1] / d._h * 100).toFixed(2)}%" aria-label="${E(N(n) + ". " + T(p.ne, p.en))}"><b>${N(n)}</b><span>${E(T(p.ne, p.en))}</span></a>`; };
   const maps = (d) => { const ov = d.map.ov, co = d.map.core, no = (id) => d.places.findIndex((x) => x.id === id) + 1, c = ov.core;
     const lab = ov.labels.map((l) => `<text class="tfml" x="${l.at[0]}" y="${l.at[1]}" text-anchor="middle">${E(T(l.ne, l.en))}</text>`).join("");
     const dots = Object.entries(ov.dots).map(([, at]) => `<circle class="tfmd" cx="${at[0]}" cy="${at[1]}" r="7"/>`).join("");
@@ -82,10 +83,20 @@
         ${[[8, 172, "← " + T("कलंकी", "Kalanki"), "l"], [472, 292, T("कोटेश्वर", "Koteshwor") + " →", "r"], [232, 440, "↓ " + T("ललितपुर", "Lalitpur"), "c"]].map(([x, y, t, a]) => `<span class="tfto ${a}" style="${a === "r" ? `right:${((co.w - x) / co.w * 100).toFixed(1)}%` : `left:${(x / co.w * 100).toFixed(1)}%`};top:${(y / co.h * 100).toFixed(1)}%">${E(t)}</span>`).join("")}
         ${Object.entries(co.pins).map(([id, at]) => pin(id, no(id), at, Object.assign({ _w: co.w, _h: co.h }, d))).join("")}</div></figure></div>
       <p class="tfsrc"><a href="${E(d.map.credit.url)}" target="_blank" rel="noopener">${E(T(d.map.credit.ne, d.map.credit.en))}</a></p>`; };
-  const place = (p, i, now) => `<li class="tfp" id="tf-${E(p.id)}"><div class="tfph"><b class="tfno">${N(i + 1)}</b><h3>${E(T(p.ne, p.en))}</h3></div>
-      <p class="tfwhy">${E(T(p.why.ne, p.why.en))}</p>
-      <div class="tfpb">${ext(X.mapUrl(p.lat, p.lng, p.zoom), E(T("अहिलेको ट्राफिक", "Traffic now")), "", "map")}${p.from ? ext(X.dirUrl(p.from, p.to), E(T("लाग्ने समय", "Drive time")), "q", "clock") : ""}</div>
-      ${src(p.src, now)}</li>`;
+  /* what the clock says for a place: rush hour or not where police are posted in rush hours; the other road keeps what readers said */
+  const ind = (p, st) => (!p.duty ? { c: "said", t: T("पाठकहरूले दिनहुँ जाम हुन्छ भनेको", "Readers say it jams every day") }
+    : st.k === "rush" ? { c: "rush", t: T("अहिले भिडको समय", "Rush hour now") }
+    : st.k === "off" ? { c: "calm", t: T("आज कार्यालय बिदा", "Offices closed today") } : { c: "calm", t: T("अहिले भिडको समय होइन", "Not rush hour now") });
+  const place = (p, i, now, st) => { const x = ind(p, st), nm = E(T(p.ne, p.en)), id = E(p.id);
+    return `<li class="tfp" id="tf-${id}" data-id="${id}"><div class="tfprow"><h3 class="tfph"><button type="button" class="tfpt" aria-expanded="false" aria-controls="tfd-${id}"><b class="tfno">${N(i + 1)}</b><span class="tfpn"><span>${nm}</span><small class="tfpi ${x.c}"><i></i><span>${E(x.t)}</span></small></span><span class="tfchev" aria-hidden="true">${X.icon("go", 18)}</span></button></h3>
+        <a class="tflivebtn" href="${E(X.mapUrl(p.lat, p.lng, p.zoom))}" target="_blank" rel="noopener" aria-label="${nm}: ${E(T("अहिलेको ट्राफिक गुगल म्याप्समा", "traffic now in Google Maps"))}">${X.icon("map", 22)}</a></div>
+      <div class="tfpd" id="tfd-${id}" hidden><p class="tfwhy">${E(T(p.why.ne, p.why.en))}</p>
+        <div class="tfpb">${ext(X.mapUrl(p.lat, p.lng, p.zoom), E(T("अहिलेको ट्राफिक", "Traffic now")), "", "map")}${p.from ? ext(X.dirUrl(p.from, p.to), E(T("लाग्ने समय", "Drive time")), "q", "clock") : ext(X.dirUrl(null, [p.lat, p.lng]), E(T("यहाँसम्म लाग्ने समय", "Drive time to here")), "q", "clock")}</div>
+        ${src(p.src, now)}</div></li>`; };
+  /* the other ways to know the roads, each a row that opens on a tap */
+  const srow = (o) => `<li class="tfsr"><a class="tfsbtn" href="${E(o.href)}"${o.ext ? ' target="_blank" rel="noopener"' : ""}><span class="tfri" aria-hidden="true">${X.icon(o.ic, 22)}</span><span class="tfsx"><b>${E(o.name)}</b><small>${E(o.sub)}</small>${o.tag || ""}</span>${o.end || X.icon(o.ext ? "out" : "go", 18)}</a>${o.under || ""}</li>`;
+  /* the radio's road programme, by its stated hours on a day offices are open */
+  const onair = (d, now) => { const t = np(now), h = t.getUTCHours() + t.getUTCMinutes() / 60, r = d.radio; return !(d.rush.offdays || []).includes(t.getUTCDay()) && h >= r.hours[0] && h < r.hours[1]; };
   const trips = (d) => { const pt = (id) => d.points.find((x) => x.id === id), nm = (p) => E(T(p.ne, p.en));
     const opts = (sel, me) => (me ? `<option value="">${E(T("म अहिले भएको ठाउँ", "Where I am now"))}</option>` : "") + d.points.map((p) => `<option value="${E(p.id)}"${p.id === sel ? " selected" : ""}>${nm(p)}</option>`).join("");
     return `<div class="tftrip" id="tftrip"><label><span>${E(T("कहाँबाट", "From"))}</span><select id="tffrom">${opts("", true)}</select></label>
@@ -93,44 +104,62 @@
       <a class="tfbtn" id="tfgo" href="${E(X.dirUrl(null, [pt("koteshwor").lat, pt("koteshwor").lng]))}" target="_blank" rel="noopener">${X.icon("clock", 20)}<span>${E(T("लाग्ने समय हेर्नुहोस्", "See the drive time"))}</span>${X.icon("out", 16)}</a></div>
       <p class="tfq">${d.trips.map(([a, b]) => `<a class="tfchip" href="${E(X.dirUrl([pt(a).lat, pt(a).lng], [pt(b).lat, pt(b).lng]))}" target="_blank" rel="noopener">${nm(pt(a))} → ${nm(pt(b))}</a>`).join("")}</p>`; };
   const head = (ic, title, sub) => `<div class="tfhd"><span class="tfhi" aria-hidden="true">${X.icon(ic, 24)}</span><div><h2>${E(title)}</h2>${sub ? `<p class="tfhs">${E(sub)}</p>` : ""}</div></div>`;
-  let keep = null;
+  let keep = null, sel;
+  /* one place is open at a time; its pin on the drawing is marked with it */
+  const select = (id, scroll) => { sel = id;
+    out.querySelectorAll(".tfp").forEach((li) => { const on = li.dataset.id === id, b = li.querySelector(".tfpt"), dd = li.querySelector(".tfpd"); li.classList.toggle("on", on); if (b) b.setAttribute("aria-expanded", String(on)); if (dd) dd.hidden = !on; });
+    out.querySelectorAll(".tfpin").forEach((a) => a.classList.toggle("on", a.dataset.id === id));
+    const el = scroll && id && document.getElementById("tf-" + id); if (!el) return;
+    el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); el.classList.remove("tfhit"); void el.offsetWidth; el.classList.add("tfhit"); };
   const draw = () => { if (!doc) return; const now = Date.now(), s = X.status(doc, now), d = doc, r = d.radio;
     const f = document.getElementById("tffrom"), t = document.getElementById("tfto"); if (f && t) keep = [f.value, t.value];
     out.innerHTML = `<section class="card tfcard tfnow k-${s.k}">
         <div class="tfst"><span class="tfart" aria-hidden="true">${X.icon("light", 34)}</span><div class="tfstt"><p class="tfk"><i></i>${E(T("ट्राफिक प्रहरीले दिएको भिडको समयअनुसार", "By the rush hours the traffic police give"))}</p><p class="tfh" id="tfh">${E(s.head)}</p><p class="tfs" id="tfs">${E(s.sub)}</p></div>
           <span class="tfclock">${X.icon("clock", 16)}<span id="tfc">${E(X.clock(now))}</span></span></div>
         <div id="tfstrip">${strip(d, now)}</div>
-        <p class="tfnote">${E(T("यो घडीअनुसार हो। बाटोमा अहिले कति जाम छ भनेर तलको बटनबाट हेर्नुहोस्।", "This goes by the clock. To see how jammed the roads are right now, use the button below."))}</p>
+        <p class="tfnote">${E(T("यो घडीअनुसार हो। बाटोमा अहिले कति जाम छ भनेर तल गुगल म्याप्समा हेर्नुहोस्।", "This goes by the clock. To see how jammed the roads are right now, open Google Maps below."))}</p>
         ${src(d.rush.src, now)}</section>
       <section class="card tfcard tflive">
-        ${head("map", T("अहिलेको ट्राफिक", "Traffic right now"), T("गुगल म्याप्समा खुल्छ। त्यहाँ बाटाको रङले जाम देखाउँछ।", "Opens in Google Maps, where the colour of each road shows the jam."))}
+        ${head("map", T("बाटोको हाल कहाँबाट थाहा पाउने", "Where to find out how the roads are"), T("अहिलेको जाम गुगल म्याप्सले देखाउँछ। ट्राफिक प्रहरीको रेडियो, फोन र वेबसाइटबाट थप थाहा हुन्छ।", "Google Maps shows the jam as it is now. The traffic police's radio, phone and website tell you more."))}
+        <p class="tflvl"><em class="tftag live"><i></i>${E(T("अहिलेको", "Live"))}</em><span>${E(T("गुगल म्याप्स", "Google Maps"))}</span></p>
         ${ext(X.mapUrl(d.all.lat, d.all.lng, d.all.zoom), E(T("पूरै उपत्यकाको ट्राफिक हेर्नुहोस्", "See traffic across the Valley")), "big", "map")}
-        <ul class="tfkey" aria-label="${E(T("गुगल म्याप्समा बाटाको रङ", "Road colours in Google Maps"))}"><li><i class="g"></i>${E(T("खुला", "Clear"))}</li><li><i class="o"></i>${E(T("ढिलो", "Slow"))}</li><li><i class="r"></i>${E(T("जाम", "Jammed"))}</li></ul></section>
-      <section class="card tfcard">
+        <ul class="tfkey" aria-label="${E(T("गुगल म्याप्समा बाटाको रङ", "Road colours in Google Maps"))}"><li><i class="g"></i>${E(T("खुला", "Clear"))}</li><li><i class="o"></i>${E(T("ढिलो", "Slow"))}</li><li><i class="r"></i>${E(T("जाम", "Jammed"))}</li></ul>
+        <ul class="tfsrcs">${[
+          { ic: "radio", name: T(r.ne, r.en), sub: T(`${X.hour(r.hours[0])}देखि ${N(r.hours[1] % 12 || 12)} बजेसम्म बाटोको हाल सुनाउँछ`, `Road updates from ${r.hours[0] % 12 || 12} to ${X.hour(r.hours[1])}`), href: d.police.fm, ext: true,
+            tag: `<em class="tftag clock" id="tfair"${onair(d, now) ? "" : " hidden"}><i></i>${E(T("अहिले कार्यक्रमको समय", "Programme time now"))}</em>`, under: src(r.src, now) },
+          { ic: "phone", name: T("ट्राफिक प्रहरीलाई फोन", "Call the traffic police"), sub: T("जाम वा दुर्घटनाको खबर गर्न", "To report a jam or a crash"), href: "tel:" + d.phone, end: `<span class="tfcallbtn">${X.icon("phone", 18)}<span>${N(d.phone)}</span></span>` },
+          { ic: "light", name: T("ट्राफिक प्रहरीको वेबसाइट", "Traffic police website"), sub: T("ट्राफिक प्रहरीका सूचना र समाचार", "Notices and news from the traffic police"), href: d.police.news, ext: true },
+          { ic: "route", name: T("राजमार्गको अवस्था", "Highway status"), sub: T("उपत्यका बाहिर जाने राजमार्ग खुला छन् कि छैनन्", "Whether the highways out of the Valley are open"), href: R + "roads/" }].map(srow).join("")}</ul></section>
+      <section class="card tfcard tfpl k-${s.k}">
         ${head("pin", T("भिड धेरै हुने ठाउँ", "The busiest places"), T(`ट्राफिक प्रहरीले भिडको समयमा प्रहरी खटाउने ${N(97)} ठाउँमध्ये पाँच, र पाठकहरूले दिनहुँ जाम हुन्छ भनेको एउटा सडक।`, "Five of the 97 places where traffic police are posted in rush hours, and one road readers say jams every day."))}
         ${maps(d)}
-        <ol class="tfplaces">${d.places.map((p, i) => place(p, i, now)).join("")}</ol></section>
+        <p class="tfnote tfmn">${E(T("ठाउँ वा नम्बरमा थिच्नुहोस्। चम्किने घेराले घडीअनुसार भिडको समय देखाउँछ। अहिलेको जाम गुगल म्याप्सले देखाउँछ।", "Tap a place or its number. A pulsing ring means rush hour by the clock. Google Maps shows the jam as it is now."))}</p>
+        <ol class="tfplaces">${d.places.map((p, i) => place(p, i, now, s)).join("")}</ol></section>
       <section class="card tfcard">
         ${head("route", T("पुग्न कति समय लाग्छ?", "How long will the drive take?"), T("अहिलेको जामअनुसार लाग्ने समय गुगल म्याप्सले देखाउँछ।", "Google Maps shows the time on the traffic as it is now."))}
-        ${trips(d)}</section>
-      <section class="card tfcard">
-        ${head("radio", T("सुन्ने र सोध्ने", "Listen and ask"), "")}
-        <ul class="tfrows"><li><span class="tfri" aria-hidden="true">${X.icon("radio", 22)}</span><div><b>${E(T(r.ne, r.en))}</b><small>${E(T(`${X.hour(r.hours[0])}देखि ${N(r.hours[1] % 12 || 12)} बजेसम्म बाटोको हाल सुनाउँछ`, `Road updates from ${r.hours[0] % 12 || 12} to ${X.hour(r.hours[1])}`))}</small>${src(r.src, now)}</div></li>
-          <li><span class="tfri" aria-hidden="true">${X.icon("phone", 22)}</span><div><b>${E(T("ट्राफिक प्रहरी", "Traffic police"))}</b><small>${E(T("जाम वा दुर्घटनाको खबर गर्न", "To report a jam or a crash"))}</small></div><a class="tfcallbtn" href="tel:${E(d.phone)}">${X.icon("phone", 18)}<span>${N(d.phone)}</span></a></li></ul></section>`;
+        ${trips(d)}</section>`;
+    if (sel === undefined) sel = d.places[0].id;
+    select(sel, false);
     if (keep) { const f2 = document.getElementById("tffrom"), t2 = document.getElementById("tfto"); if (f2 && t2) { f2.value = keep[0]; t2.value = keep[1]; go(); } }
   };
   /* the clock moves without a redraw, so an open menu or a half-made choice is left alone */
   const tick = () => { if (!doc) return; const now = Date.now(), s = X.status(doc, now), set = (id, v) => { const el = document.getElementById(id); if (el && el.textContent !== v) el.textContent = v; };
     set("tfc", X.clock(now)); set("tfh", s.head); set("tfs", s.sub);
     const card = out.querySelector(".tfnow"); if (card && !card.classList.contains("k-" + s.k)) card.className = "card tfcard tfnow k-" + s.k;
+    const pl = out.querySelector(".tfpl"); if (pl && !pl.classList.contains("k-" + s.k)) pl.className = "card tfcard tfpl k-" + s.k;
+    doc.places.forEach((p) => { const el = out.querySelector(`#tf-${p.id} .tfpi`), x = ind(p, s); if (!el) return; if (!el.classList.contains(x.c)) el.className = "tfpi " + x.c; const sp = el.querySelector("span"); if (sp && sp.textContent !== x.t) sp.textContent = x.t; });
+    const air = document.getElementById("tfair"); if (air) air.hidden = !onair(doc, now);
     const m = out.querySelector(".tfnowm"); if (m) { const t = np(now); m.style.left = ((t.getUTCHours() + t.getUTCMinutes() / 60) / 24 * 100).toFixed(2) + "%"; } };
   /* the drive-time link follows the two choices; it is a plain link, so it opens wherever a link can */
   const go = () => { const pt = (id) => doc.points.find((x) => x.id === id), f = document.getElementById("tffrom"), t = document.getElementById("tfto"), a = document.getElementById("tfgo"); if (!f || !t || !a) return;
     const A = pt(f.value), B = pt(t.value); if (B) a.href = X.dirUrl(A ? [A.lat, A.lng] : null, [B.lat, B.lng]); };
   out.addEventListener("change", (e) => { if (e.target.id === "tffrom" || e.target.id === "tfto") go(); });
-  /* a pin on a drawing goes to its place below and marks it for a moment */
-  out.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a.tfpin,a.tfcorel"); if (!a) return; const el = document.getElementById(a.getAttribute("href").slice(1)); if (!el) return;
-    e.preventDefault(); el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); el.classList.remove("tfhit"); void el.offsetWidth; el.classList.add("tfhit"); });
+  /* a row opens or closes its place; a pin on a drawing opens its place below and goes to it */
+  out.addEventListener("click", (e) => { const c = e.target.closest; if (!c) return;
+    const row = e.target.closest("button.tfpt"); if (row) { const id = row.closest(".tfp").dataset.id; select(sel === id ? null : id, false); return; }
+    const pinEl = e.target.closest("a.tfpin"); if (pinEl) { e.preventDefault(); select(pinEl.dataset.id, true); return; }
+    const a = e.target.closest("a.tfcorel"); if (!a) return; const el = document.getElementById(a.getAttribute("href").slice(1)); if (!el) return;
+    e.preventDefault(); el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
   X.load().then(() => { draw(); setInterval(tick, 20000); document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); }); })
     .catch(() => { out.innerHTML = `<p class="note">${E(T("यो पाना अहिले खुलेन। फेरि प्रयास गर्नुहोस्।", "This page could not load just now. Please try again."))}</p>`; });
   G.onLang(draw);
