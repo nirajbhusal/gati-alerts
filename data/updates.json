@@ -2,6 +2,11 @@
  "updates": [
   {
    "date": "2026-12-14",
+   "ne": "उपत्यकाको ट्राफिक (traffic/): बागमती करिडोरका तीन ठाउँ थपिए: शंखमूल पुल, दोभान पुल र यल्लो ब्रिज। यी ठाउँको आफ्नै सडकको चित्र छ, र हरेकबाट गुगल म्याप्सको अहिलेको ट्राफिक र लाग्ने समय खुल्छ। ठाउँ गुगल म्याप्सबाट हेरेर राखिएका हुन्।",
+   "en": "Valley traffic (traffic/): three places on the Bagmati corridor were added: Sankhamul Bridge, Dovan Bridge and Yellow Bridge. They have their own road drawing, and each opens live traffic and drive times in Google Maps. Their positions were read from Google Maps."
+  },
+  {
+   "date": "2026-12-14",
    "ne": "उपत्यकाको ट्राफिक (traffic/): ठाउँका कार्ड र नक्साका नम्बर थिच्दा खुल्छन्, र हरेक ठाउँबाट एकै थिचाइमा गुगल म्याप्सको अहिलेको ट्राफिक खुल्छ। गुगल म्याप्ससँगै ट्राफिक प्रहरीको रेडियो, फोन १०३ र वेबसाइट, र गतिको राजमार्गको अवस्था पनि एकै ठाउँमा राखिएका छन्। ठाउँमा देखिने सङ्केत घडीअनुसार (भिडको समय हो कि होइन) हो; गतिले जामको तह आफैँ नाप्दैन।",
    "en": "Valley traffic (traffic/): the place cards and the numbers on the drawings now open on a tap, and each place opens Google Maps' live traffic in one tap. Beside Google Maps the page now lists the traffic police's radio, the 103 phone line and their website, and Gati's own highway status. The signal on each place goes by the clock (rush hour or not); Gati measures no jam level itself."
   },

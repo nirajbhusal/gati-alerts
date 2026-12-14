@@ -4,10 +4,10 @@
    - the rush hours the Valley Traffic Police Office gave, set against the Nepal clock (a statement about the hour, not
      about the road);
    - places the traffic police named for rush-hour duty and one road readers named in a newspaper survey, each with its
-     source and date;
+     source and date, and three places on the Bagmati corridor (group "bagmati") that carry no news source;
    - links built from Google's documented Maps URLs (no key, no charge): a map with the traffic layer on, and driving
      directions, where Google shows the time on current traffic.
-   The two drawings are OpenStreetMap roads from the site's own offline map; they show where the places are, not how
+   The three drawings are OpenStreetMap roads from the site's own offline map; they show where the places are, not how
    busy they are. A place opens on a tap (its row or its pin). The only signals drawn here go by the clock (rush hour or
    not, the radio's programme hours) and say so; the one thing marked live is Google's own map. G.traffic (status, links, icons) is shared with the phone home screen (apphome.js). */
 (function () {
@@ -69,8 +69,9 @@
       <span class="tfdx">${[0, 6, 12, 18, 24].map((v) => `<s style="left:${pc(v)}%">${E(v === 0 || v === 24 ? T("राति १२", "12 AM") : v === 12 ? T("दिउँसो १२", "12 PM") : G.lang === "ne" ? `${v < 12 ? "बिहान" : "साँझ"} ${N(v % 12)}` : `${v % 12} ${v < 12 ? "AM" : "PM"}`)}</s>`).join("")}</span></div>`; };
   const svgRoads = (m, extra) => `<svg viewBox="0 0 ${m.w} ${m.h}" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
       ${["tertiary", "secondary", "primary", "trunk"].map((c) => (m.paths[c] ? `<path class="tfr tfr-${c}" d="${m.paths[c]}"/>` : "")).join("")}${extra}</svg>`;
-  const pin = (id, n, at, d) => { const p = d.places.find((x) => x.id === id); return `<a class="tfpin${p.duty ? " duty" : ""}" data-id="${E(id)}" href="#tf-${E(id)}" style="left:${(at[0] / d._w * 100).toFixed(2)}%;top:${(at[1] / d._h * 100).toFixed(2)}%" aria-label="${E(N(n) + ". " + T(p.ne, p.en))}"><b>${N(n)}</b><span>${E(T(p.ne, p.en))}</span></a>`; };
-  const maps = (d) => { const ov = d.map.ov, co = d.map.core, no = (id) => d.places.findIndex((x) => x.id === id) + 1, c = ov.core;
+  const byClock = (p) => p.duty || p.group === "bagmati";
+  const pin = (id, n, at, d, up) => { const p = d.places.find((x) => x.id === id); return `<a class="tfpin${byClock(p) ? " duty" : ""}${up ? " up" : ""}" data-id="${E(id)}" href="#tf-${E(id)}" style="left:${(at[0] / d._w * 100).toFixed(2)}%;top:${(at[1] / d._h * 100).toFixed(2)}%" aria-label="${E(N(n) + ". " + T(p.ne, p.en))}"><b>${N(n)}</b><span>${E(T(p.ne, p.en))}</span></a>`; };
+  const maps = (d) => { const ov = d.map.ov, co = d.map.core, bg = d.map.bag, no = (id) => d.places.findIndex((x) => x.id === id) + 1, c = ov.core;
     const lab = ov.labels.map((l) => `<text class="tfml" x="${l.at[0]}" y="${l.at[1]}" text-anchor="middle">${E(T(l.ne, l.en))}</text>`).join("");
     const dots = Object.entries(ov.dots).map(([, at]) => `<circle class="tfmd" cx="${at[0]}" cy="${at[1]}" r="7"/>`).join("");
     return `<div class="tfmaps">
@@ -81,10 +82,14 @@
       <figure class="tfmap" id="tfcore"><figcaption>${E(T("सहरको बीच भाग", "City centre"))}</figcaption><div class="tfmapb" style="aspect-ratio:${co.w}/${co.h}">
         ${svgRoads(co, "")}
         ${[[8, 172, "← " + T("कलंकी", "Kalanki"), "l"], [472, 292, T("कोटेश्वर", "Koteshwor") + " →", "r"], [232, 440, "↓ " + T("ललितपुर", "Lalitpur"), "c"]].map(([x, y, t, a]) => `<span class="tfto ${a}" style="${a === "r" ? `right:${((co.w - x) / co.w * 100).toFixed(1)}%` : `left:${(x / co.w * 100).toFixed(1)}%`};top:${(y / co.h * 100).toFixed(1)}%">${E(t)}</span>`).join("")}
-        ${Object.entries(co.pins).map(([id, at]) => pin(id, no(id), at, Object.assign({ _w: co.w, _h: co.h }, d))).join("")}</div></figure></div>
+        ${Object.entries(co.pins).map(([id, at]) => pin(id, no(id), at, Object.assign({ _w: co.w, _h: co.h }, d))).join("")}</div></figure>
+      ${bg ? `<figure class="tfmap tfbag" id="tfbag"><figcaption>${E(T("बागमती करिडोर", "Bagmati corridor"))}</figcaption><div class="tfmapb" style="aspect-ratio:${bg.w}/${bg.h}">
+        ${svgRoads(bg, "")}
+        ${(bg.notes || []).map((n) => `<span class="tfto ${n.a}" style="left:${(n.at[0] / bg.w * 100).toFixed(1)}%;top:${(n.at[1] / bg.h * 100).toFixed(1)}%">${E(T(n.ne, n.en))}</span>`).join("")}
+        ${Object.entries(bg.pins).map(([id, at]) => pin(id, no(id), at, Object.assign({ _w: bg.w, _h: bg.h }, d), (bg.up || []).includes(id))).join("")}</div></figure>` : ""}</div>
       <p class="tfsrc"><a href="${E(d.map.credit.url)}" target="_blank" rel="noopener">${E(T(d.map.credit.ne, d.map.credit.en))}</a></p>`; };
-  /* what the clock says for a place: rush hour or not where police are posted in rush hours; the other road keeps what readers said */
-  const ind = (p, st) => (!p.duty ? { c: "said", t: T("पाठकहरूले दिनहुँ जाम हुन्छ भनेको", "Readers say it jams every day") }
+  /* what the clock says for a place: rush hour or not (a statement about the hour); the road readers named keeps what they said */
+  const ind = (p, st) => (!byClock(p) ? { c: "said", t: T("पाठकहरूले दिनहुँ जाम हुन्छ भनेको", "Readers say it jams every day") }
     : st.k === "rush" ? { c: "rush", t: T("अहिले भिडको समय", "Rush hour now") }
     : st.k === "off" ? { c: "calm", t: T("आज कार्यालय बिदा", "Offices closed today") } : { c: "calm", t: T("अहिले भिडको समय होइन", "Not rush hour now") });
   const place = (p, i, now, st) => { const x = ind(p, st), nm = E(T(p.ne, p.en)), id = E(p.id);
@@ -92,7 +97,7 @@
         <a class="tflivebtn" href="${E(X.mapUrl(p.lat, p.lng, p.zoom))}" target="_blank" rel="noopener" aria-label="${nm}: ${E(T("अहिलेको ट्राफिक गुगल म्याप्समा", "traffic now in Google Maps"))}">${X.icon("map", 22)}</a></div>
       <div class="tfpd" id="tfd-${id}" hidden><p class="tfwhy">${E(T(p.why.ne, p.why.en))}</p>
         <div class="tfpb">${ext(X.mapUrl(p.lat, p.lng, p.zoom), E(T("अहिलेको ट्राफिक", "Traffic now")), "", "map")}${p.from ? ext(X.dirUrl(p.from, p.to), E(T("लाग्ने समय", "Drive time")), "q", "clock") : ext(X.dirUrl(null, [p.lat, p.lng]), E(T("यहाँसम्म लाग्ने समय", "Drive time to here")), "q", "clock")}</div>
-        ${src(p.src, now)}</div></li>`; };
+        ${p.src ? src(p.src, now) : ""}</div></li>`; };
   /* the other ways to know the roads, each a row that opens on a tap */
   const srow = (o) => `<li class="tfsr"><a class="tfsbtn" href="${E(o.href)}"${o.ext ? ' target="_blank" rel="noopener"' : ""}><span class="tfri" aria-hidden="true">${X.icon(o.ic, 22)}</span><span class="tfsx"><b>${E(o.name)}</b><small>${E(o.sub)}</small>${o.tag || ""}</span>${o.end || X.icon(o.ext ? "out" : "go", 18)}</a>${o.under || ""}</li>`;
   /* the radio's road programme, by its stated hours on a day offices are open */
@@ -131,7 +136,7 @@
           { ic: "light", name: T("ट्राफिक प्रहरीको वेबसाइट", "Traffic police website"), sub: T("ट्राफिक प्रहरीका सूचना र समाचार", "Notices and news from the traffic police"), href: d.police.news, ext: true },
           { ic: "route", name: T("राजमार्गको अवस्था", "Highway status"), sub: T("उपत्यका बाहिर जाने राजमार्ग खुला छन् कि छैनन्", "Whether the highways out of the Valley are open"), href: R + "roads/" }].map(srow).join("")}</ul></section>
       <section class="card tfcard tfpl k-${s.k}">
-        ${head("pin", T("भिड धेरै हुने ठाउँ", "The busiest places"), T(`ट्राफिक प्रहरीले भिडको समयमा प्रहरी खटाउने ${N(97)} ठाउँमध्ये पाँच, र पाठकहरूले दिनहुँ जाम हुन्छ भनेको एउटा सडक।`, "Five of the 97 places where traffic police are posted in rush hours, and one road readers say jams every day."))}
+        ${head("pin", T("भिड धेरै हुने ठाउँ", "The busiest places"), T(`ट्राफिक प्रहरीले भिडको समयमा प्रहरी खटाउने ${N(97)} ठाउँमध्ये पाँच, पाठकहरूले दिनहुँ जाम हुन्छ भनेको एउटा सडक, र बागमती करिडोरका तीन ठाउँ।`, "Five of the 97 places where traffic police are posted in rush hours, one road readers say jams every day, and three places on the Bagmati corridor."))}
         ${maps(d)}
         <p class="tfnote tfmn">${E(T("ठाउँ वा नम्बरमा थिच्नुहोस्। चम्किने घेराले घडीअनुसार भिडको समय देखाउँछ। अहिलेको जाम गुगल म्याप्सले देखाउँछ।", "Tap a place or its number. A pulsing ring means rush hour by the clock. Google Maps shows the jam as it is now."))}</p>
         <ol class="tfplaces">${d.places.map((p, i) => place(p, i, now, s)).join("")}</ol></section>
