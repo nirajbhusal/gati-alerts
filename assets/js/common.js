@@ -112,7 +112,7 @@
     rivers: '<path d="M3 8c2 0 2-1.5 4.5-1.5S9.5 8 12 8s2.5-1.5 4.5-1.5S19 8 21 8"/><path d="M3 13c2 0 2-1.5 4.5-1.5S9.5 13 12 13s2.5-1.5 4.5-1.5S19 13 21 13"/><path d="M3 18c2 0 2-1.5 4.5-1.5S9.5 18 12 18s2.5-1.5 4.5-1.5S19 18 21 18"/>',
     earthquakes: '<path d="M2.5 12h4l2-5 3.5 11 3-8 1.5 2h5"/>',
     roads: '<path d="M8 3.5 5 20.5M16 3.5l3 17"/><path d="M12 5v2.5M12 11v2.5M12 17v2.5"/>',
-    traffic: '<rect x="8" y="2.5" width="8" height="15" rx="3"/><circle cx="12" cy="6.4" r="1.2"/><circle cx="12" cy="10" r="1.2"/><circle cx="12" cy="13.6" r="1.2"/><path d="M12 17.5v4M9 21.5h6"/>',
+    traffic: '<rect x="7" y="2" width="10" height="17" rx="2.6"/><circle cx="12" cy="6.2" r="1.45" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r="1.45" fill="currentColor" stroke="none"/><circle cx="12" cy="14.8" r="1.45" fill="currentColor" stroke="none"/><path d="M12 19v3M7 6.2H4.4M7 10.5H4.4M17 6.2h2.6M17 10.5h2.6"/>',
     route: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/>',
     trek: '<path d="m3 19.5 6.5-11 4 6 2.5-3.5 5 8.5z"/><path d="m8 11 1.5 1.5L11 11"/>',
     health: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',

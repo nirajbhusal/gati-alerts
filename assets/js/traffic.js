@@ -44,7 +44,7 @@
   let doc = null, wait = null;
   X.load = () => (doc ? Promise.resolve(doc) : wait || (wait = G.json("data/traffic.json").then((d) => (doc = d))));
   /* line icons in the site's own style (common.js MIC): 24 box, round joins, the colour of the text around them */
-  const ICON = { light: '<rect x="8" y="2.5" width="8" height="15" rx="3"/><circle cx="12" cy="6.4" r="1.2"/><circle cx="12" cy="10" r="1.2"/><circle cx="12" cy="13.6" r="1.2"/><path d="M12 17.5v4M9 21.5h6"/>',
+  const ICON = { light: '<rect x="7" y="2" width="10" height="17" rx="2.6"/><circle cx="12" cy="6.2" r="1.45" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r="1.45" fill="currentColor" stroke="none"/><circle cx="12" cy="14.8" r="1.45" fill="currentColor" stroke="none"/><path d="M12 19v3M7 6.2H4.4M7 10.5H4.4M17 6.2h2.6M17 10.5h2.6"/>',
     out: '<path d="M10 5.5H6.5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V14"/><path d="M13.5 4.5h6v6M19.5 4.5l-8 8"/>',
     pin: '<circle cx="12" cy="10" r="2.6"/><path d="M12 21s-6.5-5.8-6.5-10.8a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/>',
     route: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/>',
