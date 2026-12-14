@@ -46,6 +46,30 @@ Settings: REPORT_REPO, REPORT_PER_IP_PER_HOUR, REPORT_PER_IP_PER_DAY, REPORT_DAI
 Because these issues are public as soon as they are created, watch the first days closely and lower the limits or
 turn on Turnstile if the route is abused. Removing the URL from `data/report-config.json` switches it off on the site.
 
+## Live citizen reports (off until switched on)
+`src/live.js`: a person at a hazard sends its kind from where they are; it shows at once, marked as reported and not
+confirmed, and people who pass answer "still there" or "not there". No text, photo, name or number is taken, and the
+place is rounded to about 100 m. A report clears on its own (a traffic jam after 1 hour, roads and accidents 2, fire 3,
+flood 6) unless people keep confirming it, and two "not there" answers that outnumber the "still there" ones remove it.
+The kinds are road blocked, one lane only, landslide, accident, flood, fire and traffic jam.
+
+The site shows them in a box on `report/`, `reports/`, `map/` and, for jams, accidents and blocked roads in the
+Kathmandu Valley, on the traffic board (`traffic/`), which also marks its places with the reports close to them.
+
+It is off in two places, and nothing shows until both are on:
+1. The Worker. Set `LIVE_REPORTS = "on"` in `wrangler.toml`, run `npx wrangler secret put LIVE_SALT` (a long random
+   string; it salts the hash that stops double votes) and, if it is not set yet, `npx wrangler secret put MOD_TOKEN`,
+   then `npx wrangler deploy`. A deploy is needed even where the routes are already live, so the Worker knows the
+   traffic jam kind.
+2. The site. Set `"live"` in `data/report-config.json` to the Worker's base address, for example
+   `https://gati-ask.<account>.workers.dev`, and push. Do this after the deploy: with the address set and the Worker
+   not answering, the box says the reports could not be read.
+
+To take a false report down: `curl -X POST <worker>/live/pull -H "Authorization: Bearer <MOD_TOKEN>" -d '{"id":"<report id>"}'`.
+To switch the whole thing off again, empty `"live"` in `data/report-config.json` and push; set `LIVE_REPORTS = "off"`
+and deploy to stop the Worker taking reports as well. Reports are public the moment they are sent, so watch the first
+days closely.
+
 ## Test
 `cd worker && npm test` (node:test; Claude, GitHub and data fetches mocked).
 

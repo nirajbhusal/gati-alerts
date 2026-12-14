@@ -56,3 +56,15 @@ test("rate limit per sender and origin check", async () => {
   const bad = new Request("https://w.example/live/report", { method: "POST", headers: { Origin: "https://evil.example", "Content-Type": "application/json" }, body: JSON.stringify(good()) });
   assert.equal((await handle(bad, env())).status, 403);
 });
+
+test("a traffic jam is a kind of its own and clears in an hour unless people keep saying it is still there", async () => {
+  assert.equal(KINDS.jam, 1);
+  assert.deepEqual(validLive(good({ kind: "jam", lat: 27.6781, lon: 85.3493, here: [27.6785, 85.3497] })).report, { kind: "jam", lat: 27.678, lon: 85.349 });
+  const e = env(), made = await handle(req("/live/report", good({ kind: "jam", lat: 27.6781, lon: 85.3493, here: [27.6785, 85.3497] })), e);
+  assert.equal(made.status, 201);
+  const r = (await made.json()).report; assert.equal(r.kind, "jam"); assert.equal(r.exp - r.t, 3600e3);
+  const t = 1e12, j = { kind: "jam", t, exp: t + 3600e3, yes: 0, no: 0, st: "reported" };
+  applyVote(j, "yes", t + 50 * 60e3); assert.equal(j.exp, t + 110 * 60e3);                            // one more hour from the answer
+  applyVote(j, "yes", t + 170 * 60e3); assert.equal(j.exp, t + 3 * 3600e3); assert.equal(j.st, "confirmed");   // never past three hours
+  assert.equal(prune([j], t + 3 * 3600e3 + 1).length, 0);
+});

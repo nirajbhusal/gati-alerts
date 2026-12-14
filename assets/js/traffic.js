@@ -9,7 +9,11 @@
      directions, where Google shows the time on current traffic.
    The three drawings are OpenStreetMap roads from the site's own offline map; they show where the places are, not how
    busy they are. A place opens on a tap (its row or its pin). The only signals drawn here go by the clock (rush hour or
-   not, the radio's programme hours) and say so; the one thing marked live is Google's own map. G.traffic (status, links, icons) is shared with the phone home screen (apphome.js). */
+   not, the radio's programme hours) and say so; the one thing marked live is Google's own map.
+   People's reports are a separate thing and keep their own colour and words: when live citizen reports are switched on
+   (assets/js/live.js, off unless data/report-config.json names the service), their box sits under the clock card, and a
+   place with a report close by says how many people said what and how long ago. With the service off none of it shows.
+   G.traffic (status, links, icons) is shared with the phone home screen (apphome.js). */
 (function () {
   "use strict";
   const G = window.Gati; if (!G) return;
@@ -56,6 +60,11 @@
     map: '<path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/>',
     go: '<path d="m9 5 7 7-7 7"/>' };
   X.icon = (k, w) => `<svg class="tfic" viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON[k] || ""}</svg>`;
+  /* the place on the board a point is closest to, within 600 m (a road that has two ends is measured along its line) */
+  const kmTo = (p, lat, lon) => { const r = Math.PI / 180, cx = Math.cos(lat * r), xy = (q) => [(q[1] - lon) * r * cx * 6371, (q[0] - lat) * r * 6371];
+    if (p.from && p.to) { const a = xy(p.from), b = xy(p.to), dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, -(a[0] * dx + a[1] * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(a[0] + t * dx, a[1] + t * dy); }
+    const c = xy([p.lat, p.lng]); return Math.hypot(c[0], c[1]); };
+  X.nearest = (lat, lon) => { let best = null, bd = 0.6; ((doc && doc.places) || []).forEach((p) => { const d = kmTo(p, lat, lon); if (d <= bd) { bd = d; best = p; } }); return best; };
   G.traffic = X;
   if (document.body.dataset.page !== "traffic") return;
 
@@ -94,7 +103,7 @@
     : st.k === "rush" ? { c: "rush", t: T("अहिले भिडको समय", "Rush hour now") }
     : st.k === "off" ? { c: "calm", t: T("आज कार्यालय बिदा", "Offices closed today") } : { c: "calm", t: T("अहिले भिडको समय होइन", "Not rush hour now") });
   const place = (p, i, now, st) => { const x = ind(p, st), nm = E(T(p.ne, p.en)), id = E(p.id);
-    return `<li class="tfp" id="tf-${id}" data-id="${id}"><div class="tfprow"><h3 class="tfph"><button type="button" class="tfpt" aria-expanded="false" aria-controls="tfd-${id}"><b class="tfno">${N(i + 1)}</b><span class="tfpn"><span>${nm}</span><small class="tfpi ${x.c}"><i></i><span>${E(x.t)}</span></small></span><span class="tfchev" aria-hidden="true">${X.icon("go", 18)}</span></button></h3>
+    return `<li class="tfp" id="tf-${id}" data-id="${id}"><div class="tfprow"><h3 class="tfph"><button type="button" class="tfpt" aria-expanded="false" aria-controls="tfd-${id}"><b class="tfno">${N(i + 1)}</b><span class="tfpn"><span>${nm}</span><small class="tfpi ${x.c}"><i></i><span>${E(x.t)}</span></small><small class="tfpr" hidden><i></i><span></span></small></span><span class="tfchev" aria-hidden="true">${X.icon("go", 18)}</span></button></h3>
         <a class="tflivebtn" href="${E(X.mapUrl(p.lat, p.lng, p.zoom))}" target="_blank" rel="noopener" aria-label="${nm}: ${E(T("अहिलेको ट्राफिक गुगल म्याप्समा", "traffic now in Google Maps"))}">${X.icon("map", 22)}</a></div>
       <div class="tfpd" id="tfd-${id}" hidden><p class="tfwhy">${E(T(p.why.ne, p.why.en))}</p>
         <div class="tfpb">${ext(X.mapUrl(p.lat, p.lng, p.zoom), E(T("अहिलेको ट्राफिक", "Traffic now")), "", "map")}${p.from ? ext(X.dirUrl(p.from, p.to), E(T("लाग्ने समय", "Drive time")), "q", "clock") : ext(X.dirUrl(null, [p.lat, p.lng]), E(T("यहाँसम्म लाग्ने समय", "Drive time to here")), "q", "clock")}</div>
@@ -110,6 +119,19 @@
       <a class="tfbtn" id="tfgo" href="${E(X.dirUrl(null, [pt("koteshwor").lat, pt("koteshwor").lng]))}" target="_blank" rel="noopener">${X.icon("clock", 20)}<span>${E(T("लाग्ने समय हेर्नुहोस्", "See the drive time"))}</span>${X.icon("out", 16)}</a></div>
       <p class="tfq">${d.trips.map(([a, b]) => `<a class="tfchip" href="${E(X.dirUrl([pt(a).lat, pt(a).lng], [pt(b).lat, pt(b).lng]))}" target="_blank" rel="noopener">${nm(pt(a))} → ${nm(pt(b))}</a>`).join("")}</p>`; };
   const head = (ic, title, sub) => `<div class="tfhd"><span class="tfhi" aria-hidden="true">${X.icon(ic, 24)}</span><div><h2>${E(title)}</h2>${sub ? `<p class="tfhs">${E(sub)}</p>` : ""}</div></div>`;
+  /* People's reports (live.js leaves them on Gati.live). A place takes the reports it is the closest place to, and says
+     how many people said what, and when: the sender counts as one, and so does each "still there". */
+  const lb = document.querySelector("section[data-live]");
+  const SAID = { jam: ["जाम छ", "a jam"], accident: ["दुर्घटना भएको छ", "an accident"], road_blocked: ["बाटो बन्द छ", "the road blocked"], road_oneway: ["एकतर्फी मात्र चलेको छ", "one lane only"] };
+  const ago = (t, now) => { const m = Math.max(0, Math.round((now - t) / 60000)); return m < 1 ? T("भर्खरै", "just now") : m < 60 ? T(`${N(m)} मिनेटअघि`, `${m} min ago`) : T(`${N(Math.round(m / 60))} घण्टाअघि`, `${Math.round(m / 60)} h ago`); };
+  const said = (rs, now) => { const last = rs.reduce((a, b) => (b.t > a.t ? b : a)), n = rs.reduce((v, r) => v + 1 + (+r.yes || 0), 0), w = SAID[last.kind];
+    return (n === 1 ? T(`एक जनाले ${w[0]} भनेको`, `One person reports ${w[1]}`) : T(`${N(n)} जनाले ${w[0]} भनेका`, `${n} people report ${w[1]}`)) + " · " + ago(last.t, now); };
+  const marks = () => { if (!doc) return; const now = Date.now(), by = {};
+    ((G.live && G.live.reports) || []).forEach((r) => { if (!r || !SAID[r.kind] || !(r.exp > now)) return; const p = X.nearest(r.lat, r.lon); if (p) (by[p.id] = by[p.id] || []).push(r); });
+    doc.places.forEach((p) => { const li = document.getElementById("tf-" + p.id), el = li && li.querySelector(".tfpr"); if (!el) return; const rs = by[p.id], t = rs ? said(rs, now) : "", sp = el.querySelector("span");
+      el.hidden = !rs; if (sp.textContent !== t) sp.textContent = t; li.classList.toggle("rep", !!rs); });
+    out.querySelectorAll(".tfpin").forEach((a) => a.classList.toggle("rep", !!by[a.dataset.id]));
+    const key = document.getElementById("tfrepn"); if (key) key.hidden = !Object.keys(by).length; };
   let keep = null, sel;
   /* one place is open at a time; its pin on the drawing is marked with it */
   const select = (id, scroll) => { sel = id;
@@ -119,12 +141,14 @@
     el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); el.classList.remove("tfhit"); void el.offsetWidth; el.classList.add("tfhit"); };
   const draw = () => { if (!doc) return; const now = Date.now(), s = X.status(doc, now), d = doc, r = d.radio;
     const f = document.getElementById("tffrom"), t = document.getElementById("tfto"); if (f && t) keep = [f.value, t.value];
+    if (lb && out.contains(lb)) out.before(lb);                               /* the reports box is live.js's: keep it out of the redraw */
     out.innerHTML = `<section class="card tfcard tfnow k-${s.k}">
         <div class="tfst"><span class="tfart" aria-hidden="true">${X.icon("light", 34)}</span><div class="tfstt"><p class="tfk"><i></i>${E(T("ट्राफिक प्रहरीले दिएको भिडको समयअनुसार", "By the rush hours the traffic police give"))}</p><p class="tfh" id="tfh">${E(s.head)}</p><p class="tfs" id="tfs">${E(s.sub)}</p></div>
           <span class="tfclock">${X.icon("clock", 16)}<span id="tfc">${E(X.clock(now))}</span></span></div>
         <div id="tfstrip">${strip(d, now)}</div>
         <p class="tfnote">${E(T("यो घडीअनुसार हो। बाटोमा अहिले कति जाम छ भनेर तल गुगल म्याप्समा हेर्नुहोस्।", "This goes by the clock. To see how jammed the roads are right now, open Google Maps below."))}</p>
         ${src(d.rush.src, now)}</section>
+      <div id="tflvslot"></div>
       <section class="card tfcard tflive">
         ${head("map", T("बाटोको हाल कहाँबाट थाहा पाउने", "Where to find out how the roads are"), T("अहिलेको जाम गुगल म्याप्सले देखाउँछ। ट्राफिक प्रहरीको रेडियो, फोन र वेबसाइटबाट थप थाहा हुन्छ।", "Google Maps shows the jam as it is now. The traffic police's radio, phone and website tell you more."))}
         <p class="tflvl"><em class="tftag live"><i></i>${E(T("अहिलेको", "Live"))}</em><span>${E(T("गुगल म्याप्स", "Google Maps"))}</span></p>
@@ -140,12 +164,14 @@
         ${head("pin", T("भिड धेरै हुने ठाउँ", "The busiest places"), T(`ट्राफिक प्रहरीले भिडको समयमा प्रहरी खटाउने ${N(97)} ठाउँमध्ये पाँच, एक पाठकले दिनहुँ जाम हुन्छ भनेको एउटा सडक, र बागमती करिडोरका तीन ठाउँ।`, "Five of the 97 places where traffic police are posted in rush hours, one road a reader says jams every day, and three places on the Bagmati corridor."))}
         ${maps(d)}
         <p class="tfnote tfmn">${E(T("ठाउँ वा नम्बरमा थिच्नुहोस्। चम्किने घेराले घडीअनुसार भिडको समय देखाउँछ। अहिलेको जाम गुगल म्याप्सले देखाउँछ।", "Tap a place or its number. A pulsing ring means rush hour by the clock. Google Maps shows the jam as it is now."))}</p>
+        <p class="tfnote tfmn tfrepn" id="tfrepn" hidden><i></i>${E(T("बैजनी घेरा भएको ठाउँ नजिक मानिसले अहिले जाम वा अवरोध छ भनेका छन्। कसैले जाँचेको होइन।", "A purple ring marks a place where people report a jam or a blockage close by right now. Nobody has checked it."))}</p>
         <ol class="tfplaces">${d.places.map((p, i) => place(p, i, now, s)).join("")}</ol></section>
       <section class="card tfcard">
         ${head("route", T("पुग्न कति समय लाग्छ?", "How long will the drive take?"), T("अहिलेको जामअनुसार लाग्ने समय गुगल म्याप्सले देखाउँछ।", "Google Maps shows the time on the traffic as it is now."))}
         ${trips(d)}</section>`;
+    const slot = document.getElementById("tflvslot"); if (slot) { if (lb && lb.isConnected) slot.replaceWith(lb); else slot.remove(); }
     if (sel === undefined) sel = d.places[0].id;
-    select(sel, false);
+    select(sel, false); marks();
     if (keep) { const f2 = document.getElementById("tffrom"), t2 = document.getElementById("tfto"); if (f2 && t2) { f2.value = keep[0]; t2.value = keep[1]; go(); } }
   };
   /* the clock moves without a redraw, so an open menu or a half-made choice is left alone */
@@ -155,6 +181,7 @@
     const pl = out.querySelector(".tfpl"); if (pl && !pl.classList.contains("k-" + s.k)) pl.className = "card tfcard tfpl k-" + s.k;
     doc.places.forEach((p) => { const el = out.querySelector(`#tf-${p.id} .tfpi`), x = ind(p, s); if (!el) return; if (!el.classList.contains(x.c)) el.className = "tfpi " + x.c; const sp = el.querySelector("span"); if (sp && sp.textContent !== x.t) sp.textContent = x.t; });
     const air = document.getElementById("tfair"); if (air) air.hidden = !onair(doc, now);
+    marks();
     const m = out.querySelector(".tfnowm"); if (m) { const t = np(now); m.style.left = ((t.getUTCHours() + t.getUTCMinutes() / 60) / 24 * 100).toFixed(2) + "%"; } };
   /* the drive-time link follows the two choices; it is a plain link, so it opens wherever a link can */
   const go = () => { const pt = (id) => doc.points.find((x) => x.id === id), f = document.getElementById("tffrom"), t = document.getElementById("tfto"), a = document.getElementById("tfgo"); if (!f || !t || !a) return;
@@ -169,4 +196,5 @@
   X.load().then(() => { draw(); setInterval(tick, 20000); document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); }); })
     .catch(() => { out.innerHTML = `<p class="note">${E(T("यो पाना अहिले खुलेन। फेरि प्रयास गर्नुहोस्।", "This page could not load just now. Please try again."))}</p>`; });
   G.onLang(draw);
+  document.addEventListener("gati:live", marks);
 })();

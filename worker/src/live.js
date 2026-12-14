@@ -6,13 +6,13 @@
    - no free text and no photo are published, so there is nothing to moderate for wording;
    - the point is rounded to about 100 m and no address of the sender is stored, only a salted hash used to stop
      double votes, which expires with the report;
-   - every report expires on its own (roads 2 h, flood 6 h, fire 3 h) unless people keep confirming it;
+   - every report expires on its own (roads 2 h, flood 6 h, fire 3 h, a traffic jam 1 h) unless people keep confirming it;
    - two "not there" answers that outnumber the "still there" ones remove it.
    Storage is one small KV document. KV is eventually consistent, so two writes in the same second can lose one
    vote; that is accepted for phase 1 and is the reason phase 2 moves to a database. */
 const json = (o, status, h) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...(h || {}) } });
 
-export const KINDS = { road_blocked: 2, road_oneway: 2, landslide: 2, accident: 2, flood: 6, fire: 3 };   /* hours a report lives without confirmation */
+export const KINDS = { road_blocked: 2, road_oneway: 2, landslide: 2, accident: 2, flood: 6, fire: 3, jam: 1 };   /* hours a report lives without confirmation */
 const KEY = "live:v1", NEAR_M = 10000, SAME_M = 300, CONFIRM_AT = 2, MAX_ACTIVE = 400;
 const BOX = { s: 26.3, n: 30.5, w: 80.0, e: 88.3 };
 
