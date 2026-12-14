@@ -43,7 +43,8 @@
   X.mapUrl = (lat, lng, zoom) => `https://www.google.com/maps/@?api=1&map_action=map&center=${lat}%2C${lng}&zoom=${zoom}&layer=traffic`;
   X.dirUrl = (from, to) => `https://www.google.com/maps/dir/?api=1${from ? `&origin=${from[0]}%2C${from[1]}` : ""}&destination=${to[0]}%2C${to[1]}&travelmode=driving`;
   let doc = null, wait = null;
-  X.load = () => (doc ? Promise.resolve(doc) : wait || (wait = G.json("data/traffic.json").then((d) => (doc = d))));
+  /* places added after the first six live in "more": a saved copy of an older script reads only "places" and keeps working */
+  X.load = () => (doc ? Promise.resolve(doc) : wait || (wait = G.json("data/traffic.json").then((d) => { if (d.more && !d._all) { d.places = d.places.concat(d.more); d._all = true; } return (doc = d); })));
   /* line icons in the site's own style (common.js MIC): 24 box, round joins, the colour of the text around them */
   const ICON = { light: '<rect x="7" y="2" width="10" height="17" rx="2.6"/><circle cx="12" cy="6.2" r="1.45" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r="1.45" fill="currentColor" stroke="none"/><circle cx="12" cy="14.8" r="1.45" fill="currentColor" stroke="none"/><path d="M12 19v3M7 6.2H4.4M7 10.5H4.4M17 6.2h2.6M17 10.5h2.6"/>',
     out: '<path d="M10 5.5H6.5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V14"/><path d="M13.5 4.5h6v6M19.5 4.5l-8 8"/>',
