@@ -15,7 +15,7 @@
   const PIN = '<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.200-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/>';
   const CHEV = svg('<path d="m9.500 6 6 6-6 6"/>', 18), OKI = svg('<path d="M12 3.500 5 6v5.500c0 4.300 3 7.600 7 9 4-1.400 7-4.700 7-9V6z"/><path d="m9 12 2 2 4-4"/>', 26), WARNI = svg('<path d="M12 4 2.500 20h19z"/><path d="M12 10v4.500M12 17.300v.200"/>', 26);
   const INSTX = "gati-inst-x";
-  let seg = "", dname = "", dcode = "";
+  let seg = "", dname = "", dcode = "", tdoc = null;
   const code = () => (G.district && G.district.get ? G.district.get() : "");
 
   /* every service Gati has, as one grid: the things people open on an ordinary day sit beside the disaster pages */
@@ -42,6 +42,9 @@
     return `<a class="gast k-${h.kind}" href="${R}${h.href}" style="--k:${h.col}"><span class="gasti">${h.kind === "ok" ? OKI : WARNI}</span><span class="gastt"><span class="gastk"><i></i>${T("अहिले · आधिकारिक स्रोतअनुसार", "Right now · per official sources")}</span><b>${h.title}</b>${h.sub ? `<span class="gasts">${h.sub}</span>` : ""}</span><span class="gachev">${CHEV}</span></a>`; };
   const tiles = (t) => (t && t.items.length ? t.items.map((x) => `<a class="gahc t-${x.tone}" href="${R}${x.href}"><span class="gahct"><span class="gahci">${x.icon}</span><span class="gahcl">${x.label}</span></span><b class="gahcv">${x.value}</b>${x.sub ? `<span class="gahcs">${x.sub}</span>` : ""}<span class="gahcf">${x.foot}</span></a>`).join("")
     : Array.from({ length: 6 }, () => '<span class="gahc t-wait"><span class="gahct"><span class="gahci"></span><span class="gahcl">&nbsp;</span></span><b class="gahcv">&nbsp;</b><span class="gahcf">&nbsp;</span></span>').join(""));
+  /* the Valley traffic board as a band: where the clock stands against the traffic police's rush hours (traffic.js) */
+  const traffic = () => { const X = G.traffic; if (!X) return ""; const s = tdoc ? X.status(tdoc, Date.now()) : null;
+    return `<a class="gatf k-${s ? s.k : "off"}" id="gatf" href="${R}traffic/"><span class="gatfi">${X.icon("light", 24)}</span><span class="gatft"><small>${T("उपत्यकाको ट्राफिक", "Valley traffic")}</small><b>${s ? E(s.head) : "…"}</b>${s ? `<span>${E(s.sub)}</span>` : ""}</span>${CHEV}</a>`; };
   const road = (t) => { const x = t && t.items.find((i) => i.href === "roads/"); return x ? x.value : ""; };
   function install() {
     const I = G.install; let gone = false; try { gone = localStorage.getItem(INSTX) === "1"; } catch (e) {}
@@ -59,6 +62,7 @@
         ${G.lang === "ne" ? '<button type="button" class="galang" data-ga="en" lang="en">English</button>' : '<button type="button" class="galang" data-ga="ne" lang="ne">नेपाली</button>'}</div>
       ${head(t)}
       <nav class="gaquick" aria-label="${T("छिटो काम", "Quick actions")}">${QUICK.map(([k, h, ne, en, c]) => `<a class="gaq ${c}" href="${R}${h}"><span class="gaqi">${ic(k, 26)}</span><span class="gaql">${T(ne, en)}</span></a>`).join("")}</nav>
+      ${traffic()}
       <h2 class="gah">${T("आजका मुख्य कुरा", "Today's key updates")}</h2>
       <div class="gagrid">${tiles(t)}</div>
       <section class="gatrav" aria-labelledby="gatravh"><div class="gatravt"><span class="gatravi">${ic("trek", 26)}</span><div><h2 id="gatravh">${T("नेपाल घुम्दै हुनुहुन्छ?", "Travelling in Nepal?")}</h2><p>${T("बाटो, पदमार्ग र उडान एकै ठाउँमा।", "Roads, trekking routes and flights in one place.")}</p></div></div>
@@ -80,6 +84,8 @@
     else if (a === "instx") { try { localStorage.setItem(INSTX, "1"); } catch (x) {} draw(); } });
   draw(); redraw();
   if (G.today) G.today.load().then(draw);
+  if (G.traffic) { G.traffic.load().then((d) => { tdoc = d; draw(); }).catch(() => {});
+    setInterval(() => { const el = document.getElementById("gatf"); if (el && tdoc && !document.hidden) el.outerHTML = traffic(); }, 60000); }
   addEventListener("gati:today", draw); addEventListener("gati:install", draw); addEventListener("gati:district", redraw);
   G.onLang(redraw);
 })();

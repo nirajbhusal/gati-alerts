@@ -69,6 +69,7 @@
     ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes"],
     ["trek", "trek/", "पदमार्ग", "Trekking"],
     ["flights", "flights/", "उडान", "Flights"],
+    ["traffic", "traffic/", "उपत्यकाको ट्राफिक", "Valley traffic"],
     ["health", "health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood"],
     ["power", "power/", "बिजुली कटौती", "Power cuts"],
     ["safety", "safety/", "के गर्ने", "What to do"],
@@ -80,7 +81,7 @@
   const AREAS = [
     ["alerts", "सूचना", "Alerts", [["alerts", "alerts/", "सबै सूचना", "All alerts"], ["stories", "feed/", "फिड", "Feed"], ["notifications", "notifications/", "मेरा लागि", "For me"], ["affected", "affected/", "के म प्रभावित छु?", "Am I affected?"], ["map", "map/", "नेपाल अहिले", "Nepal Now"], ["power", "power/", "बिजुली कटौती", "Power cuts"]]],
     ["hazards", "मौसम र जोखिम", "Hazards", [["weather", "weather/", "मौसम र हावा", "Weather & air"], ["rivers", "rivers/", "नदी", "Rivers"], ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes"]]],
-    ["travel", "यात्रा", "Travel", [["roads", "roads/", "सडक", "Roads"], ["route", "route/", "मार्ग जाँच", "Route check"], ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"]]],
+    ["travel", "यात्रा", "Travel", [["roads", "roads/", "सडक", "Roads"], ["route", "route/", "मार्ग जाँच", "Route check"], ["traffic", "traffic/", "उपत्यकाको ट्राफिक", "Valley traffic"], ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"]]],
     ["help", "सहायता", "Help", [["contacts", "contacts/", "आपतकालीन नम्बर", "Emergency numbers"], ["health", "health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood"], ["safety", "safety/", "के गर्ने", "What to do"]]],
     ["reports", "नागरिक रिपोर्ट", "Reports", [["report", "report/", "नागरिक रिपोर्ट", "Citizen reports"]]],
     ["about", "बारेमा र थप", "About and more", [["about", "about/", "बारेमा", "About"], ["impact", "impact/", "प्रभाव", "Impact"], ["get-involved", "get-involved/", "सहभागी हुनुहोस्", "Get involved"], ["sources", "sources/", "स्रोत", "Sources"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["log", "log/", "परिवर्तन लग", "Change log"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["lite", "lite/", "गति Lite", "Gati Lite"], ["contact", "contact/", "सम्पर्क", "Contact"]]],
@@ -111,6 +112,7 @@
     rivers: '<path d="M3 8c2 0 2-1.5 4.5-1.5S9.5 8 12 8s2.5-1.5 4.5-1.5S19 8 21 8"/><path d="M3 13c2 0 2-1.5 4.5-1.5S9.5 13 12 13s2.5-1.5 4.5-1.5S19 13 21 13"/><path d="M3 18c2 0 2-1.5 4.5-1.5S9.5 18 12 18s2.5-1.5 4.5-1.5S19 18 21 18"/>',
     earthquakes: '<path d="M2.5 12h4l2-5 3.5 11 3-8 1.5 2h5"/>',
     roads: '<path d="M8 3.5 5 20.5M16 3.5l3 17"/><path d="M12 5v2.5M12 11v2.5M12 17v2.5"/>',
+    traffic: '<rect x="8" y="2.5" width="8" height="15" rx="3"/><circle cx="12" cy="6.4" r="1.2"/><circle cx="12" cy="10" r="1.2"/><circle cx="12" cy="13.6" r="1.2"/><path d="M12 17.5v4M9 21.5h6"/>',
     route: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/>',
     trek: '<path d="m3 19.5 6.5-11 4 6 2.5-3.5 5 8.5z"/><path d="m8 11 1.5 1.5L11 11"/>',
     health: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',
@@ -781,7 +783,7 @@
    keep their own tops. The colour is also handed to the page (--pc) so card headings can carry it. */
 (function () {
   const G = window.Gati, pg = document.body.dataset.page, main = document.getElementById("main"); if (!G || !main || !pg || /^(home|stories|map|welcome)$/.test(pg) || main.querySelector(".phd")) return;
-  const PC = { alerts: "#DC2626", notifications: "#DC2626", weather: "#0F7C86", rivers: "#2B7BD6", earthquakes: "#7C3AED", roads: "#EA7A0C", route: "#EA7A0C", flights: "#0EA5E9", trek: "#0F7C86", contacts: "#E11D48", health: "#E11D48", power: "#D97706", safety: "#16a34a", affected: "#0F7C86", report: "#EA7A0C", reports: "#EA7A0C", ask: "#0B1424" };
+  const PC = { alerts: "#DC2626", notifications: "#DC2626", weather: "#0F7C86", rivers: "#2B7BD6", earthquakes: "#7C3AED", roads: "#EA7A0C", route: "#EA7A0C", traffic: "#E4572E", flights: "#0EA5E9", trek: "#0F7C86", contacts: "#E11D48", health: "#E11D48", power: "#D97706", safety: "#16a34a", affected: "#0F7C86", report: "#EA7A0C", reports: "#EA7A0C", ask: "#0B1424" };
   const IC = { flights: "route", privacy: "about", reports: "report", settings: "me" };
   const h1 = main.querySelector("h1"); if (!h1 || h1.classList.contains("vh")) return;
   const pc = PC[pg] || "#334155"; document.body.style.setProperty("--pc", pc);
