@@ -90,7 +90,7 @@
         ${Object.entries(bg.pins).map(([id, at]) => pin(id, no(id), at, Object.assign({ _w: bg.w, _h: bg.h }, d), (bg.up || []).includes(id))).join("")}</div></figure>` : ""}</div>
       <p class="tfsrc"><a href="${E(d.map.credit.url)}" target="_blank" rel="noopener">${E(T(d.map.credit.ne, d.map.credit.en))}</a></p>`; };
   /* what the clock says for a place: rush hour or not (a statement about the hour); the road readers named keeps what they said */
-  const ind = (p, st) => (!byClock(p) ? { c: "said", t: T("पाठकहरूले दिनहुँ जाम हुन्छ भनेको", "Readers say it jams every day") }
+  const ind = (p, st) => (!byClock(p) ? { c: "said", t: T("एक पाठकले दिनहुँ जाम हुन्छ भनेको", "A reader says it jams every day") }
     : st.k === "rush" ? { c: "rush", t: T("अहिले भिडको समय", "Rush hour now") }
     : st.k === "off" ? { c: "calm", t: T("आज कार्यालय बिदा", "Offices closed today") } : { c: "calm", t: T("अहिले भिडको समय होइन", "Not rush hour now") });
   const place = (p, i, now, st) => { const x = ind(p, st), nm = E(T(p.ne, p.en)), id = E(p.id);
@@ -137,7 +137,7 @@
           { ic: "light", name: T("ट्राफिक प्रहरीको वेबसाइट", "Traffic police website"), sub: T("ट्राफिक प्रहरीका सूचना र समाचार", "Notices and news from the traffic police"), href: d.police.news, ext: true },
           { ic: "route", name: T("राजमार्गको अवस्था", "Highway status"), sub: T("उपत्यका बाहिर जाने राजमार्ग खुला छन् कि छैनन्", "Whether the highways out of the Valley are open"), href: R + "roads/" }].map(srow).join("")}</ul></section>
       <section class="card tfcard tfpl k-${s.k}">
-        ${head("pin", T("भिड धेरै हुने ठाउँ", "The busiest places"), T(`ट्राफिक प्रहरीले भिडको समयमा प्रहरी खटाउने ${N(97)} ठाउँमध्ये पाँच, पाठकहरूले दिनहुँ जाम हुन्छ भनेको एउटा सडक, र बागमती करिडोरका तीन ठाउँ।`, "Five of the 97 places where traffic police are posted in rush hours, one road readers say jams every day, and three places on the Bagmati corridor."))}
+        ${head("pin", T("भिड धेरै हुने ठाउँ", "The busiest places"), T(`ट्राफिक प्रहरीले भिडको समयमा प्रहरी खटाउने ${N(97)} ठाउँमध्ये पाँच, एक पाठकले दिनहुँ जाम हुन्छ भनेको एउटा सडक, र बागमती करिडोरका तीन ठाउँ।`, "Five of the 97 places where traffic police are posted in rush hours, one road a reader says jams every day, and three places on the Bagmati corridor."))}
         ${maps(d)}
         <p class="tfnote tfmn">${E(T("ठाउँ वा नम्बरमा थिच्नुहोस्। चम्किने घेराले घडीअनुसार भिडको समय देखाउँछ। अहिलेको जाम गुगल म्याप्सले देखाउँछ।", "Tap a place or its number. A pulsing ring means rush hour by the clock. Google Maps shows the jam as it is now."))}</p>
         <ol class="tfplaces">${d.places.map((p, i) => place(p, i, now, s)).join("")}</ol></section>
