@@ -2,7 +2,7 @@
 
 [नेपालीमा](PRIVACY.ne.md) · On the site: https://gatialerts.com/privacy/
 
-Last updated: 2026-11-11. If the English and Nepali texts differ, the English text is the reference. This describes the live site at https://gatialerts.com/ and the code
+Last updated: 2026-12-14. If the English and Nepali texts differ, the English text is the reference. This describes the live site at https://gatialerts.com/ and the code
 in this repository. A fork run by someone else must publish its own policy.
 
 ## In short
@@ -42,6 +42,7 @@ Location is used only when you press a button that asks for it, and only after y
   decimals (about 100 m).
 - On the report form, your position is rounded to four decimals (about 11 m) and is placed in the report only if
   you submit it.
+- A live report sends your position to Gati's Worker, which keeps only a place rounded to about 100 m.
 
 ## Requests to other services
 
@@ -56,6 +57,7 @@ Your browser contacts these services directly, so they see your IP address as an
 | GDACS, EMSC, Open-Meteo Flood API, IFRC GO | Only when you open "Meanwhile, from global sources" (Sources, Rivers) or the Sources page | A standard web request for fixed places in Nepal. Nothing about you or your location. |
 | Ask Gati Worker (Cloudflare) | Only when you send a question in Ask Gati | Your question text and language. |
 | Report Worker (Cloudflare) | Only if you press "Send without an account" | The report you wrote, and a photo if you added one. |
+| Gati Worker, live reports (Cloudflare) | Pages that show live reports, when that option is switched on, and when you send or answer one | A request for the public reports. For a report, its kind and your position. For an answer, your choice. |
 | Gati Worker, page totals (Cloudflare) | Every page, unless your browser asks not to be tracked | The page's address on Gati. No identifier. |
 | Gati Worker, feedback (Cloudflare) | Only if you press Useful, Unclear or Wrong | The page's address, your choice, and a note if you wrote one. |
 
@@ -87,6 +89,14 @@ and is kept for moderators for 30 days and then deleted.
 - Moderators may coarsen a location that points at a private home, and the Reports page hides emails and phone
   numbers found in report text.
 - To have a report or a detail removed, comment on the issue or write to the maintainer.
+
+**Live reports** (the "There is a jam here" and "I can see something" buttons; only when this option is switched on)
+are a third, quicker way and make no GitHub issue. You choose the kind of thing you see, and your browser sends that
+and your position to Gati's Worker on Cloudflare. The report is public at once: its kind, the time and a place
+rounded to about 100 m. Your exact position is used only to check that you are near that place, and is not kept. No
+name, number, text or photo is taken. To stop repeat reports and double answers, the Worker keeps a short scrambled
+code made from your IP address, not the address itself, and it expires within about a day. A report clears by itself
+within hours.
 
 ## Messaging channels and SMS
 

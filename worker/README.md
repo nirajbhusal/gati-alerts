@@ -57,7 +57,7 @@ The site shows them in a box on `report/`, `reports/`, `map/` and, for jams, acc
 Kathmandu Valley, on the traffic board (`traffic/`), which also marks its places with the reports close to them.
 
 It is off in two places, and nothing shows until both are on:
-1. The Worker. Set `LIVE_REPORTS = "on"` in `wrangler.toml`, run `npx wrangler secret put LIVE_SALT` (a long random
+1. The Worker. `LIVE_REPORTS = "on"` is set in `wrangler.toml` (since 14 Dec 2026). Run `npx wrangler secret put LIVE_SALT` (a long random
    string; it salts the hash that stops double votes) and, if it is not set yet, `npx wrangler secret put MOD_TOKEN`,
    then `npx wrangler deploy`. A deploy is needed even where the routes are already live, so the Worker knows the
    traffic jam kind.
