@@ -71,8 +71,8 @@
   const svgRoads = (m, extra) => `<svg viewBox="0 0 ${m.w} ${m.h}" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
       ${["tertiary", "secondary", "primary", "trunk"].map((c) => (m.paths[c] ? `<path class="tfr tfr-${c}" d="${m.paths[c]}"/>` : "")).join("")}${extra}</svg>`;
   const byClock = (p) => p.duty || p.group === "bagmati";
-  const pin = (id, n, at, d, up) => { const p = d.places.find((x) => x.id === id); return `<a class="tfpin${byClock(p) ? " duty" : ""}${up ? " up" : ""}" data-id="${E(id)}" href="#tf-${E(id)}" style="left:${(at[0] / d._w * 100).toFixed(2)}%;top:${(at[1] / d._h * 100).toFixed(2)}%" aria-label="${E(N(n) + ". " + T(p.ne, p.en))}"><b>${N(n)}</b><span>${E(T(p.ne, p.en))}</span></a>`; };
-  const maps = (d) => { const ov = d.map.ov, co = d.map.core, bg = d.map.bag, no = (id) => d.places.findIndex((x) => x.id === id) + 1, c = ov.core;
+  const pin = (id, n, at, d, up) => { const p = d.places.find((x) => x.id === id); if (!p) return ""; return `<a class="tfpin${byClock(p) ? " duty" : ""}${up ? " up" : ""}" data-id="${E(id)}" href="#tf-${E(id)}" style="left:${(at[0] / d._w * 100).toFixed(2)}%;top:${(at[1] / d._h * 100).toFixed(2)}%" aria-label="${E(N(n) + ". " + T(p.ne, p.en))}"><b>${N(n)}</b><span>${E(T(p.ne, p.en))}</span></a>`; };
+  const maps = (d) => { const ov = d.map.ov, co = d.map.core, bg = d.map.corridor, no = (id) => d.places.findIndex((x) => x.id === id) + 1, c = ov.core;
     const lab = ov.labels.map((l) => `<text class="tfml" x="${l.at[0]}" y="${l.at[1]}" text-anchor="middle">${E(T(l.ne, l.en))}</text>`).join("");
     const dots = Object.entries(ov.dots).map(([, at]) => `<circle class="tfmd" cx="${at[0]}" cy="${at[1]}" r="7"/>`).join("");
     return `<div class="tfmaps">
