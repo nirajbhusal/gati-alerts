@@ -1113,7 +1113,7 @@
   },
   {
    "id": "pasang-lhamu",
-   "status": "none",
+   "status": "open",
    "segs": [
     [
      "ktm",
@@ -1122,8 +1122,8 @@
    ],
    "name_ne": "काठमाडौँ–धुन्चे (पासाङ ल्हामु)",
    "name_en": "Kathmandu–Dhunche (Pasang Lhamu)",
-   "note_ne": "स्थिति पुष्टि भएन: नेपाल प्रहरीको कात्तिक २३ को अवरोध सूचीमा यो मार्ग छैन, तर सडक विभाग NAVIGATE को NH42 (खाल्टे, स्याफ्रुबेँसी, टिमुरे) रेकर्ड ७२ घण्टाभन्दा पुरानो छ। त्यसैले पुष्टि मानिएन।",
-   "note_en": "Not confirmed: not on Nepal Police's Kartik 23 blockage notice, but DoR NAVIGATE's NH42 record (Khalte, Syafrubesi, Timure) is more than 72 hours old. It is not treated as confirmed.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (मंसिर २९ को मिति; शीर्षकमा मंसिर २९ बिहान ९:०० बजेसम्म) मा यो मार्ग छैन। धुन्चेभन्दा माथिको स्याफ्रुबेँसी–रसुवागढी खण्ड (खाल्टे, स्याफ्रुबेँसी, टिमुरे) अगस्ट २६ को बाढीले बगाएको थियो; त्यसबारे सडक विभागको पछिल्लो रेकर्ड सेप्टेम्बर २ को हो र त्यसपछि अद्यावधिक भएको छैन। यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Mangsir 29 / 15 Dec; title reads to 9:00 AM Mangsir 29). Beyond Dhunche, the road department's last record for the Syafrubesi–Rasuwagadhi section (Khalte, Syafrubesi, Timure), swept away by the flood of 26 Aug, dates from 2 Sep and has not been updated since. Check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1137,7 +1137,7 @@
   },
   {
    "id": "araniko",
-   "status": "none",
+   "status": "open",
    "segs": [
     [
      "ktm",
@@ -1146,8 +1146,8 @@
    ],
    "name_ne": "काठमाडौँ–कोदारी (अरनिको)",
    "name_en": "Kathmandu–Kodari (Araniko)",
-   "note_ne": "स्थिति पुष्टि भएन: प्रहरीको कात्तिक १६ को सूचीमा छैन, तर कोदारी–जिरोकिलो पहिरोबारे मिति नखुलेको एउटा समाचार देखियो। दुई स्वतन्त्र स्रोत वा आधिकारिक पुष्टि नभएकाले खुला भनिएन।",
-   "note_en": "Not confirmed: not on the Police Kartik 16 notice, but one undated news report mentions landslides at Kodari and Jirokilo. Without an official confirmation or two independent outlets, it is not shown as open.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (मंसिर २९ को मिति; शीर्षकमा मंसिर २९ बिहान ९:०० बजेसम्म) मा यो मार्ग छैन। कोदारी–जिरोकिलो पहिरोबारे मिति नखुलेको एउटा समाचार पहिले देखिएको थियो; कुनै आधिकारिक स्रोतले पुष्टि गरेको छैन। यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Mangsir 29 / 15 Dec; title reads to 9:00 AM Mangsir 29). One earlier, undated news report mentioned landslides at Kodari and Jirokilo; no official source has confirmed it. Check with local police (100) before travelling.",
    "sources": [
     "pol"
    ],
