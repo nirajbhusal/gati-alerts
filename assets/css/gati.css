@@ -4675,3 +4675,57 @@ html.ga-alone #gahome>.gasos{grid-column:1/-1}
 }
 }
 @media(min-width:721px) and (prefers-reduced-transparency:reduce){html:root body[data-page=welcome]{--gag:rgba(255,255,255,.96);--gag2:rgba(255,255,255,.9);--gag3:rgba(255,255,255,.96);--gabl:none}html[data-theme=dark]:root body[data-page=welcome]{--gag:rgba(24,36,58,.97);--gag2:rgba(24,36,58,.9);--gag3:rgba(24,36,58,.97)}}
+
+/* ---- Homepage layout and look, every section (Dec 15 2026) ----
+   Each part of the home screen gets the width it needs, so no part leaves an empty block beside it: on a wide screen the
+   quiet rows sit side by side across the page, the season's note shows its text on the left and its tips on the right, the
+   travel card puts its places on the left and its links on the right, and "before, during and after" lays its steps out
+   in a row. Section headings share one size and mark on both halves of the page; today's cards carry their colour as a
+   thin top line; the quick actions take a light wash of their colour; on a phone the "what to do" pictures scroll sideways. */
+#gahome .gahc{position:relative;overflow:hidden}
+#gahome .gahc:not(.t-wait)::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--k);opacity:.85}
+#gahome .gaq{background:linear-gradient(140deg,color-mix(in srgb,var(--c) 13%,transparent),transparent 72%),var(--gag3)}
+#gahome .gah,html:root body main.wl:has(#gahome .gaday)>.wlsec h2{position:relative}
+#gahome .gah::before,html:root body main.wl:has(#gahome .gaday)>.wlsec h2::before{content:"";display:inline-block;width:4px;height:.95em;margin:0 9px -.08em 0;border-radius:4px;background:var(--gaac,#0B6E69);vertical-align:baseline}
+#gahome .gatrav h2::before,html:root body main.wl>.wlsec h3::before{content:none}
+#gahome .gah{font-size:1.1rem!important}
+html:root body main.wl:has(#gahome .gaday)>.wlsec h2{font-size:1.2rem;line-height:1.3;letter-spacing:-.005em}
+@media(max-width:720px){
+/* "what to do, as pictures": three cards that scroll sideways instead of three tall pictures one under another */
+html:root body main.wl .wlsv{display:flex;grid-template-columns:none;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -14px;padding:2px 14px 8px;-webkit-overflow-scrolling:touch}
+html:root body main.wl .wlsv::-webkit-scrollbar{display:none}
+html:root body main.wl .wlsv>a{flex:0 0 78%;min-width:0;scroll-snap-align:start}
+}
+@media(min-width:721px){
+html:root body #gahome>:is(.gaquiet,.gatips,.gatrav,.gawhen){grid-column:1/-1}
+#gahome .gah{font-size:1.3rem!important}
+html:root body main.wl:has(#gahome .gaday)>.wlsec h2{font-size:1.3rem}
+#gahome .gahc{min-height:138px;padding:16px 16px 14px}
+/* the quiet parts (power, rivers): side by side across the page, each its own card */
+html:root body #gahome .gaquiet{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;overflow:visible;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:root body #gahome .gaquiet .garow{min-height:64px;padding:10px 12px;border:1px solid var(--gab);border-radius:20px;background:var(--gag3);box-shadow:var(--gahi)}
+/* the season's note: its text and source on the left, its tips on the right */
+html:root body #gahome .gatips{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto 1fr}
+#gahome .gatips>.gawnh{grid-column:1;grid-row:1;padding:16px 20px 8px 16px}
+#gahome .gatips>.gawnb{grid-column:1;grid-row:2;padding:0 20px 10px}
+#gahome .gatips>.gawns{grid-column:1;grid-row:3;align-self:start;padding:0 20px 16px}
+#gahome .gatips>details{grid-column:2;grid-row:1/4;border-top:0;border-left:1px solid var(--gab);background:color-mix(in srgb,var(--gaac) 5%,transparent)}
+#gahome .gatips>details summary{min-height:56px;padding:12px 18px}
+#gahome .gatips>details ul{padding:0 18px 16px}
+/* the travel card: where to go on the left, the three links on the right */
+html:root body #gahome .gatrav{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"t l" "k l" "c l" "f l";column-gap:24px;align-items:start;padding:20px 22px}
+#gahome .gatrav>.gatravt{grid-area:t}
+#gahome .gatrav>.gatravk{grid-area:k}
+#gahome .gatrav>.gatravc{grid-area:c}
+#gahome .gatrav>.gatravl{grid-area:l;margin-top:0}
+#gahome .gatrav>.gatravf{grid-area:f;align-self:end;margin-top:14px}
+#gahome .gatrav::before{width:320px;height:320px;right:-90px;top:-120px}
+/* before, during and after: the heading and the three choices on one line, the steps in a row under them */
+html:root body #gahome .gawhen{grid-template-columns:minmax(0,1fr) minmax(0,400px);align-items:center;column-gap:16px;row-gap:12px}
+#gahome .gawhen>.gah{grid-column:1;margin:0!important}
+#gahome .gawhen>.gaseg{grid-column:2}
+html:root body #gahome .gawhen>.galist{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;overflow:visible;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:root body #gahome .gawhen>.galist .garow{min-height:76px;padding:12px;border:1px solid var(--gab);border-radius:20px;background:var(--gag3);box-shadow:var(--gahi)}
+/* the emergency numbers and the install card: the same height side by side */
+#gahome>.gasos+.gains{align-self:stretch}
+}

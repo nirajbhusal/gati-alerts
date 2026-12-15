@@ -100,7 +100,7 @@
     const hk = t && t.head ? t.head.kind : "ok", loud = hk !== "ok";
     if (!seg) seg = loud ? "during" : "before";
     const aff = `affected/${dcode ? "#d=" + encodeURIComponent(dcode) : ""}`, rd = road(t), L = t ? sort(t) : null;
-    const was = box.querySelector(".gatips details"), open = !!(was && was.open);
+    const was = box.querySelector(".gatips details"), open = was ? was.open : !!(window.matchMedia && matchMedia("(min-width:721px)").matches);
     const QUICK = [["route", "route/", "मार्ग जाँच", "Route check", "q2"], ["map", "map/", "नेपाल अहिले", "Nepal Now", "q1"], ["reports", "report/", "खबर गर्नुहोस्", "Report", "q3"], ["contacts", "contacts/", "फोन गर्नुहोस्", "Call for help", "q4"]];
     const when = `<section class="gawhen" aria-labelledby="gawhenh"><h2 class="gah" id="gawhenh">${T("विपद् अघि, बेलामा र पछि", "Before, during and after a disaster")}</h2>
         <div class="gaseg" role="tablist">${SEGS.map(([k, ne, en]) => `<button type="button" role="tab" data-ga="seg" data-k="${k}" aria-selected="${k === seg}">${T(ne, en)}</button>`).join("")}</div>
