@@ -32,3 +32,9 @@ LIVE_VOTES_PER_HOUR = "30"
 [[kv_namespaces]]
 binding = "KV"
 id = "429f2ab08c844cbcb616673a658aa681"
+
+# Clock for the data jobs (src/clock.js): every 30 minutes it starts the jobs that are due, because GitHub's own
+# scheduler runs them hours late. Does nothing until the CLOCK_TOKEN secret is set (wrangler secret put CLOCK_TOKEN):
+# a fine-grained GitHub token for this repository only, with Actions: Read and write and nothing else.
+[triggers]
+crons = ["8,38 * * * *"]

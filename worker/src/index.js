@@ -1,11 +1,13 @@
 /* Gati Worker. POST /ask {q} -> {answer, citations[]} (key: ANTHROPIC_API_KEY secret).
    POST /report -> anonymous citizen report as a GitHub issue (key: GITHUB_TOKEN secret). See src/report.js.
    GET /live/reports, POST /live/report, POST /live/vote -> live citizen reports, off unless LIVE_REPORTS = "on". See src/live.js.
-   POST /hit, POST /fb, GET /stats -> page totals and one-tap feedback, no identifiers kept. See src/pulse.js. */
+   POST /hit, POST /fb, GET /stats -> page totals and one-tap feedback, no identifiers kept. See src/pulse.js.
+   Cron Trigger (no route) -> starts the data jobs on time (key: CLOCK_TOKEN secret). See src/clock.js. */
 import { TOOL, FILES, corsHeaders, validQuestion, buildItems, SYSTEM, userMessage, parseModel, isNepali } from "./lib.js";
 import { handleReport, handlePhoto } from "./report.js";
 import { handlePulse } from "./pulse.js";
 import { handleLive } from "./live.js";
+import { tick } from "./clock.js";
 
 const json = (o, status, h) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...(h || {}) } });
 const day = () => new Date(Date.now() + 345 * 60000).toISOString().slice(0, 10);
@@ -57,4 +59,8 @@ export async function handle(req, env, fetcher = fetch, ctx) {
   const out = parseModel(text, items, isNepali(body.q)); if (!out) return json({ error: "bad_model_output" }, 502, cors);
   return json({ ...out, model: m.model, usage: m.usage, data_time: nowIso }, 200, { ...cors, "Cache-Control": "no-store" });
 }
-export default { fetch: (req, env, ctx) => handle(req, env, fetch, ctx) };
+export default {
+  fetch: (req, env, ctx) => handle(req, env, fetch, ctx),
+  /* Cron Trigger: starts the data jobs that are due. Does nothing without the CLOCK_TOKEN secret. See src/clock.js. */
+  scheduled: (c, env, ctx) => ctx.waitUntil(tick(env, c.scheduledTime)),
+};
