@@ -4739,9 +4739,9 @@ html:root body main.wl:has(#gahome .gasos)>.wlcall .wlcta{display:grid;grid-temp
 html:root body main.wl:has(#gahome .gasos)>.wlcall .wlcta .wlbtn{justify-content:center;min-width:0;padding-left:10px;padding-right:10px;white-space:nowrap;font-size:.95rem}
 }
 /* Header, the day, today's key updates and "what to do, as pictures" (Dec 15 2026).
-   Header: on a wide screen the logo and its line sit on the left, in line with the page below, the buttons on the right,
-   and the menu sits in one glass tray as round pills, with the open page filled. On a phone it is one compact app bar:
-   the menu button, the logo with its line under it, then the language, the bell and the profile.
+   Header: the logo sits large in the middle with its line under it (NB, Dec 15 2026), the language button on the left, the buttons on the right,
+   and the menu sits in one glass tray as round pills, with the open page filled. On a phone it is one app bar:
+   the menu and language buttons, the logo in the middle with its line under it, then search, the bell and the profile.
    The day: a calendar leaf (the month on a red band, the day large, the weekday under it) beside a greeting for the time
    of day, the full date and Nepal time in a pill.
    Today's key updates: the heading carries a count of the tiles that need a look and a link to the map; each tile takes a
@@ -4749,11 +4749,12 @@ html:root body main.wl:has(#gahome .gasos)>.wlcall .wlcta .wlbtn{justify-content
    What to do, as pictures: each card takes its hazard's colour, the picture sits inset with round corners, and the
    action reads first. */
 @media(min-width:721px){
-html:root body header.top .bar{grid-template-columns:auto minmax(0,1fr) auto!important;max-width:1080px!important;padding:12px 18px 10px!important;gap:12px!important}
-html:root body header.top .bar .brand{grid-column:1!important;grid-row:1;justify-self:start!important;justify-content:flex-start!important;gap:12px!important}
-html:root body header.top .bar .brand .logo{height:46px!important}
-html:root body header.top .bar .hl{grid-column:2;grid-row:1;justify-self:end}
-html:root body header.top .bar .hr{grid-column:3;grid-row:1}
+html:root body header.top .bar{grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)!important;max-width:1080px!important;padding:12px 18px 10px!important;gap:12px!important}
+html:root body header.top .bar .brand{grid-column:2!important;grid-row:1;justify-self:center!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;text-align:center}
+html:root body header.top .bar .brand .logo{height:64px!important}
+html:root body header.top .bar .brand .tagline{border-left:0!important;padding:0!important;margin:0!important;text-align:center}
+html:root body header.top .bar .hl{grid-column:1;grid-row:1;justify-self:start}
+html:root body header.top .bar .hr{grid-column:3;grid-row:1;justify-self:end}
 html:root body header.top .bar .hr .mebtn,html:root body header.top .bar .langbtn{background:var(--gag3)!important;border:1px solid var(--gab)!important;box-shadow:var(--gahi)}
 html:root body nav.main{max-width:1044px!important;width:calc(100% - 36px);margin:0 auto 12px!important;padding:5px!important;gap:2px!important;justify-content:space-between!important;flex-wrap:nowrap!important;border-radius:999px;background:var(--gag3);border:1px solid var(--gab);box-shadow:var(--gahi),0 6px 18px rgba(14,42,71,.06)}
 html:root body nav.main>a,html:root body nav.main .morebtn{min-height:40px!important;border-radius:999px!important;padding:0 14px!important;white-space:nowrap;box-shadow:none!important}
@@ -4766,16 +4767,17 @@ html[data-theme=dark]:root body nav.main>a[aria-current=page] :is(svg,span),html
 }
 @media(min-width:721px) and (max-width:1100px){html:root body nav.main{flex-wrap:wrap!important;justify-content:center!important;border-radius:24px}}
 @media(max-width:720px){
-html:root body header.top .bar{grid-template-columns:auto auto minmax(0,1fr) auto auto!important;grid-template-areas:"l b . g r" "l t . g r"!important;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px!important;column-gap:6px!important;row-gap:0!important;align-items:center}
-html:root body header.top .bar .hl{display:contents!important}
-html:root body header.top .bar .menubtn{grid-area:l;align-self:center}
-html:root body header.top .bar .langbtn{grid-area:g;align-self:center}
-html:root body header.top .bar .hr{grid-area:r;align-self:center}
-html:root body header.top .bar .brand .logo{grid-area:b;height:32px!important;justify-self:start!important;align-self:end}
-html:root body header.top .bar .brand .tagline{grid-area:t;justify-self:start!important;align-self:start;text-align:left!important;font-size:.68rem!important;font-weight:600;color:var(--slate);padding-left:2px}
+html:root body header.top .bar{grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)!important;grid-template-areas:none!important;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px!important;column-gap:8px!important;row-gap:0!important;align-items:center}
+html:root body header.top .bar .hl{display:flex!important;align-items:center;gap:6px;grid-column:1;grid-row:1;justify-self:start}
+html:root body header.top .bar .hr{grid-column:3;grid-row:1;justify-self:end;align-self:center}
+html:root body header.top .bar .brand{grid-column:2!important;grid-row:1;position:static!important;transform:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;justify-self:center!important;gap:1px!important;min-width:0;text-align:center}
+html:root body header.top .bar .brand .logo{height:48px!important;align-self:center!important}
+html:root body header.top .bar .brand .tagline{display:block!important;justify-self:center!important;text-align:center!important;max-width:none!important;white-space:nowrap!important;font-size:.68rem!important;font-weight:600;color:var(--slate);padding:0!important;border:0!important;margin:0!important}
 html:root body header.top .bar :is(.menubtn,.langbtn,.mebtn){width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;padding:0!important;border-radius:50%!important;display:inline-grid!important;place-items:center;background:var(--gag3)!important;border:1px solid var(--gab)!important;box-shadow:var(--gahi)}
 html:root body header.top .bar .hr{gap:6px!important}
 }
+@media(max-width:400px){html:root body header.top .bar .brand .logo{height:42px!important}html:root body header.top .bar .brand .tagline{font-size:.62rem!important}}
+@media(max-width:359px){html:root body header.top .bar .brand .logo{height:36px!important}html:root body header.top .bar .brand .tagline{display:none!important}}
 
 /* the day */
 #gahome .gaday{background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,#F59E0B 12%,transparent),transparent 55%),var(--gag)}
