@@ -14,7 +14,7 @@
   function draw() {
     const [dg, al, rdj, rv, marks, wx] = D, now = Date.now(), K = box.clientWidth && box.clientWidth < 520 ? 1.9 : 1;   /* a narrow screen shrinks the drawing, so the marks are drawn larger */
     if (!dg || !dg.features) { box.innerHTML = `<p class="npwait">${T("नक्सा खुलेन।", "The map could not be drawn.")} <a href="${R}map/">${T("पूरा नक्सा खोल्नुहोस्", "Open the full map")} →</a></p>`; side.innerHTML = ""; return; }
-    const act = al && al.alerts ? al.alerts.filter((a) => a.trust === "Official" && !a.expired && !a.supersededBy && a.msgType !== "Cancel" && Date.parse(a.expires || "2999-01-01") > now && a.hazard !== "earthquake") : [];
+    const act = al && al.alerts ? al.alerts.filter((a) => a.trust === "Official" && !a.expired && !a.supersededBy && a.msgType !== "Cancel" && Date.parse(a.expires || "2999-01-01") > now && a.hazard !== "earthquake" && !(G.calm5 && G.calm5(a))) : [];
     const hit = {}; act.forEach((a) => (a.districts || []).forEach((c) => { if (!hit[c] || (RK[a.severity] || 0) > (RK[hit[c]] || 0)) hit[c] = a.severity; }));
     const nodes = (rdj && rdj.nodes) || {}, roads = ((rdj && rdj.routes) || []).filter((r) => RDC[r.status]).map((r) => { const s = (r.segs || [])[0] || [], a = nodes[s[0]], b = nodes[s[1]]; return a && b ? { r, ll: [(a.ll[0] + b.ll[0]) / 2, (a.ll[1] + b.ll[1]) / 2] } : null; }).filter(Boolean);
     const gst = (g) => (g.level >= g.danger ? "danger" : g.level >= g.warning ? "warning" : ""), rivers = ((rv && rv.gauges) || []).filter((g) => gst(g) && g.ll);
