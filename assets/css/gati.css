@@ -4738,3 +4738,103 @@ html:root body #gahome .gawhen>.galist .garow{min-height:76px;padding:12px;borde
 html:root body main.wl:has(#gahome .gasos)>.wlcall .wlcta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 html:root body main.wl:has(#gahome .gasos)>.wlcall .wlcta .wlbtn{justify-content:center;min-width:0;padding-left:10px;padding-right:10px;white-space:nowrap;font-size:.95rem}
 }
+/* Header, the day, today's key updates and "what to do, as pictures" (Dec 15 2026).
+   Header: on a wide screen the logo and its line sit on the left, in line with the page below, the buttons on the right,
+   and the menu sits in one glass tray as round pills, with the open page filled. On a phone it is one compact app bar:
+   the menu button, the logo with its line under it, then the language, the bell and the profile.
+   The day: a calendar leaf (the month on a red band, the day large, the weekday under it) beside a greeting for the time
+   of day, the full date and Nepal time in a pill.
+   Today's key updates: the heading carries a count of the tiles that need a look and a link to the map; each tile takes a
+   wash of its own colour, an arrow, and a line above its source.
+   What to do, as pictures: each card takes its hazard's colour, the picture sits inset with round corners, and the
+   action reads first. */
+@media(min-width:721px){
+html:root body header.top .bar{grid-template-columns:auto minmax(0,1fr) auto!important;max-width:1080px!important;padding:12px 18px 10px!important;gap:12px!important}
+html:root body header.top .bar .brand{grid-column:1!important;grid-row:1;justify-self:start!important;justify-content:flex-start!important;gap:12px!important}
+html:root body header.top .bar .brand .logo{height:46px!important}
+html:root body header.top .bar .hl{grid-column:2;grid-row:1;justify-self:end}
+html:root body header.top .bar .hr{grid-column:3;grid-row:1}
+html:root body header.top .bar .hr .mebtn,html:root body header.top .bar .langbtn{background:var(--gag3)!important;border:1px solid var(--gab)!important;box-shadow:var(--gahi)}
+html:root body nav.main{max-width:1044px!important;width:calc(100% - 36px);margin:0 auto 12px!important;padding:5px!important;gap:2px!important;justify-content:space-between!important;flex-wrap:nowrap!important;border-radius:999px;background:var(--gag3);border:1px solid var(--gab);box-shadow:var(--gahi),0 6px 18px rgba(14,42,71,.06)}
+html:root body nav.main>a,html:root body nav.main .morebtn{min-height:40px!important;border-radius:999px!important;padding:0 14px!important;white-space:nowrap;box-shadow:none!important}
+html:root body nav.main a.navhome{width:40px!important;height:40px!important;padding:0!important}
+html:root body nav.main>a:hover,html:root body nav.main .morebtn:hover{background:var(--gasel)!important;color:var(--gaac)!important}
+html:root body nav.main>a[aria-current=page],html:root body nav.main .morebtn[aria-current=page]{background:var(--gaac)!important;color:#fff!important;box-shadow:0 4px 12px color-mix(in srgb,var(--gaac) 35%,transparent)!important}
+html:root body nav.main>a[aria-current=page] svg,html:root body nav.main .morebtn[aria-current=page] svg,html:root body nav.main>a[aria-current=page] span,html:root body nav.main .morebtn[aria-current=page] span{color:#fff!important}
+html[data-theme=dark]:root body nav.main>a[aria-current=page],html[data-theme=dark]:root body nav.main .morebtn[aria-current=page]{color:#0B1626!important}
+html[data-theme=dark]:root body nav.main>a[aria-current=page] :is(svg,span),html[data-theme=dark]:root body nav.main .morebtn[aria-current=page] :is(svg,span){color:#0B1626!important}
+}
+@media(min-width:721px) and (max-width:1100px){html:root body nav.main{flex-wrap:wrap!important;justify-content:center!important;border-radius:24px}}
+@media(max-width:720px){
+html:root body header.top .bar{grid-template-columns:auto auto minmax(0,1fr) auto auto!important;grid-template-areas:"l b . g r" "l t . g r"!important;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px!important;column-gap:6px!important;row-gap:0!important;align-items:center}
+html:root body header.top .bar .hl{display:contents!important}
+html:root body header.top .bar .menubtn{grid-area:l;align-self:center}
+html:root body header.top .bar .langbtn{grid-area:g;align-self:center}
+html:root body header.top .bar .hr{grid-area:r;align-self:center}
+html:root body header.top .bar .brand .logo{grid-area:b;height:32px!important;justify-self:start!important;align-self:end}
+html:root body header.top .bar .brand .tagline{grid-area:t;justify-self:start!important;align-self:start;text-align:left!important;font-size:.68rem!important;font-weight:600;color:var(--slate);padding-left:2px}
+html:root body header.top .bar :is(.menubtn,.langbtn,.mebtn){width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;padding:0!important;border-radius:50%!important;display:inline-grid!important;place-items:center;background:var(--gag3)!important;border:1px solid var(--gab)!important;box-shadow:var(--gahi)}
+html:root body header.top .bar .hr{gap:6px!important}
+}
+
+/* the day */
+#gahome .gaday{background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,#F59E0B 12%,transparent),transparent 55%),var(--gag)}
+#gahome .gadate{display:flex!important;align-items:center;gap:14px}
+#gahome .gadate .galeaf{flex:0 0 auto;display:grid;width:64px;border-radius:16px;overflow:hidden;text-align:center;background:#fff;box-shadow:0 8px 18px rgba(14,42,71,.12),inset 0 0 0 1px rgba(14,42,71,.07);line-height:1.2}
+#gahome .gadate .galeaf small{display:block;padding:3px 3px 2px;background:linear-gradient(180deg,#E5483C,#C7302A);color:#fff;font-size:.68rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gahome .gadate .galeaf b{display:block;padding-top:3px;font-size:1.8rem;line-height:1.05;font-weight:800;color:#18212F;letter-spacing:0}
+#gahome .gadate .galeaf i{display:block;padding:1px 3px 6px;font-style:normal;font-size:.64rem;font-weight:700;color:#5B6B7E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme=dark] #gahome .gadate .galeaf{background:#1D2A40;box-shadow:0 8px 18px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.08)}
+html[data-theme=dark] #gahome .gadate .galeaf b{color:#fff}html[data-theme=dark] #gahome .gadate .galeaf i{color:#A9B6C6}
+#gahome .gadate .gadtx{display:grid;gap:2px;min-width:0;font-size:inherit;color:inherit}
+#gahome .gadate .gadtx em{font-style:normal;font-size:.8rem;font-weight:800;color:var(--gaac);line-height:1.3}
+#gahome .gadate .gadtx>b{font-size:1.3rem;line-height:1.3}
+#gahome .gadate .gadtx>span{font-size:.88rem;line-height:1.5;color:var(--slate)}
+#gahome .gadate .gadtx time{display:inline-block;padding:0 8px;border-radius:999px;background:var(--gasel);color:var(--gaac);font-weight:800}
+@media(min-width:721px){#gahome .gadate .galeaf{width:72px}#gahome .gadate .galeaf b{font-size:2.05rem}#gahome .gadate .gadtx>b{font-size:1.55rem}#gahome .gadate .gadtx>span{font-size:.95rem}}
+
+/* today's key updates */
+#gahome .gahrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:8px 2px -4px}
+#gahome .gahrow>.gah{margin:0!important}
+#gahome .ganeed{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,#E07A1F 14%,transparent);color:#A3520C;font-size:.76rem;font-weight:800;line-height:1.4}
+html[data-theme=dark] #gahome .ganeed{color:#FDBA74}
+#gahome .ganeed i{width:7px;height:7px;border-radius:50%;background:#E07A1F;box-shadow:0 0 0 0 rgba(224,122,31,.5);animation:ganeed 2s ease-out infinite}
+@keyframes ganeed{0%{box-shadow:0 0 0 0 rgba(224,122,31,.5)}70%{box-shadow:0 0 0 7px rgba(224,122,31,0)}100%{box-shadow:0 0 0 0 rgba(224,122,31,0)}}
+@media(prefers-reduced-motion:reduce){#gahome .ganeed i{animation:none}}
+#gahome .gamore{margin-left:auto;display:inline-flex;align-items:center;gap:2px;padding:4px 6px 4px 12px;border-radius:999px;font-size:.82rem;font-weight:700;color:var(--gaac)!important;text-decoration:none!important;background:var(--gag3);border:1px solid var(--gab)}
+#gahome .gamore svg{width:16px;height:16px}
+#gahome .gamore:hover{background:var(--gasel)}
+#gahome .gamore:focus-visible{outline:2px solid var(--gaac);outline-offset:2px}
+#gahome .gahc{background:linear-gradient(160deg,color-mix(in srgb,var(--k) 11%,transparent),transparent 58%),var(--gag3);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+#gahome .gahc:not(.t-wait)::before{height:4px;opacity:1;background:linear-gradient(90deg,var(--k),color-mix(in srgb,var(--k) 30%,transparent))}
+@media(hover:hover){#gahome .gahc:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(14,42,71,.13)}}
+#gahome .gahct{align-items:flex-start}
+#gahome .gahcl{align-self:center;flex:1 1 auto}
+#gahome .gahcgo{flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--k) 13%,transparent);color:var(--k)}
+#gahome .gahcgo svg{width:15px;height:15px}
+#gahome .gahc.t-wait .gahcgo{visibility:hidden}
+#gahome .gahcv{color:color-mix(in srgb,var(--k) 50%,var(--ink))}
+html[data-theme=dark] #gahome .gahcv{color:color-mix(in srgb,var(--k) 35%,var(--ink))}
+#gahome .gahcf{margin-top:auto;padding-top:7px;border-top:1px dashed color-mix(in srgb,var(--slate) 28%,transparent)}
+#gahome .gahc.t-wait .gahcf{border-top:0}
+@media(min-width:721px){#gahome .gahrow{margin:10px 2px -4px}#gahome .gahcv{font-size:1.16rem}}
+
+/* what to do, as pictures */
+html:root body main.wl .wlsv>a{--hz:#2F6FED;display:flex!important;flex-direction:column;padding:8px;border-radius:22px;border:1px solid var(--gab);background:linear-gradient(180deg,color-mix(in srgb,var(--hz) 12%,transparent),transparent 62%),var(--gag3);box-shadow:var(--gahi);transition:transform .18s ease,box-shadow .18s ease}
+html:root body main.wl .wlsv>a[href*="#earthquake"]{--hz:#C27C0E}
+html:root body main.wl .wlsv>a[href*="#landslide"]{--hz:#4E8A3E}
+@media(hover:hover){html:root body main.wl .wlsv>a:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(14,42,71,.14)}html:root body main.wl .wlsv>a:hover .svbig{transform:scale(1.04)}}
+html:root body main.wl .wlsv .wlsvp{border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(14,42,71,.06)}
+html:root body main.wl .wlsv .svbig{transition:transform .4s ease}
+html:root body main.wl .wlsv .wlsvc{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:12px 8px 6px;flex:1 1 auto}
+html:root body main.wl .wlsv .wlsvc b{display:inline-flex;align-items:center;gap:7px;padding:3px 12px 3px 10px;border-radius:999px;background:color-mix(in srgb,var(--hz) 15%,transparent);font-size:.92rem;font-weight:800;line-height:1.4}
+html:root body main.wl .wlsv .wlsvc b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hz)}
+html:root body main.wl .wlsv>a .wlsvc b,html:root body main.wl .wlsv>a .wlsvc b span{color:color-mix(in srgb,var(--hz) 62%,var(--ink))!important}
+html[data-theme=dark]:root body main.wl .wlsv>a .wlsvc b,html[data-theme=dark]:root body main.wl .wlsv>a .wlsvc b span{color:color-mix(in srgb,var(--hz) 40%,var(--ink))!important}
+html:root body main.wl .wlsv>a .wlsvc small,html:root body main.wl .wlsv>a .wlsvc small span{color:var(--ink)!important;font-size:.95rem;font-weight:600;line-height:1.5}
+html:root body main.wl .wlsv .wlsvc::after{content:"→";margin-top:auto;align-self:flex-end;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--hz) 14%,transparent);color:var(--hz);font-weight:800;font-size:1rem;line-height:1}
+html:root body main.wl .wlsec:has(#wlsv) .wlagn{display:flex!important;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 0!important;padding:10px 10px 10px 16px;border-radius:16px;background:var(--gag2);border:1px solid var(--gab);font-size:.86rem}
+html:root body main.wl .wlsec:has(#wlsv) .wlagn a{display:inline-flex;align-items:center;gap:4px;padding:6px 14px;border-radius:999px;background:var(--gaac);font-weight:700;text-decoration:none!important}
+html:root body main.wl .wlsec:has(#wlsv) .wlagn a,html:root body main.wl .wlsec:has(#wlsv) .wlagn a span{color:#fff!important}
+html[data-theme=dark]:root body main.wl .wlsec:has(#wlsv) .wlagn a,html[data-theme=dark]:root body main.wl .wlsec:has(#wlsv) .wlagn a span{color:#0B1626!important}
+@media(min-width:721px){html:root body main.wl .wlsv{gap:14px}}

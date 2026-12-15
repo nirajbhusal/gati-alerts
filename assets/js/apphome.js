@@ -49,10 +49,15 @@
   /* the day: the Bikram Sambat date large, the Gregorian date and Nepal time small; a tap opens the Patro */
   const clock = () => { const t = new Date(Date.now() + G.tzMs), h = t.getUTCHours(), mi = String(t.getUTCMinutes()).padStart(2, "0"), h12 = h % 12 || 12;
     return T(`${h < 4 ? "राति" : h < 12 ? "बिहान" : h < 17 ? "दिउँसो" : h < 20 ? "साँझ" : "राति"} ${N(h12)}:${N(mi)}`, `${h12}:${mi} ${h < 12 ? "AM" : "PM"}`); };
-  const day = () => { const t = new Date(Date.now() + G.tzMs), y = t.getUTCFullYear(), m = t.getUTCMonth(), d = t.getUTCDate(), w = t.getUTCDay(), B = window.BS; let b = null;
+  const day = () => { const t = new Date(Date.now() + G.tzMs), y = t.getUTCFullYear(), m = t.getUTCMonth(), d = t.getUTCDate(), w = t.getUTCDay(), h = t.getUTCHours(), B = window.BS; let b = null;
     try { b = B && B.toBS ? B.toBS(y, m + 1, d) : null; } catch (e) { b = null; }
     const bs = b ? T(`${B.WN[w]}, ${N(b.d)} ${B.MN[b.m - 1]} ${N(b.y)}`, `${B.WE[w]}, ${b.d} ${B.ME[b.m - 1]} ${b.y} BS`) : "", ad = T(`${N(d)} ${GN[m]} ${N(y)}`, `${d} ${GE[m]} ${y}`);
-    return `<a class="gadate" href="${R}patro/"><b>${bs || ad}</b><span>${bs ? ad + " · " : ""}<time id="gaclock">${clock()}</time></span></a>`; };
+    /* a greeting for the time of day, and a calendar leaf: the month on its band, the day large, the weekday under it */
+    const hi = T(h < 4 || h >= 20 ? "शुभ रात्रि" : h < 11 ? "शुभ प्रभात" : h < 17 ? "शुभ दिन" : "शुभ साँझ", h < 4 || h >= 17 ? "Good evening" : h < 12 ? "Good morning" : "Good afternoon");
+    const wk = B && B.WN ? T(B.WN[w], B.WE[w].slice(0, 3)) : "";
+    const leaf = b ? `<span class="galeaf" aria-hidden="true"><small>${T(B.MN[b.m - 1], B.ME[b.m - 1])}</small><b>${T(N(b.d), b.d)}</b><i>${wk}</i></span>`
+      : `<span class="galeaf" aria-hidden="true"><small>${T(GN[m], GE[m])}</small><b>${T(N(d), d)}</b><i>${wk}</i></span>`;
+    return `<a class="gadate" href="${R}patro/">${leaf}<span class="gadtx"><em>${hi}</em><b>${bs || ad}</b><span>${bs ? ad + " · " : ""}<time id="gaclock">${clock()}</time></span></span></a>`; };
   /* what is in force: an alert or a weather caution gets the full coloured card; a day with neither gets one slim line */
   const head = (t) => { const h = t && t.head;
     if (!h) return `<div class="gast k-wait gaslim"><span class="gasti">${OKI}</span><span class="gastt"><b>…</b></span></div>`;
@@ -77,8 +82,11 @@
       else if (!(k === "alerts" && calm)) quiet.push(x); });
     const tf = t.traffic || ownTraffic(); if (tf) tiles.push(tf);
     return { tiles: tiles.map((x, i) => [x, i]).sort((p, q) => (TONE[p[0].tone] - TONE[q[0].tone]) || p[1] - q[1]).map((p) => p[0]), quiet }; };
-  const tiles = (L) => (L ? L.map((x, i) => `<a class="gahc t-${x.tone}${i === 0 && L.length % 2 ? " wide" : ""}" href="${R}${x.href}"><span class="gahct"><span class="gahci">${x.icon}</span><span class="gahcl">${x.label}</span></span><b class="gahcv">${x.value}</b>${x.sub ? `<span class="gahcs">${x.sub}</span>` : ""}${x.foot ? `<span class="gahcf">${x.foot}</span>` : ""}</a>`).join("")
+  const tiles = (L) => (L ? L.map((x, i) => `<a class="gahc t-${x.tone}${i === 0 && L.length % 2 ? " wide" : ""}" href="${R}${x.href}"><span class="gahct"><span class="gahci">${x.icon}</span><span class="gahcl">${x.label}</span><span class="gahcgo" aria-hidden="true">${CHEV}</span></span><b class="gahcv">${x.value}</b>${x.sub ? `<span class="gahcs">${x.sub}</span>` : ""}${x.foot ? `<span class="gahcf">${x.foot}</span>` : ""}</a>`).join("")
     : Array.from({ length: 4 }, () => '<span class="gahc t-wait"><span class="gahct"><span class="gahci"></span><span class="gahcl">&nbsp;</span></span><b class="gahcv">&nbsp;</b><span class="gahcf">&nbsp;</span></span>').join(""));
+  /* how many of today's tiles carry something to look at (a closure, a caution, a cut); none, and nothing is shown */
+  const need = (L) => { const n = (L || []).filter((x) => x.tone === "bad" || x.tone === "warn" || x.tone === "yel").length;
+    return n ? `<span class="ganeed"><i></i>${T(`${N(n)} कुरामा ध्यान दिनुहोस्`, `${n} to look at`)}</span>` : ""; };
   const quiet = (L) => (L && L.length ? `<div class="galist gaquiet">${L.map((x) => `<a class="garow" href="${R}${x.href}"><span class="garowi">${x.icon}</span><span class="garowt"><b>${x.value}</b><small>${x.label}${x.foot ? " · " + x.foot : ""}</small></span>${CHEV}</a>`).join("")}</div>` : "");
   /* the season's note and its general tips (data/weather.json, notice), as a row that opens. On a day with no weather caution
      this row takes the place of the big notice bar above the page (gati.css), so the screen starts on the day and its tiles */
@@ -110,7 +118,7 @@
         ${G.lang === "ne" ? '<button type="button" class="galang" data-ga="en" lang="en">English</button>' : '<button type="button" class="galang" data-ga="ne" lang="ne">नेपाली</button>'}</div>${day()}</div>
       ${head(t)}
       ${hk === "alert" ? when : ""}
-      <h2 class="gah">${T("आजका मुख्य कुरा", "Today's key updates")}</h2>
+      <div class="gahrow"><h2 class="gah">${T("आजका मुख्य कुरा", "Today's key updates")}</h2>${need(L && L.tiles)}<a class="gamore" href="${R}map/">${T("नक्सामा", "On the map")}${CHEV}</a></div>
       <div class="gagrid">${tiles(L && L.tiles)}</div>
       ${quiet(L && L.quiet)}
       ${hk === "warn" ? when : ""}
