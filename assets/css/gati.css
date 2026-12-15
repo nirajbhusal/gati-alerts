@@ -4712,6 +4712,10 @@ html:root body #gahome .gatips{display:grid;grid-template-columns:minmax(0,1.15f
 #gahome .gatips>details{grid-column:2;grid-row:1/4;border-top:0;border-left:1px solid var(--gab);background:color-mix(in srgb,var(--gaac) 5%,transparent)}
 #gahome .gatips>details summary{min-height:56px;padding:12px 18px}
 #gahome .gatips>details ul{padding:0 18px 16px}
+/* with the tips folded, the note takes the whole width and the tips row sits under it, so no empty panel is left */
+html:root body #gahome .gatips:has(>details:not([open])){grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+html:root body #gahome .gatips:has(>details:not([open]))>:is(.gawnh,.gawnb,.gawns){grid-row:auto}
+html:root body #gahome .gatips>details:not([open]){grid-column:1;grid-row:auto;border-left:0;border-top:1px solid var(--gab);background:none}
 /* the travel card: where to go on the left, the three links on the right */
 html:root body #gahome .gatrav{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"t l" "k l" "c l" "f l";column-gap:24px;align-items:start;padding:20px 22px}
 #gahome .gatrav>.gatravt{grid-area:t}
