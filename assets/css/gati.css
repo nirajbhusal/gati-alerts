@@ -5020,7 +5020,7 @@ html:root body #vpatro.pv2 .pvdl li{display:flex;align-items:center;flex-wrap:wr
 #vpatro.pv2 :is(.pvdh,.pvda) small{margin-left:auto;color:var(--slate);font-size:.8rem}
 #vpatro.pv2 .pvds i{width:22px;height:6px;border-radius:3px;background:var(--k);flex:none}
 @media(min-width:960px){html:root body #vpatro.pv2 .pfest{display:none!important}}
-html:root body #vpatro.pv2 .pvda a{flex:1 1 100%;order:2;color:var(--ink);text-decoration:none;font-weight:700;font-size:.98rem;line-height:1.4}
-html:root body #vpatro.pv2 .pvda a:hover{text-decoration:underline}
+html:root body #vpatro.pv2 .pvda a{flex:1 1 100%;order:2;color:var(--ink)!important;text-decoration:none!important;font-weight:700;font-size:.98rem;line-height:1.4}
+html:root body #vpatro.pv2 .pvda a:hover{text-decoration:underline!important}
 html:root body #vpatro.pv2 .pvda small{order:3;margin-left:0!important}
 #vpatro.pv2 #ppanel h4{margin:6px 0 10px;font-size:1rem}
