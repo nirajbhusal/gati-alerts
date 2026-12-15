@@ -46,6 +46,23 @@ Settings: REPORT_REPO, REPORT_PER_IP_PER_HOUR, REPORT_PER_IP_PER_DAY, REPORT_DAI
 Because these issues are public as soon as they are created, watch the first days closely and lower the limits or
 turn on Turnstile if the route is abused. Removing the URL from `data/report-config.json` switches it off on the site.
 
+## Clock for the data jobs (off until the token is set)
+`src/clock.js`: GitHub's own scheduler starts Gati's jobs hours late or not at all. From 8 to 15 Dec 2026 the hourly
+river job ran 11 times in a week. A Cloudflare Cron Trigger calls the Worker every 30 minutes (`[triggers]` in
+`wrangler.toml`) and it starts the jobs that are due: flights and broadcast every 30 minutes, river levels every hour,
+the source poll and the DHM watch every 2 hours. The schedules inside the workflow files stay as a fallback, so a job
+can run twice in one period; each job is safe to run twice.
+
+Set up once:
+1. Create a fine-grained GitHub token for this repository only, with **Actions: Read and write** and nothing else.
+   Keep it apart from the report token, which has Issues only.
+2. `npx wrangler secret put CLOCK_TOKEN`, then `npx wrangler deploy`.
+3. After the next half hour, the Actions tab shows runs marked "workflow_dispatch". The last result is also kept for
+   a week in KV under `clock:last` (job names and status codes only; 204 means started).
+
+To stop it, delete the secret (`npx wrangler secret delete CLOCK_TOKEN`). Without the token the trigger does nothing.
+Settings: CLOCK_REPO (default REPORT_REPO), CLOCK_REF (default main).
+
 ## Live citizen reports (off until switched on)
 `src/live.js`: a person at a hazard sends its kind from where they are; it shows at once, marked as reported and not
 confirmed, and people who pass answer "still there" or "not there". No text, photo, name or number is taken, and the
