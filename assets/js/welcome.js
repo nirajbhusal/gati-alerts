@@ -48,7 +48,7 @@
       if (!G.svSteps) return;
       const H = HZ.map(([id, hz]) => { const c = doc.getElementById(id), st = G.svSteps(id); if (!c || !st.length) return null;
         const tips = [...c.querySelectorAll("li")].map((li) => li.innerHTML), h2 = c.querySelector("h2");
-        return tips.length === st.length && h2 ? { id, hz, st, tips, head: h2.innerHTML } : null; }).filter(Boolean);
+        return tips.length === st.length && h2 ? { id, hz, st, tips, head: h2.innerHTML.replace(/<span aria-hidden="true">[^<]*<\/span>\s*/, "") } : null; }).filter(Boolean);
       if (H.length < 3) return;
       const sec = sv.closest("section"), agn = sec && sec.querySelector(".wlagn");
       let cur = Math.max(0, H.findIndex((h) => h.id === season));
