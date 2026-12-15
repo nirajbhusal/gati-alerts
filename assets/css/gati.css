@@ -4692,7 +4692,7 @@ html.ga-alone #gahome>.gasos{grid-column:1/-1}
 html:root body main.wl:has(#gahome .gaday)>.wlsec h2{font-size:1.2rem;line-height:1.3;letter-spacing:-.005em}
 @media(max-width:720px){
 /* "what to do, as pictures": three cards that scroll sideways instead of three tall pictures one under another */
-html:root body main.wl .wlsv{display:flex;grid-template-columns:none;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -14px;padding:2px 14px 8px;-webkit-overflow-scrolling:touch}
+html:root body main.wl .wlsv{display:flex;grid-template-columns:none;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
 html:root body main.wl .wlsv::-webkit-scrollbar{display:none}
 html:root body main.wl .wlsv>a{flex:0 0 78%;min-width:0;scroll-snap-align:start}
 }
@@ -4728,4 +4728,9 @@ html:root body #gahome .gawhen>.galist{grid-column:1/-1;grid-template-columns:re
 html:root body #gahome .gawhen>.galist .garow{min-height:76px;padding:12px;border:1px solid var(--gab);border-radius:20px;background:var(--gag3);box-shadow:var(--gahi)}
 /* the emergency numbers and the install card: the same height side by side */
 #gahome>.gasos+.gains{align-self:stretch}
+}
+@media(max-width:720px){
+/* the two closing buttons: one line each, side by side */
+html:root body main.wl:has(#gahome .gasos)>.wlcall .wlcta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html:root body main.wl:has(#gahome .gasos)>.wlcall .wlcta .wlbtn{justify-content:center;min-width:0;padding-left:10px;padding-right:10px;white-space:nowrap;font-size:.95rem}
 }

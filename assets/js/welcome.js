@@ -7,7 +7,7 @@
   const N = (v) => G.num(String(v)), J = (p) => G.json(p).catch(() => null);
   const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function count(el, to) { if (!to && to !== 0) { el.textContent = "–"; return; } if (still) { el.textContent = N(to); return; }
-    const t0 = performance.now(), dur = 1400; const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = N(Math.round(to * e)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+    const t0 = performance.now(), dur = 1400; const step = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 3); el.textContent = N(Math.round(to * e)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
   if (nums) {
     Promise.all([J("data/alerts.json"), J("data/sources.json"), J("data/districts.geojson"), J("data/geo/drive/stats.json")]).then(([al, src, dg, idx]) => {
       const V = { alerts: al && al.alerts ? al.alerts.length : null, sources: Array.isArray(src) ? src.length : null, districts: dg && dg.features ? dg.features.length : null, places: idx && idx.places != null ? idx.places : null };
