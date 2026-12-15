@@ -1,5 +1,5 @@
 /* A picture of one official notice to share: the notice's own words, its agency and time, under the Gati mark.
-   The mark says Gati relayed it; the card names the agency that issued it and says Gati does not issue warnings.
+   The mark says Gati relayed it; the card names the agency that issued it and says Gati relays official notices.
    Drawn on a canvas in the browser; nothing is uploaded. */
 (function () {
   const G = window.Gati; if (!G) return;
@@ -31,7 +31,7 @@
     if (i.instruction) { y += 26; c.font = F(500, 34); const top = y; c.fillStyle = "rgba(255,255,255,.08)"; rr(c, P, top, W - 2 * P, 250, 28); c.fill(); c.fillStyle = "#fff"; c.font = F(800, 32); c.fillText(T("के गर्ने", "What to do"), P + 30, top + 54); c.font = F(500, 32); c.fillStyle = "#E6EDF5"; wrap(c, i.instruction, P + 30, top + 104, W - 2 * P - 60, 44, 3); y = top + 250; }
     const src = (i.params && i.params["gati:sourceTime"]) || a.sent; c.fillStyle = "#fff"; c.font = F(800, 32); c.fillText(`${T("स्रोत", "Source")}: ${G.agencyOf(a)}`, P, H - 190); c.fillStyle = "#9FB3C8"; c.font = F(500, 28); c.fillText(`${T(...(G.TRUST[a.trust] || ["", a.trust]).slice(0, 2))} · ${G.npt(src)}`, P, H - 146);
     c.fillStyle = "rgba(255,255,255,.18)"; c.fillRect(P, H - 112, W - 2 * P, 2);
-    c.fillStyle = "#fff"; c.font = F(800, 30); c.fillText("gatialerts.com", P, H - 62); c.fillStyle = "#9FB3C8"; c.font = F(500, 24); c.textAlign = "right"; c.fillText(T("गतिले सतर्कता जारी गर्दैन; आधिकारिक सूचना फैलाउँछ।", "Gati does not issue warnings; it relays official notices."), W - P, H - 62); c.textAlign = "left";
+    c.fillStyle = "#fff"; c.font = F(800, 30); c.fillText("gatialerts.com", P, H - 62); c.fillStyle = "#9FB3C8"; c.font = F(500, 24); c.textAlign = "right"; c.fillText(T("गतिले आधिकारिक सूचना फैलाउँछ।", "Gati relays official notices."), W - P, H - 62); c.textAlign = "left";
     return new Promise((ok) => cv.toBlob((b) => ok(b), "image/png"));
   };
   /* the same notice drawn as the banner itself: the 3D view on the left, the notice on the right, in the page's theme */
@@ -67,7 +67,7 @@
     /* foot: the Gati mark and what it means */
     if (mark) { c.save(); rr(c, X + 8, H - 96, 64, 64, 16); c.clip(); c.drawImage(mark, X + 8, H - 96, 64, 64); c.restore(); }
     c.fillStyle = ink; c.font = F(800, 30); const bn = T("गति", "GATI"); c.fillText(bn, X + 90, H - 62); const bw = c.measureText(bn).width; c.fillStyle = sub; c.font = F(600, 22); c.fillText(T("सही सूचना, सही समयमा ।", "The right alert, right on time."), X + 90 + bw + 14, H - 64); c.fillStyle = "#B3261E"; c.font = F(700, 22); c.fillText("gatialerts.com", X + 90, H - 32);
-    c.fillStyle = sub; c.font = F(500, 22); c.textAlign = "right"; c.fillText(T("गतिले सतर्कता जारी गर्दैन; आधिकारिक सूचना फैलाउँछ।", "Gati does not issue warnings; it relays official notices."), W - X - 8, H - 62); c.fillText(T("दृश्य: वास्तविक सडक रेखा र उचाइ; पहिरो चित्रण मात्र।", "View: real road line and heights; the landslide is an illustration."), W - X - 8, H - 32); c.textAlign = "left";
+    c.fillStyle = sub; c.font = F(500, 22); c.textAlign = "right"; c.fillText(T("गतिले आधिकारिक सूचना फैलाउँछ।", "Gati relays official notices."), W - X - 8, H - 62); c.fillText(T("दृश्य: वास्तविक सडक रेखा र उचाइ; पहिरो चित्रण मात्र।", "View: real road line and heights; the landslide is an illustration."), W - X - 8, H - 32); c.textAlign = "left";
     return new Promise((ok) => cv.toBlob((b) => ok(b), "image/png"));
   };
   /* share the picture where the device can, otherwise save it */

@@ -102,7 +102,7 @@
     $("quick").innerHTML = [["route/", "route", T("बाटो जाँच", "Route check"), "#13867F"], ["map/", "map", T("नेपाल अहिले", "Nepal Now"), "#3B6FE0"], ["report/", "report", T("रिपोर्ट", "Report"), "#E07A1F"], ["contacts/", "call", T("सहयोग बोलाउनुहोस्", "Call for help"), "#D43A3A"]]
       .map((q) => `<a ${out(q[0])} style="--k:${q[3]}"><span class="qi">${svg(IC[q[1]], 20)}</span>${q[2]}</a>`).join("");
     $("sos").innerHTML = [["100", T("प्रहरी", "Police")], ["101", T("दमकल", "Fire")], ["102", T("एम्बुलेन्स", "Ambulance")], ["1234", T("विपद्", "Disaster")]].map((s) => `<a ${out("contacts/")}><b>${N(s[0])}</b>${s[1]}</a>`).join("");
-    $("foot").innerHTML = T("गतिले सतर्कता जारी गर्दैन। यसले अधिकार पाएका निकायको सूचना, स्रोत र समयसहित, फैलाउँछ।", "Gati never issues warnings. It relays the notices of the agencies that have that authority, with their source and time.")
+    $("foot").innerHTML = T("गतिले अधिकार पाएका निकायको सूचना, स्रोत र समयसहित, फैलाउँछ।", "Gati relays the notices of the mandated agencies, with their source and time.")
       + (DATA && DATA.generated ? ` <span>${T("गतिको फिड", "Gati's feed")} · ${when(DATA.generated)}</span>` : "");
   }
 

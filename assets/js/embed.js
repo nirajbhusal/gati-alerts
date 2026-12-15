@@ -82,7 +82,7 @@
     return { k: "calm", head: T("आजको भिडको समय सकियो", "Today's rush hours are over"), sub: !f ? "" : k === 1 ? T(`भोलि ${hour(f.a)} फेरि सुरु हुन्छ`, `It starts again at ${hour(f.a)} tomorrow`) : T(`${WN[nd]} ${hour(f.a)} फेरि सुरु हुन्छ`, `It starts again at ${hour(f.a)} on ${WE[nd]}`) };
   }
 
-  $("disc").textContent = T("गतिले सतर्कता जारी गर्दैन", "Gati never issues warnings");
+  $("disc").textContent = T("आधिकारिक स्रोतबाट", "From official sources");
   const get = (p) => fetch("../data/" + p).then((r) => { if (!r.ok) throw new Error(p + " " + r.status); return r.json(); }), soft = (p) => get(p).catch(() => null);
   const cards = show !== "alerts";
   Promise.all([get("alerts.json"), get("districts.json"), soft("weather.json"), cards ? soft("roads.json") : null, cards ? soft("traffic.json") : null]).then(([data, D, WX, RD, TF]) => {

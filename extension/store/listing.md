@@ -30,7 +30,7 @@ Gati puts Nepal's official disaster and weather alerts in your browser toolbar.
 
 Every item shows the agency that issued it and when. Only notices from official agencies (such as DHM, Nepal Police, NDRRMA, the National Seismological Centre and USGS), or reports Gati has verified, are shown.
 
-Gati does not issue warnings. It is an independent citizen project that relays official agencies' notices with their source and time. It is not a government system. In an emergency call 100 (police), 101 (fire), 102 (ambulance) or 1234 (disaster).
+Gati is an independent citizen project that relays official agencies' notices with their source and time. It is not a government system. In an emergency call 100 (police), 101 (fire), 102 (ambulance) or 1234 (disaster).
 
 Privacy: the extension reads four public files from the Gati website (alerts, weather, roads and Valley traffic hours) and nothing else. Your district and language stay in your browser. There is no account, no analytics, no advertising and no tracking, and it cannot read the websites you visit.
 
@@ -53,7 +53,7 @@ Open source: https://github.com/nirajbhusal/gati-alerts
 
 हरेक सूचनामा जारी गर्ने निकाय र समय देखिन्छ। आधिकारिक निकाय (जस्तै DHM, नेपाल प्रहरी, NDRRMA, राष्ट्रिय भूकम्प मापन केन्द्र र USGS) का सूचना वा गतिले प्रमाणित गरेका रिपोर्ट मात्र देखाइन्छन्।
 
-गतिले आफैँ सतर्कता जारी गर्दैन। यो आधिकारिक निकायका सूचना स्रोत र समयसहित प्रसारण गर्ने स्वतन्त्र नागरिक परियोजना हो; सरकारी प्रणाली होइन। आपत्कालमा १०० (प्रहरी), १०१ (दमकल), १०२ (एम्बुलेन्स) वा १२३४ (विपद्) मा फोन गर्नुहोस्।
+गति आधिकारिक निकायका सूचना स्रोत र समयसहित प्रसारण गर्ने स्वतन्त्र नागरिक परियोजना हो; सरकारी प्रणाली होइन। आपत्कालमा १०० (प्रहरी), १०१ (दमकल), १०२ (एम्बुलेन्स) वा १२३४ (विपद्) मा फोन गर्नुहोस्।
 
 गोपनीयता: एक्स्टेन्सनले गतिको वेबसाइटबाट चार सार्वजनिक फाइल (सूचना, मौसम, सडक र उपत्यकाको भिडको समय) मात्र पढ्छ। हजुरको जिल्ला र भाषा हजुरकै ब्राउजरमा रहन्छ। खाता, विश्लेषण, विज्ञापन वा ट्र्याकिङ छैन, र हजुरले खोलेका वेबसाइट यसले पढ्न सक्दैन।
 

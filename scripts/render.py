@@ -417,10 +417,10 @@ def permalink(a, by, now):
     (out / "index.html").write_text(page, encoding="utf-8")
 
 
-DISC_NE = ("<strong>गति आफैँ कुनै आधिकारिक सतर्कता जारी गर्दैन।</strong> यसले जिम्मेवार सरकारी निकायकै सूचना, स्रोतसहित, फैलाउने र जाँच्ने काम मात्र गर्छ "
-           "(विपद् जोखिम न्यूनीकरण तथा व्यवस्थापन ऐन, २०७४)। आपत्कालमा १००, १०१, १०२ वा १२३४ मा फोन गर्नुहोस्।")
-DISC_EN = ("<strong>Gati does not issue official warnings.</strong> It only relays and verifies notices from the mandated government agencies, always with the source "
-           "(Disaster Risk Reduction and Management Act 2074). In an emergency call 100, 101, 102 or 1234.")
+DISC_NE = ("गतिले जिम्मेवार सरकारी निकायका सूचना, स्रोतसहित, फैलाउने र जाँच्ने काम गर्छ। "
+           "आपत्कालमा १००, १०१, १०२ वा १२३४ मा फोन गर्नुहोस्।")
+DISC_EN = ("Gati relays and verifies notices from the mandated government agencies, always with the source. "
+           "In an emergency call 100, 101, 102 or 1234.")
 RW = {"open": ("खुला", "Open"), "oneway": ("एकतर्फी", "One-way"), "night": ("राति बन्द", "Closed at night"), "closed": ("बन्द", "Blocked"), "none": ("स्थिति पुष्टि भएन", "Not confirmed")}
 
 

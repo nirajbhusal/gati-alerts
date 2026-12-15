@@ -6,7 +6,7 @@ A toolbar button for [Gati](https://gatialerts.com/): official disaster and weat
 - **Badge:** the number of active alerts that name your district, coloured by the most severe one. Checked every 15 minutes. A five-day weather bulletin that shows no warning anywhere is not counted and not notified, as on the site.
 - **Notifications:** off by default. When turned on, a new alert is shown once. Nothing is shown for alerts that were already active when you installed it.
 
-Only alerts labelled Official or Verified are shown. Gati relays agencies' notices; it does not issue warnings.
+Only alerts labelled Official or Verified are shown. Gati relays agencies' notices.
 
 ## Install from the Chrome Web Store
 [Gati on the Chrome Web Store](https://chromewebstore.google.com/detail/efgiglmglpchhjbphigpndkdkgmnlgbe)

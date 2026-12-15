@@ -9,7 +9,7 @@
   const GOOD = "#1e8e3e", WARN = "#F28C1E", BAD = "#D93025", GREY = "#5f6b7a";
   const day = () => G.npt(new Date().toISOString()).split(" · ")[0];
   const EMER = () => ({ h: T("आपतकाल", "Emergency"), v: T("प्रहरी १०० · एम्बुलेन्स १०२", "Police 100 · Ambulance 102") });
-  const RELAY = () => T("गतिले आधिकारिक सूचना मात्र फैलाउँछ; आफैँ सतर्कता जारी गर्दैन।", "Gati relays official notices. It does not issue warnings.");
+  const RELAY = () => T("गतिले आधिकारिक सूचना फैलाउँछ।", "Gati relays official notices.");
   const WD = [["आइत", "Sun"], ["सोम", "Mon"], ["मङ्गल", "Tue"], ["बुध", "Wed"], ["बिही", "Thu"], ["शुक्र", "Fri"], ["शनि", "Sat"]];
   const LV = { green: ["सतर्कता छैन", "No warning", GOOD, "#fff"], yellow: ["मौसम खराब हुन सक्छ", "Bad weather possible", "#F2C94C", "#14202B"], orange: ["तयार रहनुहोस्", "Be prepared", WARN, "#14202B"], red: ["तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe", BAD, "#fff"] };
 
