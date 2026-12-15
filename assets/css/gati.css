@@ -4820,7 +4820,7 @@ html[data-theme=dark] #gahome .gahcv{color:color-mix(in srgb,var(--k) 35%,var(--
 @media(min-width:721px){#gahome .gahrow{margin:10px 2px -4px}#gahome .gahcv{font-size:1.16rem}}
 
 /* what to do, as pictures */
-html:root body main.wl .wlsv>a{--hz:#2F6FED;display:flex!important;flex-direction:column;padding:8px;border-radius:22px;border:1px solid var(--gab);background:linear-gradient(180deg,color-mix(in srgb,var(--hz) 12%,transparent),transparent 62%),var(--gag3);box-shadow:var(--gahi);transition:transform .18s ease,box-shadow .18s ease}
+html:root body main.wl .wlsv>a{--hz:#2F6FED;display:flex!important;flex-direction:column;padding:8px;border-radius:22px;border:1px solid var(--gab);background:linear-gradient(0deg,color-mix(in srgb,var(--hz) 11%,transparent),transparent 55%),var(--gag3);box-shadow:var(--gahi);transition:transform .18s ease,box-shadow .18s ease}
 html:root body main.wl .wlsv>a[href*="#earthquake"]{--hz:#C27C0E}
 html:root body main.wl .wlsv>a[href*="#landslide"]{--hz:#4E8A3E}
 @media(hover:hover){html:root body main.wl .wlsv>a:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(14,42,71,.14)}html:root body main.wl .wlsv>a:hover .svbig{transform:scale(1.04)}}
