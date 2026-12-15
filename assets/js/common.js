@@ -475,7 +475,7 @@
       .filter((a) => (a.districts.length ? a.districts.some((c) => D.includes(c)) : p.nation) && (!p.hz.length || p.hz.includes(a.hazard || "other")) && (SEVR[a.severity] || 0) >= (SEVR[p.min] || 0))
       .sort((x, y) => (y.sent > x.sent ? 1 : -1)).map((a) => Object.assign({ unread: (!seen || Date.parse(a.sent) > Date.parse(seen)) && !rd.includes(a.identifier), mine: a.districts.some((c) => D.includes(c)) }, a))
       .sort((x, y) => (y.mine - x.mine) || (y.sent > x.sent ? 1 : -1));
-    return { items, unread: items.filter((x) => x.unread).length, D, seen }; };
+    return { items, unread: items.filter((x) => x.unread && !G.calm5(x)).length, D, seen }; };
   /* logo signal pulses faster only while a Severe/Extreme alert is active for the user's own district */
   G.logoHot = async () => { try { const m = G.district && G.district.get && G.district.get(); if (!m) return; const al = (await G.json("data/alerts.json")).alerts || [];
     const hot = al.some((a) => Date.parse(a.expires) > Date.now() && !a.supersededBy && a.msgType !== "Cancel" && (a.info.en.params || {})["gati:demo"] !== "true" && (SEVR[a.severity] || 0) >= 3 && (a.districts || []).includes(m));

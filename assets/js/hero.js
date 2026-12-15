@@ -74,8 +74,8 @@
     /* power cut: the NEA notice in force or coming, else that the last one has ended */
     const P = G.power, pw = D[4], pn = pw && pw.notices ? pw.notices.slice().sort((x, y) => Date.parse(y.end) - Date.parse(x.end)) : [];
     if (P && P.current && pn.length) { const cur = P.current(pw, now), last = pn[0], chk = (cur || last).checked;
-      tiles.push(cur ? tile("warn", ic("power"), `power/#${E(cur.id)}`, T("बिजुली कटौती", "Power cut"), E(P.status(cur, now)), E(T(cur.headline.ne, cur.headline.en)), `NEA · ${sday(chk)}`, old(chk))
-        : tile("mute", ic("power"), "power/", T("बिजुली कटौती", "Power cut"), T("अहिले कुनै कटौती सूचना छैन", "No power cut notice right now"), T(`${sday(last.start)} को कटौती सकियो`, `The ${sday(last.start)} cut has ended`), `NEA · ${sday(chk)}`, old(chk))); }
+      tiles.push(cur ? tile("warn", ic("power"), `power/#${E(cur.id)}`, T("बिजुली कटौती", "Power cut"), E(P.status(cur, now)), E(T(cur.headline.ne, cur.headline.en)), `${T("आधिकारिक", "Official")} · ${sday(chk)}`, old(chk))
+        : tile("mute", ic("power"), "power/", T("बिजुली कटौती", "Power cut"), T("अहिले कुनै कटौती सूचना छैन", "No power cut notice right now"), T(`${sday(last.start)} को कटौती सकियो`, `The ${sday(last.start)} cut has ended`), `${T("आधिकारिक", "Official")} · ${sday(chk)}`, old(chk))); }
     /* rivers: DHM gauges against their warning levels */
     const rv = D[5], gs = rv && rv.gauges ? rv.gauges.filter((g) => g.level != null && g.warning) : [];
     if (gs.length) { const chk = rv.as_of_iso || rv.checked, dg = gs.filter((g) => g.danger && g.level >= g.danger).length, wn = gs.filter((g) => g.level >= g.warning).length, st = old(chk);

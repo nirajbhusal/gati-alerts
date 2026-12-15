@@ -509,7 +509,7 @@ def main():
         permalink(a, by, now)
         share_png(a, ROOT / "alerts" / a["identifier"] / "share.png", now)
         story_png(a, ROOT / "stories/img" / (a["identifier"] + ".png"), now)
-    idx = "".join(f'<li><a href="{e(a["identifier"])}/">{e(a["info"]["ne"]["headline"])}</a> <span class="meta">{npt(a["sent"], "ne")}</span></li>' for a in alerts)
+    idx = "".join(f'<li><a href="{e(a["identifier"])}/">{e(re.sub(r"\s*\(हरियो\)", "", a["info"]["ne"]["headline"]))}</a> <span class="meta">{npt(a["sent"], "ne")}</span></li>' for a in alerts)
     body = (ROOT / "scripts/alerts_list.html").read_text(encoding="utf-8")
     (ROOT / "alerts/index.html").write_text(f'''<!doctype html><html lang="ne"><head><meta charset="utf-8"><script>/* first paint: theme before CSS applies */try{{var t=localStorage.getItem("gati-theme-pref")||localStorage.getItem("gati-theme")||"paper";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(["paper","light","dark"].indexOf(t)<0)t="light";document.documentElement.dataset.theme=t}}catch(e){{}}try{{document.documentElement.lang=localStorage.getItem("gati-lang")==="en"?"en":"ne"}}catch(e){{document.documentElement.lang="ne"}}</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>सबै सूचना · All alerts · गति Gati</title><meta name="description" content="Gati: every relayed alert with filters, charts and the full archive. Expired notices are never deleted.">

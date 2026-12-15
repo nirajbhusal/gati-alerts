@@ -50,7 +50,7 @@
         source: E(G.agencyOf(last)), url: i.web, time: G.npt(last.sent) })
         + (() => { const rec = q.filter((a) => Date.parse(a.sent) >= since && mag(a)); return rec.length ? V.card({ title: T("पछिल्ला ३० दिन", "The last 30 days"), body: V.quakes(rec.slice(0, 12).map((a) => ({ m: mag(a), t: Date.parse(a.sent), agency: G.agencyOf(a), title: G.agencyOf(a) + " M" + mag(a) }))),
           say: T("गोलोको आकारले म्याग्निच्युड देखाउँछ। NSC र USGS का मापन फरक हुन्छन् र जोडिएका छैनन्।", "Circle size shows magnitude. NSC and USGS use different scales and are not merged."), source: "NSC, USGS", url: R + "api/", time: T("पछिल्लो", "latest") + " " + G.npt(last.sent) }) : ""; })(); },
-    alerts([al]) { if (!al) return ""; const off = al.alerts.filter((a) => a.trust === "Official"), act = off.filter(active), by = {}; let top = null;
+    alerts([al]) { if (!al) return ""; const off = al.alerts.filter((a) => a.trust === "Official"), act = off.filter((a) => active(a) && !(G.calm5 && G.calm5(a))), by = {}; let top = null;
       act.forEach((a) => { const k = G.agencyOf(a); by[k] = (by[k] || 0) + 1; if ((RK[a.severity] || 0) > (RK[top] || 0)) top = a.severity; });
       const cols = [], keys = []; for (let k = 6; k >= 0; k--) { const d = day(Date.now() - k * 864e5); keys.push(d); cols.push({ top: wd(d), sub: N(Number(d.slice(8))), today: k === 0 }); }
       const rowsBy = {}; off.forEach((a) => { const idx = keys.indexOf(day(Date.parse(a.sent))); if (idx < 0) return; const ag = G.agencyOf(a), row = (rowsBy[ag] = rowsBy[ag] || keys.map(() => ({ n: 0, sev: null }))); row[idx].n++; if (!row[idx].sev || (RK[a.severity] || 0) > (RK[row[idx].sev] || 0)) row[idx].sev = RK[a.severity] ? a.severity : row[idx].sev || "Unknown"; });
