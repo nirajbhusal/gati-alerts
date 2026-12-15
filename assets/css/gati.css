@@ -5019,4 +5019,4 @@ html:root body #vpatro.pv2 .pvdl li{display:flex;align-items:center;flex-wrap:wr
 #vpatro.pv2 .pvdh strong{font-size:1.05rem;color:var(--pvred)}
 #vpatro.pv2 :is(.pvdh,.pvda) small{margin-left:auto;color:var(--slate);font-size:.8rem}
 #vpatro.pv2 .pvds i{width:22px;height:6px;border-radius:3px;background:var(--k);flex:none}
-@media(min-width:960px){html:root body #vpatro.pv2 .pfest{display:none}}
+@media(min-width:960px){html:root body #vpatro.pv2 .pfest{display:none!important}}
