@@ -4666,6 +4666,7 @@ html.ga-alone #gahome>.gasos{grid-column:1/-1}
 #gahome .gasl{font-size:.8rem}
 #gahome .gasosl a{min-height:72px}
 #gahome .gawhen{align-self:stretch;align-content:start}
+#gahome .gatravc{flex-wrap:wrap;overflow:visible;margin:8px 0 0;padding:2px 0}
 @media(hover:hover){
 #gahome :is(.gahc,.gaq,.gains,.gast):hover{border-color:color-mix(in srgb,var(--gaac) 45%,var(--gab))}
 #gahome :is(.garow,.gasosl a):hover{background:var(--gasel)}
