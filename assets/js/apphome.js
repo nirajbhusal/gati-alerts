@@ -56,7 +56,7 @@
   /* what is in force: an alert or a weather caution gets the full coloured card; a day with neither gets one slim line */
   const head = (t) => { const h = t && t.head;
     if (!h) return `<div class="gast k-wait gaslim"><span class="gasti">${OKI}</span><span class="gastt"><b>…</b></span></div>`;
-    if (h.kind === "ok") return `<a class="gast k-ok gaslim" href="${R}${h.href}" style="--k:${h.col}"><span class="gasti">${OKI}</span><span class="gastt"><b>${h.title}</b></span><span class="gachev">${CHEV}</span></a>`;
+    if (h.kind === "ok") return `<a class="gast k-ok gaslim" href="${R}${h.href}" style="--k:${h.col}"><span class="gasti">${OKI}</span><span class="gastt"><span class="gastk"><i></i>${T("अहिले · आधिकारिक स्रोतअनुसार", "Right now · per official sources")}</span><b>${h.title}</b></span><span class="gachev">${CHEV}</span></a>`;
     return `<a class="gast k-${h.kind}" href="${R}${h.href}" style="--k:${h.col}"><span class="gasti">${WARNI}</span><span class="gastt"><span class="gastk"><i></i>${T("अहिले · आधिकारिक स्रोतअनुसार", "Right now · per official sources")}</span><b>${h.title}</b>${h.sub ? `<span class="gasts">${h.sub}</span>` : ""}</span><span class="gachev">${CHEV}</span></a>`; };
   /* Valley traffic as a tile: where the clock stands against the rush hours the traffic police gave (traffic.js). hero.js
      gives the same parts as "traffic"; this is the same answer for a saved older copy of that file */
@@ -82,9 +82,10 @@
   const quiet = (L) => (L && L.length ? `<div class="galist gaquiet">${L.map((x) => `<a class="garow" href="${R}${x.href}"><span class="garowi">${x.icon}</span><span class="garowt"><b>${x.value}</b><small>${x.label}${x.foot ? " · " + x.foot : ""}</small></span>${CHEV}</a>`).join("")}</div>` : "");
   /* the season's note and its general tips (data/weather.json, notice), as a row that opens. On a day with no weather caution
      this row takes the place of the big notice bar above the page (gati.css), so the screen starts on the day and its tiles */
-  const tips = (t) => { const nt = t && t.notice, td = t && t.wxday, now = Date.now();
+  const tips = (t) => { const nt = t && t.notice, td = t && t.wxday, b = t && t.bulletin, now = Date.now();
     if (!nt || !td || td.level !== "green" || !(nt.tips || []).length || now < Date.parse(nt.from) || (nt.until && now >= Date.parse(nt.until))) return "";
-    return `<details class="gatips"><summary><span class="garowi">${TIPI}</span><span class="garowt"><b>${E(T(nt.kicker_ne, nt.kicker_en))}</b><small>${E(T(nt.tips_label_ne, nt.tips_label_en))}</small></span></summary><p>${E(T(nt.body_ne, nt.body_en))}</p><ul>${nt.tips.map((x) => `<li>${E(T(x.ne, x.en))}</li>`).join("")}</ul></details>`; };
+    const src = b ? `<p class="gawns">${G.trustChip ? G.trustChip(b.trust || "Official") : ""}<span>${T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology")} · ${T("जारी", "issued")} ${G.npt(b.issued)}</span>${b.url ? `<a href="${E(b.url)}" target="_blank" rel="noopener">${T("आधिकारिक स्रोत", "Official source")} ↗</a>` : ""}<a href="${R}weather/">${T("मौसम पृष्ठ", "Weather page")} →</a></p>` : "";
+    return `<section class="gatips" aria-label="${E(T(nt.kicker_ne, nt.kicker_en))}"><div class="gawnh"><span class="garowi">${TIPI}</span><span class="garowt"><b>${E(T(nt.kicker_ne, nt.kicker_en))}</b><small>${T("आज मौसम सतर्कता छैन", "No weather warning today")}</small></span></div><p class="gawnb">${E(T(nt.body_ne, nt.body_en))}</p>${src}<details><summary><span class="garowt"><b>${E(T(nt.tips_label_ne, nt.tips_label_en))}</b></span></summary><ul>${nt.tips.map((x) => `<li>${E(T(x.ne, x.en))}</li>`).join("")}</ul></details></section>`; };
   const road = (t) => { const x = t && t.items.find((i) => i.href === "roads/"); return x ? x.value : ""; };
   function install() {
     const I = G.install; let gone = false; try { gone = localStorage.getItem(INSTX) === "1"; } catch (e) {}
@@ -99,7 +100,7 @@
     const hk = t && t.head ? t.head.kind : "ok", loud = hk !== "ok";
     if (!seg) seg = loud ? "during" : "before";
     const aff = `affected/${dcode ? "#d=" + encodeURIComponent(dcode) : ""}`, rd = road(t), L = t ? sort(t) : null;
-    const was = box.querySelector(".gatips"), open = !!(was && was.open);
+    const was = box.querySelector(".gatips details"), open = !!(was && was.open);
     const QUICK = [["route", "route/", "मार्ग जाँच", "Route check", "q2"], ["map", "map/", "नेपाल अहिले", "Nepal Now", "q1"], ["reports", "report/", "खबर गर्नुहोस्", "Report", "q3"], ["contacts", "contacts/", "फोन गर्नुहोस्", "Call for help", "q4"]];
     const when = `<section class="gawhen" aria-labelledby="gawhenh"><h2 class="gah" id="gawhenh">${T("विपद् अघि, बेलामा र पछि", "Before, during and after a disaster")}</h2>
         <div class="gaseg" role="tablist">${SEGS.map(([k, ne, en]) => `<button type="button" role="tab" data-ga="seg" data-k="${k}" aria-selected="${k === seg}">${T(ne, en)}</button>`).join("")}</div>
@@ -125,7 +126,7 @@
       ${loud ? "" : when}
       <section class="gasos" aria-labelledby="gasosh"><h2 class="gah" id="gasosh">${T("आपत्कालमा फोन गर्नुहोस्", "In an emergency, call")}</h2><div class="gasosl">${SOS.map(([n, ne, en]) => `<a href="tel:${n}"><b>${N(n)}</b><span>${T(ne, en)}</span></a>`).join("")}</div></section>
       ${install()}`;
-    if (open) { const now = box.querySelector(".gatips"); if (now) now.open = true; }
+    if (open) { const now = box.querySelector(".gatips details"); if (now) now.open = true; }
   }
   const name = () => { const c = code(); if (!c || !G.district) { dname = ""; return Promise.resolve(); } return G.district.name(c).then((n) => { dname = n || ""; }).catch(() => { dname = ""; }); };
   const redraw = () => name().then(draw);

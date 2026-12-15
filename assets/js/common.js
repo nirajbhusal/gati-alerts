@@ -27,7 +27,7 @@
   const WXCOL = { ne: [["पहेँलो", "अद्यावधिक रहनुहोस्", "हुन सक्छ", ""], ["सुन्तले", "तयार रहनुहोस्", "हुने सम्भावना बढी छ", "तयार रहनुहोस्"], ["रातो", "प्रतिकार्य गर्नुहोस्", "हुँदै छ", "तुरुन्त सुरक्षित हुनुहोस्"]],
     en: [["yellow", "be updated", "possible", ""], ["orange", "be prepared", "likely", "be prepared"], ["red", "take action", "expected", "act now to stay safe"]] };
   const wxPlain = (a, i, h) => { if (!/dhm-5day-bulletin/.test(a.identifier || "")) return null; const ne = /[ऀ-ॿ]/.test(h), d = String(i.description || ""), cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-    if (ne) { if (/देशभर कुनै मौसम चेतावनी छैन/.test(h)) return h.replace(/\s*\(हरियो\)/, "").replace("पाँचै दिन ", "").replace(/चेतावनी/g, "सतर्कता") + "।";
+    if (ne) { if (/देशभर कुनै मौसम (चेतावनी|सतर्कता) छैन/.test(h)) return h.replace(/\s*\(हरियो\)/, "").replace("पाँचै दिन ", "").replace(/चेतावनी/g, "सतर्कता") + "।";
       const hz = /हिमपात/.test(d) ? "हिमपात" : /वर्षा/.test(d) ? "भारी वर्षा" : /हावाहुरी|आँधी/.test(d) ? "हावाहुरी" : "मौसम खराब";
       for (const c of WXCOL.ne) { const m = h.match(new RegExp("^(.*?)\\s+(मा|सम्म)\\s+(.*?)\\s*भाग\\s+" + c[0] + "\\s*\\([^)]*\\),?\\s*(.*)$")); if (m) return `${m[1]} ${m[2]} ${m[3]} भागमा ${hz} ${c[2]}${c[3] ? "; " + c[3] : ""}।${m[4] ? " " + m[4].replace(/चेतावनी छैन$/, "मौसम सतर्कता छैन") + "।" : ""}`; }   /* "… मा" for named days, "… देखि … सम्म" for a run of days */
       return null; }
@@ -391,8 +391,8 @@
       <div class="wxnact">${PAGE === "weather" ? "" : `<a class="wxnbtn" href="${ROOT}weather/">${T("मौसम पृष्ठ", "Weather page")} →</a>`}${b5 ? `<a class="wxnlink" href="${E(b5.url)}" target="_blank" rel="noopener">${T("आधिकारिक स्रोत", "Official source")} ↗</a>` : ""}</div>
       ${tips ? `<details class="wxntips"><summary>${wxnIc("warm", 18)}<span>${E(T(nt.tips_label_ne, nt.tips_label_en))}</span></summary><ul>${tips}</ul></details>` : ""}
       <button type="button" class="wxnx" aria-label="${E(T("यो सूचना बन्द गर्नुहोस्", "Close this notice"))}">×</button></section></div>`;
-    /* tips open on a wide screen, folded on a phone so the bar stays short; on the homepage a day with no caution keeps them folded too, so the page starts on today's cards */
-    const dt = wxn.querySelector(".wxntips"); if (dt && !(PAGE === "welcome" && st === "calm") && window.matchMedia && window.matchMedia("(min-width:821px)").matches) dt.open = true;
+    /* tips open on a wide screen, folded on a phone so the bar stays short */
+    const dt = wxn.querySelector(".wxntips"); if (dt && window.matchMedia && window.matchMedia("(min-width:821px)").matches) dt.open = true;
     wxn.querySelector(".wxnx").onclick = () => { try { sessionStorage.setItem(WXN_KEY, id); } catch (e) {} wxn.hidden = true; wxn.innerHTML = ""; };
   }).catch(() => { wxn.hidden = true; });
   if (document.body.dataset.page !== "embed") setTimeout(() => { drawWxNotice(); G.onLang(drawWxNotice); }, 0);

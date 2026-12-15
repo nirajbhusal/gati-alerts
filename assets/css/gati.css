@@ -4361,13 +4361,14 @@ html:root body[data-page=map] main.mxpage:not(.vp) .mxside.open{max-height:82%}
 /* ---- homepage, the day first ---- */
 /* Phone (apphome.js): the screen opens on the day itself (.gaday: my district, the language, and .gadate, today's date and
    Nepal time), then one slim line when nothing is in force (.gast.gaslim), then today's tiles (.gahc.wide spans both columns
-   when their count is odd), the quiet parts as rows (.gaquiet), the season's tips as a row that opens (.gatips) and, near the
+   when their count is odd), the quiet parts as rows (.gaquiet), the season's note with its source and a row of tips that opens (.gatips) and, near the
    end, the four emergency numbers (.gasos). Each rule that hides an older part looks for the new part first, so a saved older
    script with this file, or this script with a saved older file, still shows a whole page. */
 @media(max-width:720px){
 html:root body[data-page=welcome]:has(#gahome .gadate) .gdatebar{display:none}
 html:root body[data-page=welcome]:has(#gahome .gatips) .wxn:has(.wxnc.lv-green){display:none}
-html:root body main.wl:has(#gahome .gasos)>.wlsec:is(.hinfo,.wlcall){display:none!important}
+html:root body main.wl:has(#gahome .gasos)>.wlcall>:is(h2,p:not(.wlcta)){display:none}
+html:root body main.wl:has(#gahome .gasos)>.wlcall .wlcta{margin-top:0}
 #gahome .gaday{display:grid;gap:10px;padding:12px;border-radius:24px;background:var(--gag);-webkit-backdrop-filter:var(--gabl);backdrop-filter:var(--gabl);border:1px solid var(--gab);box-shadow:var(--gahi)}
 #gahome .gaday .gaplace,#gahome .gaday .galang{background:var(--gag3);-webkit-backdrop-filter:none;backdrop-filter:none}
 #gahome .gadate{display:grid;gap:3px;padding:0 4px 2px;color:var(--ink)!important;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
@@ -4384,10 +4385,18 @@ html[lang=ne] #gahome .gadate b{letter-spacing:0}
 #gahome .gaquiet .garow{min-height:54px}
 #gahome .gaquiet .garowt b{font-weight:700}
 #gahome .gatips{border-radius:22px;overflow:hidden;background:var(--gag);-webkit-backdrop-filter:var(--gabl);backdrop-filter:var(--gabl);border:1px solid var(--gab);box-shadow:var(--gahi)}
+#gahome .gatips .gawnb{margin:0!important;padding:0 16px 8px;font-size:.88rem;line-height:1.55;color:var(--ink)}
+#gahome .gatips .gawns{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0!important;padding:0 16px 12px;font-size:.8rem;line-height:1.4;color:var(--slate)}
+#gahome .gatips .gawns a{font-weight:700;color:var(--ink)!important}
+#gahome .gatips details{border-top:1px solid var(--gab)}
+#gahome .gatips .gawnh{display:flex;align-items:center;gap:12px;padding:10px 16px 6px 12px}
+#gahome .gatips .gawnh b{font-size:1rem}
+#gahome .gatips .gawnh small{display:block;font-size:.8rem;color:var(--slate)}
+#gahome .gast.gaslim .gastk{font-size:.74rem}
 #gahome .gatips summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:9px 16px 9px 12px;cursor:pointer;list-style:none;font-size:1rem;-webkit-tap-highlight-color:transparent}
 #gahome .gatips summary::-webkit-details-marker{display:none}
 #gahome .gatips summary::after{content:"+";position:static;flex:none;width:auto;height:auto;border:0;transform:none;font-size:1.35rem;line-height:1;color:var(--slate)}
-#gahome .gatips[open] summary::after{content:"\2212"}
+#gahome .gatips details[open] summary::after{content:"\2212"}
 #gahome .gatips p{margin:0!important;padding:2px 16px 10px;font-size:.88rem;line-height:1.55;color:var(--ink)}
 #gahome .gatips ul{list-style:none;margin:0!important;padding:0 16px 14px;display:grid;gap:8px}
 #gahome .gatips li{position:relative;margin:0;padding-left:16px;font-size:.88rem;line-height:1.45}
@@ -4399,17 +4408,6 @@ html[lang=ne] #gahome .gadate b{letter-spacing:0}
 html[data-theme=dark] #gahome .gasosl b{color:#FF8A8A}
 #gahome .gasosl span{font-size:.76rem;line-height:1.3;color:var(--slate);text-align:center;overflow-wrap:anywhere}
 }
-/* Wide screen: on a day with no weather caution the season's notice above the homepage is one short band (its head, the
-   button and the tips row), so today's cards start near the top. Opening the tips brings the whole notice back. On a day
-   with a caution it stays full size. */
-@media(min-width:821px){
-body[data-page=welcome] .wxnc.lv-green:not(:has(.wxntips[open])){gap:8px 14px;padding-top:10px;padding-bottom:10px}
-body[data-page=welcome] .wxnc.lv-green:not(:has(.wxntips[open])) .wxnart{width:42px;height:42px;border-radius:14px;box-shadow:none}
-body[data-page=welcome] .wxnc.lv-green:not(:has(.wxntips[open])) .wxnart .wxnic{width:24px;height:24px}
-body[data-page=welcome] .wxnc.lv-green:not(:has(.wxntips[open])) :is(.wxns,.wxnlink){display:none}
-body[data-page=welcome] .wxnc.lv-green:not(:has(.wxntips[open])) .wxnh{font-size:1.08rem}
-body[data-page=welcome] .wxnc.lv-green:not(:has(.wxntips[open])) .wxnbtn{min-height:38px;padding:0 16px;font-size:.92rem}
-body[data-page=welcome] .wxnc.lv-green:not(:has(.wxntips[open])) .wxntips{padding-top:8px}
 }
 
 /* Valley traffic board (traffic/, classes start with "tf"): the rush hours against the clock, links that open live traffic
