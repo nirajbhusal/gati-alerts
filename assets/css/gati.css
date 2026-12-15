@@ -4074,8 +4074,8 @@ html[data-theme=dark] .wxnc{--kd:#7FD1D8}html[data-theme=dark] .wxnc.lv-yellow{-
 
 /* ===== Gati as a phone app (classes start with "ga") =====
    Under 720px Gati reads as an app: a floating five-tab bar, a home screen of status, quick actions and cards, and a
-   glass look (translucent surfaces with a blur over a soft colour backdrop). A wide screen keeps the portfolio site:
-   outside the media query this block only hides the phone-only parts and styles the profile card. */
+   glass look (translucent surfaces with a blur over a soft colour backdrop). A wide screen keeps its header menu and the
+   other pages as they were; its homepage shows the same home screen (see "Wide homepage" at the end of this file). */
 :root{--gaac:#0B6E69;--gaac2:#13867F}
 html[data-theme=dark]{--gaac:#6FD8CF;--gaac2:#2BA79E}
 #gahome,.gatabs,.gahz{display:none}
@@ -4159,6 +4159,8 @@ html:root body.storypage.has-tabbar{padding-bottom:0}
 /* ---- home screen ---- */
 html:root body main.wl>#wlhero,html:root body main.wl>.wlsec:not(.wlnow):not(.hinfo):not(.wlcall):not(:has(#wlsv)){display:none!important}
 html:root body main.wl{padding-top:10px}
+}
+/* the home screen itself: every width (a wide screen lays it out at the end of this file) */
 #gahome{display:grid;gap:14px;margin:0 -4px 26px}
 .gatop{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .gaplace,.galang{font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:99px;color:var(--ink);background:var(--gag);-webkit-backdrop-filter:var(--gabl);backdrop-filter:var(--gabl);border:1px solid var(--gab);box-shadow:var(--gahi);-webkit-tap-highlight-color:transparent}
@@ -4233,6 +4235,7 @@ html:root body main.wl{padding-top:10px}
 .gabtn{flex:none;font:inherit;font-size:.86rem;font-weight:800;min-height:40px;padding:6px 16px;border:0;border-radius:99px;color:#fff;background:linear-gradient(145deg,#13867F,#0B6E69);cursor:pointer;margin-right:18px}
 .gainsx{position:absolute;right:4px;top:4px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--slate);display:grid;place-items:center;cursor:pointer}
 html.ga-alone .gains{display:none}
+@media(max-width:720px){
 /* the sections of the wide homepage that stay on a phone, as glass cards */
 html:root body main.wl>.wlsec{margin:0 -4px 16px;padding:14px;border-radius:24px;background:var(--gag3);border:1px solid var(--gab);box-shadow:var(--gahi)}
 
@@ -4300,7 +4303,7 @@ html:root body .feedwrap .fcard .gft .gftrail a{color:#fff!important;text-decora
 html:root body.storypage:has(.feed:not(.flist)) .gatab[aria-current=page]{color:#fff!important;background:rgba(255,255,255,.16)}
 html:root body .gatab[aria-current=page] .gatabl{font-weight:800}
 /* home: when the weather notice bar above already says today's caution, the status strip does not repeat it */
-html:root body:has(.wxn:not([hidden])) #gahome a.gast[href$="weather/"]{display:none}
+/* (every width now: see the wide homepage block at the end of this file) */
 /* profile rows: one size of text, and pill buttons in place of web links */
 html:root body .mepage .merow2{font-size:.96rem;gap:8px}
 html:root body .mepage .merow2 .meval{font-size:.9rem;color:var(--slate)}
@@ -4364,7 +4367,7 @@ html:root body[data-page=map] main.mxpage:not(.vp) .mxside.open{max-height:82%}
    when their count is odd), the quiet parts as rows (.gaquiet), the season's note with its source and a row of tips that opens (.gatips) and, near the
    end, the four emergency numbers (.gasos). Each rule that hides an older part looks for the new part first, so a saved older
    script with this file, or this script with a saved older file, still shows a whole page. */
-@media(max-width:720px){
+/* (every width since Dec 15 2026: the wide homepage shows the same home screen) */
 html:root body[data-page=welcome]:has(#gahome .gadate) .gdatebar{display:none}
 html:root body[data-page=welcome]:has(#gahome .gatips) .wxn:has(.wxnc.lv-green){display:none}
 html:root body main.wl:has(#gahome .gasos)>.wlcall>:is(h2,p:not(.wlcta)){display:none}
@@ -4407,8 +4410,6 @@ html[lang=ne] #gahome .gadate b{letter-spacing:0}
 #gahome .gasosl b{font-size:1.22rem;line-height:1.2;font-weight:800;color:#D43A3A;font-variant-numeric:tabular-nums}
 html[data-theme=dark] #gahome .gasosl b{color:#FF8A8A}
 #gahome .gasosl span{font-size:.76rem;line-height:1.3;color:var(--slate);text-align:center;overflow-wrap:anywhere}
-}
-}
 
 /* Valley traffic board (traffic/, classes start with "tf"): the rush hours against the clock, links that open live traffic
    in Google Maps, two road drawings with numbered pins, and a card for each place. .tfnow is the status card (k-rush inside
@@ -4616,3 +4617,60 @@ html[data-theme=dark] .tfpin.rep b::after{border-color:#C4B5FD}
 #tvl .tvhra li{display:grid;gap:1px;margin:0}.tvhra li b{font-size:.88rem;line-height:1.3}.tvhra li small{font-size:.76rem;line-height:1.35;color:var(--slate)}
 .tvc:focus-visible,.tvpk:focus-visible,.tvrow:focus-visible,.tvcall:focus-visible,.tvgo:focus-visible,.tvchip:focus-visible{outline:2px solid var(--gaac,#0B6E69);outline-offset:2px}
 @media(min-width:721px){.tvgrid,.tvcalls{grid-template-columns:repeat(4,minmax(0,1fr))}#tvl{max-width:860px}}
+
+/* ---- Wide homepage: the same home screen as the phone (Dec 15 2026) ----
+   Above 720px the homepage opens on the phone's home screen too (#gahome, apphome.js), laid out for the width: the day in
+   one row, today's cards four across, the quiet rows beside the season's note, the quick actions and every service in wider
+   grids, the travel card beside "before, during and after", and the emergency numbers beside the install card. The big
+   hero and "What you can do" (the services grid says the same) give way. Nepal Now, Before you travel and What to do come
+   next, as on a phone, and the sections about the project follow them. The tab bar stays phone-only; the header keeps its menu. */
+html:root body:has(.wxn:not([hidden])) #gahome a.gast[href$="weather/"]{display:none}
+@media(min-width:721px){
+html:root body[data-page=welcome]{--gag:rgba(255,255,255,.62);--gag2:rgba(255,255,255,.4);--gab:rgba(255,255,255,.78);--gash:0 10px 30px rgba(14,42,71,.12),0 1px 2px rgba(14,42,71,.06);--gahi:inset 0 1px 0 rgba(255,255,255,.8);--gag3:rgba(255,255,255,.74);--gabl:blur(22px) saturate(1.7);--gasel:rgba(11,110,105,.13)}
+html[data-theme=dark]:root body[data-page=welcome]{--gag3:rgba(24,36,58,.74);--gag:rgba(24,36,58,.58);--gag2:rgba(24,36,58,.38);--gab:rgba(255,255,255,.13);--gash:0 12px 34px rgba(0,0,0,.5);--gahi:inset 0 1px 0 rgba(255,255,255,.1);--gasel:rgba(111,216,207,.16)}
+html:root body[data-page=welcome]::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(48% 34% at 4% 4%,rgba(19,134,127,.26),transparent 72%),
+  radial-gradient(42% 30% at 100% 16%,rgba(59,130,246,.18),transparent 72%),
+  radial-gradient(46% 30% at 0% 78%,rgba(245,179,1,.13),transparent 72%),
+  radial-gradient(52% 34% at 90% 100%,rgba(220,38,38,.10),transparent 72%)}
+html[data-theme=dark]:root body[data-page=welcome]::after{background:
+  radial-gradient(48% 34% at 4% 4%,rgba(19,134,127,.38),transparent 72%),
+  radial-gradient(42% 30% at 100% 16%,rgba(59,130,246,.26),transparent 72%),
+  radial-gradient(46% 30% at 0% 78%,rgba(245,179,1,.09),transparent 72%),
+  radial-gradient(52% 34% at 90% 100%,rgba(220,38,38,.14),transparent 72%)}
+/* the page: the home screen first, then the sections a phone shows, then the ones about the project */
+html:root body main.wl:has(#gahome .gaday)>#wlhero,html:root body main.wl:has(#gahome .gaday)>.wlsec:has(.wldo){display:none!important}
+html:root body main.wl:has(#gahome .gaday){display:flex;flex-direction:column;padding-top:16px}
+html:root body main.wl:has(#gahome .gaday)>:not(#gahome){order:2}
+html:root body main.wl:has(#gahome .gaday)>:is(.wlnow,.hinfo,.wlsec:has(#wlsv)){order:1}
+html:root body main.wl:has(#gahome .gaday)>.wlsec{margin:0 0 18px;padding:20px 22px;border-radius:24px;background:var(--gag3);border:1px solid var(--gab);box-shadow:var(--gahi)}
+/* the home screen in two columns where two parts sit side by side, the rest across the whole width */
+#gahome{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;align-items:start;margin:0 0 30px}
+#gahome>*{grid-column:1/-1;min-width:0}
+#gahome>:is(.gaquiet:has(+.gatips),.gaquiet+.gatips,.gatrav:has(+.gawhen),.gatrav+.gawhen,.gasos:has(+.gains),.gasos+.gains){grid-column:auto}
+html.ga-alone #gahome>.gasos{grid-column:1/-1}
+#gahome .gaday{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 18px;padding:16px 18px}
+#gahome .gaday>.gatop{grid-column:2;grid-row:1;justify-content:flex-end}
+#gahome .gaday>.gadate{grid-column:1;grid-row:1;padding:0}
+#gahome .gadate b{font-size:1.6rem}
+#gahome .gadate span{font-size:.94rem}
+#gahome .gah{margin:10px 2px -4px!important;font-size:1.14rem!important}
+#gahome .gagrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#gahome .gahc.wide{grid-column:span 2}
+#gahome .gahc{min-height:150px;padding:14px}
+#gahome .gahcv{font-size:1.06rem}
+#gahome .gaquick{gap:12px}
+#gahome .gaq{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:12px 14px;text-align:left}
+#gahome .gaql{font-size:.9rem}
+#gahome .gasvc{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 8px;padding:20px 12px}
+#gahome .gasl{font-size:.8rem}
+#gahome .gasosl a{min-height:72px}
+#gahome .gawhen{align-self:stretch;align-content:start}
+@media(hover:hover){
+#gahome :is(.gahc,.gaq,.gains,.gast):hover{border-color:color-mix(in srgb,var(--gaac) 45%,var(--gab))}
+#gahome :is(.garow,.gasosl a):hover{background:var(--gasel)}
+#gahome .gas:hover .gasi{transform:translateY(-2px)}
+#gahome .gasi{transition:transform .15s ease}
+}
+}
+@media(min-width:721px) and (prefers-reduced-transparency:reduce){html:root body[data-page=welcome]{--gag:rgba(255,255,255,.96);--gag2:rgba(255,255,255,.9);--gag3:rgba(255,255,255,.96);--gabl:none}html[data-theme=dark]:root body[data-page=welcome]{--gag:rgba(24,36,58,.97);--gag2:rgba(24,36,58,.9);--gag3:rgba(24,36,58,.97)}}

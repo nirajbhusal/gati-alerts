@@ -1,5 +1,5 @@
-/* The phone home screen (index.html, #gahome): Gati as an everyday app. On a phone it takes the place of the big hero and
-   the portfolio sections; a wide screen never shows it (gati.css hides #gahome above 720px).
+/* The home screen (index.html, #gahome): Gati as an everyday app. It takes the place of the big hero, on a phone and (since
+   Dec 15 2026) on a wide screen too, where gati.css lays it out in wider grids and the project's sections follow it.
    From the top: the day (my district, the language, today's date and Nepal time), what is in force right now (one slim line
    on a day with nothing in force, the full coloured card when there is an alert or a weather caution), today's tiles
    (highways, Valley traffic and weather always; power, rivers and alerts only when something is in force, the loudest
