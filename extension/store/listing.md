@@ -97,7 +97,7 @@ Shows official disaster, weather and road alerts for Nepal, from the Gati websit
 
 ## Steps
 1. Register at https://chrome.google.com/webstore/devconsole (one-time US$5 fee to Google) and verify the contact email.
-2. "New item" → upload `assets/downloads/gati-chrome-extension.zip`.
+2. "New item" → upload `dist/gati-chrome-extension.zip` (build it with `python3 scripts/make_extension.py`).
 3. Fill in the three tabs from this file and upload the images.
 4. "Submit for review". Review usually takes a few days.
-5. For an update: raise `version` in `manifest.json`, run `python3 scripts/make_extension.py`, upload the new zip.
+5. For an update: raise `version` in `manifest.json`, run `python3 scripts/make_extension.py`, upload the new `dist/gati-chrome-extension.zip`.

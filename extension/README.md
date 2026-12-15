@@ -12,9 +12,9 @@ Only alerts labelled Official or Verified are shown. Gati relays agencies' notic
 [Gati on the Chrome Web Store](https://chromewebstore.google.com/detail/efgiglmglpchhjbphigpndkdkgmnlgbe)
 
 ## Install without the Chrome Web Store
-1. Download `assets/downloads/gati-chrome-extension.zip` from the repository and unzip it (or use this `extension/` folder directly).
+1. Get this `extension/` folder from the repository.
 2. Open `chrome://extensions`, turn on **Developer mode** (top right).
-3. Press **Load unpacked** and choose the unzipped folder.
+3. Press **Load unpacked** and choose the folder.
 
 Works in Chrome, Edge, Brave and other Chromium browsers.
 
@@ -27,4 +27,4 @@ Permissions: `alarms` (the 15-minute check), `storage` (your settings), `notific
 Open `extension/popup.html` from a local copy of the site (for example `python3 -m http.server` in the repository root, then `/extension/popup.html?lang=en&theme=dark&district=NP0436`). Outside Chrome's extension runtime the popup reads the data files beside it and keeps settings in the page.
 
 ## Publish to the Chrome Web Store
-Upload `assets/downloads/gati-chrome-extension.zip` in the [developer dashboard](https://chrome.google.com/webstore/devconsole). Rebuild the zip with `python3 scripts/make_extension.py` after any change, and raise `version` in `manifest.json` first.
+Raise `version` in `manifest.json`, build the zip with `python3 scripts/make_extension.py` (it writes `dist/gati-chrome-extension.zip`, which is not kept in the repository or on the site), and upload it in the [developer dashboard](https://chrome.google.com/webstore/devconsole).

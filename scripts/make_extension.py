@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Zip the Chrome extension in extension/ for download and for the Chrome Web Store.
+"""Zip the Chrome extension in extension/ for upload to the Chrome Web Store.
 
   python3 scripts/make_extension.py
 
-Writes assets/downloads/gati-chrome-extension.zip. The zip is byte-for-byte repeatable
-(fixed timestamps, sorted names) so a rebuild with no change does not dirty the repository.
+Writes dist/gati-chrome-extension.zip, which git ignores: the site links to the Chrome Web Store listing and
+does not host the zip. The zip is byte-for-byte repeatable (fixed timestamps, sorted names).
 The popup's date helper, extension/bs.js, is a copy of assets/js/bs.js; this script refreshes it first.
 """
 import json, pathlib, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC, OUT = ROOT / "extension", ROOT / "assets/downloads/gati-chrome-extension.zip"
+SRC, OUT = ROOT / "extension", ROOT / "dist/gati-chrome-extension.zip"
 KEEP = {".json", ".js", ".html", ".css", ".png"}
 
 def main():
