@@ -82,6 +82,8 @@
   const svg = (inner, cl) => `<svg class="${cl || ""}" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="svc"><rect width="160" height="100" rx="10"/></clipPath></defs><g clip-path="url(#svc)">${inner}</g></svg>`;
   const mark = (k, w) => `<span class="svk svk-${k}" style="--k:${KIND[k][2]}"><svg viewBox="0 0 24 24" width="${w || 18}" height="${w || 18}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${KIND[k][3]}"/></svg></span>`;
   G.svPic = (id, i) => (S[id] && S[id][i] ? svg(S[id][i][1], "svbig") + mark(S[id][i][0], 18) : "");   /* one picture, for pages that show a sample (the Welcome page) */
+  /* the homepage's picture guide: every picture of a hazard, with its kind (do, do not, know) and that kind's colour */
+  G.svSteps = (id) => (S[id] || []).map(([k, inner]) => ({ k, col: KIND[k][2], ne: KIND[k][0], en: KIND[k][1], pic: svg(inner, "svbig"), thumb: svg(inner, "svth"), mark: mark(k, 14) }));
   document.dispatchEvent(new Event("gati:svpic"));
   if (!grid) return;
   const cards = [...grid.querySelectorAll(".scard")].filter((c) => S[c.id]); if (!cards.length) return;

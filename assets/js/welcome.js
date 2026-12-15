@@ -35,4 +35,36 @@
     if (link) link.addEventListener("click", (e) => { e.preventDefault(); openDrive(); }); }
   if (sv) { const fill = () => { if (!G.svPic) return; sv.querySelectorAll("[data-sv]").forEach((a) => { if (!a.firstChild) a.innerHTML = G.svPic(a.dataset.sv, 0); }); };
     fill(); document.addEventListener("gati:svpic", fill); }
+  /* What to do, as pictures: a picture guide. Hazard tabs on top, then every step of the chosen hazard as a picture card
+     (do / do not / know, step number, the official sentence). The sentences are read from the Safety page itself, so the
+     words stay the same in both places; if that page can't be read, or its points and the pictures fall out of step,
+     the three sample cards above stay as they are. The tab that opens first follows the season in Nepal. */
+  if (sv) {
+    const HZ = [["flood", "#2F6FED"], ["earthquake", "#C27C0E"], ["landslide", "#4E8A3E"], ["lightning", "#7C3AED"], ["coldwave", "#0E8AA8"], ["fire", "#E0531F"]];
+    const DV = "०१२३४५६७८९", dn = (n) => String(n).replace(/\d/g, (c) => DV[c]), bb = (ne, en) => `<span class="ne-only">${ne}</span><span class="en-only">${en}</span>`;
+    const mo = new Date(Date.now() + 345 * 60000).getUTCMonth() + 1;   /* Nepal time */
+    const season = mo === 12 || mo <= 2 ? "coldwave" : mo <= 4 ? "fire" : mo === 5 ? "lightning" : mo <= 9 ? "flood" : "earthquake";
+    const build = (doc) => {
+      if (!G.svSteps) return;
+      const H = HZ.map(([id, hz]) => { const c = doc.getElementById(id), st = G.svSteps(id); if (!c || !st.length) return null;
+        const tips = [...c.querySelectorAll("li")].map((li) => li.innerHTML), h2 = c.querySelector("h2");
+        return tips.length === st.length && h2 ? { id, hz, st, tips, head: h2.innerHTML } : null; }).filter(Boolean);
+      if (H.length < 3) return;
+      const sec = sv.closest("section"), agn = sec && sec.querySelector(".wlagn");
+      let cur = Math.max(0, H.findIndex((h) => h.id === season));
+      const tabs = document.createElement("div"); tabs.className = "pgtabs"; tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "जोखिम / Hazards");
+      tabs.innerHTML = H.map((h, i) => `<button type="button" role="tab" id="pgt-${h.id}" aria-controls="wlsv" style="--hz:${h.hz}" data-i="${i}"><span class="pgti">${h.st[0].thumb}</span><span class="pgtn">${h.head}</span>${h.id === season ? `<i class="pgnow">${bb("यो मौसम", "This season")}</i>` : ""}</button>`).join("");
+      sv.before(tabs); sv.className = "wlpg"; sv.setAttribute("role", "tabpanel");
+      const draw = () => { const h = H[cur];
+        tabs.querySelectorAll("[role=tab]").forEach((b, i) => { b.setAttribute("aria-selected", String(i === cur)); b.tabIndex = i === cur ? 0 : -1; });
+        sv.setAttribute("aria-labelledby", "pgt-" + h.id); sv.style.setProperty("--hz", h.hz);
+        sv.innerHTML = h.st.map((s, i) => `<a class="pgstep" href="./safety/#${h.id}" style="--k:${s.col}"><span class="pgpic">${s.pic}<span class="pgk">${s.mark}${bb(s.ne, s.en)}</span><span class="pgno" aria-hidden="true">${bb(dn(i + 1), i + 1)}</span></span><span class="pgtx">${h.tips[i]}</span></a>`).join("");
+        sv.scrollLeft = 0;
+        const a = agn && agn.querySelector("a"); if (a) a.href = "./safety/#" + h.id; };
+      tabs.addEventListener("click", (e) => { const b = e.target.closest("[role=tab]"); if (!b) return; cur = +b.dataset.i; draw(); });
+      tabs.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return; e.preventDefault(); cur = (cur + d + H.length) % H.length; draw(); const b = tabs.querySelector(`[data-i="${cur}"]`); if (b) { b.focus(); if (b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "nearest" }); } });
+      draw(); const first = tabs.querySelector(`[data-i="${cur}"]`); if (first && cur > 2) tabs.scrollLeft = first.offsetLeft - 12; };
+    const go = () => { if (!G.svSteps || sv.dataset.pg) return; sv.dataset.pg = "1";
+      fetch(G.root + "safety/", { credentials: "same-origin" }).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((t) => build(new DOMParser().parseFromString(t, "text/html"))).catch(() => { /* the sample cards stay */ }); };
+    go(); document.addEventListener("gati:svpic", go); }
 })();
