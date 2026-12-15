@@ -55,7 +55,7 @@
     /* a greeting for the time of day, and a calendar leaf: the month on its band, the day large, the weekday under it */
     const hi = T(h < 4 || h >= 20 ? "शुभ रात्रि" : h < 11 ? "शुभ प्रभात" : h < 17 ? "शुभ दिन" : "शुभ साँझ", h < 4 || h >= 17 ? "Good evening" : h < 12 ? "Good morning" : "Good afternoon");
     const wk = B && B.WN ? T(B.WN[w], B.WE[w].slice(0, 3)) : "";
-    const leaf = b ? `<span class="galeaf" aria-hidden="true"><small>${T(B.MN[b.m - 1], B.ME[b.m - 1])}</small><b>${T(N(b.d), b.d)}</b><i>${wk}</i></span>`
+    const leaf = b ? `<span class="galeaf" aria-hidden="true"><small>${T(B.MN[b.m - 1], B.ME[b.m - 1].slice(0, 3))}</small><b>${T(N(b.d), b.d)}</b><i>${wk}</i></span>`
       : `<span class="galeaf" aria-hidden="true"><small>${T(GN[m], GE[m])}</small><b>${T(N(d), d)}</b><i>${wk}</i></span>`;
     return `<a class="gadate" href="${R}patro/">${leaf}<span class="gadtx"><em>${hi}</em><b>${bs || ad}</b><span>${bs ? ad + " · " : ""}<time id="gaclock">${clock()}</time></span></span></a>`; };
   /* what is in force: an alert or a weather caution gets the full coloured card; a day with neither gets one slim line */
