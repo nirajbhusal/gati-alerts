@@ -4981,11 +4981,11 @@ html:root body #vpatro.pv2 .ppanel{border-radius:26px 26px 0 0;background:var(--
   html:root body #vpatro.pv2 .playout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
   html:root body #vpatro.pv2 .pside{display:grid;gap:16px;position:static;background:none!important;border:0!important;box-shadow:none!important;padding:0}
   html:root body #vpatro.pv2 .pmain{display:grid;gap:16px;background:none!important;border:0!important;box-shadow:none!important;padding:0}
-  html:root body #vpatro.pv2 .ptools{grid-template-columns:48px 1fr 48px auto auto auto;row-gap:0}
+  html:root body #vpatro.pv2 .ptools{grid-template-columns:48px auto 48px 1fr auto auto auto;row-gap:0}
   html:root body #vpatro.pv2 .ptools h2{text-align:left;font-size:1.6rem;padding-left:6px}
   html:root body #vpatro.pv2 #pprev{grid-column:1}html:root body #vpatro.pv2 .ptools h2{grid-column:2}html:root body #vpatro.pv2 #pnext{grid-column:3}
-  html:root body #vpatro.pv2 :is(#ptoday,#pcal,#pview){grid-row:1;justify-self:auto}
-  html:root body #vpatro.pv2 #ptoday{grid-column:4}html:root body #vpatro.pv2 #pcal{grid-column:5}html:root body #vpatro.pv2 #pview{grid-column:6}
+  html:root body #vpatro.pv2 .ptools>:is(#ptoday,#pcal,#pview),html:root body #vpatro.pv2 .pvctl{grid-row:1;justify-self:auto}
+  html:root body #vpatro.pv2 .ptools>#ptoday{grid-column:5}html:root body #vpatro.pv2 .ptools>#pcal{grid-column:6}html:root body #vpatro.pv2 .ptools>#pview{grid-column:7}
   html:root body #vpatro.pv2 .pmonth{padding:14px 12px;gap:6px!important}
   html:root body #vpatro.pv2 .pday{min-height:92px;align-items:flex-start;justify-content:flex-start;padding:10px 10px 14px!important}
   html:root body #vpatro.pv2 .pday .pbig{font-size:1.6rem}
