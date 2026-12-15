@@ -65,6 +65,6 @@
       tabs.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return; e.preventDefault(); cur = (cur + d + H.length) % H.length; draw(); const b = tabs.querySelector(`[data-i="${cur}"]`); if (b) { b.focus(); if (b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "nearest" }); } });
       draw(); const first = tabs.querySelector(`[data-i="${cur}"]`); if (first && cur > 2) tabs.scrollLeft = first.offsetLeft - 12; };
     const go = () => { if (!G.svSteps || sv.dataset.pg) return; sv.dataset.pg = "1";
-      fetch(G.root + "safety/", { credentials: "same-origin" }).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((t) => build(new DOMParser().parseFromString(t, "text/html"))).catch(() => { /* the sample cards stay */ }); };
+      fetch(G.root + "safety/index.html", { credentials: "same-origin" }).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((t) => build(new DOMParser().parseFromString(t, "text/html"))).catch(() => { /* the sample cards stay */ }); };
     go(); document.addEventListener("gati:svpic", go); }
 })();
