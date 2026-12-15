@@ -99,15 +99,17 @@
       <div>${detail(x, true)}</div></div>`;
   }
   function detail(x, inline) {
-    const h = x.hol.map((e) => `<li>🎉 <strong>${esc(T(e.title_ne, e.title_en))}</strong> ${G.trustChip(e.trust)} <span class="meta">${T("स्रोत", "Source")}: <a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener">${esc(T(e.source, e.source_en || e.source))}</a></span></li>`).join("");
-    const a = x.al.map((a) => { const i = a.info[G.lang] || a.info.ne; return `<li>${G.sevChip(a.severity)} ${G.trustChip(a.trust)} <a href="${R}alerts/${esc(a.identifier)}/">${esc(i.headline)}</a>
-      <span class="meta">${T("स्रोत", "Source")}: <a href="${esc(i.web)}" target="_blank" rel="noopener">${esc((i.senderName || "").split(" — ")[0])}</a> · ${G.npt(i.params["gati:sourceTime"] || a.sent)}</span></li>`; }).join("");
-    const s = x.se.map((s) => `<li><i class="band" style="background:${s.colour}"></i> ${esc(T(s.title_ne, s.title_en))} <span class="meta">${esc(s.source)}</span></li>`).join("");
+    /* Sources for holidays, alerts and seasons are listed once in the notes at the foot, not on every line. */
+    const h = x.hol.map((e) => `<li class="pvdh"><i aria-hidden="true"></i><strong>${esc(T(e.title_ne, e.title_en))}</strong><small>${T("सार्वजनिक बिदा", "Public holiday")}</small></li>`).join("");
+    const a = x.al.map((a) => { const i = a.info[G.lang] || a.info.ne; return `<li class="pvda">${G.sevChip(a.severity)} <a href="${R}alerts/${esc(a.identifier)}/">${esc(i.headline)}</a>
+      <small>${G.npt(i.params["gati:sourceTime"] || a.sent)}</small></li>`; }).join("");
+    const s = x.se.map((s) => `<li class="pvds" style="--k:${esc(s.colour)}"><i aria-hidden="true"></i>${esc(T(s.title_ne, s.title_en))}</li>`).join("");
+    const sun = `${T("सूर्योदय", "Sunrise")} <b>${t12(sec(x.sun[0]))}</b> · ${T("सूर्यास्त", "Sunset")} <b>${t12(sec(x.sun[1]))}</b>`;
     return `${inline ? "" : `<h3>${T(BS.WN[x.wd], BS.WE[x.wd])} · ${bsLab(x.bs)} · ${adLab(x)}</h3>`}
-      <p class="meta">☀ ${T("सूर्योदय", "Sunrise")} ${G.num(x.sun[0])} · ${T("सूर्यास्त", "Sunset")} ${G.num(x.sun[1])} NPT (${T("काठमाडौँ, गणना गरिएको", "Kathmandu, computed")})${x.bs.provisional ? " · " + T("वि.सं. मिति अस्थायी", "BS date provisional") : ""}</p>
-      ${h ? `<ul class="plist">${h}</ul>` : ""}
-      ${a ? `<h4>${T("यो दिन लागू सूचना", "Alerts in force this day")}</h4><ul class="plist">${a}</ul>` : `<p class="meta">${T("यो दिनका लागि गतिमा कुनै सूचना छैन। यसको अर्थ खतरा छैन भन्ने होइन।", "No Gati alert covers this day. That does not mean there is no risk.")}</p>`}
-      ${s ? `<ul class="plist">${s}</ul>` : ""}`;
+      <p class="pvdsun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="13" r="4" fill="#F59E0B"/><path d="M12 4v2M4.9 6.9l1.4 1.4M19.1 6.9l-1.4 1.4M3 20h18" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" fill="none"/></svg>${sun}${x.bs.provisional ? " · " + T("वि.सं. मिति अस्थायी", "BS date provisional") : ""}</p>
+      ${h ? `<ul class="plist pvdl">${h}</ul>` : ""}
+      ${a ? `<h4>${T("यो दिन लागू सूचना", "Alerts in force this day")}</h4><ul class="plist pvdl">${a}</ul>` : `<p class="meta">${T("यो दिनका लागि गतिमा कुनै सूचना छैन। यसको अर्थ खतरा छैन भन्ने होइन।", "No Gati alert covers this day. That does not mean there is no risk.")}</p>`}
+      ${s ? `<ul class="plist pvdl">${s}</ul>` : ""}`;
   }
   /* The look of the Patro (pv2): today on a calendar leaf with the sun's path over Kathmandu, the month in a glass card,
      the seasons with a small picture each, upcoming holidays as small leaves. Sources stay in the notes at the foot. */

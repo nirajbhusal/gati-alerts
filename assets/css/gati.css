@@ -5008,3 +5008,15 @@ html:root body[data-page] #vpatro.pv2 .pday.today .pbig{color:#fff!important}
 #vpatro.pv2 .pvupb{min-height:72px;background:var(--surface)}
 html:root body #vpatro.pv2 .pics .btn{text-decoration:none;font-size:.95rem;padding:10px 16px;font-weight:700}
 html:root body #vpatro.pv2 .pday .pbands .band{opacity:1}
+/* Patro day sheet, new look: plain lines, sources only in the notes at the foot */
+html:root body #vpatro.pv2 #ppanel{overflow-x:hidden}
+#vpatro.pv2 .pvdsun{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:4px 0 12px;color:var(--slate);font-size:.92rem}
+#vpatro.pv2 .pvdsun b{color:var(--ink);font-weight:700}
+html:root body #vpatro.pv2 .pvdl{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+html:root body #vpatro.pv2 .pvdl li{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:0;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--pvb);overflow-wrap:anywhere}
+#vpatro.pv2 .pvdh{background:color-mix(in srgb,var(--pvred) 9%,var(--surface))!important}
+#vpatro.pv2 .pvdh i{width:10px;height:10px;border-radius:50%;background:var(--pvred);flex:none}
+#vpatro.pv2 .pvdh strong{font-size:1.05rem;color:var(--pvred)}
+#vpatro.pv2 :is(.pvdh,.pvda) small{margin-left:auto;color:var(--slate);font-size:.8rem}
+#vpatro.pv2 .pvds i{width:22px;height:6px;border-radius:3px;background:var(--k);flex:none}
+@media(min-width:960px){html:root body #vpatro.pv2 .pfest{display:none}}
