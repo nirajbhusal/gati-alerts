@@ -27,7 +27,7 @@ const agencyOf = (a, lang) => { const v = AGENCY[a.sender] || a.sender; return A
 
 /* Weather levels in plain words (the site's G.wxDo and G.wxSay) */
 const WXHZ = { snow: ["हिमपात", "Snow"], rain: ["भारी वर्षा", "Heavy rain"], wind: ["हावाहुरी", "Strong wind"], fog: ["बाक्लो कुहिरो", "Dense fog"], cold: ["शीतलहर", "Cold wave"] };
-const wxDo = (lv) => ({ green: ["सतर्कता छैन", "No warning"], yellow: ["मौसम खराब हुन सक्छ", "Bad weather possible"], orange: ["तयार रहनुहोस्", "Be prepared"], red: ["तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe"] }[lv] || ["", ""]);
+const wxDo = (lv) => ({ green: ["सतर्कता छैन", "No alert"], yellow: ["मौसम खराब हुन सक्छ", "Bad weather possible"], orange: ["तयार रहनुहोस्", "Be prepared"], red: ["तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe"] }[lv] || ["", ""]);
 const wxSay = (lv, d) => { const h = WXHZ[d && d.hazard]; if (!h || lv === "green" || !wxDo(lv)[0]) return wxDo(lv);
   return { yellow: [h[0] + " हुन सक्छ", h[1] + " possible"], orange: [h[0] + "को सम्भावना बढी", h[1] + " likely"], red: [h[0] + " हुँदै छ", h[1] + " expected"] }[lv]; };
 
@@ -44,9 +44,9 @@ function headlineOf(a, lang) {
     const hz = /हिमपात/.test(d) ? "हिमपात" : /वर्षा/.test(d) ? "भारी वर्षा" : /हावाहुरी|आँधी/.test(d) ? "हावाहुरी" : "मौसम खराब";
     for (const c of WXCOL.ne) { const m = h.match(new RegExp("^(.*?)\\s+(मा|सम्म)\\s+(.*?)\\s*भाग\\s+" + c[0] + "\\s*\\([^)]*\\),?\\s*(.*)$")); if (m) return `${m[1]} ${m[2]} ${m[3]} भागमा ${hz} ${c[1]}${c[2] ? "; " + c[2] : ""}।${m[4] ? " " + m[4].replace(/चेतावनी छैन$/, "मौसम सतर्कता छैन") + "।" : ""}`; }
     return h; }
-  if (/no (weather )?warning anywhere|no warning .* (all|five) /i.test(h) && !/yellow|orange|red/i.test(h)) return cap(h.replace(/\s*\(green\)/i, "")) + ".";
+  if (/no (weather )?(?:warning|alert) anywhere|no (?:warning|alert) .* (all|five) /i.test(h) && !/yellow|orange|red/i.test(h)) return cap(h.replace(/\s*\(green\)/i, "")) + ".";
   const hz = /snow/i.test(d) ? "Snow" : /rain/i.test(d) ? "Heavy rain" : /wind|storm/i.test(d) ? "Strong wind" : "Bad weather";
-  for (const c of WXCOL.en) { const m = h.match(new RegExp("^(.*?)\\s+" + c[0] + "\\s*\\([^)]*\\)\\s+(on|from)\\s+(.*?)(?:;\\s*(.*))?$", "i")); if (m) return `${hz} ${c[1]} in ${m[1]} ${m[2].toLowerCase()} ${m[3]}${c[2] ? "; " + c[2] : ""}.${m[4] ? " " + cap(m[4]).replace(/^No warning/, "No weather warning") + "." : ""}`; }
+  for (const c of WXCOL.en) { const m = h.match(new RegExp("^(.*?)\\s+" + c[0] + "\\s*\\([^)]*\\)\\s+(on|from)\\s+(.*?)(?:;\\s*(.*))?$", "i")); if (m) return `${hz} ${c[1]} in ${m[1]} ${m[2].toLowerCase()} ${m[3]}${c[2] ? "; " + c[2] : ""}.${m[4] ? " " + cap(m[4]).replace(/^No (?:warning|alert)/, "No weather alert") + "." : ""}`; }
   return cap(h);
 }
 

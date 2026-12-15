@@ -163,7 +163,7 @@ def send_viber(alert, post=http_post, text=None):
 
 TEST_TEXT = ("🧪 परीक्षण सन्देश / Test message\n\n"
              "यो गतिको च्यानल जडान जाँच्ने परीक्षण मात्र हो। यो कुनै सूचना होइन।\n"
-             "This only checks that Gati's channel connection works. It is not an alert or a warning.\n\n")
+             "This only checks that Gati's channel connection works. It is not an alert.\n\n")
 
 
 def send_test(channels, post=http_post, log=print):

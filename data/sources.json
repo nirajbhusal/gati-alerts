@@ -34,7 +34,7 @@
   "trustDefault": "Official",
   "contact": "https://www.dhm.gov.np/",
   "status": "active",
-  "note": "Nepal's only official weather warning voice in Gati."
+  "note": "Nepal's only official weather alert voice in Gati."
  },
  {
   "id": "neoc",
@@ -295,7 +295,7 @@
   "status": "link",
   "ingest": null,
   "role": "supplementary",
-  "note": "Regional context only. Not a Nepal weather warning. Not ingested."
+  "note": "Regional context only. Not a Nepal weather alert. Not ingested."
  },
  {
   "id": "icimod",
@@ -316,7 +316,7 @@
   "status": "link",
   "ingest": null,
   "role": "supplementary",
-  "note": "HKH floods, GLOF and air. Not Nepal's flood warning, which stays with DHM hydrology. Not ingested. Not summed with DHM."
+  "note": "HKH floods, GLOF and air. Not Nepal's flood alert, which stays with DHM hydrology. Not ingested. Not summed with DHM."
  },
  {
   "id": "gdacs",
@@ -354,7 +354,7 @@
   "status": "live",
   "ingest": null,
   "role": "supplementary",
-  "note": "Live since 13 Nov 2026: the Map page has an optional Satellite fires layer (VIIRS, NASA GIBS) drawn in the reader's browser. Detections, not a Nepal forest-fire warning."
+  "note": "Live since 13 Nov 2026: the Map page has an optional Satellite fires layer (VIIRS, NASA GIBS) drawn in the reader's browser. Detections, not a Nepal forest-fire alert."
  },
  {
   "id": "open-meteo",
@@ -373,7 +373,7 @@
   "status": "live",
   "ingest": null,
   "role": "supplementary",
-  "note": "In use: model weather and air quality on the Weather, Home and Map pages, and since 12 Nov 2026 a side-by-side rain comparison of six global models (ECMWF, GFS, ICON, UKMO, Météo-France, JMA). Fetched in the reader's browser, always labelled Model, separate from DHM, never a warning."
+  "note": "In use: model weather and air quality on the Weather, Home and Map pages, and since 12 Nov 2026 a side-by-side rain comparison of six global models (ECMWF, GFS, ICON, UKMO, Météo-France, JMA). Fetched in the reader's browser, always labelled Model, separate from DHM, never an alert."
  },
  {
   "id": "ecmwf",
@@ -392,7 +392,7 @@
   "status": "live",
   "ingest": null,
   "role": "supplementary",
-  "note": "Model data, not an official warning. Shown since 12 Nov 2026 as one row of the model comparison on the Weather page, read through Open-Meteo. Not ingested as a warning."
+  "note": "Model data, not an official alert. Shown since 12 Nov 2026 as one row of the model comparison on the Weather page, read through Open-Meteo. Not ingested as an alert."
  },
  {
   "id": "imd-rsmc",
@@ -430,7 +430,7 @@
   "status": "live",
   "ingest": null,
   "role": "supplementary",
-  "note": "Live since 19 Nov 2026: when DHM's river readings are stale, the Home and Rivers pages show GloFAS modelled river flow at the same points, read in the reader's browser through the Open-Meteo Flood API and marked Model. Not ingested; never shown as a Gati alert, never compared with DHM's warning and danger levels, and never summed with DHM or any Nepal agency."
+  "note": "Live since 19 Nov 2026: when DHM's river readings are stale, the Home and Rivers pages show GloFAS modelled river flow at the same points, read in the reader's browser through the Open-Meteo Flood API and marked Model. Not ingested; never shown as a Gati alert, never compared with DHM's alert and danger levels, and never summed with DHM or any Nepal agency."
  },
  {
   "id": "google-flood-hub",

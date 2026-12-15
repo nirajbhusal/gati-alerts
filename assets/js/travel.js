@@ -65,10 +65,10 @@
         bl.length ? T(`${N(bl.length)} सडक बन्द`, `${bl.length} road${bl.length === 1 ? "" : "s"} blocked`) : ow.length ? T(`${N(ow.length)} खण्ड एकतर्फी`, `${ow.length} section${ow.length === 1 ? "" : "s"} one-way`) : T("मुख्य सडक बन्द छैन", "No main road blocked"),
         hit.slice(0, 2).map(nm).join(", ") + (hit.length > 2 ? T(` र अरू ${N(hit.length - 2)}`, ` and ${hit.length - 2} more`) : ""), rd.as_of ? T(`नेपाल प्रहरीको सूची · ${sday(rd.as_of)}`, `Nepal Police lists · ${sday(rd.as_of)}`) : "")); }
     const b5 = wx && wx.bulletin5;
-    if (b5) { const td = (b5.days || []).find((x) => x.ad === nowDay()), src = T(`आधिकारिक · ${when(b5.issued)}`, `Official · ${when(b5.issued)}`), lab = T("मौसम सतर्कता", "Weather warning");
+    if (b5) { const td = (b5.days || []).find((x) => x.ad === nowDay()), src = T(`आधिकारिक · ${when(b5.issued)}`, `Official · ${when(b5.issued)}`), lab = T("मौसम सतर्कता", "Weather alert");
       if (td && td.level !== "green" && LVT[td.level]) { const parts = ["red", "orange", "yellow"].map((l) => [l, td.areas && td.areas[l] ? td.areas[l].length : 0]).filter((x) => x[1]).map(([l, n]) => T(`${N(n)} जिल्लामा ${say(l, td)}`, `${say(l, td)} in ${n} district${n === 1 ? "" : "s"}`));
         out.push(tile(LVT[td.level], ic("weather"), "weather/", lab, parts.length ? parts.join(" · ") : say(td.level, td), E(T(td.head_ne || td.ne || "", td.head_en || td.en || "")), src)); }
-      else if (td) out.push(tile("ok", ic("weather"), "weather/", lab, T("आज सतर्कता छैन", "No warning today"), T("सबै ७७ जिल्लामा सतर्कता छैन", "No warning in any of the 77 districts"), src));
+      else if (td) out.push(tile("ok", ic("weather"), "weather/", lab, T("आज सतर्कता छैन", "No alert today"), T("सबै ७७ जिल्लामा सतर्कता छैन", "No alert in any of the 77 districts"), src));
       else out.push(tile("mute", ic("weather"), "weather/", lab, T("आजको बुलेटिन गतिमा छैन", "Gati does not hold today's bulletin"), T("मौसम विभागको साइटमा हेर्नुहोस्", "Check the weather department's site"), T(`आधिकारिक · ${sday(b5.issued)}`, `Official · ${sday(b5.issued)}`))); }
     /* Kathmandu airport: the airport's own weather report, only while it is recent (the Flights page uses the same limit) */
     const s = MET && MET.stations && MET.stations.VNKT, fresh = s && s.time && (Date.now() - Date.parse(s.time)) / 60000 <= 150, lab = T("काठमाडौँ विमानस्थल", "Kathmandu airport");
@@ -93,7 +93,7 @@
         <p class="tvsrc">${rd.as_of ? T(`नेपाल प्रहरीको सूची · ${sday(rd.as_of)}`, `Nepal Police lists · ${sday(rd.as_of)}`) : ""}</p>
         <a class="tvgo" href="${R}route/${p.to ? `?from=ktm&to=${encodeURIComponent(p.to)}` : ""}">${T("अरू ठाउँबाट वा वैकल्पिक बाटो: मार्ग जाँच", "From elsewhere or another way: Route check")}${CHEV}</a></div>`
       : `<div class="tvb"><h3>${ic("roads", 20)}<span>${T("बाटो", "Road")}</span></h3><a class="tvgo" href="${R}route/">${T("आफ्नो बाटो मार्ग जाँचमा हेर्नुहोस्", "Check your road in Route check")}${CHEV}</a></div>`;
-    const ds = days(), wxb = `<div class="tvb"><h3>${ic("weather", 20)}<span>${T(`मौसम सतर्कता · ${p.dne}`, `Weather warning · ${p.den}`)}</span></h3>
+    const ds = days(), wxb = `<div class="tvb"><h3>${ic("weather", 20)}<span>${T(`मौसम सतर्कता · ${p.dne}`, `Weather alert · ${p.den}`)}</span></h3>
         ${ds.length ? `<ol class="tvdays">${ds.map((d, i) => { const lv = level(d, p.d); return `<li class="tv-${LVT[lv] || "ok"}"><span>${i === 0 && d.ad === nowDay() ? T("आज", "Today") : E(G.lang === "ne" && d.bs ? d.bs : sday(d.ad))}</span><b>${say(lv, d)}</b></li>`; }).join("")}</ol><p class="tvsrc">${T(`आधिकारिक बुलेटिन · ${when(b5.issued)}`, `Official bulletin · ${when(b5.issued)}`)}</p>`
         : `<p class="tvnone">${T("आजको बुलेटिन गतिमा छैन।", "Gati does not hold today's bulletin.")}</p>`}
         <a class="tvgo" href="${R}affected/#d=${encodeURIComponent(p.d)}">${T(`${p.dne} जिल्लाका सबै सूचना`, `Everything for ${p.den} district`)}${CHEV}</a></div>`;
@@ -131,7 +131,7 @@
     box.innerHTML = `<section aria-labelledby="tvh1"><h2 class="tvh" id="tvh1">${T("आज यात्रुका लागि", "Today, for travellers")}</h2><div class="tvgrid">${today()}</div></section>
       <section id="where" aria-labelledby="tvh2"><h2 class="tvh" id="tvh2">${T("कहाँ जाँदै हुनुहुन्छ?", "Where are you going?")}</h2>
         <div class="tvpick" role="group" aria-label="${T("ठाउँ छान्नुहोस्", "Choose a place")}">${PLACES.map((x) => `<button type="button" class="tvpk" data-to="${x.id}" aria-pressed="${x.id === sel}">${T(x.ne, x.en)}</button>`).join("")}</div>
-        ${p ? place(p) : `<p class="tvhint">${T("ठाउँ छान्नुहोस्। बाटो, मौसम सतर्कता, विमानस्थल र पदमार्ग एउटै कार्डमा देखिन्छ।", "Choose a place. The road, the weather warning, the airport and the treks show on one card.")}</p>`}</section>
+        ${p ? place(p) : `<p class="tvhint">${T("ठाउँ छान्नुहोस्। बाटो, मौसम सतर्कता, विमानस्थल र पदमार्ग एउटै कार्डमा देखिन्छ।", "Choose a place. The road, the weather alert, the airport and the treks show on one card.")}</p>`}</section>
       <section aria-labelledby="tvh3"><h2 class="tvh" id="tvh3">${T("जानुअघि", "Before you go")}</h2>${before()}</section>
       <section aria-labelledby="tvh4"><h2 class="tvh" id="tvh4">${T("बाटोमा सहायता", "Help on the way")}</h2>${help()}</section>`;
   }

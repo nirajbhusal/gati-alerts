@@ -277,7 +277,7 @@
  "tithi_note_en": "Tithi is omitted: no citable Nepal Panchanga Nirnayak Bikas Samiti source could be opened, so none is shown.",
  "festivals_note_ne": "चाडपर्व नेपाल पञ्चाङ्ग निर्णायक विकास समिति वा सरकारी बिदा सूचीबाट मात्र राखिन्छ। सार्वजनिक बिदामा परेका बाहेक अरू चाड यहाँ छैनन्।",
  "festivals_note_en": "Festivals are listed only from the Nepal Panchanga Nirnayak Bikas Samiti or the official holiday list. Only those that are public holidays appear here.",
- "seasons_note_en": "Seasonal bands are approximate climatological windows, not forecasts or warnings. Always follow the current official notice.",
+ "seasons_note_en": "Seasonal bands are approximate climatological windows, not forecasts or alerts. Always follow the current official notice.",
  "seasons_note_ne": "मौसमी पट्टी अनुमानित मात्र हुन्, पूर्वानुमान वा सतर्कता सूचना होइनन्। सधैँ पछिल्लो आधिकारिक सूचना मान्नुहोस्।",
  "seasons": [
   {

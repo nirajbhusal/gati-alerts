@@ -8,7 +8,7 @@
   "reachable": true
  },
  "note_ne": "जल तथा मौसम विज्ञान विभागको मौसम पूर्वानुमान महाशाखाको साइट dhm.gov.np/mfd खुल्यो; मंसिर २९ बिहान ८ बजे जारी ५ दिने मौसम सतर्कता (१२५१३) सबैभन्दा पछिल्लो हो। मंसिर २९ देखि पुस ४ (१५ देखि १९ डिसेम्बर) सम्म पाँचै दिनका सतर्कता नक्सामा देशभर कुनै जिल्लामा सतर्कता छैन (हरियो); रातो, सुन्तला वा पहेँलो छैन। नक्सामा केही हिमाली ठाउँमा हिमपात, तराईमा कुहिरो र पश्चिमी पहाडमा हुस्सुका चिह्न छन्, तर ती ठाउँ हरियो नै छन्। विभागको तराई हुस्सु/कुहिरो बुलेटिन (मंसिर २८ बिहान ९:३०, १२५११) मा सतर्कता छैन। विभागको विशेष हिउँदे मौसम बुलेटिन १ (मंसिर २२ जारी) ले मंसिर २७ सम्मको अवधि समेटेको थियो। नदी निगरानीमा जल तथा मौसम विज्ञान विभागका सबै ३३५ केन्द्र सतर्कता तहभन्दा तल छन्।",
- "note_en": "The Department of Hydrology and Meteorology's forecasting site dhm.gov.np/mfd loaded; the 5-day weather warning issued at 8 AM Mangsir 29 (12513) is the latest. On all five warning maps, Mangsir 29 to Poush 4 (15 to 19 Dec), no district has a warning anywhere in the country (green); no red, orange or yellow. The maps carry snow symbols at a few mountain places, fog symbols in the Terai and mist symbols in the western hills, but those places are still green. The department's Terai mist and fog bulletin (9:30 AM Mangsir 28, 12511) carries no warning. The department's Special Winter Weather Bulletin 1 (issued Mangsir 22) covered the period up to Mangsir 27. On the department's river watch, all 335 stations are below warning level.",
+ "note_en": "The Department of Hydrology and Meteorology's forecasting site dhm.gov.np/mfd loaded; the 5-day weather alert issued at 8 AM Mangsir 29 (12513) is the latest. On all five alert maps, Mangsir 29 to Poush 4 (15 to 19 Dec), no district has an alert anywhere in the country (green); no red, orange or yellow. The maps carry snow symbols at a few mountain places, fog symbols in the Terai and mist symbols in the western hills, but those places are still green. The department's Terai mist and fog bulletin (9:30 AM Mangsir 28, 12511) carries no alert. The department's Special Winter Weather Bulletin 1 (issued Mangsir 22) covered the period up to Mangsir 27. On the department's river watch, all 335 stations are below alert level.",
  "rainfall": null,
  "rainfall_note_ne": "२४ घण्टाको स्टेसन वर्षा: उपलब्ध छैन।",
  "rainfall_note_en": "24 h station rainfall: not available.",
@@ -25,41 +25,41 @@
     "ad": "2026-12-15",
     "level": "green",
     "ne": "देशभर मौसम सतर्कता छैन",
-    "en": "No weather warning anywhere in the country"
+    "en": "No weather alert anywhere in the country"
    },
    {
     "bs": "पुस १",
     "ad": "2026-12-16",
     "level": "green",
     "ne": "देशभर मौसम सतर्कता छैन",
-    "en": "No weather warning anywhere in the country"
+    "en": "No weather alert anywhere in the country"
    },
    {
     "bs": "पुस २",
     "ad": "2026-12-17",
     "level": "green",
     "ne": "देशभर मौसम सतर्कता छैन",
-    "en": "No weather warning anywhere in the country"
+    "en": "No weather alert anywhere in the country"
    },
    {
     "bs": "पुस ३",
     "ad": "2026-12-18",
     "level": "green",
     "ne": "देशभर मौसम सतर्कता छैन",
-    "en": "No weather warning anywhere in the country"
+    "en": "No weather alert anywhere in the country"
    },
    {
     "bs": "पुस ४",
     "ad": "2026-12-19",
     "level": "green",
     "ne": "देशभर मौसम सतर्कता छैन",
-    "en": "No weather warning anywhere in the country"
+    "en": "No weather alert anywhere in the country"
    }
   ],
   "advisory_ne": "मंसिर २९ देखि पुस ४ (१५ देखि १९ डिसेम्बर) सम्म पाँचै दिन देशभर कुनै जिल्लामा मौसम सतर्कता छैन (हरियो); रातो, सुन्तला वा पहेँलो छैन। नक्सामा केही हिमाली ठाउँमा हिमपात, तराईमा कुहिरो र पश्चिमी पहाडमा हुस्सुका चिह्न छन्, तर ती ठाउँ हरियो नै छन्।",
-  "advisory_en": "No district has a weather warning anywhere in the country (green) on any of the five days, Mangsir 29 to Poush 4 (15 to 19 Dec); no red, orange or yellow. The maps carry snow symbols at a few mountain places, fog symbols in the Terai and mist symbols in the western hills, but those places are still green.",
+  "advisory_en": "No district has a weather alert anywhere in the country (green) on any of the five days, Mangsir 29 to Poush 4 (15 to 19 Dec); no red, orange or yellow. The maps carry snow symbols at a few mountain places, fog symbols in the Terai and mist symbols in the western hills, but those places are still green.",
   "map_note_ne": "५ दिने सतर्कता नक्सामा मंसिर २९ देखि पुस ४ सम्म सबै जिल्ला हरियो (सतर्कता छैन) छन्। नक्साका मौसम चिह्न (हिमपात, कुहिरो, हुस्सु) ले मौसमको अवस्था देखाउँछन्, सतर्कता होइन।",
-  "map_note_en": "On the 5-day warning maps, all districts are green (no warning) from Mangsir 29 to Poush 4. The weather symbols on the maps (snow, fog, mist) show the weather, not a warning.",
+  "map_note_en": "On the 5-day alert maps, all districts are green (no alert) from Mangsir 29 to Poush 4. The weather symbols on the maps (snow, fog, mist) show the weather, not an alert.",
   "url_map": "https://dhm.gov.np/mfd/api/image/weather-map/2026/12/15/warning-map-day-1-1797300963042.png",
   "mfd_id": "12513"
  },
@@ -358,7 +358,7 @@
   "head_ne": "हिउँद: बिहान हुस्सु/कुहिरो र चिसोमा सावधानी",
   "head_en": "Winter: take care in morning fog and cold",
   "body_ne": "हिउँदमा तराई र उपत्यकामा बिहान हुस्सु/कुहिरो लाग्ने र उच्च हिमाली भेगमा हिमपात हुने गर्छ। यो गतिको सामान्य सूचना हो, आधिकारिक सूचना होइन।",
-  "body_en": "In winter, morning mist and fog are common in the Terai and the valleys, and snow falls in the high mountains. This is a general note from Gati, not an official warning.",
+  "body_en": "In winter, morning mist and fog are common in the Terai and the valleys, and snow falls in the high mountains. This is a general note from Gati, not an official alert.",
   "tips_label_ne": "सामान्य सुझाव",
   "tips_label_en": "General tips",
   "tips": [

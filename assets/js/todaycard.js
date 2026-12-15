@@ -39,11 +39,11 @@
       const city = k ? `<span class="tdtxt td24"><b>${E(T(k.name_ne, k.name_en))}</b> · ${T("दिउँसो", "Day")}: ${mark}${E(kd)}${k.day_rain_pct != null ? ` (${T("वर्षा", "rain")} ${N(k.day_rain_pct)}%)` : ""} · ${T("राति", "Night")}: ${E(kn)}</span>` : "";
       const land = cd ? `<span class="tdtxt td24c">${T("देशभर", "Country")}: ${E(cd)}</span>` : "";
       rows.push(row("f24" + (flag(kd) || flag(kn) ? " tdwarn" : ""), "weather/", T("आजको पूर्वानुमान", "Today's forecast"), city + land,
-        `${st24 ? LC() : ""}${G.npt(iss)} ${G.trustChip("Official")} <span class="tdsep">${T("यो आधिकारिक पूर्वानुमान हो, सतर्कता सूचना होइन।", "This is the official forecast, not a warning.")}</span>`, st24)); }
+        `${st24 ? LC() : ""}${G.npt(iss)} ${G.trustChip("Official")} <span class="tdsep">${T("यो आधिकारिक पूर्वानुमान हो, सतर्कता सूचना होइन।", "This is the official forecast, not an alert.")}</span>`, st24)); }
     if (nowc) { const w = WTXT(nowc.code), big = WRANK(nowc.code) >= 7;
       rows.push(row("nowc" + (big ? " tdmodel-hi" : ""), "weather/", T("अबको ३ घण्टा", "Next 3 hours"),
         `<span class="tdtxt"><b>${E(dn || T("काठमाडौँ", "Kathmandu"))}</b> · ${big ? '<span class="tdflag" aria-hidden="true">⚡</span> ' : ""}${T(w[0], w[1])}${nowc.prob != null ? ` · ${T("वर्षाको सम्भावना", "rain chance")} ${N(nowc.prob)}%` : ""}</span>`,
-        `Open-Meteo · ${G.npt(nowc.t)} ${G.trustChip("Model")} <span class="tdsep tdmodelnote">${T("कम्प्युटरको अनुमान हो, गलत हुन सक्छ। आधिकारिक सूचना होइन।", "A computer estimate that can be wrong. Not an official warning.")}</span>`)); }
+        `Open-Meteo · ${G.npt(nowc.t)} ${G.trustChip("Model")} <span class="tdsep tdmodelnote">${T("कम्प्युटरको अनुमान हो, गलत हुन सक्छ। आधिकारिक सूचना होइन।", "A computer estimate that can be wrong. Not an official alert.")}</span>`)); }
     /* weather: DHM outlook, 5-day strip; temperature and rain chance from the Open-Meteo model for my district */
     const b5 = WX && WX.bulletin5;
     if (b5) { const td = b5.days.find((d) => d.ad === ad) || b5.days[0], st = stale(b5.issued, 30);
@@ -76,8 +76,8 @@
     /* rivers: level vs warning and danger for the stations closest to danger */
     if (RV) { const st = stale(RV.as_of + "T23:59:00" + G.tzIso, 24), top = [...RV.gauges].sort((a, b) => b.level / b.danger - a.level / a.danger).slice(0, 3);
       const gauge = (g) => { const mx = g.danger * 1.15, col = g.level >= g.danger ? "#D93025" : g.level >= g.warning ? "#F28C1E" : "#2F6FED";
-        return `<span class="tdgg"><span class="tdggn">${E(T(g.ne, g.en))}</span><span class="tdggb"><i style="width:${Math.min(100, g.level / mx * 100).toFixed(0)}%;background:${col}"></i><u style="left:${(g.warning / mx * 100).toFixed(0)}%" title="${T("सतर्कता", "Warning")}"></u><u class="d" style="left:${(g.danger / mx * 100).toFixed(0)}%" title="${T("खतरा", "Danger")}"></u></span><span class="tdggv">${N(g.level.toFixed(1))}/${N(g.danger.toFixed(1))} m</span></span>`; };
-      rows.push(row("rv", "rivers/", T("नदी", "Rivers"), `<span class="tdggs">${top.map(gauge).join("")}</span><span class="tdkey"><span><u></u>${T("सतर्कता", "Warning")}</span><span><u class="d"></u>${T("खतरा तह", "Danger level")}</span></span>`,
+        return `<span class="tdgg"><span class="tdggn">${E(T(g.ne, g.en))}</span><span class="tdggb"><i style="width:${Math.min(100, g.level / mx * 100).toFixed(0)}%;background:${col}"></i><u style="left:${(g.warning / mx * 100).toFixed(0)}%" title="${T("सतर्कता", "Alert")}"></u><u class="d" style="left:${(g.danger / mx * 100).toFixed(0)}%" title="${T("खतरा", "Danger")}"></u></span><span class="tdggv">${N(g.level.toFixed(1))}/${N(g.danger.toFixed(1))} m</span></span>`; };
+      rows.push(row("rv", "rivers/", T("नदी", "Rivers"), `<span class="tdggs">${top.map(gauge).join("")}</span><span class="tdkey"><span><u></u>${T("सतर्कता", "Alert")}</span><span><u class="d"></u>${T("खतरा तह", "Danger level")}</span></span>`,
         `${st ? LC() : ""}${E(T(RV.as_of_ne, RV.as_of_en))} ${G.trustChip("Official")}`, st || G.isStale(RV.as_of + "T12:00:00" + G.tzIso))); }
     /* latest quake with magnitude chip */
     const q = AL ? AL.alerts.filter((a) => a.hazard === "earthquake").sort((a, b) => b.sent.localeCompare(a.sent))[0] : null;

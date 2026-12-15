@@ -147,7 +147,7 @@ def main(check=False):
         if text: e.text = text
         return e
     sub(feed, "id", SITE + "atom.xml")
-    sub(feed, "title", "गति (Gati) — relayed CAP 1.2 alerts (not official warnings)")
+    sub(feed, "title", "गति (Gati) — relayed CAP 1.2 alerts")
     sub(feed, "subtitle", "सही सूचना, सही समयमा । / The right alert, right on time. Gati relays and verifies official notices.")
     sub(feed, "updated", gen)
     sub(feed, "link", href=SITE + "atom.xml", rel="self")

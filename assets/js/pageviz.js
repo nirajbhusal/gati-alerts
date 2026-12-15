@@ -18,16 +18,16 @@
   const mag = (a) => parseFloat(((a.info.en || {}).params || {})["gati:magnitude"] || "") || null;
   const B = {
     rivers([rv]) { if (!rv || !rv.gauges) return ""; const g = rv.gauges, dg = g.filter((x) => x.level >= x.danger).length, wn = g.filter((x) => x.level >= x.warning && x.level < x.danger).length;
-      return V.answer({ tone: dg ? "bad" : wn ? "warn" : "calm", word: dg ? T("खतरा", "Danger") : wn ? T("सतर्कता", "Warning") : T("सामान्य", "Normal"),
-        say: dg ? T(N(dg) + " केन्द्र खतरा तहमाथि छन्।", dg + (dg === 1 ? " station is" : " stations are") + " above danger level.") : wn ? T(N(wn) + " केन्द्र सतर्कता तहमाथि छन्।", wn + (wn === 1 ? " station is" : " stations are") + " above warning level.") : T("तल देखाइएका सबै " + N(g.length) + " केन्द्र सतर्कता तहभन्दा तल छन्।", "All " + g.length + " stations shown below are under their warning level."),
+      return V.answer({ tone: dg ? "bad" : wn ? "warn" : "calm", word: dg ? T("खतरा", "Danger") : wn ? T("सतर्कता", "Alert") : T("सामान्य", "Normal"),
+        say: dg ? T(N(dg) + " केन्द्र खतरा तहमाथि छन्।", dg + (dg === 1 ? " station is" : " stations are") + " above danger level.") : wn ? T(N(wn) + " केन्द्र सतर्कता तहमाथि छन्।", wn + (wn === 1 ? " station is" : " stations are") + " above alert level.") : T("तल देखाइएका सबै " + N(g.length) + " केन्द्र सतर्कता तहभन्दा तल छन्।", "All " + g.length + " stations shown below are under their alert level."),
         sub: T("यी पढाइ पुराना हुन सक्छन्; समय तल हेर्नुहोस्।", "These readings can be old; check the time below."), source: T("जल तथा मौसम विज्ञान विभाग, नदी निगरानी", "Dept. of Hydrology and Meteorology, river watch"), url: rv.url, time: E(T(rv.as_of_ne, rv.as_of_en)) }); },   /* the levels themselves are drawn by rivers.js, right below */
     weather([wx]) { if (!wx) return ""; const b5 = wx.bulletin5, out = [];
       if (b5 && b5.days) { const worst = ["red", "orange", "yellow"].find((l) => b5.days.some((d) => d.level === l)), L = V.LEVEL[worst || "green"], wdays = b5.days.filter((d) => d.level !== "green");
         out.push(V.answer({ tone: worst === "red" ? "bad" : worst ? "warn" : "calm", word: T(L[1], L[2]),
-          say: worst ? T(wdays.map((d) => d.bs).join(", ") + " मा मौसम सतर्कता छ।", "There is a weather warning on " + wdays.map((d) => G.bsDay(d)).join(", ") + ".") : T("पाँचै दिन देशभर कुनै मौसम सतर्कता छैन।", "No weather warning anywhere on all five days."),
+          say: worst ? T(wdays.map((d) => d.bs).join(", ") + " मा मौसम सतर्कता छ।", "There is a weather alert on " + wdays.map((d) => G.bsDay(d)).join(", ") + ".") : T("पाँचै दिन देशभर कुनै मौसम सतर्कता छैन।", "No weather alert anywhere on all five days."),
           sub: E(T(b5.advisory_ne, b5.advisory_en) || ""), source: T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology"), url: b5.url, time: T("जारी", "issued") + " " + G.npt(b5.issued) })); }
       if (b5 && b5.days) { const today = day(Date.now());
-        out.push(V.card({ title: T("५ दिने मौसम सतर्कता", "5-day weather warning"), body: V.daystrip(b5.days.map((d) => ({ top: wd(d.ad), sub: G.lang === "ne" ? d.bs.replace(/^\S+\s/, "") : String(Number(d.ad.slice(8))), level: d.level, today: d.ad === today }))),
+        out.push(V.card({ title: T("५ दिने मौसम सतर्कता", "5-day weather alert"), body: V.daystrip(b5.days.map((d) => ({ top: wd(d.ad), sub: G.lang === "ne" ? d.bs.replace(/^\S+\s/, "") : String(Number(d.ad.slice(8))), level: d.level, today: d.ad === today }))),
           source: T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology"), url: b5.url, time: T("जारी", "issued") + " " + G.npt(b5.issued) })); }
       const o = wx.station_obs;
       if (o && o.stations && o.stations.length) { const wet = o.stations.filter((s) => s.rain_mm > 0).sort((a, b) => b.rain_mm - a.rain_mm), dry = o.stations.length - wet.length, top = wet[0];

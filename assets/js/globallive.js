@@ -35,7 +35,7 @@
   const when = (r) => { const d = new Date(r.t); if (isNaN(d)) return ""; return r.dateOnly ? d.toLocaleDateString(G.lang === "ne" ? "ne-NP" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kathmandu" }) : G.npt(d.toISOString()); };
   function draw() {
     box.innerHTML = `<div class="glhead"><h3>${T("विश्व स्रोतबाट अहिले", "Live from global sources")}</h3><span class="sst sst-live">${T("प्रत्यक्ष", "Live")}</span></div>
-      <p class="meta">${T("यी सूची हजुरको ब्राउजरले सोझै स्रोतबाट अहिले ल्याएको हो। पूरक मात्र: नेपालको आधिकारिक सूचना होइन, गतिको सूचना वा सङ्ख्यामा जोडिँदैन।", "These lists are fetched just now by your browser, straight from each source. Supplementary only: not a Nepali official warning, and never added to Gati's alerts or counts.")}${at ? " " + T("ल्याएको", "Fetched") + " " + G.npt(at) + "." : ""}</p>
+      <p class="meta">${T("यी सूची हजुरको ब्राउजरले सोझै स्रोतबाट अहिले ल्याएको हो। पूरक मात्र: नेपालको आधिकारिक सूचना होइन, गतिको सूचना वा सङ्ख्यामा जोडिँदैन।", "These lists are fetched just now by your browser, straight from each source. Supplementary only: not a Nepali official alert, and never added to Gati's alerts or counts.")}${at ? " " + T("ल्याएको", "Fetched") + " " + G.npt(at) + "." : ""}</p>
       <div class="glgrid">${FEEDS.map((f) => { const s = ST[f.id];
         const body = !s ? `<p class="meta">${T("लोड हुँदै…", "Loading…")}</p>` : s.err ? `<p class="na">${T("अहिले ल्याउन सकिएन। स्रोतमै हेर्नुहोस्।", "Could not load right now. See the source.")}</p>`
           : !s.rows.length ? `<p class="meta">${T("अहिले कुनै वस्तु छैन।", "Nothing listed right now.")}</p>`

@@ -45,7 +45,7 @@
     if (sel.t === "d") { const f = DG.features.find((x) => x.properties.slug === sel.id); let lv = null; if (D.ff) Object.entries(D.ff).forEach(([l, ds]) => { if (ds.includes(sel.id)) lv = l; }); if (D.ff && !lv) lv = "low";
       return `<h3>${E(T(f.properties.ne, f.properties.en))}</h3><p>${T("आकस्मिक बाढी", "Flash flood")}: ${lv ? `<span class="sev sev-${LV[lv][0]}">${T(LV[lv][1], LV[lv][2])}</span>` : T("यस दिनको जिल्ला नक्सा छैन", "no district map for this day")}</p><p class="meta">${E(T(A.ff_note_ne, A.ff_note_en))}</p>${src}`; }
     const g = RV.gauges.filter((x) => /narayani|koshi|bagmati|kamala/i.test(x.en))[+sel.id];
-    return `<h3>${E(T(g.ne, g.en))}</h3><p>${T("पछिल्लो पढाइ", "Last reading")}: ${N(g.level)} m · ${T("सतर्कता", "Warning")} ${N(g.warning)} m · ${T("खतरा", "Danger")} ${N(g.danger)} m</p><p class="meta">${T("यो पढाइ यस विशेष सूचनाको भाग होइन।", "This reading is not part of the special advisory.")} ${T("स्रोत", "Source")}: <a href="${E(RV.url)}" target="_blank" rel="noopener">${E(T(RV.source_ne, RV.source_en))}</a> · ${E(T(RV.as_of_ne, RV.as_of_en))}</p>`;
+    return `<h3>${E(T(g.ne, g.en))}</h3><p>${T("पछिल्लो पढाइ", "Last reading")}: ${N(g.level)} m · ${T("सतर्कता", "Alert")} ${N(g.warning)} m · ${T("खतरा", "Danger")} ${N(g.danger)} m</p><p class="meta">${T("यो पढाइ यस विशेष सूचनाको भाग होइन।", "This reading is not part of the special advisory.")} ${T("स्रोत", "Source")}: <a href="${E(RV.url)}" target="_blank" rel="noopener">${E(T(RV.source_ne, RV.source_en))}</a> · ${E(T(RV.as_of_ne, RV.as_of_en))}</p>`;
   }
   function draw() {
     const D = A.days[day];

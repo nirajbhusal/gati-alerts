@@ -45,7 +45,7 @@
     return /देशभर कुनै मौसम (चेतावनी|सतर्कता) छैन/.test(h) && !/पहेँलो|सुन्तले|सुन्तला|रातो/.test(h); };
   /* Weather levels in plain words (the site's G.wxDo and G.wxSay) */
   const WXHZ = { snow: ["हिमपात", "Snow"], rain: ["भारी वर्षा", "Heavy rain"], wind: ["हावाहुरी", "Strong wind"], fog: ["बाक्लो कुहिरो", "Dense fog"], cold: ["शीतलहर", "Cold wave"] };
-  const wxDo = (lv) => ({ green: ["सतर्कता छैन", "No warning"], yellow: ["मौसम खराब हुन सक्छ", "Bad weather possible"], orange: ["तयार रहनुहोस्", "Be prepared"], red: ["तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe"] }[lv] || ["", ""]);
+  const wxDo = (lv) => ({ green: ["सतर्कता छैन", "No alert"], yellow: ["मौसम खराब हुन सक्छ", "Bad weather possible"], orange: ["तयार रहनुहोस्", "Be prepared"], red: ["तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe"] }[lv] || ["", ""]);
   const wxSay = (lv, d) => { const h = WXHZ[d && d.hazard]; if (!h || lv === "green" || !wxDo(lv)[0]) return wxDo(lv);
     return { yellow: [h[0] + " हुन सक्छ", h[1] + " possible"], orange: [h[0] + "को सम्भावना बढी", h[1] + " likely"], red: [h[0] + " हुँदै छ", h[1] + " expected"] }[lv]; };
   /* A headline as the site shows it (G.headline): the agency's short name off the front, and the five-day bulletin's colour
@@ -61,7 +61,7 @@
       for (const c of WXCOL.ne) { const m = h.match(new RegExp("^(.*?)\\s+(मा|सम्म)\\s+(.*?)\\s*भाग\\s+" + c[0] + "\\s*\\([^)]*\\),?\\s*(.*)$")); if (m) return `${m[1]} ${m[2]} ${m[3]} भागमा ${hzn} ${c[1]}${c[2] ? "; " + c[2] : ""}।${m[4] ? " " + m[4].replace(/चेतावनी छैन$/, "मौसम सतर्कता छैन") + "।" : ""}`; }
       return h; }
     const hze = /snow/i.test(d) ? "Snow" : /rain/i.test(d) ? "Heavy rain" : /wind|storm/i.test(d) ? "Strong wind" : "Bad weather";
-    for (const c of WXCOL.en) { const m = h.match(new RegExp("^(.*?)\\s+" + c[0] + "\\s*\\([^)]*\\)\\s+(on|from)\\s+(.*?)(?:;\\s*(.*))?$", "i")); if (m) return `${hze} ${c[1]} in ${m[1]} ${m[2].toLowerCase()} ${m[3]}${c[2] ? "; " + c[2] : ""}.${m[4] ? " " + cap(m[4]).replace(/^No warning/, "No weather warning") + "." : ""}`; }
+    for (const c of WXCOL.en) { const m = h.match(new RegExp("^(.*?)\\s+" + c[0] + "\\s*\\([^)]*\\)\\s+(on|from)\\s+(.*?)(?:;\\s*(.*))?$", "i")); if (m) return `${hze} ${c[1]} in ${m[1]} ${m[2].toLowerCase()} ${m[3]}${c[2] ? "; " + c[2] : ""}.${m[4] ? " " + cap(m[4]).replace(/^No (?:warning|alert)/, "No weather alert") + "." : ""}`; }
     return cap(h);
   }
   /* Valley traffic: where the clock stands against the rush hours the traffic police gave (data/traffic.json, the site's
@@ -100,7 +100,7 @@
     const calm = T("यसको अर्थ खतरा छैन भन्ने होइन।", "This is not an all clear.");
     $("st").innerHTML = act.length ? (show === "today" ? stat("", (SEV[act[0].severity] || SEV.Unknown)[2], "warn", "alerts/", T(`${num(act.length)} सूचना जारी`, `${act.length} alert${act.length === 1 ? "" : "s"} active`), where) : "")
       : hz ? stat("slim", "#1E9E6A", "ok", "alerts/", T("यो प्रकोपको कुनै सूचना अहिले जारी छैन", "No notice for this hazard is active right now"), calm)
-        : wxwarn ? stat("", LVC[td.level], "warn", "weather/", T("आज मौसमको सतर्कता छ", "There is a weather warning today"), "")
+        : wxwarn ? stat("", LVC[td.level], "warn", "weather/", T("आज मौसमको सतर्कता छ", "There is a weather alert today"), "")
           : stat("slim", "#1E9E6A", "ok", "alerts/", T("अहिले कुनै आपत्कालीन सूचना जारी छैन", "No emergency alert is active right now"), calm);
 
     /* the alerts in force */
@@ -120,13 +120,13 @@
       tiles.push(tile(blocked ? "bad" : oneway ? "warn" : old ? "mute" : "ok", "roads", "roads/", T("राजमार्ग", "Highways"),
         blocked ? T(`${num(blocked)} सडक बन्द`, `${blocked} road${blocked === 1 ? "" : "s"} blocked`) : oneway ? T(`${num(oneway)} खण्ड एकतर्फी`, `${oneway} section${oneway === 1 ? "" : "s"} one-way`) : old ? T("जाँच्दा मुख्य सडक बन्द थिएन", "No main road was blocked when checked") : T("मुख्य सडक बन्द छैन", "No main road blocked"),
         hit.slice(0, 2).map(nm).join(", ") + (hit.length > 2 ? T(` र अरू ${num(hit.length - 2)}`, ` and ${hit.length - 2} more`) : ""), T(`नेपाल प्रहरीको सूची · ${sday(RD.as_of)}`, `Nepal Police lists · ${sday(RD.as_of)}`))); }
-    if (b5 && b5.days) { const lab = T("मौसम सतर्कता", "Weather warning"), src = T(`आधिकारिक · ${when(b5.issued)}`, `Official · ${when(b5.issued)}`);
+    if (b5 && b5.days) { const lab = T("मौसम सतर्कता", "Weather alert"), src = T(`आधिकारिक · ${when(b5.issued)}`, `Official · ${when(b5.issued)}`);
       /* the chosen district's own line from the day's bulletin */
       const ar = (td && td.areas) || {}, lv = d ? ["red", "orange", "yellow"].find((l) => (ar[l] || []).includes(d.code)) || "green" : "green";
-      const mine = !td || !d ? "" : lv === "green" ? (td.level === "green" ? T(`${where} सहित सबै ७७ जिल्लामा सतर्कता छैन`, `None in ${where} or any other district`) : T(`${where}मा आज सतर्कता छैन`, `No warning for ${where} today`)) : `${where}: ${T(...wxSay(lv, td))}`;
+      const mine = !td || !d ? "" : lv === "green" ? (td.level === "green" ? T(`${where} सहित सबै ७७ जिल्लामा सतर्कता छैन`, `None in ${where} or any other district`) : T(`${where}मा आज सतर्कता छैन`, `No alert for ${where} today`)) : `${where}: ${T(...wxSay(lv, td))}`;
       if (wxwarn) { const parts = ["red", "orange", "yellow"].map((l) => [l, ar[l] ? ar[l].length : 0]).filter((x) => x[1]).map(([l, n]) => T(`${num(n)} जिल्लामा ${wxSay(l, td)[0]}`, `${wxSay(l, td)[1]} in ${n} district${n === 1 ? "" : "s"}`));
         tiles.push(tile(LVT[td.level], "weather", "weather/", lab, parts.length ? parts.join(" · ") : T(...wxSay(td.level, td)), mine, src)); }
-      else if (td) tiles.push(tile("ok", "weather", "weather/", lab, T("आज सतर्कता छैन", "No warning today"), mine || T("सबै ७७ जिल्लामा सतर्कता छैन", "No warning in any of the 77 districts"), src));
+      else if (td) tiles.push(tile("ok", "weather", "weather/", lab, T("आज सतर्कता छैन", "No alert today"), mine || T("सबै ७७ जिल्लामा सतर्कता छैन", "No alert in any of the 77 districts"), src));
       else tiles.push(tile("mute", "weather", "weather/", lab, T("आजको बुलेटिन गतिमा छैन", "Gati does not hold today's bulletin"), T("मौसम विभागको साइटमा हेर्नुहोस्", "Check the weather department's site"), T(`आधिकारिक · ${sday(b5.issued)}`, `Official · ${sday(b5.issued)}`))); }
     /* Valley traffic is for the Valley: shown for all Nepal and for Kathmandu, Lalitpur and Bhaktapur */
     if (TF && TF.rush && (!d || ["kathmandu", "lalitpur", "bhaktapur"].includes(d.id))) { try { const s = rush(TF, now), src = TF.rush.src, sd = src && src.date ? src.date.split("-").map(Number) : null;

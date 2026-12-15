@@ -29,7 +29,7 @@
       box.style.setProperty("--vc", V.c);
       box.innerHTML = HEAD() + `<div class="afhtop"><p class="afwhere"><span aria-hidden="true">📍</span> ${E(nm)} · ${T("आज", "today")}</p><button type="button" class="afbtn" id="hmepick">${T("जिल्ला बदल्नुहोस्", "Change district")}</button></div>
         <div class="afhmain">${ring(VICON[v.lv])}<div><p class="afk">${T("आधिकारिक स्रोतअनुसार", "Per official sources")}</p><p class="afv"><b>${E(T(V.ne, V.en))}</b></p><p class="afvsub">${E(lead)}</p></div></div>
-        <ul class="affacts">${fact(loud.length ? V.c : "#5f6670", N(loud.length), T("चालु आधिकारिक सूचना", loud.length === 1 ? "active official notice" : "active official notices"), to + "")}${v.b5 ? fact(worst ? WLN[worst][2] : "#16a34a", worst ? T(...G.wxSay(worst, v.wx.find((x) => x.level === worst))) : T("सतर्कता छैन", "No warning"), T("मौसम सतर्कता, ५ दिन", "Weather warning, 5 days"), to) : ""}</ul>
+        <ul class="affacts">${fact(loud.length ? V.c : "#5f6670", N(loud.length), T("चालु आधिकारिक सूचना", loud.length === 1 ? "active official notice" : "active official notices"), to + "")}${v.b5 ? fact(worst ? WLN[worst][2] : "#16a34a", worst ? T(...G.wxSay(worst, v.wx.find((x) => x.level === worst))) : T("सतर्कता छैन", "No alert"), T("मौसम सतर्कता, ५ दिन", "Weather alert, 5 days"), to) : ""}</ul>
         <div class="afhact"><a class="afcall key" href="${to}">${T("मेरो जिल्लाको सबै कुरा", "Everything for my district")} →</a>${calls}</div>
         <p class="meta afhnote">${T("यो गतिको आफ्नै निर्णय होइन; आधिकारिक निकायका सूचनामा आधारित।", "This is not Gati's own judgement; it is based on notices from official agencies.")}${d.AL ? " " + T("डेटा", "Data") + " " + G.npt(d.AL.generated) : ""}</p>`;
       box.querySelector("#hmepick").onclick = pick;

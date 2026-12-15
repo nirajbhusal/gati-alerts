@@ -31,9 +31,9 @@
       const hz = /हिमपात/.test(d) ? "हिमपात" : /वर्षा/.test(d) ? "भारी वर्षा" : /हावाहुरी|आँधी/.test(d) ? "हावाहुरी" : "मौसम खराब";
       for (const c of WXCOL.ne) { const m = h.match(new RegExp("^(.*?)\\s+(मा|सम्म)\\s+(.*?)\\s*भाग\\s+" + c[0] + "\\s*\\([^)]*\\),?\\s*(.*)$")); if (m) return `${m[1]} ${m[2]} ${m[3]} भागमा ${hz} ${c[2]}${c[3] ? "; " + c[3] : ""}।${m[4] ? " " + m[4].replace(/चेतावनी छैन$/, "मौसम सतर्कता छैन") + "।" : ""}`; }   /* "… मा" for named days, "… देखि … सम्म" for a run of days */
       return null; }
-    if (/no (weather )?warning anywhere|no warning .* (all|five) /i.test(h) && !/yellow|orange|red/i.test(h)) return cap(h.replace(/\s*\(green\)/i, "")) + ".";
+    if (/no (weather )?(?:warning|alert) anywhere|no (?:warning|alert) .* (all|five) /i.test(h) && !/yellow|orange|red/i.test(h)) return cap(h.replace(/\s*\(green\)/i, "")) + ".";
     const hz = /snow/i.test(d) ? "Snow" : /rain/i.test(d) ? "Heavy rain" : /wind|storm/i.test(d) ? "Strong wind" : "Bad weather";
-    for (const c of WXCOL.en) { const m = h.match(new RegExp("^(.*?)\\s+" + c[0] + "\\s*\\([^)]*\\)\\s+(on|from)\\s+(.*?)(?:;\\s*(.*))?$", "i")); if (m) return `${hz} ${c[2]} in ${m[1]} ${m[2].toLowerCase()} ${m[3]}${c[3] ? "; " + c[3] : ""}.${m[4] ? " " + cap(m[4]).replace(/^No warning/, "No weather warning") + "." : ""}`; }
+    for (const c of WXCOL.en) { const m = h.match(new RegExp("^(.*?)\\s+" + c[0] + "\\s*\\([^)]*\\)\\s+(on|from)\\s+(.*?)(?:;\\s*(.*))?$", "i")); if (m) return `${hz} ${c[2]} in ${m[1]} ${m[2].toLowerCase()} ${m[3]}${c[3] ? "; " + c[3] : ""}.${m[4] ? " " + cap(m[4]).replace(/^No (?:warning|alert)/, "No weather alert") + "." : ""}`; }
     return null; };
   /* DHM's five-day bulletin on a day it shows no warning anywhere is a forecast, not an alert in force: it stays in the
      alert list and the feed, but the homepage's top card, its alert count and the Nepal Now count leave it out */
@@ -256,7 +256,7 @@
      in the data and as a colour cue on the page, and is never used as wording. With a hazard on the day ("snow") the
      words say what may happen; without one they say what to do. Each returns [Nepali, English]. */
   G.WXHZ = { snow: ["हिमपात", "Snow"], rain: ["भारी वर्षा", "Heavy rain"], wind: ["हावाहुरी", "Strong wind"], fog: ["बाक्लो कुहिरो", "Dense fog"], cold: ["शीतलहर", "Cold wave"] };
-  G.wxDo = (lv) => ({ green: ["सतर्कता छैन", "No warning"], yellow: ["मौसम खराब हुन सक्छ", "Bad weather possible"], orange: ["तयार रहनुहोस्", "Be prepared"], red: ["तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe"] }[lv] || ["", ""]);
+  G.wxDo = (lv) => ({ green: ["सतर्कता छैन", "No alert"], yellow: ["मौसम खराब हुन सक्छ", "Bad weather possible"], orange: ["तयार रहनुहोस्", "Be prepared"], red: ["तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe"] }[lv] || ["", ""]);
   G.wxSay = (lv, d) => { const h = G.WXHZ[d && d.hazard]; if (!h || lv === "green" || !G.wxDo(lv)[0]) return G.wxDo(lv);
     return { yellow: [h[0] + " हुन सक्छ", h[1] + " possible"], orange: [h[0] + "को सम्भावना बढी", h[1] + " likely"], red: [h[0] + " हुँदै छ", h[1] + " expected"] }[lv]; };
   /* Stale chip: data whose source time is older than 24 h, in the Reported colour */
@@ -381,8 +381,8 @@
     if (off === id) { wxn.hidden = true; wxn.innerHTML = ""; return; }
     const lv = st === "warn" ? d0.level : st === "calm" ? "green" : "info", txt = st === "warn" ? d0.ne + " " + d0.en : "";
     const icon = st === "warn" ? (/snow|हिमपात/i.test(txt) ? "snow" : /fog|कुहिरो|हुस्सु/i.test(txt) ? "fog" : "rain") : st === "calm" ? "ok" : "snow";
-    const kick = st === "warn" ? T("आजको मौसम सतर्कता", "Today's weather warning") : T(nt.kicker_ne, nt.kicker_en);
-    const head = st === "warn" ? T(d0.head_ne || G.wxSay(d0.level, d0)[0], d0.head_en || G.wxSay(d0.level, d0)[1]) : st === "calm" ? T("आज मौसम सतर्कता छैन", "No weather warning today") : T(nt.head_ne, nt.head_en);
+    const kick = st === "warn" ? T("आजको मौसम सतर्कता", "Today's weather alert") : T(nt.kicker_ne, nt.kicker_en);
+    const head = st === "warn" ? T(d0.head_ne || G.wxSay(d0.level, d0)[0], d0.head_en || G.wxSay(d0.level, d0)[1]) : st === "calm" ? T("आज मौसम सतर्कता छैन", "No weather alert today") : T(nt.head_ne, nt.head_en);
     const body = st === "warn" ? T(d0.ne, d0.en) + T("।", ".")
       : T(nt.body_ne, nt.body_en) + (st === "season" ? " " + T("आजको मौसम बुलेटिन गतिमा छैन; मौसम विभागको साइटमा हेर्नुहोस्।", "Gati does not hold today's weather bulletin; check the weather department's site.") : "");
     const src = b5 && st !== "season" ? `<span class="wxnsrc">${G.trustChip(b5.trust || "Official")}<span>${T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology")} · ${T("जारी", "issued")} ${G.npt(b5.issued)}</span></span>` : "";
@@ -557,10 +557,10 @@
     const label = hail && thunder ? (ne ? "मेघगर्जन, चट्याङ वा असिना उल्लेख छ" : "Mentions thunderstorm, lightning or hail")
       : hail ? (ne ? "असिना उल्लेख छ" : "Mentions hail") : (ne ? "मेघगर्जन वा चट्याङ उल्लेख छ" : "Mentions thunderstorm or lightning");
     const svg = `<svg class="wxbolt" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.2 2.2 5 13.2h6.2L9.6 21.8 19.2 9.6h-6.4L13.2 2.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
-    return `<p class="wxflag">${svg}<span>${label}. ${ne ? "यो सतर्कता सूचना होइन।" : "This is not a warning."}</span></p>`;
+    return `<p class="wxflag">${svg}<span>${label}. ${ne ? "यो सतर्कता सूचना होइन।" : "This is not an alert."}</span></p>`;
   };
   /* Shared verdict scale for Ask Gati answers and Route check: alert (blocked or warning) / caution / clear (open) / info / no_info */
-  G.VERDICT = { alert: ["Severe", "सतर्क: अवरोध वा सतर्कता सूचना", "Alert: blocked or warning", '<path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h0"/>'], caution: ["Moderate", "सावधानी", "Caution", '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.5h0"/>'], clear: ["Clear", "खुला वा सामान्य", "Open or normal", '<circle cx="12" cy="12" r="8.5"/><path d="m8 12.5 2.8 2.8L16 10"/>'], info: ["Info", "जानकारी", "Information", '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h0"/>'], no_info: ["Unknown", "आधिकारिक जानकारी छैन", "No official information", '<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.5a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.4v.5M12 16.8h0"/>'] };
+  G.VERDICT = { alert: ["Severe", "सतर्क: अवरोध वा सतर्कता सूचना", "Alert: blocked or a notice in force", '<path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h0"/>'], caution: ["Moderate", "सावधानी", "Caution", '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.5h0"/>'], clear: ["Clear", "खुला वा सामान्य", "Open or normal", '<circle cx="12" cy="12" r="8.5"/><path d="m8 12.5 2.8 2.8L16 10"/>'], info: ["Info", "जानकारी", "Information", '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h0"/>'], no_info: ["Unknown", "आधिकारिक जानकारी छैन", "No official information", '<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.5a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.4v.5M12 16.8h0"/>'] };
   G.verdictColor = (k) => (k === "Clear" ? "#2E8B57" : k === "Info" ? "#2F6FED" : G.SEVCOLOR[k]);
   G.verdictBadge = (k) => { const v = G.VERDICT[k] || G.VERDICT.no_info; return `<span class="vbadge v-${G.VERDICT[k] ? k : "no_info"}" style="--sc:${G.verdictColor(v[0])}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${v[3]}</svg>${G.lang === "ne" ? v[1] : v[2]}</span>`; };
   /* Source health: planned | ok | stale | down. Stale = last success older than 3x pollMinutes. */

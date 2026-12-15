@@ -109,7 +109,7 @@
   const gaugePct = (g) => g.level / g.warning;
   const gaugeState = (g) => (g.danger && g.level >= g.danger ? "danger" : g.level >= g.warning ? "warning" : "below");
   const GSC = { below: "#0F7C86", warning: "#F28C1E", danger: "#D93025" };
-  const GSW = { below: ["सतर्कता तहमुनि", "Below warning"], warning: ["सतर्कता तहमाथि", "Above warning"], danger: ["खतरा तहमाथि", "Above danger"] };
+  const GSW = { below: ["सतर्कता तहमुनि", "Below alert"], warning: ["सतर्कता तहमाथि", "Above alert"], danger: ["खतरा तहमाथि", "Above danger"] };
   function fit() { if (!map) return; map.invalidateSize(); map.fitBounds([[26.35, 80.06], [30.48, 88.2]], { padding: matchMedia("(max-width:600px)").matches ? [0, 0] : [8, 8] }); }
   function initMap() {
     if (!document.getElementById("map")) return;
@@ -224,10 +224,10 @@
   }
   function gaugeBar(g) {
     const max = (g.danger || g.warning) * 1.15, pc = (v) => Math.min(100, (v / max) * 100), st = gaugeState(g);
-    return `<div class="gbar" role="img" aria-label="${G.esc(`${T(g.ne, g.en)}: ${g.level} m; ${T("सतर्कता", "warning")} ${g.warning} m${g.danger ? `; ${T("खतरा", "danger")} ${g.danger} m` : ""}`)}">
+    return `<div class="gbar" role="img" aria-label="${G.esc(`${T(g.ne, g.en)}: ${g.level} m; ${T("सतर्कता", "alert")} ${g.warning} m${g.danger ? `; ${T("खतरा", "danger")} ${g.danger} m` : ""}`)}">
       <span class="gfill" style="width:${pc(g.level)}%;background:${GSC[st]}"></span>
       <span class="gtick warn" style="left:${pc(g.warning)}%"></span>${g.danger ? `<span class="gtick dang" style="left:${pc(g.danger)}%"></span>` : ""}</div>
-      <div class="gleg"><span><b>${G.num(g.level.toFixed(1))}</b> ${T("मि.", "m")}</span><span class="w">▲ ${T("सतर्कता", "Warning")} ${G.num(g.warning.toFixed(1))}</span>${g.danger ? `<span class="d">▲ ${T("खतरा", "Danger")} ${G.num(g.danger.toFixed(1))}</span>` : ""}</div>`;
+      <div class="gleg"><span><b>${G.num(g.level.toFixed(1))}</b> ${T("मि.", "m")}</span><span class="w">▲ ${T("सतर्कता", "Alert")} ${G.num(g.warning.toFixed(1))}</span>${g.danger ? `<span class="d">▲ ${T("खतरा", "Danger")} ${G.num(g.danger.toFixed(1))}</span>` : ""}</div>`;
   }
   /* 24 h sparkline from data/river-history.json (built from raw DHM snapshots). Without at least two readings: "no history yet". */
   function spark(g) {
@@ -242,7 +242,7 @@
   function gaugesCard() {
     if (PAGE === "rivers" && G.riverBoard) { G.riverBoard($("gauges"), { rv: gauges, geo: riverGeo, spark, dname: (g) => { const d = DS[g.district] || DN[g.district]; return d ? (ne() ? d.ne : d.en) : ""; } }); return; }   /* the Rivers page has its own layout (rivers.js) */
     $("gauges").innerHTML = `${G.staleChip(gauges.as_of + "T12:00:00" + G.tzIso) ? `<p class="gstale">${G.trustChip("Official")}${G.staleChip(gauges.as_of + "T12:00:00" + G.tzIso)}</p>` : ""}<ul class="gauges">${gauges.gauges.map((g) => `<li><p class="gname">${G.esc(T(g.ne, g.en))} <span class="meta">· ${G.esc(ne() ? (DS[g.district] || DN[g.district])?.ne : (DS[g.district] || DN[g.district])?.en)}</span></p>${gaugeBar(g)}${spark(g)}</li>`).join("")}</ul>
-      <p class="meta">${T("बार = अहिलेको सतह; सुन्तला रेखा = सतर्कता तह; रातो रेखा = खतरा तह।", "Bar = current level; orange line = warning level; red line = danger level.")} ${T("स्रोत", "Source")}: <a href="${G.esc(gauges.url)}" target="_blank" rel="noopener">${G.esc(T(gauges.source_ne, gauges.source_en))}</a> · ${G.esc(T(gauges.as_of_ne, gauges.as_of_en))}</p>`;
+      <p class="meta">${T("बार = अहिलेको सतह; सुन्तला रेखा = सतर्कता तह; रातो रेखा = खतरा तह।", "Bar = current level; orange line = alert level; red line = danger level.")} ${T("स्रोत", "Source")}: <a href="${G.esc(gauges.url)}" target="_blank" rel="noopener">${G.esc(T(gauges.source_ne, gauges.source_en))}</a> · ${G.esc(T(gauges.as_of_ne, gauges.as_of_en))}</p>`;
   }
   function glance() {
     const act = data.alerts.filter((a) => !a.expired && !a.supersededBy);   /* a notice replaced by a newer one is no longer active */
@@ -255,7 +255,7 @@
     $("glance").innerHTML = `<p class="gldate">${G.esc(today)}</p><div class="glgrid">` +
       tile("⚠", T("चालु सूचना", "Active alerts"), G.num(act.length), act.length ? act.map((a) => G.esc(T(hz(a.hazard)[0], hz(a.hazard)[1]))).filter((v, i, s) => s.indexOf(v) === i).join(" · ") : T("अहिले केही छैन", "None right now"), act.some((a) => ["Extreme", "Severe"].includes(a.severity)) ? "hot" : "") +
       tile("🌦", T("मौसम", "Weather"), wx && !wx.expired ? T("अधिकांश ठाउँमा सफा", "Mostly fair") : T("पुष्टि भएको छैन", "Not confirmed"), wx && !wx.expired ? G.esc(T("कोशी र गण्डकीका हिमालमा एक–दुई ठाउँमा हल्का वर्षा/हिमपात", "Light rain/snow at a few spots in the Koshi and Gandaki mountains")) + ` · ${G.trustChip(wx.trust)}` : "") +
-      tile("💧", T("नदी", "Rivers"), T(`${G.num(below)}/${G.num(gauges.gauges.length)} सतर्कता तहमुनि`, `${below}/${gauges.gauges.length} below warning`), G.esc(T(gauges.as_of_ne, gauges.as_of_en)), below === gauges.gauges.length ? "ok" : "hot") +
+      tile("💧", T("नदी", "Rivers"), T(`${G.num(below)}/${G.num(gauges.gauges.length)} सतर्कता तहमुनि`, `${below}/${gauges.gauges.length} below alert`), G.esc(T(gauges.as_of_ne, gauges.as_of_en)), below === gauges.gauges.length ? "ok" : "hot") +
       tile("🛣", T("मुख्य सडक", "Main roads"), T(`${G.num(rc.open || 0)} खुला`, `${rc.open || 0} open`), T(`${G.num(rc.closed || 0)} बन्द · ${G.num(rc.oneway || 0)} एकतर्फी · ${G.num(rc.none || 0)} पुष्टि भएन`, `${rc.closed || 0} blocked · ${rc.oneway || 0} one-way · ${rc.none || 0} not confirmed`)) +
       tile("🚧", T("अन्य सडक अवरोध", "Other road blockages"), G.num(roadAlerts.length), roadAlerts.map((a) => G.esc(a.info[G.lang].headline.split(":")[0])).join(" · ") || T("प्रहरीको सूचीमा छैन", "None on the Police list")) +
       `</div>`;
@@ -460,7 +460,7 @@
     const blob = [c.day_ne, c.day_en, c.night_ne, c.night_en, k.day_ne, k.day_en, k.night_ne, k.night_en].join("\n");
     const deg = (a, b) => (a == null) ? "" : b == null ? ` ${G.num(a)}°C` : ` ${G.num(a)}-${G.num(b)}°C`;
     const rain = k.day_rain_pct == null ? "" : ` · ${T("वर्षाको सम्भावना", "Rain chance")} ${G.num(k.day_rain_pct)}%`;
-    return `<p class="hisum"><span class="ne-only">आधिकारिक पूर्वानुमान, सतर्कता सूचना होइन</span><span class="en-only">Official forecast, not a warning</span></p>
+    return `<p class="hisum"><span class="ne-only">आधिकारिक पूर्वानुमान, सतर्कता सूचना होइन</span><span class="en-only">Official forecast, not an alert</span></p>
       <p class="hin">${G.esc(T(k.name_ne, k.name_en))}: ${G.esc(T(k.day_ne, k.day_en))}${deg(k.day_from_c, k.day_to_c)}${rain}</p>
       <p class="hin">${T("आज राति", "Tonight")}: ${G.esc(T(k.night_ne, k.night_en))}${deg(k.night_from_c, k.night_to_c)}</p>
       ${G.stormFlag(blob)}

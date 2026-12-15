@@ -66,7 +66,7 @@
   /* my district on today's weather tile: its own line from the day's bulletin, when a district is chosen */
   const mine = (t, x) => { const td = t.wxday; if (!td || !dcode || !dname) return x;
     const a = td.areas || {}, lv = ["red", "orange", "yellow"].find((l) => (a[l] || []).includes(dcode)) || "green", nm = E(dname);
-    const say = lv === "green" ? (td.level === "green" ? T(`${nm} सहित सबै ७७ जिल्लामा सतर्कता छैन`, `None in ${nm} or any other district`) : T(`${nm}मा आज सतर्कता छैन`, `No warning for ${nm} today`)) : `${nm}: ${T(...G.wxSay(lv, td))}`;
+    const say = lv === "green" ? (td.level === "green" ? T(`${nm} सहित सबै ७७ जिल्लामा सतर्कता छैन`, `None in ${nm} or any other district`) : T(`${nm}मा आज सतर्कता छैन`, `No alert for ${nm} today`)) : `${nm}: ${T(...G.wxSay(lv, td))}`;
     return Object.assign({}, x, { sub: say }); };
   /* today's parts, sorted: highways, traffic and weather are always tiles; power, rivers and alerts are tiles only while something
      is in force and short rows otherwise; "no alert" is not repeated under a status line that already says it */
@@ -85,7 +85,7 @@
   const tips = (t) => { const nt = t && t.notice, td = t && t.wxday, b = t && t.bulletin, now = Date.now();
     if (!nt || !td || td.level !== "green" || !(nt.tips || []).length || now < Date.parse(nt.from) || (nt.until && now >= Date.parse(nt.until))) return "";
     const src = b ? `<p class="gawns">${G.trustChip ? G.trustChip(b.trust || "Official") : ""}<span>${T("जल तथा मौसम विज्ञान विभाग", "Dept. of Hydrology and Meteorology")} · ${T("जारी", "issued")} ${G.npt(b.issued)}</span>${b.url ? `<a href="${E(b.url)}" target="_blank" rel="noopener">${T("आधिकारिक स्रोत", "Official source")} ↗</a>` : ""}<a href="${R}weather/">${T("मौसम पृष्ठ", "Weather page")} →</a></p>` : "";
-    return `<section class="gatips" aria-label="${E(T(nt.kicker_ne, nt.kicker_en))}"><div class="gawnh"><span class="garowi">${TIPI}</span><span class="garowt"><b>${E(T(nt.kicker_ne, nt.kicker_en))}</b><small>${T("आज मौसम सतर्कता छैन", "No weather warning today")}</small></span></div><p class="gawnb">${E(T(nt.body_ne, nt.body_en))}</p>${src}<details><summary><span class="garowt"><b>${E(T(nt.tips_label_ne, nt.tips_label_en))}</b></span></summary><ul>${nt.tips.map((x) => `<li>${E(T(x.ne, x.en))}</li>`).join("")}</ul></details></section>`; };
+    return `<section class="gatips" aria-label="${E(T(nt.kicker_ne, nt.kicker_en))}"><div class="gawnh"><span class="garowi">${TIPI}</span><span class="garowt"><b>${E(T(nt.kicker_ne, nt.kicker_en))}</b><small>${T("आज मौसम सतर्कता छैन", "No weather alert today")}</small></span></div><p class="gawnb">${E(T(nt.body_ne, nt.body_en))}</p>${src}<details><summary><span class="garowt"><b>${E(T(nt.tips_label_ne, nt.tips_label_en))}</b></span></summary><ul>${nt.tips.map((x) => `<li>${E(T(x.ne, x.en))}</li>`).join("")}</ul></details></section>`; };
   const road = (t) => { const x = t && t.items.find((i) => i.href === "roads/"); return x ? x.value : ""; };
   function install() {
     const I = G.install; let gone = false; try { gone = localStorage.getItem(INSTX) === "1"; } catch (e) {}

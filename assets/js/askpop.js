@@ -40,7 +40,7 @@
     if (k === "river") {
       const v = await J("data/rivers.json"); if (!v) return na();
       const g = v.gauges.slice().sort((a, b) => b.level / b.warning - a.level / a.warning).slice(0, 5);
-      return `<p>${T("सतर्कता तहको नजिक रहेका केन्द्र:", "Gauges closest to their warning level:")}</p>` + g.map((x) => { const st = x.level >= x.danger ? ["खतरा", "Danger", "sev-Extreme"] : x.level >= x.warning ? ["सतर्कता", "Warning", "sev-Severe"] : ["सामान्य", "Normal", ""];
+      return `<p>${T("सतर्कता तहको नजिक रहेका केन्द्र:", "Gauges closest to their alert level:")}</p>` + g.map((x) => { const st = x.level >= x.danger ? ["खतरा", "Danger", "sev-Extreme"] : x.level >= x.warning ? ["सतर्कता", "Alert", "sev-Severe"] : ["सामान्य", "Normal", ""];
         return `<div class="aqitem aqrow"><span>💧 ${esc(T(x.ne, x.en))}</span><span class="meta">${G.num(x.level)} / ${G.num(x.warning)} ${T("मि.", "m")}</span>${st[2] ? `<span class="tag ${st[2]}">${T(st[0], st[1])}</span>` : `<span class="meta">${T(st[0], st[1])}</span>`}</div>`; }).join("") +
         `<div class="aqcite"><span class="trust t-Official">${T("आधिकारिक", "Official")}</span>${link(v.url, T(v.source_ne, v.source_en))}<span class="meta">${esc(T(v.as_of_ne, v.as_of_en))}</span></div><div class="aqacts"><a class="aqbtn" href="${R}rivers/">${T("नदी पृष्ठ", "Rivers page")}</a></div>`;
     }
@@ -96,10 +96,10 @@
     const rd = await J("data/roads.json"), al = await J("data/alerts.json"), A = al ? al.alerts.filter(live) : [];
     const bad = rd ? rd.routes.filter((x) => x.status === "blocked" || x.status === "oneway") : [];
     const roadQ = () => { bad.slice(0, 1).forEach((x) => add(`${x.name_ne} अहिले खुला छ?`, `Is ${x.name_en} open now?`)); add("काठमाडौँ–पोखरा सडक खुला छ?", "Is Kathmandu–Pokhara open?"); if (A.some((a) => a.hazard === "road")) add("अहिले कुन सडक अवरुद्ध छन्?", "Which roads are blocked right now?"); };
-    const wxQ = () => add("आउँदा ५ दिनमा मौसम सतर्कता छ?", "Any weather warning in the next 5 days?");
+    const wxQ = () => add("आउँदा ५ दिनमा मौसम सतर्कता छ?", "Any weather alert in the next 5 days?");
     if (PAGE === "route" || PAGE === "roads") roadQ();
     if (PAGE === "weather" || PAGE === "air") wxQ();
-    if (PAGE === "rivers") add("कुन नदी सतर्कता तहमाथि छ?", "Which river is above warning level?");
+    if (PAGE === "rivers") add("कुन नदी सतर्कता तहमाथि छ?", "Which river is above alert level?");
     if (PAGE === "trek") add("पदयात्रा रोकिएको छ?", "Is trekking suspended?");
     const my = G.district && G.district.get && G.district.get();
     if (my) { try { const n = await G.district.name(my); add(`${n} मा अहिले सतर्कता छ?`, `Any alert in ${n} right now?`); } catch (e) {} }

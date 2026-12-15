@@ -66,7 +66,7 @@
     if (!DATA) { S.innerHTML = err ? `<p class="note err">${T("गतिबाट जानकारी ल्याउन सकिएन। इन्टरनेट जाँच्नुहोस्।", "Could not reach Gati. Check your connection.")}</p>` : `<p class="note">${T("लोड हुँदै…", "Loading…")}</p>`; L.innerHTML = ""; }
     else { const all = activeAlerts(DATA, district), local = all.filter(named), nation = all.filter((a) => !named(a)), n = all.length, top = all[0];
       S.innerHTML = n ? stat("", (SEV[top.severity] || SEV.Unknown)[2], "warn", "alerts/", T(`${N(n)} सूचना जारी`, `${n} alert${n === 1 ? "" : "s"} active`), local.length && where ? T(`${esc(where)}: ${N(local.length)}`, `${esc(where)}: ${local.length}`) : "")
-        : wxwarn ? stat("", LVC[td.level], "warn", "weather/", T("आज मौसमको सतर्कता छ", "There is a weather warning today"), "")
+        : wxwarn ? stat("", LVC[td.level], "warn", "weather/", T("आज मौसमको सतर्कता छ", "There is a weather alert today"), "")
           : stat("slim", "#1E9E6A", "ok", "alerts/", T("अहिले कुनै आपत्कालीन सूचना जारी छैन", "No emergency alert is active right now"), "");
       L.innerHTML = (local.length ? `<p class="sec">${where ? esc(where) : T("जिल्ला तोकिएका सूचना", "Alerts that name a district")}</p>` + local.slice(0, 4).map(card).join("") : "")
         + (nation.length ? `<p class="sec">${T("देशभरका सूचना", "Nationwide notices")}</p>` + nation.slice(0, 2).map(card).join("") : "")
@@ -78,13 +78,13 @@
       tiles.push(["roads", blocked ? "bad" : oneway ? "warn" : old ? "mute" : "ok", "roads/", T("राजमार्ग", "Highways"),
         blocked ? T(`${N(blocked)} सडक बन्द`, `${blocked} road${blocked === 1 ? "" : "s"} blocked`) : oneway ? T(`${N(oneway)} खण्ड एकतर्फी`, `${oneway} section${oneway === 1 ? "" : "s"} one-way`) : old ? T("जाँच्दा मुख्य सडक बन्द थिएन", "No main road was blocked when checked") : T("मुख्य सडक बन्द छैन", "No main road blocked"),
         hit.slice(0, 2).map(nm).join(", ") + (hit.length > 2 ? T(` र अरू ${N(hit.length - 2)}`, ` and ${hit.length - 2} more`) : ""), T(`नेपाल प्रहरीको सूची · ${sday(RD.as_of)}`, `Nepal Police lists · ${sday(RD.as_of)}`)]); }
-    if (b5 && b5.days) { const lab = T("मौसम सतर्कता", "Weather warning"), src = T(`आधिकारिक · ${when(b5.issued)}`, `Official · ${when(b5.issued)}`);
+    if (b5 && b5.days) { const lab = T("मौसम सतर्कता", "Weather alert"), src = T(`आधिकारिक · ${when(b5.issued)}`, `Official · ${when(b5.issued)}`);
       /* my district's own line from the day's bulletin, when a district is chosen */
       const a = (td && td.areas) || {}, lv = ["red", "orange", "yellow"].find((l) => (a[l] || []).includes(district)) || "green";
-      const mine = !td || !where ? "" : lv === "green" ? (td.level === "green" ? T(`${esc(where)} सहित सबै ७७ जिल्लामा सतर्कता छैन`, `None in ${esc(where)} or any other district`) : T(`${esc(where)}मा आज सतर्कता छैन`, `No warning for ${esc(where)} today`)) : `${esc(where)}: ${T(...wxSay(lv, td))}`;
+      const mine = !td || !where ? "" : lv === "green" ? (td.level === "green" ? T(`${esc(where)} सहित सबै ७७ जिल्लामा सतर्कता छैन`, `None in ${esc(where)} or any other district`) : T(`${esc(where)}मा आज सतर्कता छैन`, `No alert for ${esc(where)} today`)) : `${esc(where)}: ${T(...wxSay(lv, td))}`;
       if (wxwarn) { const parts = ["red", "orange", "yellow"].map((l) => [l, a[l] ? a[l].length : 0]).filter((x) => x[1]).map(([l, n]) => T(`${N(n)} जिल्लामा ${wxSay(l, td)[0]}`, `${wxSay(l, td)[1]} in ${n} district${n === 1 ? "" : "s"}`));
         tiles.push(["weather", LVT[td.level], "weather/", lab, parts.length ? parts.join(" · ") : T(...wxSay(td.level, td)), mine, src]); }
-      else if (td) tiles.push(["weather", "ok", "weather/", lab, T("आज सतर्कता छैन", "No warning today"), mine || T("सबै ७७ जिल्लामा सतर्कता छैन", "No warning in any of the 77 districts"), src]);
+      else if (td) tiles.push(["weather", "ok", "weather/", lab, T("आज सतर्कता छैन", "No alert today"), mine || T("सबै ७७ जिल्लामा सतर्कता छैन", "No alert in any of the 77 districts"), src]);
       else tiles.push(["weather", "mute", "weather/", lab, T("आजको बुलेटिन गतिमा छैन", "Gati does not hold today's bulletin"), T("मौसम विभागको साइटमा हेर्नुहोस्", "Check the weather department's site"), T(`आधिकारिक · ${sday(b5.issued)}`, `Official · ${sday(b5.issued)}`)]); }
     if (TF && TF.rush) { try { const s = rushStatus(TF, Date.now(), lang), src = TF.rush.src, sd = src && src.date ? src.date.split("-").map(Number) : null;
       const sdt = sd ? T(`${MONN[sd[1] - 1]} ${N(sd[2])}`, `${MOL[sd[1] - 1]} ${sd[2]}`) + (sd[0] !== nowNP().getUTCFullYear() ? ", " + N(sd[0]) : "") : "";
@@ -96,7 +96,7 @@
     if (b5 && b5.days && b5.days.length) { W.hidden = false; const days = b5.days.slice(0, 5), calm = days.every((d) => d.level === "green"), src = T(`आधिकारिक · ${when(b5.issued)}`, `Official · ${when(b5.issued)}`);
       const dl = (d) => (lang === "ne" && d.bs ? esc(d.bs) : `${N(Number(d.ad.slice(8)))} ${lang === "ne" ? MONN[Number(d.ad.slice(5, 7)) - 1] : MON[Number(d.ad.slice(5, 7)) - 1]}`);
       W.innerHTML = `<p class="sec">${T("आउँदा ५ दिनको मौसम", "Weather, the next 5 days")}</p>` + (calm
-        ? `<a class="calm" ${out("weather/")}><span class="dot" style="--k:${LVC.green}"></span><span class="tt"><b>${T("पाँचै दिन देशभर मौसम सतर्कता छैन", "No weather warning anywhere on all five days")}</b><span class="ts">${T(`${dl(days[0])} देखि ${dl(days[days.length - 1])} सम्म`, `${dl(days[0])} to ${dl(days[days.length - 1])}`)} · ${src}</span></span></a>`
+        ? `<a class="calm" ${out("weather/")}><span class="dot" style="--k:${LVC.green}"></span><span class="tt"><b>${T("पाँचै दिन देशभर मौसम सतर्कता छैन", "No weather alert anywhere on all five days")}</b><span class="ts">${T(`${dl(days[0])} देखि ${dl(days[days.length - 1])} सम्म`, `${dl(days[0])} to ${dl(days[days.length - 1])}`)} · ${src}</span></span></a>`
         : `<a class="days" ${out("weather/")} title="${T("मौसम पृष्ठ खोल्नुहोस्", "Open the Weather page")}">${days.map((d) => `<span class="dy" style="--k:${LVC[d.level] || LVC.green}"><b>${dl(d)}</b><i></i>${esc(T(...wxSay(d.level, d)))}</span>`).join("")}</a><p class="src">${src}</p>`); }
     else W.hidden = true;
     $("quick").innerHTML = [["route/", "route", T("बाटो जाँच", "Route check"), "#13867F"], ["map/", "map", T("नेपाल अहिले", "Nepal Now"), "#3B6FE0"], ["report/", "report", T("रिपोर्ट", "Report"), "#E07A1F"], ["contacts/", "call", T("सहयोग बोलाउनुहोस्", "Call for help"), "#D43A3A"]]

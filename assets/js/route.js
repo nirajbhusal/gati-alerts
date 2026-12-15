@@ -105,8 +105,8 @@
       const wxLine = () => { const pd = G.travelCard.planDate(), dn = pd ? G.travelCard.dayName(pd) : "", dx = pd ? b5 && b5.days.find((d) => d.ad === pd) : d0;
         if (pd && !dx) return T(`५ दिने मौसम बुलेटिन ${dn} सम्म पुगेको छैन; यात्रा अघि फेरि हेर्नुहोस्।`, `The 5-day weather bulletin does not reach ${dn} yet; check again before you travel.`);
         if (!dx) return T("आजको मौसम बुलेटिन गतिमा छैन; मौसम विभागको साइटमा हेर्नुहोस्।", "Today's weather bulletin is not in Gati; check the weather department's site.");
-        if (dx.level === "green") return pd ? T(`${dn} का लागि देशभर मौसम सतर्कता छैन।`, `No weather warning anywhere for ${dn}.`) : T("आज देशभर मौसम सतर्कता छैन।", "No weather warning anywhere today.");
-        return pd ? T(`${dn} का लागि मौसम सतर्कता छ; मौसम पृष्ठ हेर्नुहोस्।`, `There is a weather warning for ${dn}; see the Weather page.`) : T("आज मौसम सतर्कता छ; मौसम पृष्ठ हेर्नुहोस्।", "There is a weather warning today; see the Weather page."); };
+        if (dx.level === "green") return pd ? T(`${dn} का लागि देशभर मौसम सतर्कता छैन।`, `No weather alert anywhere for ${dn}.`) : T("आज देशभर मौसम सतर्कता छैन।", "No weather alert anywhere today.");
+        return pd ? T(`${dn} का लागि मौसम सतर्कता छ; मौसम पृष्ठ हेर्नुहोस्।`, `There is a weather alert for ${dn}; see the Weather page.`) : T("आज मौसम सतर्कता छ; मौसम पृष्ठ हेर्नुहोस्।", "There is a weather alert today; see the Weather page."); };
       const nNot = AL ? AL.alerts.filter((a) => a.hazard === "road" && a.trust === "Official" && !a.supersededBy && Date.parse(a.expires) > now).length : null;
       /* with a leaving time, each stop shows an estimated clock time; without one, hours from the start */
       const clock = (min) => { const m = ((Math.round(min / 15) * 15) % 1440 + 1440) % 1440, h = Math.floor(m / 60), mm = String(m % 60).padStart(2, "0"); return G.lang === "ne" ? G.num(`${h}:${mm}`) : `${h % 12 || 12}:${mm} ${h < 12 ? "AM" : "PM"}`; };

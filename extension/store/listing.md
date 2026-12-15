@@ -19,7 +19,7 @@ Gati puts Nepal's official disaster and weather alerts in your browser toolbar.
 
 • The same answer as Gati's home screen: one line that says whether any emergency alert is active
 • Active alerts for your district, or for all of Nepal
-• Today's cards: highways blocked or one-way, today's weather warning, and Kathmandu Valley rush hours
+• Today's cards: highways blocked or one-way, today's weather alert, and Kathmandu Valley rush hours
 • The Department of Hydrology and Meteorology's five days ahead, in plain words
 • Today's date in Bikram Sambat and Gregorian, with Nepal time
 • A badge on the toolbar button when an alert names your district

@@ -201,7 +201,7 @@ def today_card(alerts, now):
             for c in a.get("districts") or []:
                 if rank.get(a["severity"], 0) > rank.get(top.get(c), 0):
                     top[c] = a["severity"]
-    LV = {"green": ("#2E8B57", "सतर्कता छैन", "No warning"), "yellow": ("#F5D90A", "अद्यावधिक रहनुहोस्", "Be updated"),
+    LV = {"green": ("#2E8B57", "सतर्कता छैन", "No alert"), "yellow": ("#F5D90A", "अद्यावधिक रहनुहोस्", "Be updated"),
           "orange": ("#F28C1E", "सतर्क रहनुहोस्", "Be prepared"), "red": ("#D93025", "कारबाही गर्नुहोस्", "Take action")}
     local = now.astimezone(NPT)
     stamp = f"{local.day} {MON_EN[local.month - 1]} {local.year}, {local.strftime('%I:%M %p').lstrip('0')} NPT"
@@ -262,7 +262,7 @@ def today_card(alerts, now):
         y = fy
         b5 = (wx or {}).get("bulletin5")
         if b5 and b5.get("days"):
-            d.text((fx, y), "DHM · मौसम सतर्कता, ५ दिन · 5-day weather warning", font=font("SemiBold", 19), fill="#7FD1D8")
+            d.text((fx, y), "DHM · मौसम सतर्कता, ५ दिन · 5-day weather alert", font=font("SemiBold", 19), fill="#7FD1D8")
             cw = min(110 if sq else 92, (fw - 4 * 8) // 5)
             for n, dayx in enumerate(b5["days"][:5]):
                 c = LV.get(dayx["level"], LV["green"])
@@ -273,14 +273,14 @@ def today_card(alerts, now):
                 d.text((bx + cw / 2, y + 34 + 35), lab, font=font("SemiBold", 20), fill="#FFFFFF", anchor="mm")
             worst = next((l for l in ("red", "orange", "yellow") if any(x["level"] == l for x in b5["days"])), "green")
             wd = ", ".join(str(int(x["ad"][8:])) + " " + MON_EN[int(x["ad"][5:7]) - 1] for x in b5["days"][:5] if x["level"] == worst)   # say which day carries the warning
-            d.text((fx, y + 96), (wd + ": " if worst != "green" else "") + LV[worst][1] + " · " + (LV[worst][2] if worst != "green" else "No warning on all five days"), font=font("Bold", 22), fill="#FFFFFF")
+            d.text((fx, y + 96), (wd + ": " if worst != "green" else "") + LV[worst][1] + " · " + (LV[worst][2] if worst != "green" else "No alert on all five days"), font=font("Bold", 22), fill="#FFFFFF")
             y += 138
         # four compact tiles, two by two: rivers, roads, measured rain, latest earthquake
         tiles = []
         if rv and rv.get("gauges"):
             hot = sum(1 for g in rv["gauges"] if g["level"] >= g["warning"]); n = len(rv["gauges"])
             tiles.append(("DHM · नदी · Rivers", (f"{hot}/{n} सतर्कता तहमाथि" if hot else f"{n}/{n} सतर्कता तहमुनि").translate(DEV),
-                          (f"{hot} of {n} gauges above warning" if hot else f"All {n} gauges below warning") + " · " + short(rv.get("as_of_en", "")), "#D93025" if hot else "#2E8B57"))
+                          (f"{hot} of {n} gauges above alert" if hot else f"All {n} gauges below alert") + " · " + short(rv.get("as_of_en", "")), "#D93025" if hot else "#2E8B57"))
         if rd and rd.get("routes"):
             c = lambda st: sum(1 for r in rd["routes"] if r["status"] == st)
             tiles.append(("प्रहरी, सडक विभाग · Roads", f"{c('blocked')} बन्द · {c('oneway')} एकतर्फी".translate(DEV),
@@ -322,7 +322,7 @@ def today_card(alerts, now):
             d.text((tx + 16, ty + (26 if sq else 21)), wrap(d, big, font("Bold", 23 if sq else 21), tw - 26, 1)[0], font=font("Bold", 23 if sq else 21), fill="#FFFFFF")
             d.text((tx + 16, ty + (58 if sq else 50)), wrap(d, small, font("Regular", 15), tw - 26, 1)[0], font=font("Regular", 15), fill="#C9D3DF")
         d.line([pad, H - 78, W - pad, H - 78], fill="#24314A", width=2)
-        d.text((pad, H - 64), "गतिले आधिकारिक स्रोत मात्र प्रसारण गर्छ; यो सतर्कता सूचना होइन। · Gati relays official sources; this is not a warning.", font=font("Regular", 18 if not sq else 17), fill="#C9D3DF")
+        d.text((pad, H - 64), "गतिले आधिकारिक स्रोत मात्र प्रसारण गर्छ; यो सतर्कता सूचना होइन। · Gati relays official sources; this is not an alert.", font=font("Regular", 18 if not sq else 17), fill="#C9D3DF")
         d.text((pad, H - 36), SITE.replace("https://", "").rstrip("/"), font=font("SemiBold", 19), fill="#7FD1D8")
         out.parent.mkdir(parents=True, exist_ok=True)
         im.save(out, optimize=True)
@@ -447,7 +447,7 @@ def lite(alerts, now):
         for g in rivers["gauges"]:
             lv = f'{g["level"]:.1f}'; wn = f'{g["warning"]:.1f}'
             out.append(f'<li>{e(g["ne"] if ne else g["en"])}: {lv.translate(DEV) if ne else lv} {"मि." if ne else "m"} '
-                       f'({"सतर्कता" if ne else "warning"} {wn.translate(DEV) if ne else wn})</li>')
+                       f'({"सतर्कता" if ne else "alert"} {wn.translate(DEV) if ne else wn})</li>')
         out.append("</ul>")
         return "".join(out)
     page = f'''<!doctype html><html lang="ne"><head><meta charset="utf-8"><script>/* first paint: theme before CSS applies */try{{var t=localStorage.getItem("gati-theme-pref")||localStorage.getItem("gati-theme")||"paper";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(["paper","light","dark"].indexOf(t)<0)t="light";document.documentElement.dataset.theme=t}}catch(e){{}}try{{document.documentElement.lang=localStorage.getItem("gati-lang")==="en"?"en":"ne"}}catch(e){{document.documentElement.lang="ne"}}</script><meta name="viewport" content="width=device-width,initial-scale=1">

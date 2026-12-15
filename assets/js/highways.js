@@ -36,7 +36,7 @@
     const b = wx && wx.bulletin5; if (!b) return `<p class="meta">${T("मौसम पूर्वानुमान: उपलब्ध छैन।", "Weather outlook: not available.")}</p>`;
     const d = b.days && b.days[0];
     return `<p><b>${T("मौसम", "Weather")}:</b> ${G.esc(ne() ? b.advisory_ne : b.advisory_en)}${d ? ` ${T("आज", "Today")}: ${G.esc(ne() ? d.ne : d.en)}` : ""}</p>
-      <p class="meta">${T("स्रोत", "Source")}: <a href="${G.esc(b.url)}" target="_blank" rel="noopener">${T("जल तथा मौसम विज्ञान विभाग, ५ दिने सतर्कता", "5-day weather warning")}</a> · ${G.npt(b.issued)} · ${T("देशव्यापी सूचना; जिल्लागत छुट्टै छैन", "nationwide bulletin, not district-specific")}</p>`;
+      <p class="meta">${T("स्रोत", "Source")}: <a href="${G.esc(b.url)}" target="_blank" rel="noopener">${T("जल तथा मौसम विज्ञान विभाग, ५ दिने सतर्कता", "5-day weather alert")}</a> · ${G.npt(b.issued)} · ${T("देशव्यापी सूचना; जिल्लागत छुट्टै छैन", "nationwide bulletin, not district-specific")}</p>`;
   }
   function card(t) {
     const segs = t.routes.map((id) => byId[id]).filter(Boolean).map((r) => {

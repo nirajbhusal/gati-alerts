@@ -3,7 +3,7 @@
 A toolbar button for [Gati](https://gatialerts.com/): official disaster and weather alerts for Nepal, relayed with source and time.
 
 - **Popup:** the same answer as Gati's home screen. Your district, today's date (Bikram Sambat and Gregorian) and Nepal time; one status line; any alert in force; today's cards for highways, weather and Kathmandu Valley traffic; the weather department's five days ahead in plain words; quick actions (Route check, Nepal Now, Report, Call for help) and the emergency numbers. Nepali or English. Colours: automatic (follows the computer), light or dark, changed with the button at the top.
-- **Badge:** the number of active alerts that name your district, coloured by the most severe one. Checked every 15 minutes. A five-day weather bulletin that shows no warning anywhere is not counted and not notified, as on the site.
+- **Badge:** the number of active alerts that name your district, coloured by the most severe one. Checked every 15 minutes. A five-day weather bulletin that shows no alert anywhere is not counted and not notified, as on the site.
 - **Notifications:** off by default. When turned on, a new alert is shown once. Nothing is shown for alerts that were already active when you installed it.
 
 Only alerts labelled Official or Verified are shown. Gati relays agencies' notices.
