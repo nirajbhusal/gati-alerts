@@ -101,8 +101,11 @@
   function detail(x, inline) {
     /* Sources for holidays, alerts and seasons are listed once in the notes at the foot, not on every line. */
     const h = x.hol.map((e) => `<li class="pvdh"><i aria-hidden="true"></i><strong>${esc(T(e.title_ne, e.title_en))}</strong><small>${T("सार्वजनिक बिदा", "Public holiday")}</small></li>`).join("");
-    const a = x.al.map((a) => { const i = a.info[G.lang] || a.info.ne; return `<li class="pvda">${G.sevChip(a.severity)} <a href="${R}alerts/${esc(a.identifier)}/">${esc(i.headline)}</a>
-      <small>${G.npt(i.params["gati:sourceTime"] || a.sent)}</small></li>`; }).join("");
+    /* The same notice is often updated daily; show it once, with how many updates the day has. */
+    const seen = new Map();
+    x.al.forEach((a) => { const i = a.info[G.lang] || a.info.ne, k = i.headline; if (seen.has(k)) seen.get(k).n++; else seen.set(k, { a, i, n: 1 }); });
+    const a = [...seen.values()].map(({ a, i, n }) => `<li class="pvda">${G.sevChip(a.severity)} <a href="${R}alerts/${esc(a.identifier)}/">${esc(i.headline)}</a>
+      <small>${G.npt(i.params["gati:sourceTime"] || a.sent)}${n > 1 ? ` · ${T(`${G.num(n - 1)} पटक अद्यावधिक`, `updated ${n - 1} more times`)}` : ""}</small></li>`).join("");
     const s = x.se.map((s) => `<li class="pvds" style="--k:${esc(s.colour)}"><i aria-hidden="true"></i>${esc(T(s.title_ne, s.title_en))}</li>`).join("");
     const sun = `${T("सूर्योदय", "Sunrise")} <b>${t12(sec(x.sun[0]))}</b> · ${T("सूर्यास्त", "Sunset")} <b>${t12(sec(x.sun[1]))}</b>`;
     return `${inline ? "" : `<h3>${T(BS.WN[x.wd], BS.WE[x.wd])} · ${bsLab(x.bs)} · ${adLab(x)}</h3>`}
