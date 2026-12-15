@@ -17,11 +17,14 @@ Official disaster and weather alerts for Nepal, relayed with source and time. Ne
 
 Gati puts Nepal's official disaster and weather alerts in your browser toolbar.
 
+• The same answer as Gati's home screen: one line that says whether any emergency alert is active
 • Active alerts for your district, or for all of Nepal
-• The Department of Hydrology and Meteorology's 5-day weather warning, day by day
+• Today's cards: highways blocked or one-way, today's weather warning, and Kathmandu Valley rush hours
+• The Department of Hydrology and Meteorology's five days ahead, in plain words
+• Today's date in Bikram Sambat and Gregorian, with Nepal time
 • A badge on the toolbar button when an alert names your district
 • Optional notifications for new alerts (off until you turn them on)
-• Quick links to the map, road status, airport weather and emergency numbers
+• Quick actions: Route check, Nepal Now map, Report, Call for help, and the emergency numbers
 • Nepali or English, with every time shown in Nepal time
 • Light, dark or automatic colours
 
@@ -29,7 +32,7 @@ Every item shows the agency that issued it and when. Only notices from official 
 
 Gati does not issue warnings. It is an independent citizen project that relays official agencies' notices with their source and time. It is not a government system. In an emergency call 100 (police), 101 (fire), 102 (ambulance) or 1234 (disaster).
 
-Privacy: the extension reads two public files from the Gati website and nothing else. Your district and language stay in your browser. There is no account, no analytics, no advertising and no tracking, and it cannot read the websites you visit.
+Privacy: the extension reads four public files from the Gati website (alerts, weather, roads and Valley traffic hours) and nothing else. Your district and language stay in your browser. There is no account, no analytics, no advertising and no tracking, and it cannot read the websites you visit.
 
 Open source: https://github.com/nirajbhusal/gati-alerts
 
@@ -37,19 +40,22 @@ Open source: https://github.com/nirajbhusal/gati-alerts
 
 गतिले नेपालका आधिकारिक विपद् र मौसम सूचना हजुरको ब्राउजरको टुलबारमै ल्याउँछ।
 
+• गतिको गृहपृष्ठकै जवाफ: अहिले कुनै आपत्कालीन सूचना जारी छ कि छैन, एकै लाइनमा
 • हजुरको जिल्ला वा देशभरका सक्रिय सूचना
-• जल तथा मौसम विज्ञान विभागको ५ दिने मौसम चेतावनी, दिन-दिनको
+• आजका मुख्य कुरा: बन्द वा एकतर्फी राजमार्ग, आजको मौसम सतर्कता र काठमाडौँ उपत्यकाको भिडको समय
+• जल तथा मौसम विज्ञान विभागको आउँदा ५ दिनको मौसम, सजिला शब्दमा
+• आजको मिति विक्रम संवत् र इस्वी संवत्‌मा, नेपालको समयसहित
 • हजुरको जिल्लाको नाम भएको सूचना आउँदा टुलबारको बटनमा सङ्ख्या
 • नयाँ सूचनाको नोटिफिकेसन (हजुरले खोलेपछि मात्र)
-• नक्सा, सडकको अवस्था, विमानस्थलको मौसम र आपतकालीन नम्बरका लिङ्क
+• छिटो काम: बाटो जाँच, नेपाल अहिले नक्सा, रिपोर्ट, सहयोग बोलाउनुहोस्, र आपतकालीन नम्बर
 • नेपाली वा अङ्ग्रेजी; सबै समय नेपालको समयमा
 • उज्यालो, अँध्यारो वा स्वचालित रङ
 
 हरेक सूचनामा जारी गर्ने निकाय र समय देखिन्छ। आधिकारिक निकाय (जस्तै DHM, नेपाल प्रहरी, NDRRMA, राष्ट्रिय भूकम्प मापन केन्द्र र USGS) का सूचना वा गतिले प्रमाणित गरेका रिपोर्ट मात्र देखाइन्छन्।
 
-गतिले आफैँ चेतावनी जारी गर्दैन। यो आधिकारिक निकायका सूचना स्रोत र समयसहित प्रसारण गर्ने स्वतन्त्र नागरिक परियोजना हो; सरकारी प्रणाली होइन। आपत्कालमा १०० (प्रहरी), १०१ (दमकल), १०२ (एम्बुलेन्स) वा १२३४ (विपद्) मा फोन गर्नुहोस्।
+गतिले आफैँ सतर्कता जारी गर्दैन। यो आधिकारिक निकायका सूचना स्रोत र समयसहित प्रसारण गर्ने स्वतन्त्र नागरिक परियोजना हो; सरकारी प्रणाली होइन। आपत्कालमा १०० (प्रहरी), १०१ (दमकल), १०२ (एम्बुलेन्स) वा १२३४ (विपद्) मा फोन गर्नुहोस्।
 
-गोपनीयता: एक्स्टेन्सनले गतिको वेबसाइटबाट दुई सार्वजनिक फाइल मात्र पढ्छ। हजुरको जिल्ला र भाषा हजुरकै ब्राउजरमा रहन्छ। खाता, विश्लेषण, विज्ञापन वा ट्र्याकिङ छैन, र हजुरले खोलेका वेबसाइट यसले पढ्न सक्दैन।
+गोपनीयता: एक्स्टेन्सनले गतिको वेबसाइटबाट चार सार्वजनिक फाइल (सूचना, मौसम, सडक र उपत्यकाको भिडको समय) मात्र पढ्छ। हजुरको जिल्ला र भाषा हजुरकै ब्राउजरमा रहन्छ। खाता, विश्लेषण, विज्ञापन वा ट्र्याकिङ छैन, र हजुरले खोलेका वेबसाइट यसले पढ्न सक्दैन।
 
 **Graphics**
 - Store icon, 128×128: `../icons/icon-128.png`
@@ -65,13 +71,13 @@ Open source: https://github.com/nirajbhusal/gati-alerts
 ## Privacy practices tab
 
 **Single purpose:**
-Shows official disaster and weather alerts for Nepal, from the Gati website, in the browser toolbar.
+Shows official disaster, weather and road alerts for Nepal, from the Gati website, in the browser toolbar.
 
 **Permission justifications**
 - `alarms`: to check the Gati website for new alerts every 15 minutes, so the toolbar badge stays current.
 - `storage`: to remember the district and language the user chose, whether notifications are on, and which alerts have already been shown. Stored only in the browser.
 - `notifications`: to show a new alert once, only if the user has turned notifications on in the popup.
-- Host permissions `https://gatialerts.com/*` and `https://nirajbhusal.github.io/gati-alerts/*`: to read Gati's two public data files (`data/alerts.json` and `data/weather.json`). The second is Gati's previous address, which forwards to the first. No other site is accessed.
+- Host permissions `https://gatialerts.com/*` and `https://nirajbhusal.github.io/gati-alerts/*`: to read Gati's four public data files (`data/alerts.json`, `data/weather.json`, `data/roads.json` and `data/traffic.json`). Requests to the first address are forwarded to the second, where the files are served, so both are listed. No other site is accessed.
 
 **Remote code:** No, the extension does not use remote code. All scripts are in the package; it only fetches JSON data.
 

@@ -5,6 +5,7 @@
 
 Writes assets/downloads/gati-chrome-extension.zip. The zip is byte-for-byte repeatable
 (fixed timestamps, sorted names) so a rebuild with no change does not dirty the repository.
+The popup's date helper, extension/bs.js, is a copy of assets/js/bs.js; this script refreshes it first.
 """
 import json, pathlib, zipfile
 
@@ -14,6 +15,9 @@ KEEP = {".json", ".js", ".html", ".css", ".png"}
 
 def main():
     ver = json.loads((SRC / "manifest.json").read_text(encoding="utf-8"))["version"]
+    bs = (ROOT / "assets/js/bs.js").read_bytes()
+    if (SRC / "bs.js").read_bytes() != bs:
+        (SRC / "bs.js").write_bytes(bs); print("extension/bs.js refreshed from assets/js/bs.js")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(SRC.rglob("*")):

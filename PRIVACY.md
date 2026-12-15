@@ -2,7 +2,7 @@
 
 [नेपालीमा](PRIVACY.ne.md) · On the site: https://gatialerts.com/privacy/
 
-Last updated: 2026-12-14. If the English and Nepali texts differ, the English text is the reference. This describes the live site at https://gatialerts.com/ and the code
+Last updated: 2026-12-15. If the English and Nepali texts differ, the English text is the reference. This describes the live site at https://gatialerts.com/ and the code
 in this repository. A fork run by someone else must publish its own policy.
 
 ## In short
@@ -111,7 +111,7 @@ policy will be updated first: it would store a push subscription and a district,
 
 ## Chrome extension
 
-The Gati Chrome extension reads only two public files from the Gati site (alerts and DHM's weather warning). The district and language you choose, and the list of alerts already shown, stay in your own browser and are not sent anywhere. There is no account, analytics, advertising or tracking, and it does not read the other websites you visit. Notifications are off until you turn them on.
+The Gati Chrome extension reads only four public files from the Gati site (alerts, the weather warning, roads and Kathmandu Valley rush hours). The district and language you choose, and the list of alerts already shown, stay in your own browser and are not sent anywhere. There is no account, analytics, advertising or tracking, and it does not read the other websites you visit. Notifications are off until you turn them on.
 
 ## Children, sale of data, profiling
 

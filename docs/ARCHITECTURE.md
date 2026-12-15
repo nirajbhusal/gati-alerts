@@ -69,7 +69,7 @@ No cookies, analytics or ads. Fonts (Mukta, Inter; `assets/fonts`) and Leaflet a
 
 - `scripts/build.py` writes `atom.xml`, the legacy copy `feed.xml`, `cap/<identifier>.xml` and `data/alerts.json`.
 - `scripts/render.py` (run after build.py) writes `alerts/<identifier>/index.html` (static permalink, OG and Twitter meta, share buttons for Viber, Facebook, X, WhatsApp, Telegram and copy link) and `alerts/<identifier>/share.png` (1200x630, drawn with Pillow and Mukta from `scripts/fonts`, OFL). `alerts/index.html` lists every message, including expired ones.
-- `/api/` documents the files; `/embed/?district=&size=s|m|l&lang=` is the iframe widget.
+- `/api/` documents the files; `/embed/?district=&hazard=&show=alerts|today|all&size=s|m|l&lang=&theme=light|dark|auto&style=glass|plain` is the iframe widget.
 
 ## PWA (item 8a)
 

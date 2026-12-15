@@ -12,19 +12,24 @@
   <a id="home" class="brand" target="_blank" rel="noopener" aria-label="गति Gati"><img class="lg-light" src="icons/logo-light.png" alt="" width="88" height="40"><img class="lg-dark" src="icons/logo-dark.png" alt="" width="88" height="40"></a>
   <span class="hbtns"><button id="theme" type="button" class="pill"></button><button id="lang" type="button" class="pill" aria-label="Language"></button></span>
 </header>
-<div class="row">
-  <label for="district" id="dlabel"></label>
-  <select id="district"></select>
-</div>
-<main id="list" aria-live="polite"></main>
+<section class="day" id="day">
+  <label class="place" for="district"><span class="pin" id="pin" aria-hidden="true"></span><span class="sr" id="dlabel"></span><select id="district"></select></label>
+  <a class="date" id="date" target="_blank" rel="noopener"></a>
+</section>
+<div id="status" aria-live="polite"></div>
+<main id="list"></main>
+<p class="sec" id="htoday"></p>
+<div class="tiles" id="tiles"></div>
 <section id="wx" hidden></section>
-<nav id="links"></nav>
-<div class="row opt">
-  <label><input type="checkbox" id="notify"> <span id="nlabel"></span></label>
+<nav class="quick" id="quick"></nav>
+<div class="sos" id="sos"></div>
+<div class="opt">
+  <label class="sw"><input type="checkbox" id="notify"><i aria-hidden="true"></i><span id="nlabel"></span></label>
   <button id="refresh" type="button" class="pill"></button>
 </div>
 <footer id="foot"></footer>
 <script src="districts.js"></script>
+<script src="bs.js"></script>
 <script src="shared.js"></script>
 <script src="popup.js"></script>
 </body>
