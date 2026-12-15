@@ -53,7 +53,7 @@
     alerts([al]) { if (!al) return ""; const off = al.alerts.filter((a) => a.trust === "Official"), act = off.filter((a) => active(a) && !(G.calm5 && G.calm5(a))), by = {}; let top = null;
       act.forEach((a) => { const k = G.agencyOf(a); by[k] = (by[k] || 0) + 1; if ((RK[a.severity] || 0) > (RK[top] || 0)) top = a.severity; });
       const cols = [], keys = []; for (let k = 6; k >= 0; k--) { const d = day(Date.now() - k * 864e5); keys.push(d); cols.push({ top: wd(d), sub: N(Number(d.slice(8))), today: k === 0 }); }
-      const rowsBy = {}; off.forEach((a) => { const idx = keys.indexOf(day(Date.parse(a.sent))); if (idx < 0) return; const ag = G.agencyOf(a), row = (rowsBy[ag] = rowsBy[ag] || keys.map(() => ({ n: 0, sev: null }))); row[idx].n++; if (!row[idx].sev || (RK[a.severity] || 0) > (RK[row[idx].sev] || 0)) row[idx].sev = RK[a.severity] ? a.severity : row[idx].sev || "Unknown"; });
+      const rowsBy = {}; off.forEach((a) => { if (G.calm5 && G.calm5(a)) return; const idx = keys.indexOf(day(Date.parse(a.sent))); if (idx < 0) return; const ag = G.agencyOf(a), row = (rowsBy[ag] = rowsBy[ag] || keys.map(() => ({ n: 0, sev: null }))); row[idx].n++; if (!row[idx].sev || (RK[a.severity] || 0) > (RK[row[idx].sev] || 0)) row[idx].sev = RK[a.severity] ? a.severity : row[idx].sev || "Unknown"; });
       const rows = Object.entries(rowsBy).map(([name, cells]) => ({ name, cells })).sort((a, b) => b.cells.reduce((s, c) => s + c.n, 0) - a.cells.reduce((s, c) => s + c.n, 0));
       const s = top && G.SEV[top];
       return V.answer({ tone: RK[top] >= 3 ? "bad" : RK[top] === 2 ? "warn" : "calm", word: act.length ? (s ? T(s[0], s[1]) : T("सूचना", "Info")) : T("सक्रिय छैन", "None active"),
