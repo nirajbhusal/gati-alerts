@@ -4876,3 +4876,125 @@ html:root body main.wl .wlpg{display:grid;grid-template-columns:repeat(auto-fit,
 html:root body main.wl .wlpg .pgstep{flex:none}
 }
 @media(prefers-reduced-motion:reduce){html:root body main.wl .wlpg .pgstep,html:root body main.wl .wlpg .svbig{transition:none}}
+
+/* ===== Patro, new look (patro.js adds .pv2): today on a calendar leaf with the sun's path, the month in a glass card,
+   the seasons with a picture each, upcoming holidays as small leaves. Phone first; a wide screen puts today and the
+   holidays in a column beside the month. ===== */
+#vpatro.pv2{--pvg:var(--gag,rgba(255,255,255,.72));--pvb:var(--gab,rgba(14,42,71,.08));--pvh:var(--gahi,inset 0 1px 0 rgba(255,255,255,.8));--pvs:var(--gash,0 10px 30px rgba(14,42,71,.10));--pvbl:var(--gabl,blur(22px) saturate(1.6));--pvac:#0B6E69;--pvred:#C81E1E}
+html[data-theme=dark] #vpatro.pv2{--pvg:var(--gag,rgba(24,36,58,.72));--pvb:var(--gab,rgba(255,255,255,.12));--pvh:var(--gahi,inset 0 1px 0 rgba(255,255,255,.08));--pvs:var(--gash,0 12px 34px rgba(0,0,0,.45));--pvac:#3FB8AE;--pvred:#FF8A80}
+html:root body #vpatro.pv2 .playout{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+html:root body #vpatro.pv2 .pside,html:root body #vpatro.pv2 .pmain{display:contents}
+html:root body #vpatro.pv2 .pvhero{order:1}html:root body #vpatro.pv2 .pmain>.ptools{order:2}html:root body #vpatro.pv2 .pmain>#pgrid{order:3}html:root body #vpatro.pv2 .pvup{order:4}
+/* glass cards */
+html:root body #vpatro.pv2 :is(.pvhero,.pvup,.pvseas,.pmonth,.pweek,#plegend .pvkey){background:var(--pvg);-webkit-backdrop-filter:var(--pvbl);backdrop-filter:var(--pvbl);border:1px solid var(--pvb)!important;box-shadow:var(--pvs),var(--pvh)!important;border-radius:24px}
+/* today */
+html:root body #vpatro.pv2 .pvhero{padding:16px 16px 10px;overflow:hidden;background:linear-gradient(140deg,color-mix(in srgb,#F5B301 16%,transparent),transparent 55%),var(--pvg)}
+#vpatro.pv2 .pvhtop{display:flex;gap:14px;align-items:center}
+#vpatro.pv2 .pvleaf{flex:0 0 auto;display:grid;width:78px;border-radius:18px;overflow:hidden;text-align:center;background:#fff;box-shadow:0 8px 18px rgba(14,42,71,.14),inset 0 0 0 1px rgba(14,42,71,.07);line-height:1.2}
+#vpatro.pv2 .pvleaf small{display:block;padding:4px 4px 3px;background:linear-gradient(180deg,#E5483C,#C7302A);color:#fff;font-size:.74rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vpatro.pv2 .pvleaf b{display:block;padding-top:4px;font-size:2.3rem;line-height:1.05;font-weight:800;color:#18212F}
+#vpatro.pv2 .pvleaf i{display:block;padding:1px 4px 7px;font-style:normal;font-size:.7rem;font-weight:700;color:#5B6B7E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vpatro.pv2 .pvleaf.sm{width:54px;border-radius:13px}#vpatro.pv2 .pvleaf.sm small{font-size:.64rem;padding:2px 3px}#vpatro.pv2 .pvleaf.sm b{font-size:1.45rem;padding-top:2px}#vpatro.pv2 .pvleaf.sm i{font-size:.62rem;padding-bottom:4px}
+html[data-theme=dark] #vpatro.pv2 .pvleaf{background:#1D2A40;box-shadow:0 8px 18px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.08)}html[data-theme=dark] #vpatro.pv2 .pvleaf b{color:#fff}html[data-theme=dark] #vpatro.pv2 .pvleaf i{color:#A9B6C6}
+#vpatro.pv2 .pvhtx{min-width:0;display:grid;gap:2px}
+#vpatro.pv2 .pvhtx em{font-style:normal;font-size:.78rem;font-weight:800;letter-spacing:.04em;color:var(--pvac);text-transform:uppercase}
+html:root body #vpatro.pv2 .pvhtx h2{margin:0;font-size:1.45rem;line-height:1.25;font-weight:800;letter-spacing:0}
+#vpatro.pv2 .pvhtx p{margin:0;font-size:.92rem;color:var(--slate)}
+#vpatro.pv2 .pvhol{justify-self:start;display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:3px 10px;border-radius:99px;font-size:.82rem;font-weight:700;color:var(--pvred);background:color-mix(in srgb,var(--pvred) 12%,transparent)}
+#vpatro.pv2 .pvsun{margin-top:8px;color:var(--ink)}
+#vpatro.pv2 .pvarc{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+#vpatro.pv2 .pvsunl{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:6px;margin-top:-4px}
+#vpatro.pv2 .pvsunl>span{display:grid;gap:1px}#vpatro.pv2 .pvsunl>span:last-child{text-align:right}
+#vpatro.pv2 .pvsunl small{font-size:.74rem;color:var(--slate)}#vpatro.pv2 .pvsunl b{font-size:.95rem;font-weight:800;font-variant-numeric:tabular-nums}
+#vpatro.pv2 .pvnow{text-align:center}#vpatro.pv2 .pvnow b{font-size:1.25rem!important}
+/* month card header */
+html:root body #vpatro.pv2 .ptools{position:static;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;margin:0;padding:0;border:0!important;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:root body #vpatro.pv2 .ptools::after{content:none}
+html:root body #vpatro.pv2 .ptools h2{order:0;grid-column:2;margin:0;text-align:center;font-size:1.35rem;line-height:1.2;font-weight:800;min-width:0;width:auto}
+html:root body #vpatro.pv2 .ptools h2 small{display:block;margin-top:2px;font-size:.8rem;font-weight:600;color:var(--slate)}
+html:root body #vpatro.pv2 :is(#pprev,#pnext){order:0;grid-row:1;width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--pvg);border:1px solid var(--pvb);box-shadow:var(--pvh),0 4px 12px rgba(14,42,71,.08);color:var(--ink);cursor:pointer}
+html:root body #vpatro.pv2 #pprev{grid-column:1}html:root body #vpatro.pv2 #pnext{grid-column:3}
+html:root body #vpatro.pv2 .pvctl,html:root body #vpatro.pv2 .ptools>#ptoday{grid-row:2}
+html:root body #vpatro.pv2 #ptoday{order:0;grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:99px;font-weight:700;background:var(--pvg);border:1px solid var(--pvb);color:var(--pvac)}
+html:root body #vpatro.pv2 :is(#pcal,#pview){order:0;grid-row:2;margin:0;display:inline-flex;padding:3px;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent);border:0;gap:2px}
+html:root body #vpatro.pv2 #pcal{grid-column:1/-1;justify-self:center}html:root body #vpatro.pv2 #pview{grid-column:1/-1;justify-self:end}
+html:root body #vpatro.pv2 :is(#pcal,#pview) button{min-height:34px;padding:4px 12px;border-radius:99px;border:0;background:none;color:var(--slate);font-weight:700}
+html:root body #vpatro.pv2 :is(#pcal,#pview) button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(14,42,71,.16)}
+html[data-theme=dark] body #vpatro.pv2 :is(#pcal,#pview) button[aria-pressed=true]{background:#2A3B57;color:#fff}
+/* the month */
+html:root body #vpatro.pv2 #pgrid{display:flex;flex-direction:column;gap:14px}
+html:root body #vpatro.pv2 .pmonth{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px!important;padding:10px 8px;border-left:1px solid var(--pvb)!important;border-top:1px solid var(--pvb)!important}
+html:root body #vpatro.pv2 .pmonth .pwh{background:none!important;border:0!important;padding:2px 0 6px;font-size:.76rem;font-weight:800;color:var(--slate);text-transform:none;letter-spacing:0}
+html:root body #vpatro.pv2 .pmonth .pwh.hol{color:var(--pvred)!important}
+html:root body #vpatro.pv2 .pmonth>div:empty{background:none!important;border:0!important}
+html:root body #vpatro.pv2 .pday{min-height:58px;padding:8px 2px 12px!important;border:0!important;border-radius:14px!important;background:color-mix(in srgb,var(--surface) 70%,transparent)!important;box-shadow:none!important;align-items:center;justify-content:center;overflow:hidden}
+html:root body #vpatro.pv2 .pday .pbig{font-size:1.3rem;font-weight:700;color:var(--ink)}
+html:root body #vpatro.pv2 .pday .psmall{position:absolute;top:4px!important;right:6px;bottom:auto!important;font-size:.64rem;color:var(--slate)}
+html:root body #vpatro.pv2 .pday.hol{background:color-mix(in srgb,var(--pvred) 7%,transparent)!important}
+html:root body #vpatro.pv2 .pday.hol:not(.today) .pbig{color:var(--pvred)!important}
+html:root body #vpatro.pv2 .pday .pmarks{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:2px}
+html:root body #vpatro.pv2 .pday .hdot{width:5px;height:5px;margin:0}
+html:root body #vpatro.pv2 .pday .pbands{position:absolute;left:8px;right:8px;bottom:2px;display:flex;gap:2px}
+html:root body #vpatro.pv2 .pday .pbands .band{flex:1;height:3px!important;border-radius:2px;opacity:.75}
+html:root body #vpatro.pv2 .pday .pholn,html:root body #vpatro.pv2 .pday .pplus{display:none}
+html:root body #vpatro.pv2 .pday.today,html:root body #vpatro.pv2 .pday.today:hover{background:linear-gradient(160deg,#13867F,#0B6E69)!important;box-shadow:0 6px 16px rgba(11,110,105,.35)!important}
+html:root body #vpatro.pv2 .pday.today .pbig,html:root body #vpatro.pv2 .pday.today .psmall{color:#fff!important}
+html:root body #vpatro.pv2 .pday.sel:not(.today){box-shadow:inset 0 0 0 2px var(--pvac)!important}
+html:root body #vpatro.pv2 .pday:hover:not(.today){background:color-mix(in srgb,var(--pvac) 10%,transparent)!important}
+html:root body #vpatro.pv2 .pmonth>.pfest{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:2px 0 0;border:0!important;background:none!important}
+html:root body #vpatro.pv2 .pfb{background:color-mix(in srgb,var(--pvred) 12%,transparent)!important;color:var(--pvred)!important;border:0!important;border-radius:99px;font-size:.66rem}
+/* the week */
+html:root body #vpatro.pv2 .pweek{padding:6px;display:grid;gap:4px}
+html:root body #vpatro.pv2 .pwrow{border:0;border-radius:16px;background:color-mix(in srgb,var(--surface) 70%,transparent);padding:10px 12px}
+html:root body #vpatro.pv2 .pwrow.today{box-shadow:inset 0 0 0 2px var(--pvac)}
+/* seasons */
+html:root body #vpatro.pv2 .pvseas{padding:14px 14px 12px}
+html:root body #vpatro.pv2 :is(.pvseas,.pvup) h3{margin:0 0 10px;font-size:1.02rem;font-weight:800}
+#vpatro.pv2 .pvseas ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#vpatro.pv2 .pvseas li{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--k) 18%,transparent),color-mix(in srgb,var(--k) 4%,transparent))}
+#vpatro.pv2 .pvsic{flex:0 0 auto;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--k);background:color-mix(in srgb,var(--k) 16%,var(--surface))}
+html[data-theme=dark] #vpatro.pv2 .pvsic svg [fill="#fff"]{fill:#1D2A40}
+#vpatro.pv2 .pvseas li>span:last-child{display:grid;gap:1px;min-width:0}#vpatro.pv2 .pvseas li b{font-size:.95rem}#vpatro.pv2 .pvseas li small{font-size:.8rem;color:var(--slate)}
+#vpatro.pv2 .pvprep{display:inline-flex;gap:6px;margin-top:10px;font-weight:700;color:var(--pvac)!important;text-decoration:none!important}
+/* upcoming holidays: a row that scrolls sideways on a phone */
+html:root body #vpatro.pv2 .pvup{padding:14px 0 12px 14px}
+#vpatro.pv2 .pvupl{list-style:none;margin:0;padding:2px 14px 6px 0;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#vpatro.pv2 .pvupl::-webkit-scrollbar{display:none}
+#vpatro.pv2 .pvupl li{flex:0 0 auto;scroll-snap-align:start}
+#vpatro.pv2 .pvupb{display:flex;align-items:center;gap:10px;width:200px;height:100%;padding:8px 12px 8px 8px;border-radius:18px;border:1px solid var(--pvb);background:color-mix(in srgb,var(--surface) 70%,transparent);font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+#vpatro.pv2 .pvupt{display:grid;gap:2px;min-width:0}#vpatro.pv2 .pvupt b{font-size:.92rem;line-height:1.3}#vpatro.pv2 .pvupt span{font-size:.78rem;font-weight:700;color:var(--pvac)}
+/* key, download, notes */
+html:root body #vpatro.pv2 #plegend{order:5;margin:0}
+#vpatro.pv2 .pvkey{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 14px;font-size:.8rem;color:var(--slate);border-radius:18px!important}
+#vpatro.pv2 .pvkey>span{display:inline-flex;align-items:center;gap:6px}
+#vpatro.pv2 .pvkey .hdot{width:7px;height:7px;margin:0}
+#vpatro.pv2 :is(.pvkh,.pvkt){display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:8px;font-size:.8rem}
+#vpatro.pv2 .pvkh{color:var(--pvred);background:color-mix(in srgb,var(--pvred) 10%,transparent)}#vpatro.pv2 .pvkt{color:#fff;background:#0B6E69}
+#vpatro.pv2 .pvkb{width:22px;height:4px;border-radius:2px;background:#6B7A90}
+html:root body #vpatro.pv2 .pics{display:block;margin:14px 0 0}
+html:root body #vpatro.pv2 .pics .btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;background:var(--pvg);border:1px solid var(--pvb);box-shadow:var(--pvh);color:var(--ink)}
+#vpatro.pv2 .pvsrc{margin:4px 0 0;padding-left:18px}#vpatro.pv2 .pvsrc li{margin:2px 0}
+/* the day sheet */
+html:root body #vpatro.pv2 .ppanel{border-radius:26px 26px 0 0;background:var(--surface)}
+/* a wide screen: today and the holidays on the left, the month on the right */
+@media(min-width:960px){
+  html:root body #vpatro.pv2 .playout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
+  html:root body #vpatro.pv2 .pside{display:grid;gap:16px;position:static;background:none!important;border:0!important;box-shadow:none!important;padding:0}
+  html:root body #vpatro.pv2 .pmain{display:grid;gap:16px;background:none!important;border:0!important;box-shadow:none!important;padding:0}
+  html:root body #vpatro.pv2 .ptools{grid-template-columns:48px 1fr 48px auto auto auto;row-gap:0}
+  html:root body #vpatro.pv2 .ptools h2{text-align:left;font-size:1.6rem;padding-left:6px}
+  html:root body #vpatro.pv2 #pprev{grid-column:1}html:root body #vpatro.pv2 .ptools h2{grid-column:2}html:root body #vpatro.pv2 #pnext{grid-column:3}
+  html:root body #vpatro.pv2 :is(#ptoday,#pcal,#pview){grid-row:1;justify-self:auto}
+  html:root body #vpatro.pv2 #ptoday{grid-column:4}html:root body #vpatro.pv2 #pcal{grid-column:5}html:root body #vpatro.pv2 #pview{grid-column:6}
+  html:root body #vpatro.pv2 .pmonth{padding:14px 12px;gap:6px!important}
+  html:root body #vpatro.pv2 .pday{min-height:92px;align-items:flex-start;justify-content:flex-start;padding:10px 10px 14px!important}
+  html:root body #vpatro.pv2 .pday .pbig{font-size:1.6rem}
+  html:root body #vpatro.pv2 .pday .psmall{top:10px!important;right:10px;font-size:.72rem}
+  html:root body #vpatro.pv2 .pday .pholn{display:block;margin-top:4px;max-width:100%;font-size:.7rem;font-weight:700;line-height:1.25;color:var(--pvred);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html:root body #vpatro.pv2 .pday.today .pholn{color:#fff}
+  html:root body #vpatro.pv2 .pday .pmarks{justify-content:flex-start;left:10px;bottom:9px}
+  html:root body #vpatro.pv2 .pvup{padding:14px}
+  #vpatro.pv2 .pvupl{flex-direction:column;overflow:visible;padding:0;gap:8px}
+  #vpatro.pv2 .pvupb{width:100%}
+  html:root body #vpatro.pv2 #plegend,html:root body #vpatro.pv2 .pics,html:root body #vpatro.pv2 .pinfo{margin-left:360px}
+}
