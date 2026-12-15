@@ -79,11 +79,11 @@
       srcs, L(RD.as_of_ne, RD.as_of_en), "gdroads gdfull"); };
   /* Road status at a glance: how many route sections are in each official state */
   B.roadstat = (D) => { const rs = D.roads.routes || [], c = {}; rs.forEach((r) => { const k = r.status in G.ROADST ? r.status : "none"; c[k] = (c[k] || 0) + 1; });
-    const COL = { open: "#16a34a", oneway: "#f59e0b", blocked: "#dc2626", none: "#86D8A0" }, tot = rs.length || 1, names = (k) => rs.filter((r) => r.status === k).map((r) => L(r.name_ne, r.name_en)), KS = ["blocked", "oneway", "open", "none"];
+    const COL = { open: "#16a34a", oneway: "#f59e0b", blocked: "#dc2626", none: "#86D8A0" }, tot = rs.length || 1, names = (k) => rs.filter((r) => r.status === k).map((r) => L(r.name_ne, r.name_en)), KS = ["blocked", "oneway", "open", "none"].filter((k) => k !== "none" || c.none);
     const t = (k) => `<div class="rst rst-${k}" style="--c:${COL[k]}"><b>${N(c[k] || 0)}</b><span>${L(...G.ROADST[k])}</span>${(k === "blocked" || k === "oneway") && c[k] ? `<small>${E(names(k).slice(0, 2).join("; "))}${c[k] > 2 ? " +" + N(c[k] - 2) : ""}</small>` : ""}</div>`;
     return `<div class="gdc gdfull rstc"><div class="rsts">${KS.map(t).join("")}</div>
       <div class="rstbar" role="img" aria-label="${E(KS.map((k) => L(...G.ROADST[k]) + " " + N(c[k] || 0)).join(", "))}">${KS.map((k) => (c[k] ? `<i style="width:${(c[k] / tot * 100).toFixed(2)}%;background:${COL[k]}"></i>` : "")).join("")}</div>
-      <p class="gdnote">${L(`गतिको सडक तथ्याङ्कका ${N(rs.length)} मार्ग खण्ड। "पुष्टि छैन" भनेको आधिकारिक स्थिति नआएको हो, खुला भनिएको होइन।`, `${rs.length} route sections in Gati's road data. "Not confirmed" means no official status has been published, not that the road is open.`)} · ${L(D.roads.as_of_ne, D.roads.as_of_en)}</p></div>`; };
+      <p class="gdnote">${L(`गतिको सडक तथ्याङ्कका ${N(rs.length)} मार्ग खण्ड।`, `${rs.length} route sections in Gati's road data.`)} · ${L(D.roads.as_of_ne, D.roads.as_of_en)}</p></div>`; };
   /* Fuel prices as NOC publishes them; the trip-cost calculator sits lower on the same page */
   B.fuel = (D) => { const F = D.fuel; if (!F || !F.groups) return ""; const g0 = F.groups[0], day = G.npt(F.effective + "T00:00:00" + G.tzIso).split(" · ")[0];
     const big = (k, ne, en) => `<div class="fpt"><span>${L(ne, en)}</span><b>${L("रु.", "Rs")} ${N(g0.price[k].toFixed(g0.price[k] % 1 ? 1 : 0))}</b><small>${L("प्रति लिटर", "per litre")}</small></div>`;

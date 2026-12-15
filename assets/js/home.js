@@ -179,7 +179,7 @@
     document.querySelectorAll(".lchip").forEach((b) => b.setAttribute("aria-pressed", layersOn[b.dataset.layer]));
     $("mapLegend").innerHTML = `<ul>${G.SEVORDER.map((s) => `<li><span class="sw" style="background:${G.SEVCOLOR[s]}"></span>${G.esc(ne() ? G.SEV[s][0] : G.SEV[s][1])}</li>`).join("")}
       <li><span class="sw sw-exp"></span>${T("म्याद सकिएको", "Expired")}</li></ul>
-      <ul>${["open", "oneway", "closed", "none"].map((s) => `<li><span class="ln ln-${s}" style="--c:${RC[s]}"></span>${G.esc(rw(s))}</li>`).join("")}
+      <ul>${["open", "oneway", "closed", "none"].filter((s) => s !== "none" || roads.routes.some((r) => r.status === "none")).map((s) => `<li><span class="ln ln-${s}" style="--c:${RC[s]}"></span>${G.esc(rw(s))}</li>`).join("")}
       <li><span class="mk mk-gauge mk-below mini">💧</span>${T("नदी मापन केन्द्र", "River gauge")}</li></ul>`;
     $("mapNote").innerHTML = T(`नक्सामा जुनसुकै चिह्न, सडक वा जिल्ला थिच्नुहोस्: सार देखिन्छ। सडक: ${G.esc(roads.as_of_ne)}। ${G.esc(roads.rule_ne)} ${G.esc(roads.geometry_note_ne)} जिल्लाको सीमा मोटामोटी मात्र। यो नक्सामा बाहिरी टाइल सर्भर छैन — सबै डेटा यही साइटबाट आउँछ।`,
       `Tap any icon, road or district for a summary. Roads: ${G.esc(roads.as_of_en)}. ${G.esc(roads.rule_en)} ${G.esc(roads.geometry_note_en)} District outlines are simplified. This map uses no outside tile server; all map data is served from this site.`);
@@ -256,7 +256,7 @@
       tile("⚠", T("चालु सूचना", "Active alerts"), G.num(act.length), act.length ? act.map((a) => G.esc(T(hz(a.hazard)[0], hz(a.hazard)[1]))).filter((v, i, s) => s.indexOf(v) === i).join(" · ") : T("अहिले केही छैन", "None right now"), act.some((a) => ["Extreme", "Severe"].includes(a.severity)) ? "hot" : "") +
       tile("🌦", T("मौसम", "Weather"), wx && !wx.expired ? T("अधिकांश ठाउँमा सफा", "Mostly fair") : T("पुष्टि भएको छैन", "Not confirmed"), wx && !wx.expired ? G.esc(T("कोशी र गण्डकीका हिमालमा एक–दुई ठाउँमा हल्का वर्षा/हिमपात", "Light rain/snow at a few spots in the Koshi and Gandaki mountains")) + ` · ${G.trustChip(wx.trust)}` : "") +
       tile("💧", T("नदी", "Rivers"), T(`${G.num(below)}/${G.num(gauges.gauges.length)} सतर्कता तहमुनि`, `${below}/${gauges.gauges.length} below alert`), G.esc(T(gauges.as_of_ne, gauges.as_of_en)), below === gauges.gauges.length ? "ok" : "hot") +
-      tile("🛣", T("मुख्य सडक", "Main roads"), T(`${G.num(rc.open || 0)} खुला`, `${rc.open || 0} open`), T(`${G.num(rc.closed || 0)} बन्द · ${G.num(rc.oneway || 0)} एकतर्फी · ${G.num(rc.none || 0)} पुष्टि भएन`, `${rc.closed || 0} blocked · ${rc.oneway || 0} one-way · ${rc.none || 0} not confirmed`)) +
+      tile("🛣", T("मुख्य सडक", "Main roads"), T(`${G.num(rc.open || 0)} खुला`, `${rc.open || 0} open`), T(`${G.num(rc.closed || 0)} बन्द · ${G.num(rc.oneway || 0)} एकतर्फी${rc.none ? ` · ${G.num(rc.none)} पुष्टि भएन` : ""}`, `${rc.closed || 0} blocked · ${rc.oneway || 0} one-way${rc.none ? ` · ${rc.none} not confirmed` : ""}`)) +
       tile("🚧", T("अन्य सडक अवरोध", "Other road blockages"), G.num(roadAlerts.length), roadAlerts.map((a) => G.esc(a.info[G.lang].headline.split(":")[0])).join(" · ") || T("प्रहरीको सूचीमा छैन", "None on the Police list")) +
       `</div>`;
   }
@@ -318,7 +318,7 @@
     // road status: 100% stacked bar
     const rc = roads.routes.reduce((m, r) => ((m[r.status] = (m[r.status] || 0) + 1), m), {}), tot = roads.routes.length;
     { const ord = { open: 0, oneway: 1, blocked: 2, none: 3 }, segs = [...roads.routes].sort((a, b) => (ord[a.status] ?? 3) - (ord[b.status] ?? 3)).map((r) => ({ st: r.status in ord ? r.status : "none", t: (ne() ? r.name_ne : r.name_en) + ": " + T(...(G.ROADST[r.status] || G.ROADST.none)) }));
-    $("cRoads").innerHTML = G.roadLegend(rc) + `<div class="rdbig" id="rdbig">${G.roadStrip(segs, ["open", "oneway", "blocked", "none"].map((k) => T(...G.ROADST[k]) + " " + G.num(String(rc[k] || 0))).join(", "))}</div>
+    $("cRoads").innerHTML = G.roadLegend(rc) + `<div class="rdbig" id="rdbig">${G.roadStrip(segs, ["open", "oneway", "blocked", "none"].filter((k) => k !== "none" || rc.none).map((k) => T(...G.ROADST[k]) + " " + G.num(String(rc[k] || 0))).join(", "))}</div>
       <p class="meta">${T(`${G.num(tot)} मुख्य मार्ग · ${G.esc(roads.as_of_ne)} सम्मको अवस्था। पुरानो हुन सक्छ; यात्रा अघि प्रहरीसँग बुझ्नुहोस्।`, `${tot} main routes · status as of ${G.esc(roads.as_of_en)}. May be out of date; check with the police before travelling.`)}</p>`;
       const rb = $("rdbig"); if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) rb.classList.add("rdin"); else { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { rb.classList.add("rdin"); io.disconnect(); } }, { threshold: 0.2 }); io.observe(rb); } }
     const tc = cnt((a) => a.trust);

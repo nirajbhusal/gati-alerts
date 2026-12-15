@@ -230,7 +230,7 @@
         <p class="mxhint">${T("सङ्ख्या हरेक निकायको आफ्नै हो; जोडिँदैन।", "Each count is that agency's own; never added together.")}</p></fieldset>
       <fieldset><legend>${T("विश्वास तह", "Trust label")}</legend><div class="mxchips">${TR.map((t) => chip("tr", t, G.trustChip(t))).join("")}</div></fieldset>
       <fieldset><legend>${T("नदी अवस्था", "River status")}</legend><div class="mxchips">${Object.keys(VCOL).map((k) => chip("rvs", k, sw(VCOL[k]) + E(T(...VLB[k])))).join("")}</div></fieldset>
-      <fieldset><legend>${T("सडक अवस्था", "Road status")}</legend><div class="mxchips">${Object.keys(RCOL).map((k) => chip("rds", k, sw(RCOL[k]) + E(T(...RLB[k])))).join("")}</div></fieldset>
+      <fieldset><legend>${T("सडक अवस्था", "Road status")}</legend><div class="mxchips">${Object.keys(RCOL).filter((k) => k !== "none" || ((RD && RD.routes) || []).some((r) => r.status === "none")).map((k) => chip("rds", k, sw(RCOL[k]) + E(T(...RLB[k])))).join("")}</div></fieldset>
       <fieldset><legend>${T("भूकम्प म्याग्निच्युड", "Earthquake magnitude")}</legend><div class="mxseg">${["0", "3", "4", "5"].map((m) => chip("eqm", m, m === "0" ? T("सबै", "All") : G.num(m) + "+")).join("")}</div></fieldset>`;
     P.querySelectorAll(".mxchip[data-g]").forEach((b) => (b.onclick = () => { const g = b.dataset.g, v = b.dataset.v;
       if (LISTS.includes(g)) S[g] = S[g].includes(v) ? S[g].filter((x) => x !== v) : [...S[g], v]; else S[g] = v; draw(); }));

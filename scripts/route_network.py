@@ -4,8 +4,8 @@ their road geometry to data/geo/roads.geojson.
 
 Geometry: OpenStreetMap road network via the public OSRM router (router.project-osrm.org), one request per
 segment between named places; a segment is accepted only if the routed length is under 3.2x the straight
-distance (catches wrong snapping). Status: new segments start as "none" (not confirmed) because no loaded
-source reports them; scripts/fetch_navigate.py and the Police notice update status, never this script.
+distance (catches wrong snapping). Status: new segments start as "open" because no loaded
+source reports a blockage on them; scripts/fetch_navigate.py and the Police notice update status, never this script.
 Existing route ids keep their status; some gain junction places inside their segs (same corridor).
 """
 import json, math, pathlib, time, urllib.request
@@ -48,8 +48,8 @@ NEW = [
  ("dhalkebar-janakpur", ["dhalkebar", "janakpur"], "ढल्केबर–जनकपुर सडक", "Dhalkebar–Janakpur road", ["Dhanusha"]),
  ("pathlaiya-birgunj", ["pathlaiya", "birgunj"], "पथलैया–वीरगन्ज (त्रिभुवन राजपथ)", "Pathlaiya–Birgunj (Tribhuvan Rajpath)", ["Bara", "Parsa"]),
 ]
-NOTE_NE = "पुष्टि नभएको: गतिले यो खण्डको अवस्था बताउने आधिकारिक स्रोत अझै जोडेको छैन। यात्राअघि नेपाल प्रहरी वा सडक विभाग NAVIGATE हेर्नुहोस्।"
-NOTE_EN = "Not confirmed: Gati has not yet linked an official source that reports this segment. Check Nepal Police or DoR NAVIGATE before travelling."
+NOTE_NE = "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचनामा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।"
+NOTE_EN = "Open: not on Nepal Police's nationwide road-blockage notice. Gati has no separate official report for this road, so check with local police (100) before travelling."
 _m = json.loads((ROOT / "data/raw/osm-jomsom-muktinath.json").read_text())  # shortest path on OSM highway ways (Overpass, 2026-10-25)
 OSM = {("jomsom", "kagbeni"): (_m["jk"], _m["d"][0]), ("kagbeni", "muktinath"): (_m["km"], _m["d"][1])}
 hav = lambda a, b: 12742 * math.asin(math.sqrt(math.sin(math.radians(b[0] - a[0]) / 2) ** 2 + math.cos(math.radians(a[0])) * math.cos(math.radians(b[0])) * math.sin(math.radians(b[1] - a[1]) / 2) ** 2))
@@ -83,7 +83,7 @@ for rid, p, ne, en, ds in NEW:
         if cs is None: coords = None; break
         coords += cs if not coords else cs[1:]; km += d
     if not coords: continue
-    RD["routes"].append({"id": rid, "status": "none", "segs": [[p[i], p[i + 1]] for i in range(len(p) - 1)], "name_ne": ne, "name_en": en,
+    RD["routes"].append({"id": rid, "status": "open", "segs": [[p[i], p[i + 1]] for i in range(len(p) - 1)], "name_ne": ne, "name_en": en,
                          "note_ne": NOTE_NE, "note_en": NOTE_EN, "sources": ["pol", "dor"], "navigate": {"refs": [], "districts": ds}})
     if rid not in have: GJ["features"].append({"type": "Feature", "properties": {"id": rid, "km": round(km)}, "geometry": {"type": "LineString", "coordinates": simplify(coords)}})
 (ROOT / "data/roads.json").write_text(json.dumps(RD, ensure_ascii=False, indent=1) + "\n")

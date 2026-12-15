@@ -128,7 +128,6 @@
       const slopeIds = new Set(["prithvi"]);
       const rowNote = (g) => {
         if (slopeIds.has(g.rt.id)) return T("घोप्टे भिर कात्तिक २४ (१० नोभेम्बर) बिहान ७:४५ मा दुवै दिशामा सुचारु (चितवन जिल्ला प्रहरी)। उही भीर कात्तिक २३ मा दुई पटक खसेकाले यात्रा अघि १०० मा बुझ्नुहोस्।", "Ghopte Bhir reopened both ways at 7:45 AM on 10 Nov (Chitwan District Police). The same slope failed twice on 9 Nov; check 100 before travelling.") + " · " + EN.fmtKm(g.km);
-        if (g.rt.id === "rapti") return T("आधिकारिक स्थिति पुष्टि भएको छैन; यात्रा अघि प्रहरी वा सडक विभाग NAVIGATE मा बुझ्नुहोस्।", "Official status not confirmed; check police or DoR NAVIGATE before travelling.") + " · " + EN.fmtKm(g.km);
         return T(g.rt.name_ne, g.rt.name_en) + " · " + EN.fmtKm(g.km);
       };
 

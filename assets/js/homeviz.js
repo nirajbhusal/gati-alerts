@@ -61,7 +61,7 @@
     /* 3. roads Gati follows, by status */
     if (rd && rd.routes) { const c = (s) => rd.routes.filter((r) => r.status === s).length, blocked = c("blocked"), one = c("oneway"), open = c("open"), none = c("none");
       cards.push(V.card({ title: T("मुख्य सडक", "Main roads"), href: R + "roads/", more: T("सडक", "Roads"),
-        body: V.road([{ n: blocked, label: T("अवरुद्ध", "Blocked"), color: "#D93025" }, { n: one, label: T("एकतर्फी", "One-way"), color: "#F28C1E" }, { n: open, label: T("खुला पुष्टि भएको", "Confirmed open"), color: "#2E8B57" }, { n: none, label: T("कुनै रिपोर्ट छैन", "No report"), color: "#C9D3DF" }]),
+        body: V.road([{ n: blocked, label: T("अवरुद्ध", "Blocked"), color: "#D93025" }, { n: one, label: T("एकतर्फी", "One-way"), color: "#F28C1E" }, { n: open, label: T("खुला", "Open"), color: "#2E8B57" }, { n: none, label: T("कुनै रिपोर्ट छैन", "No report"), color: "#C9D3DF" }].filter((x, i) => i < 3 || x.n)),
         say: blocked ? T(N(blocked) + " खण्ड अवरुद्ध।", blocked + (blocked === 1 ? " section is blocked." : " sections are blocked.")) : one ? T("कुनै खण्ड पूर्ण अवरुद्ध छैन; " + N(one) + " एकतर्फी।", "No section is fully blocked; " + one + (one === 1 ? " is" : " are") + " one-way.") : T("गतिले हेरेका सडकमा अवरोधको रिपोर्ट छैन।", "No blockage is reported on the roads Gati follows."),
         source: T("नेपाल प्रहरी र सडक विभाग", "Nepal Police and Department of Roads"), url: R + "roads/", time: E(T(rd.as_of_ne, rd.as_of_en)) })); }
     /* 3b. earthquakes in the last 30 days, each agency named on its own bar */

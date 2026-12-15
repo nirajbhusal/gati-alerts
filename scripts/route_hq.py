@@ -4,7 +4,7 @@ when OSM has a road, a corridor to the network. Same method as route_network.py:
 length under 3.5x straight distance, both ends snapped within 2 km of the HQ point, and at least 97% of the line
 inside Nepal (catches routes that leave the country). HQ points: Nominatim (OSM) search, accepted only if the
 point lies in that district's COD-AB polygon. HQs that fail get "noroad": true and are listed, never a road.
-New corridors start as "none" (not confirmed).
+New corridors start as "open" (no blockage reported); check them against the Police notice when adding.
 """
 import json, math, pathlib, time, urllib.request, urllib.parse
 from shapely.geometry import shape, Point, LineString
@@ -117,9 +117,9 @@ for dist, nid, ne, en, q, anchor in HQ:
     if why:
         N[nid].update(noroad=True, noroad_why=why); noroad.append((nid, why)); continue
     rid = f"hq-{nid}"
-    RD["routes"].append({"id": rid, "status": "none", "segs": [[anchor, nid]], "name_ne": f"{N[anchor]['ne']}–{ne} सडक", "name_en": f"{N[anchor]['en']}–{en} road",
-        "note_ne": "पुष्टि नभएको: गतिले यो खण्डको अवस्था बताउने आधिकारिक स्रोत अझै जोडेको छैन। यात्राअघि नेपाल प्रहरी वा सडक विभाग NAVIGATE हेर्नुहोस्।",
-        "note_en": "Not confirmed: Gati has not yet linked an official source that reports this segment. Check Nepal Police or DoR NAVIGATE before travelling.",
+    RD["routes"].append({"id": rid, "status": "open", "segs": [[anchor, nid]], "name_ne": f"{N[anchor]['ne']}–{ne} सडक", "name_en": f"{N[anchor]['en']}–{en} road",
+        "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचनामा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+        "note_en": "Open: not on Nepal Police's nationwide road-blockage notice. Gati has no separate official report for this road, so check with local police (100) before travelling.",
         "sources": ["pol", "dor"], "navigate": {"refs": [], "districts": []}})
     if rid not in have: GJ["features"].append({"type": "Feature", "properties": {"id": rid, "km": round(km)}, "geometry": {"type": "LineString", "coordinates": simplify(cs)}})
     print("ok", nid, round(km), "km")
