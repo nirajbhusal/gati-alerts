@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-15",
- "as_of_ne": "डिसेम्बर १५, राति ११:१० देखि राति ११:३० NPT बीचको पठन",
- "as_of_en": "15 Dec, readings 11:10 PM to 11:30 PM NPT",
+ "as_of": "2026-12-16",
+ "as_of_ne": "डिसेम्बर १६, साँझ ५:३० देखि साँझ ६:०० NPT बीचको पठन",
+ "as_of_en": "16 Dec, readings 5:30 PM to 6:00 PM NPT",
  "source_ne": "जल तथा मौसम विज्ञान विभाग, नदी निगरानी, dhm.gov.np/hydrology/river-watch",
  "source_en": "Dept. of Hydrology and Meteorology, river watch, dhm.gov.np/hydrology/river-watch",
  "url": "https://dhm.gov.np/hydrology/river-watch",
@@ -15,10 +15,10 @@
     27.71,
     84.43
    ],
-   "level": 3.08,
+   "level": 3.01,
    "warning": 7.3,
    "danger": 9.0,
-   "t": "2026-12-15T23:10+05:45",
+   "t": "2026-12-16T17:30+05:45",
    "trend": "steady"
   },
   {
@@ -30,10 +30,10 @@
     28.65,
     81.29
    ],
-   "level": 3.6,
+   "level": 3.57,
    "warning": 10.0,
    "danger": 10.8,
-   "t": "2026-12-15T23:30+05:45",
+   "t": "2026-12-16T18:00+05:45",
    "trend": "steady"
   },
   {
@@ -45,10 +45,10 @@
     26.71,
     87.88
    ],
-   "level": 2.23,
+   "level": 2.25,
    "warning": 3.8,
    "danger": 4.3,
-   "t": "2026-12-15T23:30+05:45",
+   "t": "2026-12-16T17:50+05:45",
    "trend": "steady"
   },
   {
@@ -63,7 +63,7 @@
    "level": 2.08,
    "warning": 5.5,
    "danger": 6.8,
-   "t": "2026-12-15T23:20+05:45",
+   "t": "2026-12-16T17:50+05:45",
    "trend": "steady"
   },
   {
@@ -75,13 +75,13 @@
     29.17,
     80.26
    ],
-   "level": 3.49,
+   "level": 3.33,
    "warning": 6.8,
    "danger": 8.0,
-   "t": "2026-12-15T23:10+05:45",
+   "t": "2026-12-16T17:40+05:45",
    "trend": "steady"
   }
  ],
- "as_of_iso": "2026-12-15T23:30+05:45",
- "checked": "2026-12-16T06:55:21+05:45"
+ "as_of_iso": "2026-12-16T18:00+05:45",
+ "checked": "2026-12-16T18:08:33+05:45"
 }
