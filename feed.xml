@@ -4,12 +4,25 @@
   <id>https://gatialerts.com/atom.xml</id>
   <title>गति (Gati) — relayed CAP 1.2 alerts</title>
   <subtitle>सही सूचना, सही समयमा । / The right alert, right on time. Gati relays and verifies official notices.</subtitle>
-  <updated>2026-12-15T03:55:04+00:00</updated>
+  <updated>2026-12-16T03:42:02+00:00</updated>
   <link href="https://gatialerts.com/atom.xml" rel="self"/>
   <link href="https://gatialerts.com/" rel="alternate"/>
   <author>
     <name>Gati (Niraj Bhusal, maintainer)</name>
   </author>
+  <entry>
+    <id>np.gati.dhm-5day-bulletin-2026-12-16-0800</id>
+    <title>DHM: no weather warning anywhere in Nepal for all five days, Poush 1 to Poush 5 (16 to 20 Dec)</title>
+    <updated>2026-12-16T09:26:00+05:45</updated>
+    <published>2026-12-16T09:26:00+05:45</published>
+    <summary>[Official] Minor · Department of Hydrology and Meteorology (DHM), Meteorological Forecasting Division · relayed by Gati · expires 2026-12-20T23:59:00+05:45</summary>
+    <link href="https://gatialerts.com/cap/np.gati.dhm-5day-bulletin-2026-12-16-0800.xml" rel="alternate" type="application/cap+xml"/>
+    <link href="https://gatialerts.com/alerts/np.gati.dhm-5day-bulletin-2026-12-16-0800/" rel="related" type="text/html"/>
+    <link href="https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12516" rel="via"/>
+    <author>
+      <name>hydrology.gov.np</name>
+    </author>
+  </entry>
   <entry>
     <id>np.gati.dhm-5day-bulletin-2026-12-15-0800</id>
     <title>DHM: no weather warning anywhere in Nepal for all five days, Mangsir 29 to Poush 4 (15 to 19 Dec)</title>
