@@ -108,7 +108,7 @@
 
   function draw() { drawNear(); drawMap(); drawCount(); drawLive(); }
   draw();
-  G.json("data/districts.geojson").then((g) => { GEO = g; draw(); return load(); }).then((c) => { FC = c; draw(); }).catch(() => { failed = true; draw(); });
+  G.json("data/districts.geojson").then((g) => { GEO = g; draw(); return load(); }).then((c) => { FC = c; draw(); }).catch((e) => { failed = true; if (/[?&]debug/.test(location.search)) document.title = "ERR " + (e && (e.stack || e.message || e)); draw(); });
   G.json("data/alerts.json").then((d) => { AL = d.alerts || []; drawLive(); }).catch(() => { AL = []; drawLive(); });
   G.onLang(draw); addEventListener("gati:district", drawNear);
 })();
