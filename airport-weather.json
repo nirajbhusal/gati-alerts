@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-17T03:24:13+05:45",
- "reachable": true,
+ "checked": "2026-12-17T07:58:31+05:45",
+ "reachable": false,
  "source_en": "Airport weather report (METAR), via NOAA Aviation Weather Center",
  "source_ne": "विमानस्थलको मौसम प्रतिवेदन (METAR), NOAA Aviation Weather Center मार्फत",
  "asked": [
@@ -49,5 +49,6 @@
    "qnh": 1018,
    "cavok": false
   }
- }
+ },
+ "error": "Expecting value: line 1 column 1 (char 0)"
 }
