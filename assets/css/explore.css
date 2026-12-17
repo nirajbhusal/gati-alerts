@@ -75,7 +75,7 @@ html[data-theme=dark] .xplay{background:#7FD1D8;color:#0B1424}
 .xqs input[type=range]{width:100%;height:40px;accent-color:#7C3AED}
 .xqs .xqticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--slate);margin-top:-4px}
 .xqpick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.xqfig{margin:14px 0 6px;border-radius:18px;background:var(--surface2);padding:8px}.xqfig svg{display:block;width:100%;height:auto}
+.xqfig{margin:14px 0 6px;border-radius:18px;background:var(--surface2);padding:8px}.xqfig svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto}
 .xqsay{font-size:1.15rem;line-height:1.5;margin:10px 0 0}.xqsay b{color:#7C3AED}
-.xqtab{width:100%;border-collapse:collapse;font-size:.95rem}.xqtab th,.xqtab td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}.xqtab td:last-child,.xqtab th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.xqtab{width:100%;border-collapse:collapse;font-size:.95rem}.xqtab th,.xqtab td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}.xqtab td:last-child,.xqtab th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .xqtab tr.me td{font-weight:700;background:var(--surface2)}
