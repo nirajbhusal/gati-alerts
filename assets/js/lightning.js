@@ -23,7 +23,7 @@
   const hm = (ms) => { const d = new Date(ms + G.tzMs); let h = d.getUTCHours(); const mi = String(d.getUTCMinutes()).padStart(2, "0");
     if (G.lang === "ne") return N(`${h}:${mi}`); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return `${h}:${mi} ${ap}`; };
   const dayWord = (ms) => { const a = Math.floor((ms + G.tzMs) / 864e5), b = Math.floor((Date.now() + G.tzMs) / 864e5); return a === b ? T("आज", "today") : a === b + 1 ? T("भोलि", "tomorrow") : ""; };
-  const when = (ms) => `${dayWord(ms)} ${hm(ms)}`.trim();
+  const when = (ms) => (G.lang === "ne" ? `${dayWord(ms)} ${hm(ms)}` : `${hm(ms)} ${dayWord(ms)}`).trim();
 
   function load() {
     try { const c = JSON.parse(sessionStorage.getItem(CKEY) || "null"); if (c && Date.now() - c.at < MAXAGE && c.codes) return Promise.resolve(c); } catch (e) {}
@@ -46,7 +46,7 @@
   const srcLine = () => `<p class="meta">${G.trustChip("Model")} ${T("स्रोत", "Source")}: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>${FC ? " · " + G.npt(new Date(FC.at).toISOString()) : ""}</p>`;
 
   function drawNear() {
-    const box = $("lnear"), code = G.district && G.district.get ? G.district.get() : "", nm = code ? dname(code) : "";
+    const box = $("lnear"); let code = G.district && G.district.get ? G.district.get() : ""; const nm = code ? dname(code) : ""; if (GEO && !nm) code = "";
     const btn = `<button type="button" class="xbtn" id="lpick">${code ? T("जिल्ला फेर्नुहोस्", "Change district") : T("मेरो जिल्ला छान्नुहोस्", "Choose my district")}</button>`;
     let line, cls = "";
     if (!code) line = T("आफ्नो जिल्ला छान्नुहोस्, अनि यहाँ तपाईँको जिल्लाको अवस्था देखिन्छ।", "Choose your district to see the outlook for where you are.");
@@ -108,7 +108,7 @@
 
   function draw() { drawNear(); drawMap(); drawCount(); drawLive(); }
   draw();
-  G.json("data/districts.geojson").then((g) => { GEO = g; draw(); return load(); }).then((c) => { FC = c; draw(); }).catch((e) => { failed = true; if (/[?&]debug/.test(location.search)) document.title = "ERR " + String((e && e.message) || e).replace(/\s+/g, " ").slice(0, 150); draw(); });
+  G.json("data/districts.geojson").then((g) => { GEO = g; draw(); return load(); }).then((c) => { FC = c; draw(); }).catch(() => { failed = true; draw(); });
   G.json("data/alerts.json").then((d) => { AL = d.alerts || []; drawLive(); }).catch(() => { AL = []; drawLive(); });
   G.onLang(draw); addEventListener("gati:district", drawNear);
 })();

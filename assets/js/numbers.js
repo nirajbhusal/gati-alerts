@@ -31,8 +31,10 @@
     if (al) {
       const act = al.filter((a) => a.trust === "Official" && !a.expired && !a.supersededBy && a.msgType !== "Cancel" && Date.parse(a.expires || "2999-01-01") > now && a.hazard !== "earthquake");
       const hit = {}; act.forEach((a) => (a.districts || []).forEach((c) => (hit[c] = 1))); const nd = Object.keys(hit).length, nat = act.filter((a) => !a.districts || !a.districts.length).length;
+      /* a daily bulletin that says "no alert" is filed at the lowest level, so the tile also says how many are above it */
+      const hi = act.filter((a) => a.severity === "Moderate" || a.severity === "Severe" || a.severity === "Extreme").length;
       const src = `${T("गतिले प्रसारण गरेका आधिकारिक सूचना", "Official alerts relayed by Gati")} · ${G.npt(D.al.generated)}`;
-      out.push(tile({ href: "alerts/", c: RED, zero: !act.length, label: T("लागू आधिकारिक सूचना", "Official alerts in force"), value: N(act.length), sub: T(`${N(act.length - nat)} जिल्ला तोकिएका · ${N(nat)} देशभरका`, `${act.length - nat} naming districts · ${nat} nationwide`), src }));
+      out.push(tile({ href: "alerts/", c: RED, zero: !act.length, label: T("लागू आधिकारिक सूचना", "Official alerts in force"), value: N(act.length), sub: T(`${N(hi)} ले तयार रहन वा कदम चाल्न भन्छन् · ${N(nat)} देशभरका`, `${hi} ask you to prepare or act · ${nat} nationwide`), src }));
       out.push(tile({ href: "map/", c: RED, zero: !nd, label: T("सूचनामा नाम परेका जिल्ला", "Districts named in an alert"), value: `${N(nd)}<small> / ${N(77)}</small>`, sub: nd ? "" : T("अहिले कुनै जिल्लाको नाम छैन", "No district is named right now"), src }));
     }
     if (D.rd && D.rd.routes) { const rs = D.rd.routes, b = rs.filter((r) => r.status === "blocked").length, o = rs.filter((r) => r.status === "oneway").length, timed = (D.marks || []).filter((m) => m.win).length;

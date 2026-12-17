@@ -19,7 +19,9 @@
     if (evt) { const e = EVT.find((x) => x[0] === evt); t0 = Date.parse(e[3]); t1 = Date.parse(e[4]); step = H; }
     else { const p = PER.find((x) => x[0] === per); step = p[4]; t1 = Math.ceil(now / step) * step; if (t1 > now) t1 = now;
       t0 = p[3] ? t1 - p[3] : Math.floor(Math.min(...A.map((a) => a.s), ...Q.map((q) => q.t), now - 864e5) / 864e5) * 864e5; }
-    n = Math.max(1, Math.ceil((t1 - t0) / step)); idx = evt ? 0 : n;
+    n = Math.max(1, Math.ceil((t1 - t0) / step)); idx = n;
+    /* a past event opens at its busiest moment, so the first view is not an empty map */
+    if (evt) { let best = -1; for (let i = 0; i <= n; i++) { const t = Math.min(t1, t0 + i * step), k = inForce(t).length + quakes(t).length; if (k > best) { best = k; idx = i; } } }
   }
   const tAt = () => Math.min(t1, t0 + idx * step);
   const okHaz = (h) => !haz || haz === h;
@@ -69,7 +71,7 @@
       ${sel ? `<div class="xsel"><b>${E(dn(sel))}</b><button type="button" id="rclr">${T("सबै जिल्ला देखाउनुहोस्", "Show all districts")}</button></div>` : ""}
       ${li ? `<ul class="xlist">${li}</ul>` : `<div class="na">${sel ? T("त्यस बेला यो जिल्लाको नाम लिने सूचना गतिको अभिलेखमा छैन।", "Gati's archive has no alert naming this district at that moment.") : T("त्यस बेला लागू सूचना गतिको अभिलेखमा छैन।", "Gati's archive has no alert in force at that moment.")}</div>`}
       ${sel && nat ? `<p class="meta">${T(`देशभरका सूचना: ${N(nat)} (सबै जिल्ला देखाउँदा सूचीमा आउँछन्)।`, `Nationwide alerts: ${nat} (listed when all districts are shown).`)}</p>` : ""}
-      <p class="meta">${T("स्रोत: गतिले प्रसारण गरेका आधिकारिक सूचनाको अभिलेख", "Source: the archive of official alerts relayed by Gati")}${A.length ? " · " + T(`${short(Math.min(...A.map((a) => a.s)))} देखि`, `since ${short(Math.min(...A.map((a) => a.s)))}`) : ""}</p>`;
+      <p class="meta">${T("स्रोत: गतिले प्रसारण गरेका आधिकारिक सूचनाको अभिलेख", "Source: the archive of official alerts relayed by Gati")}${A.length || Q.length ? " · " + T(`${short(Math.min(...A.map((a) => a.s), ...Q.map((q) => q.t)))} देखि`, `since ${short(Math.min(...A.map((a) => a.s), ...Q.map((q) => q.t)))}`) : ""}</p>`;
     const c = $("rclr"); if (c) c.onclick = () => { sel = ""; draw(); };
   }
   function stop() { if (timer) { clearInterval(timer); timer = 0; } }

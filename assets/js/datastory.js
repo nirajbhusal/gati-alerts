@@ -15,7 +15,7 @@
   const STORIES = [{
     id: "cyclone-arnab", from: "2026-10-25T00:00:00+05:45", days: 10,
     ne: "चक्रवात अर्नब, दस दिनमा", en: "Cyclone Arnab in ten days",
-    sne: "पहिलो बुलेटिनदेखि सडक खुल्न थालेसम्म: आधिकारिक सूचना कसरी बढ्दै र घट्दै गए।", sen: "From the first bulletin to the roads the morning after: how the official messages rose and fell.",
+    sne: "चार दिनअघिको सूचनादेखि भोलिपल्टका सडक सूचनासम्म: आधिकारिक सूचना कसरी बढ्दै र घट्दै गए।", sen: "From four days of notice to the road notices the morning after: how the official messages rose and fell.",
     outlook: "np.gati.dhm-ffs-arnab-advisory-2026-10-27", roadsAt: "2026-11-01T12:00:00+05:45",
     gauges: [["कोड्कु खोला, झरुवारसी", "Kodku Khola, Jharuwarasi", "ललितपुर", "Lalitpur", 11 + 10 / 60], ["रोशी खोला, पनौती", "Roshi Khola, Panauti", "काभ्रे", "Kavre", 11 + 50 / 60], ["बागमती नदी, खोकना", "Bagmati River, Khokana", "ललितपुर", "Lalitpur", 11 + 50 / 60], ["लाल बकैया खोला, झुरेलीबजार", "Lal Bakaiya Khola, Jhurelibazar", "मकवानपुर", "Makwanpur", 13]],
     ch: [
