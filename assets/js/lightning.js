@@ -29,7 +29,7 @@
     try { const c = JSON.parse(sessionStorage.getItem(CKEY) || "null"); if (c && Date.now() - c.at < MAXAGE && c.codes) return Promise.resolve(c); } catch (e) {}
     const F = GEO.features, pts = F.map(centre);
     const u = `https://api.open-meteo.com/v1/forecast?latitude=${pts.map((p) => p[0].toFixed(2)).join(",")}&longitude=${pts.map((p) => p[1].toFixed(2)).join(",")}&hourly=weather_code&forecast_days=2&timeformat=unixtime&timezone=GMT`;
-    return fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(new Error("model")))).then((x) => {
+    return fetch(u).then((r) => (r.ok ? r.json() : r.text().then((t) => Promise.reject(new Error("model " + r.status + " " + t.slice(0, 160)))))).then((x) => {
       const A = Array.isArray(x) ? x : [x]; if (A.length !== F.length || !A[0].hourly) throw new Error("shape");
       const c = { at: Date.now(), time: A[0].hourly.time, codes: {} }; F.forEach((f, i) => (c.codes[f.id || f.properties.code] = A[i].hourly.weather_code));
       try { sessionStorage.setItem(CKEY, JSON.stringify(c)); } catch (e) {}
