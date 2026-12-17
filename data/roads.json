@@ -1,16 +1,16 @@
 {
- "as_of": "2026-12-16T09:26:00+05:45",
- "as_of_ne": "डिसेम्बर १६ (पुस १), बिहान ९:२६ NPT मा जाँचेको",
- "as_of_en": "checked 16 Dec (Poush 1), 9:26 AM NPT",
- "rule_en": "Open = not on Nepal Police's nationwide road-blockage notice (official, dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1) or its latest highway list (to 7 AM Kartik 15; the Kartik 16 to 24 lists had not been published when checked). Where sources conflict: grey dashed = not confirmed.",
- "rule_ne": "खुला = नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म, आधिकारिक) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म; जाँच गर्दा कात्तिक १६ देखि २४ सम्मको सूची आएको थिएन) मा यो मार्ग छैन। स्रोत बाझिएमा खैरो टुटेको रेखा = स्थिति पुष्टि भएन।",
+ "as_of": "2026-12-17T09:33:00+05:45",
+ "as_of_ne": "डिसेम्बर १७ (पुस २), बिहान ९:३३ NPT मा जाँचेको",
+ "as_of_en": "checked 17 Dec (Poush 2), 9:33 AM NPT",
+ "rule_en": "Open = not on Nepal Police's nationwide road-blockage notice (official, dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2) or its latest highway list (to 7 AM Kartik 15; the Kartik 16 to 24 lists had not been published when checked). Where sources conflict: grey dashed = not confirmed.",
+ "rule_ne": "खुला = नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म, आधिकारिक) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म; जाँच गर्दा कात्तिक १६ देखि २४ सम्मको सूची आएको थिएन) मा यो मार्ग छैन। स्रोत बाझिएमा खैरो टुटेको रेखा = स्थिति पुष्टि भएन।",
  "geometry_note_en": "Road lines follow the real roads, from OpenStreetMap road data (simplified).",
  "geometry_note_ne": "सडकको रेखा OpenStreetMap को सडक डेटाबाट बनाइएको, सरल पारिएको।",
  "bulletin_file": "https://github.com/nirajbhusal/rasuwa-flood-bulletin/blob/main/road-visual.js",
  "sources": {
   "pol": {
-   "ne": "नेपाल प्रहरी: बाटो अवरुद्ध सूचना, पुस १ (१६ डिसेम्बर) को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म; राजमार्ग अवरोध सूची, कात्तिक १५ बिहान ७ बजेसम्म",
-   "en": "Nepal Police: road blockage notice, dated Poush 1 (16 Dec), title reads to 8:00 AM Mangsir 1; highway obstruction list, to 7 AM Kartik 15",
+   "ne": "नेपाल प्रहरी: बाटो अवरुद्ध सूचना, पुस २ (१७ डिसेम्बर) को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म; राजमार्ग अवरोध सूची, कात्तिक १५ बिहान ७ बजेसम्म",
+   "en": "Nepal Police: road blockage notice, dated Poush 2 (17 Dec), title reads to 9:30 AM Mangsir 2; highway obstruction list, to 7 AM Kartik 15",
    "u": "https://www.nepalpolice.gov.np/notices/1141/"
   },
   "dor": {
@@ -899,8 +899,8 @@
    ],
    "name_ne": "काठमाडौँ–गजुरी–मुग्लिङ (पृथ्वी)",
    "name_en": "Kathmandu–Gajuri–Mugling (Prithvi)",
-   "note_ne": "खुला, दैनिक निश्चित समयको बन्द बाहेक। निश्चित समयको बन्द: जिल्ला प्रशासन कार्यालय, चितवनको मंसिर ४ (२० नोभेम्बर) को सूचना अनुसार चितवनको घोप्टे भिर (नागढुंगा–मुग्लिन खण्ड), पृथ्वी राजमार्गमा लगातार सुख्खा पहिरो गएकाले जोखिमयुक्त ढुङ्गा/माटो हटाउन मंसिर ५ देखि अर्को सूचनासम्म प्रत्येक दिन बिहान ११:०० देखि दिउँसो ४:०० बजेसम्म सबै सवारी पूर्ण बन्द; अन्य समय खुला, त्यसैले समय मिलाउनुहोस्। नेपाल प्रहरीको सूचना (पुस १ को मिति) मा घोप्टे भिरको नाम छैन: त्यसमा भएको दैनिक बन्द तुइन खोलाको हो, जुन जिल्ला प्रशासन कार्यालयका अनुसार नारायणगढ–मुग्लिन सडकमा पर्छ र त्यहाँ मंसिर २८ देखि नयाँ समय लागू छ (मुग्लिङ–नारायणघाट हेर्नुहोस्)। यही कार्यालयको मंसिर ११ को सूचना अनुसार तुइन खोलाको बन्दले काठमाडौँबाट मुग्लिन हुँदै पोखरातर्फ जाने सवारी रोकिँदैन। घोप्टे भिरको बन्द सकिएको घोषणा भएको छैन, त्यसैले गतिले यसलाई देखाइराखेको छ (स्थानीय प्रहरी १०० मा बुझ्नुहोस्)। पृथ्वी लोकमार्गको मलेखु–मुग्लिन खण्ड (चितवन, इच्छाकामना–४ घोप्टे भिर) कात्तिक २४ बिहान ७:४५ बजे दुवै दिशामा सुचारु। स्रोत: चितवन जिल्ला प्रहरी कार्यालय; कात्तिक २३ राति करिब ११:१५ बजेको पहिरो हटाएपछि बाटो खोलिएको। उही भीर कात्तिक २३ मा दुई पटक खसेकाले यात्रा अघि स्थानीय प्रहरीसँग (१००) बुझ्नुहोस्। नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा ९ नोभेम्बरको पहिरोको अवरोध अब छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। धादिङको बेनीघाट रोराङ–९ मझिमटारमा कात्तिक १७ बिहान ९ देखि ११ बजेसम्म आकाशे पुल निर्माणका लागि तोकिएको बन्द सकियो: नेपाल प्रहरीले कात्तिक १७ दिउँसो १२:३८ मा पृथ्वी राजमार्ग त्यहाँ पूर्ण रूपमा सुचारु भएको जनाएको। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH17 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
-   "note_en": "Open, except a timed daily closure. Timed closure: the District Administration Office, Chitwan's notice of Mangsir 4 (20 Nov) says the Prithvi Highway at Ghopte Bhir (Nagdhunga–Mugling section, Chitwan) is fully closed to all vehicles from 11:00 AM to 4:00 PM every day from Mangsir 5 until further notice, to clear risky rock and soil after repeated dry landslides; open at other hours, so plan around the window. Nepal Police's notice (dated Poush 1 / 16 Dec) does not name Ghopte Bhir: the daily closure it lists is at Tuin Khola, which the district administration places on the Narayangadh–Mugling road and which has new hours from Mangsir 28 / 14 Dec (see Mugling–Narayanghat). The same office's notice of Mangsir 11 (27 Nov) says the Tuin Khola closure does not stop vehicles going from Kathmandu through Mugling towards Pokhara. No end to the Ghopte Bhir closure has been announced, so Gati keeps it shown (check with local police, 100). The Malekhu–Mugling section of the Prithvi Highway (Ghopte Bhir, Ichchhakamana-4, Chitwan) reopened in both directions at 7:45 AM Kartik 24 (10 Nov). Source: Chitwan District Police Office after the landslide of about 11:15 PM Kartik 23 (9 Nov) was cleared. The same slope came down twice on 9 Nov, so check with local police (100) before travelling. The 9 Nov landslide blockage is no longer on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). The notice now lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The planned closure at Majhimtar, Benighat Rorang-9, Dhading (9 to 11 AM Kartik 17, footbridge construction) has ended: Nepal Police said at 12:38 PM Kartik 17 (3 Nov) that the highway there has fully reopened. The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH17 as opened (checked 22 Oct).",
+   "note_ne": "खुला, दैनिक निश्चित समयको बन्द बाहेक। निश्चित समयको बन्द: जिल्ला प्रशासन कार्यालय, चितवनको मंसिर ४ (२० नोभेम्बर) को सूचना अनुसार चितवनको घोप्टे भिर (नागढुंगा–मुग्लिन खण्ड), पृथ्वी राजमार्गमा लगातार सुख्खा पहिरो गएकाले जोखिमयुक्त ढुङ्गा/माटो हटाउन मंसिर ५ देखि अर्को सूचनासम्म प्रत्येक दिन बिहान ११:०० देखि दिउँसो ४:०० बजेसम्म सबै सवारी पूर्ण बन्द; अन्य समय खुला, त्यसैले समय मिलाउनुहोस्। नेपाल प्रहरीको सूचना (पुस २ को मिति) मा घोप्टे भिरको नाम छैन: त्यसमा भएको दैनिक बन्द तुइन खोलाको हो, जुन जिल्ला प्रशासन कार्यालयका अनुसार नारायणगढ–मुग्लिन सडकमा पर्छ र त्यहाँ मंसिर २८ देखि नयाँ समय लागू छ (मुग्लिङ–नारायणघाट हेर्नुहोस्)। यही कार्यालयको मंसिर ११ को सूचना अनुसार तुइन खोलाको बन्दले काठमाडौँबाट मुग्लिन हुँदै पोखरातर्फ जाने सवारी रोकिँदैन। घोप्टे भिरको बन्द सकिएको घोषणा भएको छैन, त्यसैले गतिले यसलाई देखाइराखेको छ (स्थानीय प्रहरी १०० मा बुझ्नुहोस्)। पृथ्वी लोकमार्गको मलेखु–मुग्लिन खण्ड (चितवन, इच्छाकामना–४ घोप्टे भिर) कात्तिक २४ बिहान ७:४५ बजे दुवै दिशामा सुचारु। स्रोत: चितवन जिल्ला प्रहरी कार्यालय; कात्तिक २३ राति करिब ११:१५ बजेको पहिरो हटाएपछि बाटो खोलिएको। उही भीर कात्तिक २३ मा दुई पटक खसेकाले यात्रा अघि स्थानीय प्रहरीसँग (१००) बुझ्नुहोस्। नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा ९ नोभेम्बरको पहिरोको अवरोध अब छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। धादिङको बेनीघाट रोराङ–९ मझिमटारमा कात्तिक १७ बिहान ९ देखि ११ बजेसम्म आकाशे पुल निर्माणका लागि तोकिएको बन्द सकियो: नेपाल प्रहरीले कात्तिक १७ दिउँसो १२:३८ मा पृथ्वी राजमार्ग त्यहाँ पूर्ण रूपमा सुचारु भएको जनाएको। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH17 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
+   "note_en": "Open, except a timed daily closure. Timed closure: the District Administration Office, Chitwan's notice of Mangsir 4 (20 Nov) says the Prithvi Highway at Ghopte Bhir (Nagdhunga–Mugling section, Chitwan) is fully closed to all vehicles from 11:00 AM to 4:00 PM every day from Mangsir 5 until further notice, to clear risky rock and soil after repeated dry landslides; open at other hours, so plan around the window. Nepal Police's notice (dated Poush 2 / 17 Dec) does not name Ghopte Bhir: the daily closure it lists is at Tuin Khola, which the district administration places on the Narayangadh–Mugling road and which has new hours from Mangsir 28 / 14 Dec (see Mugling–Narayanghat). The same office's notice of Mangsir 11 (27 Nov) says the Tuin Khola closure does not stop vehicles going from Kathmandu through Mugling towards Pokhara. No end to the Ghopte Bhir closure has been announced, so Gati keeps it shown (check with local police, 100). The Malekhu–Mugling section of the Prithvi Highway (Ghopte Bhir, Ichchhakamana-4, Chitwan) reopened in both directions at 7:45 AM Kartik 24 (10 Nov). Source: Chitwan District Police Office after the landslide of about 11:15 PM Kartik 23 (9 Nov) was cleared. The same slope came down twice on 9 Nov, so check with local police (100) before travelling. The 9 Nov landslide blockage is no longer on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). The notice now lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The planned closure at Majhimtar, Benighat Rorang-9, Dhading (9 to 11 AM Kartik 17, footbridge construction) has ended: Nepal Police said at 12:38 PM Kartik 17 (3 Nov) that the highway there has fully reopened. The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH17 as opened (checked 22 Oct).",
    "sources": [
     "chitwan-dpo",
     "pol",
@@ -941,8 +941,8 @@
    ],
    "name_ne": "मुग्लिङ–पोखरा",
    "name_en": "Mugling–Pokhara",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH17 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH17 as opened (checked 22 Oct).",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH17 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH17 as opened (checked 22 Oct).",
    "sources": [
     "pol",
     "dor"
@@ -968,8 +968,8 @@
    ],
    "name_ne": "मुग्लिङ–नारायणघाट",
    "name_en": "Mugling–Narayanghat",
-   "note_ne": "खुला, तुइन खोलामा दैनिक निश्चित समयको बन्द बाहेक। निश्चित समयको बन्द: जिल्ला प्रशासन कार्यालय, चितवनको मंसिर २७ (१३ डिसेम्बर) को सूचना अनुसार नारायणगढ–मुग्लिन सडकको तुइन खोलामा पहिरो रोक्ने काम भइरहेकाले मंसिर २८ देखि प्रत्येक दिन बिहान ११:०० देखि दिउँसो १:०० बजेसम्म र दिउँसो १:३० देखि ४:०० बजेसम्म सबै प्रकारका सवारी बन्द; दिउँसो १:०० देखि १:३० बजेसम्म र ४:०० बजेपछि बाटो खुला, त्यसैले समय मिलाउनुहोस्। सूचनामा बन्द कहिलेसम्म रहने भनिएको छैन। अघिल्लो तालिका (मंसिर १३ देखि) मा बिहान ११:०० देखि दिउँसो ४:०० बजेसम्म लगातार बन्द थियो; नेपाल प्रहरीको सूचना (पुस १ को मिति) मा पनि अब दैनिक दिउँसो १:०० देखि १:३० बजेसम्म आवश्यक सवारी साधनका लागि मात्र बाटो सुचारु हुने कुरा उल्लेख छ। यही कार्यालयको मंसिर ११ को सूचना अनुसार काठमाडौँबाट मुग्लिन र आँबुखैरेनी हुँदै पोखरा जाने सवारी यो बन्दले रोकिँदैन। नेपाल प्रहरीको सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २४ को गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)।",
-   "note_en": "Open, except timed daily closures at Tuin Khola. Timed closure: the District Administration Office, Chitwan's notice of Mangsir 27 (13 Dec) says that, with landslide prevention work under way at Tuin Khola on the Narayangadh–Mugling road, the road is closed to all vehicles from 11:00 AM to 1:00 PM and from 1:30 PM to 4:00 PM every day from Mangsir 28 (14 Dec); it is open from 1:00 PM to 1:30 PM and after 4:00 PM, so plan around those hours. The notice gives no end date. The earlier schedule (from Mangsir 13 / 29 Nov) closed the road from 11:00 AM to 4:00 PM without a break; Nepal Police's notice (dated Poush 1 / 16 Dec) now also says the road reopens from 1:00 PM to 1:30 PM each day, for necessary vehicles only. The same office's notice of Mangsir 11 (27 Nov) says vehicles going from Kathmandu through Mugling and Aanbu Khaireni to Pokhara are not stopped by this closure. Nepal Police's notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet).",
+   "note_ne": "खुला, तुइन खोलामा दैनिक निश्चित समयको बन्द बाहेक। निश्चित समयको बन्द: जिल्ला प्रशासन कार्यालय, चितवनको मंसिर २७ (१३ डिसेम्बर) को सूचना अनुसार नारायणगढ–मुग्लिन सडकको तुइन खोलामा पहिरो रोक्ने काम भइरहेकाले मंसिर २८ देखि प्रत्येक दिन बिहान ११:०० देखि दिउँसो १:०० बजेसम्म र दिउँसो १:३० देखि ४:०० बजेसम्म सबै प्रकारका सवारी बन्द; दिउँसो १:०० देखि १:३० बजेसम्म र ४:०० बजेपछि बाटो खुला, त्यसैले समय मिलाउनुहोस्। सूचनामा बन्द कहिलेसम्म रहने भनिएको छैन। अघिल्लो तालिका (मंसिर १३ देखि) मा बिहान ११:०० देखि दिउँसो ४:०० बजेसम्म लगातार बन्द थियो; नेपाल प्रहरीको सूचना (पुस २ को मिति) मा पनि अब दैनिक दिउँसो १:०० देखि १:३० बजेसम्म आवश्यक सवारी साधनका लागि मात्र बाटो सुचारु हुने कुरा उल्लेख छ। यही कार्यालयको मंसिर ११ को सूचना अनुसार काठमाडौँबाट मुग्लिन र आँबुखैरेनी हुँदै पोखरा जाने सवारी यो बन्दले रोकिँदैन। नेपाल प्रहरीको सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २४ को गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)।",
+   "note_en": "Open, except timed daily closures at Tuin Khola. Timed closure: the District Administration Office, Chitwan's notice of Mangsir 27 (13 Dec) says that, with landslide prevention work under way at Tuin Khola on the Narayangadh–Mugling road, the road is closed to all vehicles from 11:00 AM to 1:00 PM and from 1:30 PM to 4:00 PM every day from Mangsir 28 (14 Dec); it is open from 1:00 PM to 1:30 PM and after 4:00 PM, so plan around those hours. The notice gives no end date. The earlier schedule (from Mangsir 13 / 29 Nov) closed the road from 11:00 AM to 4:00 PM without a break; Nepal Police's notice (dated Poush 2 / 17 Dec) now also says the road reopens from 1:00 PM to 1:30 PM each day, for necessary vehicles only. The same office's notice of Mangsir 11 (27 Nov) says vehicles going from Kathmandu through Mugling and Aanbu Khaireni to Pokhara are not stopped by this closure. Nepal Police's notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet).",
    "sources": [
     "chitwan-dao",
     "pol"
@@ -986,8 +986,8 @@
    ],
    "name_ne": "नारायणघाट–बुटवल",
    "name_en": "Narayanghat–Butwal",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH01 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH01 as opened (checked 22 Oct).",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH01 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH01 as opened (checked 22 Oct).",
    "sources": [
     "pol",
     "dor"
@@ -1018,8 +1018,8 @@
    ],
    "name_ne": "काठमाडौँ–हेटौँडा (त्रिभुवन राजपथ)",
    "name_en": "Kathmandu–Hetauda (Tribhuvan Rajpath)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet).",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet).",
    "sources": [
     "pol"
    ],
@@ -1045,8 +1045,8 @@
    ],
    "name_ne": "काठमाडौँ–सिन्धुली–बर्दिबास (बीपी)",
    "name_en": "Kathmandu–Sindhuli–Bardibas (BP)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा अब यो मार्ग छैन। कात्तिक १४ मा रोशी-९ पिन्थली र रोशी-८ गिम्दीबेँसीमा आएको लेदो र पहिरो हटाएपछि कात्तिक १५ बेलुकादेखि यातायात सञ्चालन भएको जिल्ला प्रहरी कार्यालय काभ्रेले जनाएको। रोशी खोला किनारमा अस्थायी डाइभर्सनबाट सडक चल्ने भएकाले वर्षा हुँदा फेरि अवरुद्ध हुन सक्छ।",
-   "note_en": "Open: no longer on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). The debris and landslide at Roshi-9 Pinthali and Roshi-8 Gimdibesi that blocked the road on Kartik 14 were cleared and traffic resumed on the evening of Kartik 15 (1 Nov), District Police Office Kavre said. The road runs on temporary diversions along the Roshi Khola, so rain can block it again.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा अब यो मार्ग छैन। कात्तिक १४ मा रोशी-९ पिन्थली र रोशी-८ गिम्दीबेँसीमा आएको लेदो र पहिरो हटाएपछि कात्तिक १५ बेलुकादेखि यातायात सञ्चालन भएको जिल्ला प्रहरी कार्यालय काभ्रेले जनाएको। रोशी खोला किनारमा अस्थायी डाइभर्सनबाट सडक चल्ने भएकाले वर्षा हुँदा फेरि अवरुद्ध हुन सक्छ।",
+   "note_en": "Open: no longer on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). The debris and landslide at Roshi-9 Pinthali and Roshi-8 Gimdibesi that blocked the road on Kartik 14 were cleared and traffic resumed on the evening of Kartik 15 (1 Nov), District Police Office Kavre said. The road runs on temporary diversions along the Roshi Khola, so rain can block it again.",
    "sources": [
     "pol",
     "dor"
@@ -1069,8 +1069,8 @@
    ],
    "name_ne": "नारायणघाट–हेटौँडा",
    "name_en": "Narayanghat–Hetauda",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH01 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH01 as opened (checked 22 Oct).",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH01 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH01 as opened (checked 22 Oct).",
    "sources": [
     "pol",
     "dor"
@@ -1096,8 +1096,8 @@
    ],
    "name_ne": "हेटौँडा–पथलैया",
    "name_en": "Hetauda–Pathlaiya",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet).",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet).",
    "sources": [
     "pol"
    ],
@@ -1122,8 +1122,8 @@
    ],
    "name_ne": "काठमाडौँ–धुन्चे (पासाङ ल्हामु)",
    "name_en": "Kathmandu–Dhunche (Pasang Lhamu)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। धुन्चेभन्दा माथिको स्याफ्रुबेँसी–रसुवागढी खण्ड (खाल्टे, स्याफ्रुबेँसी, टिमुरे) अगस्ट २६ को बाढीले बगाएको थियो; त्यसबारे सडक विभागको पछिल्लो रेकर्ड सेप्टेम्बर २ को हो र त्यसपछि अद्यावधिक भएको छैन। यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Beyond Dhunche, the road department's last record for the Syafrubesi–Rasuwagadhi section (Khalte, Syafrubesi, Timure), swept away by the flood of 26 Aug, dates from 2 Sep and has not been updated since. Check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। धुन्चेभन्दा माथिको स्याफ्रुबेँसी–रसुवागढी खण्ड (खाल्टे, स्याफ्रुबेँसी, टिमुरे) अगस्ट २६ को बाढीले बगाएको थियो; त्यसबारे सडक विभागको पछिल्लो रेकर्ड सेप्टेम्बर २ को हो र त्यसपछि अद्यावधिक भएको छैन। यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Beyond Dhunche, the road department's last record for the Syafrubesi–Rasuwagadhi section (Khalte, Syafrubesi, Timure), swept away by the flood of 26 Aug, dates from 2 Sep and has not been updated since. Check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1146,8 +1146,8 @@
    ],
    "name_ne": "काठमाडौँ–कोदारी (अरनिको)",
    "name_en": "Kathmandu–Kodari (Araniko)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। कोदारी–जिरोकिलो पहिरोबारे मिति नखुलेको एउटा समाचार पहिले देखिएको थियो; कुनै आधिकारिक स्रोतले पुष्टि गरेको छैन। यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). One earlier, undated news report mentioned landslides at Kodari and Jirokilo; no official source has confirmed it. Check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। कोदारी–जिरोकिलो पहिरोबारे मिति नखुलेको एउटा समाचार पहिले देखिएको थियो; कुनै आधिकारिक स्रोतले पुष्टि गरेको छैन। यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). One earlier, undated news report mentioned landslides at Kodari and Jirokilo; no official source has confirmed it. Check with local police (100) before travelling.",
    "sources": [
     "pol"
    ],
@@ -1169,8 +1169,8 @@
    ],
    "name_ne": "पोखरा–बागलुङ",
    "name_en": "Pokhara–Baglung",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet).",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet).",
    "sources": [
     "pol"
    ]
@@ -1186,8 +1186,8 @@
    ],
    "name_ne": "बुटवल–पाल्पा (सिद्धार्थ)",
    "name_en": "Butwal–Palpa (Siddhartha)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH47 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH47 as opened (checked 22 Oct).",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH47 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH47 as opened (checked 22 Oct).",
    "sources": [
     "pol",
     "dor"
@@ -1212,8 +1212,8 @@
    ],
    "name_ne": "बुटवल–नेपालगन्ज (पूर्व–पश्चिम)",
    "name_en": "Butwal–Nepalgunj (East–West)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH01 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH01 as opened (checked 22 Oct).",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH01 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH01 as opened (checked 22 Oct).",
    "sources": [
     "pol",
     "dor"
@@ -1249,8 +1249,8 @@
    ],
    "name_ne": "नेपालगन्ज–धनगढी (पूर्व–पश्चिम)",
    "name_en": "Nepalgunj–Dhangadhi (East–West)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH01 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH01 as opened (checked 22 Oct).",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH01 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH01 as opened (checked 22 Oct).",
    "sources": [
     "pol",
     "dor"
@@ -1277,8 +1277,8 @@
    ],
    "name_ne": "पथलैया–बर्दिबास (पूर्व–पश्चिम)",
    "name_en": "Pathlaiya–Bardibas (East–West)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH01 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH01 as opened (checked 22 Oct).",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH01 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH01 as opened (checked 22 Oct).",
    "sources": [
     "pol",
     "dor"
@@ -1314,8 +1314,8 @@
    ],
    "name_ne": "बर्दिबास–इटहरी (पूर्व–पश्चिम)",
    "name_en": "Bardibas–Itahari (East–West)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH01 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH01 as opened (checked 22 Oct).",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH01 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH01 as opened (checked 22 Oct).",
    "sources": [
     "pol",
     "dor"
@@ -1349,8 +1349,8 @@
    ],
    "name_ne": "इटहरी–काँकडभिट्टा (पूर्व–पश्चिम)",
    "name_en": "Itahari–Kakarbhitta (East–West)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH01 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH01 as opened (checked 22 Oct).",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म) मा यो मार्ग छैन। सूचनामा पूर्ण अवरोध एउटा: आरुघाट (सोती पुल, गोरखा); कात्तिक २६ मा सूचीकृत गुल्मी (कालीगण्डकी करिडोर, राक्से) को अवरोध सूचनामा अब छैन, तर प्रहरीले खुलेको घोषणा गरेको छैन; त्यसैले गतिले बन्द नै देखाएको छ (अन्तिम आधिकारिक स्रोत: कात्तिक २६ बिहान ९ बजेसम्मको प्रहरी सूचना; १०० मा बुझ्नुहोस्)। कात्तिक २३ को चितवन (घोप्टे भिर) अवरोध सूचीमा छैन (चितवन जिल्ला प्रहरी कार्यालयले कात्तिक २४ मा खुलेको जनाएको)। कात्तिक १५ बिहान ७ बजेको सूचीमा एकतर्फी: जोमसोम–कोरला (मुस्ताङ), कालीगण्डकी करिडोर रामपुर (पाल्पा), कर्णाली राजमार्ग औलिसे (सुर्खेत)। सडक विभाग NAVIGATE ले NH01 को खण्ड खुलेको देखाएको थियो (२२ अक्टोबरको जाँच)।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2) or its latest highway list (to 7 AM Kartik 15). The notice lists one full blockage: Aarughat (Soti bridge, Gorkha); the Gulmi (Kaligandaki corridor, Rakse) blockage is no longer on the notice, but police have not announced a reopening, so Gati keeps it shown as closed (last official source: Nepal Police notice to 9:00 AM Kartik 26 / 12 Nov; check with local police on 100). The Chitwan (Ghopte Bhir) blockage of 9 Nov is not listed (Chitwan District Police Office said it reopened on 10 Nov). The 7 AM Kartik 15 list showed one way at Jomsom–Korala (Mustang), Kaligandaki corridor at Rampur (Palpa) and Karnali Highway at Aulise (Surkhet). DoR NAVIGATE also showed a section of NH01 as opened (checked 22 Oct).",
    "sources": [
     "pol",
     "dor"
@@ -1381,8 +1381,8 @@
    ],
    "name_ne": "राप्ती राजमार्ग: लमही–घोराही–तुलसीपुर",
    "name_en": "Rapti Highway: Lamahi–Ghorahi–Tulsipur",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1405,8 +1405,8 @@
    ],
    "name_ne": "रत्न राजमार्ग: कोहलपुर–सुर्खेत",
    "name_en": "Ratna Highway: Kohalpur–Surkhet",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1430,8 +1430,8 @@
    ],
    "name_ne": "पूर्व–पश्चिम (महेन्द्र) राजमार्ग: अत्तरिया–महेन्द्रनगर",
    "name_en": "East–West (Mahendra) Highway: Attariya–Mahendranagar",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1455,8 +1455,8 @@
    ],
    "name_ne": "अत्तरिया–डडेलधुरा सडक",
    "name_en": "Attariya–Dadeldhura road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1480,8 +1480,8 @@
    ],
    "name_ne": "बागलुङ–बेनी (कालीगण्डकी करिडोर)",
    "name_en": "Baglung–Beni (Kaligandaki corridor)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1505,8 +1505,8 @@
    ],
    "name_ne": "बेनी–जोमसोम (बेनी–जोमसोम–कोरला, कालीगण्डकी करिडोर)",
    "name_en": "Beni–Jomsom (Beni–Jomsom–Korala, Kaligandaki corridor)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1530,8 +1530,8 @@
    ],
    "name_ne": "डुम्रे–बेसीशहर (मध्यमस्याङ्दी सडक)",
    "name_en": "Dumre–Besisahar (Madhyamarsyangdi road)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1555,8 +1555,8 @@
    ],
    "name_ne": "आँबुखैरेनी–गोरखा सडक",
    "name_en": "Abukhaireni–Gorkha road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1584,8 +1584,8 @@
    ],
    "name_ne": "बुटवल–भैरहवा (सिद्धार्थ राजमार्ग)–लुम्बिनी",
    "name_en": "Butwal–Bhairahawa (Siddhartha Highway)–Lumbini",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1616,8 +1616,8 @@
    ],
    "name_ne": "पाल्पा–वालिङ–स्याङ्जा–पोखरा (सिद्धार्थ राजमार्ग)",
    "name_en": "Palpa–Waling–Syangja–Pokhara (Siddhartha Highway)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1642,8 +1642,8 @@
    ],
    "name_ne": "इटहरी–विराटनगर (कोशी राजमार्ग)",
    "name_en": "Itahari–Biratnagar (Koshi Highway)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1667,8 +1667,8 @@
    ],
    "name_ne": "ढल्केबर–जनकपुर सडक",
    "name_en": "Dhalkebar–Janakpur road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1691,8 +1691,8 @@
    ],
    "name_ne": "पथलैया–वीरगन्ज (त्रिभुवन राजपथ)",
    "name_en": "Pathlaiya–Birgunj (Tribhuvan Rajpath)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1775,8 +1775,8 @@
    ],
    "name_ne": "बिर्तामोड–इलाम (मेची राजमार्ग)",
    "name_en": "Birtamod–Ilam (Mechi Highway)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1804,8 +1804,8 @@
    ],
    "name_ne": "इटहरी–धरान–धनकुटा (कोशी राजमार्ग)",
    "name_en": "Itahari–Dharan–Dhankuta (Koshi Highway)",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1829,8 +1829,8 @@
    ],
    "name_ne": "इलाम–फिदिम (पाँचथर) सडक",
    "name_en": "Ilam–Phidim (Panchthar) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1851,8 +1851,8 @@
    ],
    "name_ne": "फिदिम (पाँचथर)–फुङलिङ (ताप्लेजुङ) सडक",
    "name_en": "Phidim (Panchthar)–Phungling (Taplejung) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1873,8 +1873,8 @@
    ],
    "name_ne": "बिर्तामोड–भद्रपुर (झापा) सडक",
    "name_en": "Birtamod–Bhadrapur (Jhapa) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1895,8 +1895,8 @@
    ],
    "name_ne": "इटहरी–इनरुवा (सुनसरी) सडक",
    "name_en": "Itahari–Inaruwa (Sunsari) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1917,8 +1917,8 @@
    ],
    "name_ne": "धनकुटा–म्याङलुङ (तेह्रथुम) सडक",
    "name_en": "Dhankuta–Myanglung (Terhathum) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1939,8 +1939,8 @@
    ],
    "name_ne": "धनकुटा–खाँदबारी (संखुवासभा) सडक",
    "name_en": "Dhankuta–Khandbari (Sankhuwasabha) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1961,8 +1961,8 @@
    ],
    "name_ne": "धनकुटा–भोजपुर सडक",
    "name_en": "Dhankuta–Bhojpur road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -1983,8 +1983,8 @@
    ],
    "name_ne": "लहान–राजविराज (सप्तरी) सडक",
    "name_en": "Lahan–Rajbiraj (Saptari) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2005,8 +2005,8 @@
    ],
    "name_ne": "लहान–सिरहा सडक",
    "name_en": "Lahan–Siraha road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2027,8 +2027,8 @@
    ],
    "name_ne": "जनकपुर–जलेश्वर (महोत्तरी) सडक",
    "name_en": "Janakpur–Jaleshwar (Mahottari) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2049,8 +2049,8 @@
    ],
    "name_ne": "बर्दिबास–मलङ्गवा (सर्लाही) सडक",
    "name_en": "Bardibas–Malangwa (Sarlahi) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2071,8 +2071,8 @@
    ],
    "name_ne": "पथलैया–गौर (रौतहट) सडक",
    "name_en": "Pathlaiya–Gaur (Rautahat) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2093,8 +2093,8 @@
    ],
    "name_ne": "पथलैया–कलैया (बारा) सडक",
    "name_en": "Pathlaiya–Kalaiya (Bara) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2115,8 +2115,8 @@
    ],
    "name_ne": "सिन्धुली–मन्थली (रामेछाप) सडक",
    "name_en": "Sindhuli–Manthali (Ramechhap) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2137,8 +2137,8 @@
    ],
    "name_ne": "काठमाडौँ–धुलिखेल (काभ्रे) सडक",
    "name_en": "Kathmandu–Dhulikhel (Kavre) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2159,8 +2159,8 @@
    ],
    "name_ne": "काठमाडौँ–भक्तपुर सडक",
    "name_en": "Kathmandu–Bhaktapur road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2181,8 +2181,8 @@
    ],
    "name_ne": "काठमाडौँ–ललितपुर सडक",
    "name_en": "Kathmandu–Lalitpur road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2203,8 +2203,8 @@
    ],
    "name_ne": "धुलिखेल (काभ्रे)–चरिकोट (दोलखा) सडक",
    "name_en": "Dhulikhel (Kavre)–Charikot (Dolakha) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2225,8 +2225,8 @@
    ],
    "name_ne": "धुलिखेल (काभ्रे)–चौतारा (सिन्धुपाल्चोक) सडक",
    "name_en": "Dhulikhel (Kavre)–Chautara (Sindhupalchok) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2247,8 +2247,8 @@
    ],
    "name_ne": "काठमाडौँ–विदुर (नुवाकोट) सडक",
    "name_en": "Kathmandu–Bidur (Nuwakot) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2269,8 +2269,8 @@
    ],
    "name_ne": "गलौँदी–धादिङबेसी सडक",
    "name_en": "Galaudi–Dhading Besi road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2291,8 +2291,8 @@
    ],
    "name_ne": "बेसीशहर–चामे (मनाङ) सडक",
    "name_en": "Besisahar–Chame (Manang) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2313,8 +2313,8 @@
    ],
    "name_ne": "पोखरा–कुश्मा (पर्वत) सडक",
    "name_en": "Pokhara–Kusma (Parbat) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2335,8 +2335,8 @@
    ],
    "name_ne": "नारायणघाट–कावासोती (नवलपुर) सडक",
    "name_en": "Narayanghat–Kawasoti (Nawalpur) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2357,8 +2357,8 @@
    ],
    "name_ne": "बुटवल–परासी (नवलपरासी पश्चिम) सडक",
    "name_en": "Butwal–Parasi (Nawalparasi West) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2379,8 +2379,8 @@
    ],
    "name_ne": "बुटवल–तौलिहवा (कपिलवस्तु) सडक",
    "name_en": "Butwal–Taulihawa (Kapilvastu) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2401,8 +2401,8 @@
    ],
    "name_ne": "पाल्पा (तानसेन)–सन्धिखर्क (अर्घाखाँची) सडक",
    "name_en": "Palpa (Tansen)–Sandhikharka (Arghakhanchi) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2423,8 +2423,8 @@
    ],
    "name_ne": "पाल्पा (तानसेन)–तम्घास (गुल्मी) सडक",
    "name_en": "Palpa (Tansen)–Tamghas (Gulmi) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2445,8 +2445,8 @@
    ],
    "name_ne": "लमही–प्युठान खलङ्गा सडक",
    "name_en": "Lamahi–Pyuthan Khalanga road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2467,8 +2467,8 @@
    ],
    "name_ne": "घोराही (दाङ)–लिबाङ (रोल्पा) सडक",
    "name_en": "Ghorahi (Dang)–Liwang (Rolpa) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2489,8 +2489,8 @@
    ],
    "name_ne": "नेपालगन्ज–गुलरिया (बर्दिया) सडक",
    "name_en": "Nepalgunj–Gulariya (Bardiya) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2511,8 +2511,8 @@
    ],
    "name_ne": "तुलसीपुर (दाङ)–सल्यान खलङ्गा सडक",
    "name_en": "Tulsipur (Dang)–Salyan Khalanga road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2533,8 +2533,8 @@
    ],
    "name_ne": "सल्यान खलङ्गा–मुसिकोट (रुकुम पश्चिम) सडक",
    "name_en": "Salyan Khalanga–Musikot (Rukum West) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2555,8 +2555,8 @@
    ],
    "name_ne": "सुर्खेत (वीरेन्द्रनगर)–दैलेख सडक",
    "name_en": "Surkhet (Birendranagar)–Dailekh road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2577,8 +2577,8 @@
    ],
    "name_ne": "डडेलधुरा–दिपायल (डोटी) सडक",
    "name_en": "Dadeldhura–Dipayal (Doti) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2599,8 +2599,8 @@
    ],
    "name_ne": "दिपायल (डोटी)–मंगलसेन (अछाम) सडक",
    "name_en": "Dipayal (Doti)–Mangalsen (Achham) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2621,8 +2621,8 @@
    ],
    "name_ne": "मंगलसेन (अछाम)–मार्तडी (बाजुरा) सडक",
    "name_en": "Mangalsen (Achham)–Martadi (Bajura) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2643,8 +2643,8 @@
    ],
    "name_ne": "डडेलधुरा–दशरथचन्द (बैतडी) सडक",
    "name_en": "Dadeldhura–Dasharathchand (Baitadi) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2665,8 +2665,8 @@
    ],
    "name_ne": "लहान–गाईघाट (उदयपुर) सडक",
    "name_en": "Lahan–Gaighat (Udayapur) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2687,8 +2687,8 @@
    ],
    "name_ne": "गाईघाट (उदयपुर)–दिक्तेल (खोटाङ) सडक",
    "name_en": "Gaighat (Udayapur)–Diktel (Khotang) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2709,8 +2709,8 @@
    ],
    "name_ne": "गाईघाट (उदयपुर)–ओखलढुङ्गा सडक",
    "name_en": "Gaighat (Udayapur)–Okhaldhunga road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2731,8 +2731,8 @@
    ],
    "name_ne": "मुसिकोट (रुकुम पश्चिम)–रुकुमकोट (रुकुम पूर्व) सडक",
    "name_en": "Musikot (Rukum West)–Rukumkot (Rukum East) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2753,8 +2753,8 @@
    ],
    "name_ne": "जुम्ला (खलङ्गा)–गमगढी (मुगु) सडक",
    "name_en": "Jumla (Khalanga)–Gamgadhi (Mugu) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2775,8 +2775,8 @@
    ],
    "name_ne": "दिपायल (डोटी)–चैनपुर (बझाङ) सडक",
    "name_en": "Dipayal (Doti)–Chainpur (Bajhang) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2797,8 +2797,8 @@
    ],
    "name_ne": "ओखलढुङ्गा–सल्लेरी (सोलुखुम्बु) सडक",
    "name_en": "Okhaldhunga–Salleri (Solukhumbu) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
@@ -2819,8 +2819,8 @@
    ],
    "name_ne": "जुम्ला (खलङ्गा)–सिमकोट (हुम्ला) सडक",
    "name_en": "Jumla (Khalanga)–Simikot (Humla) road",
-   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १ को मिति; शीर्षकमा मंसिर १ बिहान ८:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 1 / 16 Dec; title reads to 8:00 AM Mangsir 1). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस २ को मिति; शीर्षकमा मंसिर २ बिहान ९:३० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 2 / 17 Dec; title reads to 9:30 AM Mangsir 2). Gati has no separate official report for this road, so check with local police (100) before travelling.",
    "sources": [
     "pol",
     "dor"
