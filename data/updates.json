@@ -1,6 +1,11 @@
 {
  "updates": [
   {
+   "date": "2026-12-18",
+   "ne": "पाँच नयाँ पृष्ठ थपिए। चट्याङ (lightning/): जिल्ला अनुसार मेघगर्जनको सम्भावना र चट्याङ कति टाढा पर्‍यो भनी गन्ने साधन। नेपाल अङ्कमा (numbers/): अहिले लागू सूचना, सडक र नदीको गन्ती। समय घुमाउनुहोस् (replay/): पछिल्लो २४ घण्टा र बितेका घटना नक्सामा। डेटा कथा (data-stories/): चक्रवात अर्नबका दस दिन, चार्टसहित। भूकम्प कति ठूलो? (quake-size/): म्याग्निच्युड र ऊर्जाको तुलना।",
+   "en": "Five new pages were added. Lightning (lightning/): a thunderstorm outlook by district and a counter for how far away a strike was. Nepal in numbers (numbers/): alerts, roads and rivers right now, counted. Time slider (replay/): the last 24 hours and past events on a map. Data stories (data-stories/): Cyclone Arnab in ten days, with charts. How big is that quake? (quake-size/): compare magnitude and energy."
+  },
+  {
    "date": "2026-12-14",
    "ne": "उपत्यकाको ट्राफिक (traffic/): बागमती करिडोरका तीन ठाउँ थपिए: शंखमूल पुल, दोभान पुल र यल्लो ब्रिज। यी ठाउँको आफ्नै सडकको चित्र छ, र हरेकबाट गुगल म्याप्सको अहिलेको ट्राफिक र लाग्ने समय खुल्छ। ठाउँ गुगल म्याप्सबाट हेरेर राखिएका हुन्।",
    "en": "Valley traffic (traffic/): three places on the Bagmati corridor were added: Sankhamul Bridge, Dovan Bridge and Yellow Bridge. They have their own road drawing, and each opens live traffic and drive times in Google Maps. Their positions were read from Google Maps."

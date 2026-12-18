@@ -71,6 +71,10 @@
     ["stories", "feed/", "फिड", "Feed"],
     ["rivers", "rivers/", "नदी", "Rivers"],
     ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes"],
+    ["lightning", "lightning/", "चट्याङ", "Lightning"],
+    ["numbers", "numbers/", "नेपाल अङ्कमा", "Nepal in numbers"],
+    ["replay", "replay/", "समय घुमाउनुहोस्", "Time slider"],
+    ["data-stories", "data-stories/", "डेटा कथा", "Data stories"],
     ["trek", "trek/", "पदमार्ग", "Trekking"],
     ["flights", "flights/", "उडान", "Flights"],
     ["traffic", "traffic/", "उपत्यकाको ट्राफिक", "Valley traffic"],
@@ -84,7 +88,8 @@
   /* Areas: pages that belong together. Used for the phone menu groups, the bottom bar highlight and the strip of sibling links. */
   const AREAS = [
     ["alerts", "सूचना", "Alerts", [["alerts", "alerts/", "सबै सूचना", "All alerts"], ["stories", "feed/", "फिड", "Feed"], ["notifications", "notifications/", "मेरा लागि", "For me"], ["affected", "affected/", "के म प्रभावित छु?", "Am I affected?"], ["map", "map/", "नेपाल अहिले", "Nepal Now"], ["power", "power/", "बिजुली कटौती", "Power cuts"]]],
-    ["hazards", "मौसम र जोखिम", "Hazards", [["weather", "weather/", "मौसम र हावा", "Weather & air"], ["rivers", "rivers/", "नदी", "Rivers"], ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes"]]],
+    ["hazards", "मौसम र जोखिम", "Hazards", [["weather", "weather/", "मौसम र हावा", "Weather & air"], ["rivers", "rivers/", "नदी", "Rivers"], ["earthquakes", "earthquakes/", "भूकम्प", "Earthquakes"], ["lightning", "lightning/", "चट्याङ", "Lightning"]]],
+    ["explore", "हेर्नुहोस् र बुझ्नुहोस्", "Explore", [["numbers", "numbers/", "नेपाल अङ्कमा", "Nepal in numbers"], ["replay", "replay/", "समय घुमाउनुहोस्", "Time slider"], ["data-stories", "data-stories/", "डेटा कथा", "Data stories"], ["quake-size", "quake-size/", "भूकम्प कति ठूलो?", "How big is that quake?"]]],
     ["travel", "यात्रा", "Travel", [["travel", "travel/", "नेपाल घुम्दा", "Travelling in Nepal"], ["roads", "roads/", "सडक", "Roads"], ["route", "route/", "मार्ग जाँच", "Route check"], ["traffic", "traffic/", "उपत्यकाको ट्राफिक", "Valley traffic"], ["flights", "flights/", "उडान", "Flights"], ["trek", "trek/", "पदमार्ग", "Trekking"]]],
     ["help", "सहायता", "Help", [["contacts", "contacts/", "आपतकालीन नम्बर", "Emergency numbers"], ["health", "health/", "अस्पताल बेड र ब्लड बैंक", "Hospital beds & blood"], ["safety", "safety/", "के गर्ने", "What to do"]]],
     ["reports", "नागरिक रिपोर्ट", "Reports", [["report", "report/", "नागरिक रिपोर्ट", "Citizen reports"]]],
@@ -97,7 +102,7 @@
   /* A link to "page/#section": the header and late-drawn parts move the page after the browser has jumped, so go to the section again once things settle. A "#k=v" address is page state, not a section. */
   (function () { const land = () => { const h = decodeURIComponent(location.hash.slice(1)); if (!h || /[=&]/.test(h)) return; const el = document.getElementById(h); if (!el) return; if (el.tagName === "DETAILS") el.open = true; const d = el.closest("details"); if (d) d.open = true; el.scrollIntoView({ block: "start" }); };
     addEventListener("load", () => { setTimeout(land, 60); setTimeout(land, 700); }); addEventListener("hashchange", land); })();
-  G.PAGES = [...NAV, ...MORE, ["notifications", "notifications/", "सूचना र नोटिफिकेसन", "Alerts & notifications"], ["affected", "affected/", "के म प्रभावित छु?", "Am I affected?"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["report", "report/", "नागरिक रिपोर्ट", "Citizen reports"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["impact", "impact/", "प्रभाव", "Impact"], ["get-involved", "get-involved/", "सहभागी हुनुहोस्", "Get involved"], ["lite", "lite/", "गति Lite", "Gati Lite"]];
+  G.PAGES = [...NAV, ...MORE, ["notifications", "notifications/", "सूचना र नोटिफिकेसन", "Alerts & notifications"], ["affected", "affected/", "के म प्रभावित छु?", "Am I affected?"], ["privacy", "privacy/", "गोपनीयता", "Privacy"], ["report", "report/", "नागरिक रिपोर्ट", "Citizen reports"], ["api", "api/", "खुला डेटा (API)", "Open data (API)"], ["impact", "impact/", "प्रभाव", "Impact"], ["get-involved", "get-involved/", "सहभागी हुनुहोस्", "Get involved"], ["lite", "lite/", "गति Lite", "Gati Lite"], ["quake-size", "quake-size/", "भूकम्प कति ठूलो?", "How big is that quake?"]];
   /* Mobile bottom bar */
   /* Mobile bottom bar: Home, Alerts, Route, Feed, Map, Hazards. Line icons (24px, 1.8 stroke). */
   /* The phone's bottom tab bar: the five places people open most. Icons come from the menu set (MI) below. */
@@ -115,6 +120,11 @@
     air: '<path d="M3.5 9h11a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3.5 13h15a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3.5 17h6"/>',
     rivers: '<path d="M3 8c2 0 2-1.5 4.5-1.5S9.5 8 12 8s2.5-1.5 4.5-1.5S19 8 21 8"/><path d="M3 13c2 0 2-1.5 4.5-1.5S9.5 13 12 13s2.5-1.5 4.5-1.5S19 13 21 13"/><path d="M3 18c2 0 2-1.5 4.5-1.5S9.5 18 12 18s2.5-1.5 4.5-1.5S19 18 21 18"/>',
     earthquakes: '<path d="M2.5 12h4l2-5 3.5 11 3-8 1.5 2h5"/>',
+    lightning: '<path d="M7 15.5a4.5 4.5 0 0 1 .6-8.96A5.5 5.5 0 0 1 18.2 8a3.8 3.8 0 0 1-.7 7.5"/><path d="m12.5 11-2.5 4.5h3.5l-2 4.5"/>',
+    numbers: '<rect x="3.5" y="4.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="14.5" width="7" height="5" rx="1.8"/><rect x="13.5" y="14.5" width="7" height="5" rx="1.8"/>',
+    replay: '<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5v4h4"/><path d="M12 8v4.5l3 1.8"/>',
+    "data-stories": '<path d="M4 19.5h16"/><path d="M7 16v-5M12 16V6M17 16V9"/>',
+    "quake-size": '<circle cx="6.5" cy="16" r="2.5"/><circle cx="15" cy="11" r="6.5"/>',
     roads: '<path d="M8 3.5 5 20.5M16 3.5l3 17"/><path d="M12 5v2.5M12 11v2.5M12 17v2.5"/>',
     traffic: '<rect x="7" y="2" width="10" height="17" rx="2.6"/><circle cx="12" cy="6.2" r="1.45" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r="1.45" fill="currentColor" stroke="none"/><circle cx="12" cy="14.8" r="1.45" fill="currentColor" stroke="none"/><path d="M12 19v3M7 6.2H4.4M7 10.5H4.4M17 6.2h2.6M17 10.5h2.6"/>',
     route: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/>',
@@ -788,7 +798,7 @@
    keep their own tops. The colour is also handed to the page (--pc) so card headings can carry it. */
 (function () {
   const G = window.Gati, pg = document.body.dataset.page, main = document.getElementById("main"); if (!G || !main || !pg || /^(home|stories|map|welcome)$/.test(pg) || main.querySelector(".phd")) return;
-  const PC = { alerts: "#DC2626", notifications: "#DC2626", weather: "#0F7C86", rivers: "#2B7BD6", earthquakes: "#7C3AED", roads: "#EA7A0C", route: "#EA7A0C", traffic: "#E4572E", flights: "#0EA5E9", trek: "#0F7C86", travel: "#13867F", contacts: "#E11D48", health: "#E11D48", power: "#D97706", safety: "#16a34a", affected: "#0F7C86", report: "#EA7A0C", reports: "#EA7A0C", ask: "#0B1424" };
+  const PC = { alerts: "#DC2626", notifications: "#DC2626", weather: "#0F7C86", rivers: "#2B7BD6", earthquakes: "#7C3AED", roads: "#EA7A0C", route: "#EA7A0C", traffic: "#E4572E", flights: "#0EA5E9", trek: "#0F7C86", travel: "#13867F", contacts: "#E11D48", health: "#E11D48", power: "#D97706", safety: "#16a34a", affected: "#0F7C86", report: "#EA7A0C", reports: "#EA7A0C", ask: "#0B1424", lightning: "#D97706", numbers: "#0B1424", replay: "#2B7BD6", "data-stories": "#0E7490", "quake-size": "#7C3AED" };
   const IC = { flights: "route", privacy: "about", reports: "report", settings: "me" };
   const h1 = main.querySelector("h1"); if (!h1 || h1.classList.contains("vh")) return;
   const pc = PC[pg] || "#334155"; document.body.style.setProperty("--pc", pc);
