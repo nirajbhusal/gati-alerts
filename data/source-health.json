@@ -1,14 +1,14 @@
 {
  "sources": {
   "dhm-hydrology": {
-   "lastSuccess": "2026-12-18T23:36:22Z",
-   "lastChecked": "2026-12-18T23:36:22Z",
+   "lastSuccess": "2026-12-19T04:57:40Z",
+   "lastChecked": "2026-12-19T04:57:40Z",
    "lastResult": "HTTP 200",
    "status": "ok"
   },
   "dhm-mfd": {
-   "lastSuccess": "2026-12-18T23:36:43Z",
-   "lastChecked": "2026-12-18T23:36:43Z",
+   "lastSuccess": "2026-12-19T04:57:46Z",
+   "lastChecked": "2026-12-19T04:57:46Z",
    "lastResult": "HTTP 200",
    "status": "ok"
   },
@@ -181,7 +181,7 @@
    "status": "live"
   }
  },
- "checkedAt": "2026-12-18T23:36:44Z",
+ "checkedAt": "2026-12-19T04:57:47Z",
  "note": "Checked by GitHub Actions runners (outside Nepal). Some .gov.np sites block or time out for such servers even when they are up for people in Nepal.",
- "writtenAt": "2026-12-18T23:36:44Z"
+ "writtenAt": "2026-12-19T04:57:47Z"
 }
