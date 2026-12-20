@@ -54,22 +54,40 @@
   "ndrrma": {
    "ne": "विपद् प्राधिकरण",
    "en": "NDRRMA"
+  },
+  "nd469": {
+   "ne": "विपद् प्राधिकरण",
+   "en": "NDRRMA",
+   "url": "https://ndrrma.gov.np/mediafiles/publications/Bhotekoshi-Trishuli_Flood_Latest_Update_2083.06.30.pdf"
+  },
+  "ndsci": {
+   "ne": "विपद् प्राधिकरण, USGS र ICIMOD",
+   "en": "NDRRMA, USGS and ICIMOD",
+   "url": "https://ndrrma.gov.np/mediafiles/publications/Bhotekoshi-Trishuli_Flood_Latest_Update_2083.06.30.pdf"
+  },
+  "ndbul": {
+   "ne": "विपद् प्राधिकरण; रसुवा–भोटेकोशी बाढी बुलेटिन",
+   "en": "NDRRMA; Rasuwa–Bhotekoshi Flood Bulletin",
+   "url": "https://ndrrma.gov.np/mediafiles/publications/Bhotekoshi-Trishuli_Flood_Latest_Update_2083.06.30.pdf"
   }
  },
  "moments": [
   {
    "t": "2026-08-26T08:37:00+05:45",
    "k": "path",
-   "ne": "लाङटाङ लिरुङको उत्तरी मोहडामा करिब ५,२०० मिटर उचाइबाट हिमनदी र चट्टान खसेर लेन्दे खोलामा पस्यो। खोला केही बेर थुनियो, अनि लेदोसहितको बाढी केरुङ नाका र रसुवागढी हुँदै भोटेकोशीमा झर्‍यो।",
-   "en": "Ice and rock broke off at about 5,200 m on the north flank of Langtang Lirung and fell into the Lhende Khola. The river was blocked for a short time, then a flood carrying debris swept past Gyirong Port and Rasuwagadhi into the Bhotekoshi.",
-   "src": "sci",
-   "when": {
-    "ne": "बिहान करिब ८:३७ देखि ८:४४",
-    "en": "about 8:37 to 8:44 AM"
-   },
+   "ne": "लाङटाङ लिरुङको उत्तरी मोहडामा करिब ५,२०० मिटर उचाइबाट हिमनदी र चट्टान खस्यो र लेदोसहितको बाढी लेन्दे खोला हुँदै भोटेकोशीतर्फ बग्यो। ५.२ म्याग्निच्युडको भूकम्पीय सङ्केत रेकर्ड भयो।",
+   "en": "Ice and rock broke off at about 5,200 m on the north flank of Langtang Lirung, and a flood carrying debris ran down the Lhende Khola towards the Bhotekoshi. A seismic signal of magnitude 5.2 was recorded.",
+   "src": "ndsci",
    "d": [
     "NP0329"
-   ],
+   ]
+  },
+  {
+   "t": "2026-08-26T08:45:00+05:45",
+   "k": "path",
+   "ne": "बाढी नेपाल–चीन सीमाको रसुवागढी पुग्यो।",
+   "en": "The flood reached Rasuwagadhi on the Nepal–China border.",
+   "src": "nd469",
    "p": [
     {
      "ll": [
@@ -82,16 +100,20 @@
    ]
   },
   {
-   "t": "2026-08-26T09:00:00+05:45",
+   "t": "2026-08-26T08:50:00+05:45",
    "k": "path",
-   "ne": "स्याफ्रुबेँसीमा बजार र पूर्वाधारमा क्षति। त्यहाँको नदी मापन केन्द्रको अन्तिम पढाइ ८:४० मा १.६२ मिटर थियो; त्यसपछि पढाइ आएन।",
-   "en": "Damage to the market and infrastructure at Syaphrubesi. The river gauge there last read 1.62 m at 8:40 AM, then went silent.",
-   "src": "bul",
-   "when": {
-    "ne": "बिहान",
-    "en": "morning"
-   },
+   "ne": "बाढीले स्याफ्रुबेँसीको नदी मापन केन्द्र ध्वस्त बनायो। स्याफ्रुबेँसीको बजार र पूर्वाधारमा क्षति भयो।",
+   "en": "The flood destroyed the river gauge at Syaphrubesi. The market and infrastructure there were damaged.",
+   "src": "ndbul",
    "p": [
+    {
+     "ll": [
+      28.2528,
+      85.3667
+     ],
+     "ne": "टिमुरे",
+     "en": "Timure"
+    },
     {
      "ll": [
       28.1606,
@@ -103,36 +125,11 @@
    ]
   },
   {
-   "t": "2026-08-26T09:15:00+05:45",
+   "t": "2026-08-26T09:20:00+05:45",
    "k": "path",
-   "ne": "टिमुरेमा भोटेकोशीको बाढी।",
-   "en": "Flood in the Bhotekoshi at Timure.",
-   "src": "bul",
-   "when": {
-    "ne": "बिहान करिब ९:१५",
-    "en": "about 9:15 AM"
-   },
-   "p": [
-    {
-     "ll": [
-      28.2528,
-      85.3667
-     ],
-     "ne": "टिमुरे",
-     "en": "Timure"
-    }
-   ]
-  },
-  {
-   "t": "2026-08-26T09:30:00+05:45",
-   "k": "path",
-   "ne": "नुवाकोटमा बेत्रावती बजारमा सबैभन्दा बढी क्षति। त्रिशूली बजार र देवीघाट बजार पनि प्रभावित, विदुरको कारागार डुबानमा। बेत्रावतीको नदी मापन केन्द्रको अन्तिम पढाइ ९:२० मा ३.५५ मिटर थियो।",
-   "en": "In Nuwakot, Betrawati market took the worst damage. Trishuli Bazaar and Devighat market were also hit, and the prison at Bidur was flooded. The Betrawati river gauge last read 3.55 m at 9:20 AM.",
-   "src": "bul",
-   "when": {
-    "ne": "बिहान",
-    "en": "morning"
-   },
+   "ne": "बाढीले नुवाकोटको बेत्रावतीको नदी मापन केन्द्र ध्वस्त बनायो। बेत्रावती बजारमा सबैभन्दा बढी क्षति भयो; त्रिशूली बजार र देवीघाट बजार पनि प्रभावित, विदुरको कारागार डुबानमा।",
+   "en": "The flood destroyed the river gauge at Betrawati in Nuwakot. Betrawati market took the worst damage; Trishuli Bazaar and Devighat market were also hit, and the prison at Bidur was flooded.",
+   "src": "ndbul",
    "d": [
     "NP0328"
    ],
@@ -936,29 +933,6 @@
    "src": "ndrrma",
    "ne": "बाढीमा बेपत्ता व्यक्तिको आधिकारिक विवरण यकिन गर्ने प्रक्रिया जारी भयो।",
    "en": "A procedure was issued for confirming the official record of people missing in the flood."
-  },
-  {
-   "t": "2026-10-16T00:00:00+05:45",
-   "k": "fig",
-   "src": "ndrrma",
-   "fig": [
-    [
-     "dead",
-     1457
-    ],
-    [
-     "miss",
-     5285,
-     1
-    ],
-    [
-     "resc",
-     13795
-    ]
-   ],
-   "day": true,
-   "url": "https://ndrrma.gov.np/mediafiles/publications/Bhotekoshi-Trishuli_Flood_Latest_Update_2083.06.30.pdf",
-   "pub": "2026-11-03"
   },
   {
    "t": "2026-11-25T00:00:00+05:45",
