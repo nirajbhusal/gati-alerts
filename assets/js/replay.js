@@ -106,7 +106,7 @@
     const nd = Object.keys(hit).length, B = 48, cur = Math.min(B - 1, Math.floor(((t - t0) / Math.max(1, t1 - t0)) * B));
     [...$("rspark").children].forEach((el, i) => el.classList.toggle("on", i === cur));
     $("rsl").value = idx;
-    $("rnow").innerHTML = `<b>${G.npt(new Date(t).toISOString())}</b><span>${T(`${N(act.length)} सूचना लागू · ${N(nd)} जिल्लाको नाम${qs.length ? ` · २४ घण्टामा ${N(qs.length)} भूकम्प` : ""}`, `${act.length} alert${act.length === 1 ? "" : "s"} in force · ${nd} district${nd === 1 ? "" : "s"} named${qs.length ? ` · ${qs.length} earthquake${qs.length === 1 ? "" : "s"} in 24 hours` : ""}`)}</span>`;
+    $("rnow").innerHTML = `<b>${G.npt(new Date(t).toISOString())}</b><span>${T(`लागू सूचना: ${N(act.length)} · नाम परेका जिल्ला: ${N(nd)}${qs.length ? ` · २४ घण्टामा भूकम्प: ${N(qs.length)}` : ""}`, `${act.length} alert${act.length === 1 ? "" : "s"} in force · ${nd} district${nd === 1 ? "" : "s"} named${qs.length ? ` · ${qs.length} earthquake${qs.length === 1 ? "" : "s"} in 24 hours` : ""}`)}</span>`;
     $("rplay").textContent = timer ? "❚❚" : "▶"; $("rplay").setAttribute("aria-label", timer ? T("रोक्नुहोस्", "Pause") : T("चलाउनुहोस्", "Play"));
     /* map */
     mkmap();
@@ -114,7 +114,7 @@
     if (ql) { ql.clearLayers(); qs.forEach((q) => window.L.circleMarker(q.ll, { radius: 4 + (q.m - 3) * 4, color: "#5b3fa0", weight: 1.6, fillColor: "#7C3AED", fillOpacity: 0.35 }).bindPopup(`<b>${E(N(q.ms))}</b><br>${E(q.a.info[G.lang].headline)}<br>${G.npt(new Date(q.t).toISOString())}`).addTo(ql)); }
     const lv = G.SEVORDER.filter((s) => Object.values(hit).includes(s));
     $("rkey").innerHTML = `<p class="xkey">${lv.map((s) => `<span><i style="background:${G.SEVCOLOR[s]}"></i>${T(G.SEV[s][0], G.SEV[s][1])}</span>`).join("")}<span><i style="background:#f4f7fa;border:1px solid #c9d3dd"></i>${T("नाम नपरेको", "Not named")}</span>${qs.length ? `<span><i style="background:#7C3AED;border-radius:50%"></i>${T("भूकम्प", "Earthquake")}</span>` : ""}</p>
-      <p class="meta">${T("रङ त्यस बेला लागू सूचनाको तह हो। जिल्ला थिचेर त्यसका सूचना मात्र हेर्नुहोस्। देशभरका सूचना नक्सामा रङिँदैनन्, सूचीमा हुन्छन्।", "Colour is the level of the alert in force at that moment. Tap a district to see only its alerts. Nationwide alerts are not coloured on the map; they are in the list.")}</p>`;
+      <p class="meta">${T("रङले त्यस बेला लागू सूचनाको तह देखाउँछ। जिल्ला थिचेर त्यसका सूचना मात्र हेर्नुहोस्। देशभरका सूचनालाई नक्सामा रङ दिइँदैन; ती सूचीमा हुन्छन्।", "Colour is the level of the alert in force at that moment. Tap a district to see only its alerts. Nationwide alerts are not coloured on the map; they are in the list.")}</p>`;
     /* list */
     const rows = act.filter((a) => !sel || (a.a.districts || []).includes(sel)).sort((x, y) => RK[y.a.severity] - RK[x.a.severity] || y.s - x.s);
     const nat = sel ? act.filter((a) => !(a.a.districts || []).length).length : 0;

@@ -24,7 +24,7 @@
           "On 25 October the five-day weather bulletin said heavy rain or snow was possible on 29 October. The next afternoon a special bulletin from the Department of Hydrology and Meteorology named Cyclone Arnab and said its effect would reach Nepal from 29 October. That evening the national disaster authority asked for high alert from 29 to 31 October."],
         rec: ["np.gati.dhm-5day-bulletin-2026-10-25", "np.gati.dhm-5day-bulletin-2026-10-26", "np.gati.dhm-special-bulletin-2-cyclone-arnab-2026-10-26", "np.gati.ndrrma-high-alert-cyclone-arnab-2026-10-26"] },
       { id: "level", k: ["अक्टोबर २७", "27 October"], h: ["तह बढ्यो", "The level goes up"], fig: "level",
-        p: ["अक्टोबर २७ बिहानको पाँच दिने बुलेटिनले गण्डकी, बागमती र कोशीका उत्तरी हिमाली भेगमा अक्टोबर ३० का लागि तुरुन्त सुरक्षित हुन भन्यो, र अक्टोबर २९ देखि ३१ सम्म देशका धेरैजसो भागमा भारीदेखि अति भारी वर्षा वा हिमपात हुन सक्ने जनायो। अक्टोबर २६ देखि ३१ सम्म हरेक दिन गतिको अभिलेखमा \"गम्भीर\" तहको सूचना लागू थियो।",
+        p: ["अक्टोबर २७ बिहानको पाँच दिने बुलेटिनले गण्डकी, बागमती र कोशीका उत्तरी हिमाली भेगमा अक्टोबर ३० का लागि तुरुन्त कदम चाल्न भन्यो, र अक्टोबर २९ देखि ३१ सम्म देशका धेरैजसो भागमा भारीदेखि अति भारी वर्षा वा हिमपात हुन सक्ने जनायो। अक्टोबर २६ देखि ३१ सम्म हरेक दिन गतिको अभिलेखमा \"गम्भीर\" तहको सूचना लागू थियो।",
           "On the morning of 27 October the five-day bulletin asked people in the northern mountains of Gandaki, Bagmati and Koshi to take action on 30 October, and said heavy to very heavy rain or snow was possible across most of the country from 29 to 31 October. An alert that Gati files as Severe was in force every day from 26 to 31 October."],
         rec: ["np.gati.dhm-5day-bulletin-2026-10-27", "np.gati.ndrrma-high-alert-cyclone-arnab-2026-10-27"] },
       { id: "districts", k: ["अक्टोबर २७, साँझ ६:१०", "27 October, 6:10 PM"], h: ["आकस्मिक बाढीका लागि {D} जिल्लाको नाम", "{D} districts named for flash floods"], fig: "map",
@@ -40,7 +40,7 @@
           "On 1 November police road notices listed {RB} sections fully blocked and {RO} with one-way traffic. One of them, Aarughat to Soti in Gorkha, had been blocked since before the cyclone. The notices give landslides, debris and high water among the causes."],
         rec: "roads" },
       { id: "after", k: ["अक्टोबर ३१ देखि नोभेम्बर ३", "31 October to 3 November"], h: ["फेरि सामान्य", "Back to no alert"], fig: "",
-        p: ["अक्टोबर ३१ साँझको बुलेटिनले चक्रवातको बाँकी प्रणाली कमजोर हुँदै गएको जनायो। त्यही दिनको बाढी पूर्वानुमानले नोभेम्बर १ देखि प्रमुख नदी सामान्य हुने बतायो। नोभेम्बर २ र ३ का बुलेटिनमा पाँच दिनसम्म देशभर कुनै मौसम सतर्कता थिएन।",
+        p: ["अक्टोबर ३१ साँझको बुलेटिनले चक्रवातको अवशेष कमजोर हुँदै गएको जनायो। त्यही दिनको बाढी पूर्वानुमानले नोभेम्बर १ देखि प्रमुख नदी सामान्य हुने बतायो। नोभेम्बर २ र ३ का बुलेटिनमा पाँच दिनसम्म देशभर कुनै मौसम सतर्कता थिएन।",
           "On the evening of 31 October the bulletin said the cyclone's remnants were weakening. The flood outlook that day said major rivers would be normal from 1 November. The bulletins of 2 and 3 November listed no weather alert anywhere in Nepal for five days."],
         rec: ["np.gati.dhm-5day-bulletin-2026-10-31", "np.gati.dhm-5day-bulletin-2026-11-02", "np.gati.dhm-5day-bulletin-2026-11-03"] }
     ]
@@ -78,7 +78,7 @@
     F.days.forEach((d, i) => { let y = base; const x = x0 + i * (bw + gap); KIND.forEach((k) => { const v = d.c[k[0]] || 0; if (!v) return; const h = v * u; y -= h; b += `<rect x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${Math.max(1, h - 1.5).toFixed(1)}" rx="3" fill="${k[3]}"/>`; });
       b += d.n ? tx(x + bw / 2, y - 6, N(d.n), { z: 13, w: 700, a: "middle" }) : `<rect x="${x}" y="${base - 2}" width="${bw}" height="2" fill="#C9D3DD"/>`; });
     b += `<rect x="${x0 - 6}" y="${base}" width="${F.days.length * (bw + gap)}" height="1" fill="#C9D3DD"/>` + dayAxis(F, x0, bw, gap, base + 18);
-    return frame(W, Hh, T("दिनैपिच्छे आधिकारिक सूचना, किसिम अनुसार", "Official messages each day, by kind"), b);
+    return frame(W, Hh, T("दिनैपिच्छे आधिकारिक सूचना, किसिमअनुसार", "Official messages each day, by kind"), b);
   }
   function figLevel(F) {
     const W = 480, Hh = 190, x0 = 22, bw = 38, gap = 6, y = 66; let b = "";
@@ -106,7 +106,7 @@
   function figRoads(F) {
     const W = 480, n = Math.max(1, F.roads.length), cw = Math.min(56, 452 / n), Hh = 196; let b = legend([["#D93025", T(`पूर्ण अवरुद्ध: ${N(F.rb)}`, `Fully blocked: ${F.rb}`)], ["#F2B21E", T(`एकतर्फी: ${N(F.ro)}`, `One way: ${F.ro}`)]], 50);
     F.roads.forEach((r, i) => { const x = 14 + i * cw; b += `<rect x="${x}" y="70" width="${cw - 8}" height="${cw - 8}" rx="9" fill="${r.blocked ? "#D93025" : "#F2B21E"}"/>` + tx(x + (cw - 8) / 2, 70 + cw + 10, dname((r.a.districts || [])[0]), { z: 11, a: "middle", c: INK }); });
-    b += tx(14, 70 + cw + 36, T("हरेक कोठा एउटा सडक खण्ड हो, मुनि जिल्लाको नाम।", "Each square is one road section, with its district below."), { z: 11.5, c: SL });
+    b += tx(14, 70 + cw + 36, T("हरेक बाकस एउटा सडक खण्ड हो, मुनि जिल्लाको नाम।", "Each square is one road section, with its district below."), { z: 11.5, c: SL });
     return frame(W, Hh, T("नोभेम्बर १: प्रहरीका सडक सूचना", "1 November: police road notices"), b);
   }
   const FIG = { perday: (S, F) => figPerDay(F), level: (S, F) => figLevel(F), map: (S, F) => figMap(F), gauges: (S) => figGauges(S), roads: (S, F) => figRoads(F) };
@@ -132,13 +132,13 @@
     if (!loaded) { el.innerHTML = `<div class="na">${T("लोड हुँदै…", "Loading…")}</div>`; return; }
     if (!ALL.length) { el.innerHTML = `<div class="na">${T("अभिलेख अहिले खुलेन। केही बेरमा फेरि हेर्नुहोस्।", "The archive could not be loaded just now. Try again in a little while.")}</div>`; return; }
     const F = facts(S), base = location.href.split("#")[0];
-    el.innerHTML = `<div class="xstat"><div><b>${N(F.total)}</b><span>${T("दस दिनमा आधिकारिक सूचना", "official messages in ten days")}</span></div><div><b>${N(F.hi.length + F.mo.length)}</b><span>${T("बाढी पूर्वानुमानमा नाम परेका जिल्ला", "districts named in the flood outlook")}</span></div><div><b>${N(F.roads.length)}</b><span>${T("नोभेम्बर १ का सडक सूचना", "road notices on 1 November")}</span></div></div>
+    el.innerHTML = `<div class="xstat"><div><b>${N(F.total)}</b><span>${T("दस दिनका आधिकारिक सूचना", "official messages in ten days")}</span></div><div><b>${N(F.hi.length + F.mo.length)}</b><span>${T("बाढी पूर्वानुमानमा नाम परेका जिल्ला", "districts named in the flood outlook")}</span></div><div><b>${N(F.roads.length)}</b><span>${T("नोभेम्बर १ का सडक सूचना", "road notices on 1 November")}</span></div></div>
       <p class="meta" style="margin:0 0 14px">${T("यहाँका सबै कुरा ती दस दिनमा गतिले प्रसारण गरेका आधिकारिक सूचनाबाट लिइएका हुन्। गतिको अभिलेखमा वर्षाको मात्रा र क्षतिको विवरण छैन, त्यसैले यो कथाले ती दिँदैन।", "Everything here comes from the official messages Gati relayed in those ten days. Gati's archive has no rainfall totals and no damage or casualty figures, so this story gives none.")}</p>
       <nav class="xtoc" aria-label="${T("अध्याय", "Chapters")}">${S.ch.map((c, i) => `<a href="#${c.id}">${N(i + 1)}. ${E(fill(T(c.h[0], c.h[1]), F))}</a>`).join("")}</nav>
       ${S.ch.map((c) => { const recs = c.rec === "roads" ? F.roads.map((r) => r.a) : c.rec.map((id) => BY[id]).filter(Boolean), note = FNOTE[c.fig];
         return `<section class="xch" id="${c.id}"><span class="xchk">${T(c.k[0], c.k[1])}</span><h2>${E(fill(T(c.h[0], c.h[1]), F))}</h2><p>${E(fill(T(c.p[0], c.p[1]), F))}</p>
         ${c.fig ? `<figure class="xfig" data-fig="${c.fig}">${FIG[c.fig](S, F)}</figure>${note ? `<p class="meta" style="margin:0 0 10px">${T(note[0], note[1])}</p>` : ""}
-        <div class="xfact"><button type="button" class="xbtn" data-lnk="${c.id}">${T("यो चार्ट सेयर गर्नुहोस्", "Share this chart")}</button><button type="button" class="xbtn" data-pic="${c.id}">${T("तस्बिर बचत गर्नुहोस्", "Save as picture")}</button></div>` : ""}
+        <div class="xfact"><button type="button" class="xbtn" data-lnk="${c.id}">${T("यो चार्ट सेयर गर्नुहोस्", "Share this chart")}</button><button type="button" class="xbtn" data-pic="${c.id}">${T("तस्बिर सेभ गर्नुहोस्", "Save as picture")}</button></div>` : ""}
         ${recs.length ? `<details class="xrecs"><summary>${T(`यो अध्यायका सूचना (${N(recs.length)})`, `The messages behind this chapter (${recs.length})`)}</summary><ul class="xlist">${recs.map(recRow).join("")}</ul></details>` : ""}</section>`; }).join("")}
       <section class="card"><h2 style="margin-top:0">${T("आफैँ हेर्नुहोस्", "See it for yourself")}</h2><p>${T("समय घुमाएर यी दस दिन घण्टा-घण्टामा हेर्न सकिन्छ: कुन बेला कुन जिल्लामा के लागू थियो।", "The time slider replays these ten days hour by hour: what was in force, where and when.")}</p>
       <div class="xfact"><a class="xbtn go" href="${R}replay/?e=arnab">${T("समय घुमाउनुहोस्", "Open the time slider")}</a><a class="xbtn" href="${R}data-stories/">${T("सबै डेटा कथा", "All data stories")}</a></div></section>`;
@@ -150,7 +150,7 @@
     const el = $("dslist"); if (!el) return;
     el.innerHTML = STORIES.map((S) => { const F = loaded && ALL.length ? facts(S) : null, a = dlabel(Date.parse(S.from)), z = dlabel(Date.parse(S.from) + (S.days - 1) * DAY);
       return `<a class="xdsc" href="${R}data-stories/${S.id}/"><span class="xchk" style="display:inline-block;padding:2px 10px;border-radius:999px;background:var(--surface2);font-size:.8rem;font-weight:700;color:var(--slate)">${T(`${MN[a[1]]} ${N(a[0])} देखि ${MN[z[1]]} ${N(z[0])}, २०२६`, `${a[0]} ${ME[a[1]]} to ${z[0]} ${ME[z[1]]} 2026`)}</span><h2>${T(S.ne, S.en)}</h2><p>${T(S.sne, S.sen)}</p>
-      ${F ? `<div class="xdsn"><div><b>${N(F.total)}</b><span>${T("आधिकारिक सूचना", "official messages")}</span></div><div><b>${N(F.hi.length + F.mo.length)}</b><span>${T("जिल्लाको नाम", "districts named")}</span></div><div><b>${N(S.ch.filter((c) => c.fig).length)}</b><span>${T("चार्ट", "charts")}</span></div></div>` : ""}</a>`; }).join("")
+      ${F ? `<div class="xdsn"><div><b>${N(F.total)}</b><span>${T("आधिकारिक सूचना", "official messages")}</span></div><div><b>${N(F.hi.length + F.mo.length)}</b><span>${T("नाम परेका जिल्ला", "districts named")}</span></div><div><b>${N(S.ch.filter((c) => c.fig).length)}</b><span>${T("चार्ट", "charts")}</span></div></div>` : ""}</a>`; }).join("")
       + `<p class="meta" style="grid-column:1/-1">${T("डेटा कथा गतिले प्रसारण गरेका आधिकारिक सूचनाबाट मात्र बन्छन्। थप कथा थपिँदै जानेछन्।", "Data stories are built only from the official messages Gati relayed. More stories will be added.")}</p>`;
   }
   const S0 = ($("dstory") && STORIES.find((s) => s.id === $("dstory").dataset.story)) || null;
