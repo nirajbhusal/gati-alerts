@@ -52,6 +52,14 @@ html[data-theme=dark] .xplay{background:#7FD1D8;color:#0B1424}
 .xjump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .xsel{margin:0 0 8px;padding:8px 12px;border-radius:12px;background:var(--surface2);display:flex;gap:8px;align-items:center;justify-content:space-between}
 .xsel button{font:inherit;border:0;background:none;color:var(--ink);text-decoration:underline;cursor:pointer;min-height:36px}
+.xfgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}
+.xfg{position:relative;padding:10px 12px 10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.xfg::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,#8F9BB3)}
+.xfg b{display:block;font-size:1.55rem;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}.xfg b small{font-size:.8rem;font-weight:600;color:var(--slate)}
+.xfg span{font-size:.86rem;color:var(--slate)}
+.xfh{margin:16px 0 6px;font-size:1rem}
+.xfds{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.xfd{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);font-size:.88rem}.xfd b{font-variant-numeric:tabular-nums}.xfd.on{border-color:var(--ink);background:var(--surface)}
 
 /* data stories */
 .xdsl{display:grid;gap:14px}@media(min-width:760px){.xdsl{grid-template-columns:1fr 1fr}}
