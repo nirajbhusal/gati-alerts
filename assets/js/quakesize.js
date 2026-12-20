@@ -17,7 +17,7 @@
   function balls(a, b, lb) {
     const W = 480, Hh = 250, d = a - b, hi = Math.max(a, b), R1 = 96, small = Math.max(0.6, R1 / Math.pow(10, 0.5 * Math.abs(d))), ra = a >= b ? R1 : small, rb = a >= b ? small : R1, base = 212;
     const ball = (cx, r, c, l1, l2) => `<circle cx="${cx}" cy="${(base - Math.max(r, 2)).toFixed(1)}" r="${Math.max(r, 2).toFixed(1)}" fill="${c}"/><text x="${cx}" y="${base + 20}" text-anchor="middle" font-size="15" font-weight="700" fill="#0B1424">${E(l1)}</text><text x="${cx}" y="${base + 37}" text-anchor="middle" font-size="12" fill="#5B6B7F">${E(l2)}</text>`;
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${E(T("दुई भूकम्पको ऊर्जा तुलना", "Energy of the two earthquakes compared"))}" font-family="system-ui,-apple-system,'Noto Sans Devanagari',sans-serif"><rect x="20" y="${base}" width="440" height="1.5" fill="#C9D3DD"/>${ball(130, ra, "#7C3AED", T("म्याग्निच्युड ", "Magnitude ") + mag(a), T("तपाईंले रोजेको", "Your pick"))}${ball(350, rb, "#F59E0B", T("म्याग्निच्युड ", "Magnitude ") + mag(b), lb)}${hi - Math.min(a, b) > 4 ? `<text x="240" y="18" text-anchor="middle" font-size="12" fill="#5B6B7F">${E(T("सानो गोलो यहाँ देखिनेभन्दा अझ सानो हुनुपर्ने हो।", "The small ball should be even smaller than it can be drawn."))}</text>` : ""}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${E(T("दुई भूकम्पको ऊर्जा तुलना", "Energy of the two earthquakes compared"))}" font-family="system-ui,-apple-system,'Noto Sans Devanagari',sans-serif"><rect x="20" y="${base}" width="440" height="1.5" fill="#C9D3DD"/>${ball(130, ra, "#7C3AED", T("म्याग्निच्युड ", "Magnitude ") + mag(a), T("तपाईंले रोजेको", "Your pick"))}${ball(350, rb, "#F59E0B", T("म्याग्निच्युड ", "Magnitude ") + mag(b), lb)}${hi - Math.min(a, b) > 4 ? `<text x="240" y="18" text-anchor="middle" font-size="12" fill="#5B6B7F">${E(T("सानो गोला यहाँ देखिएभन्दा अझ सानो हुनुपर्ने हो।", "The small ball should be even smaller than it can be drawn."))}</text>` : ""}</svg>`;
   }
   function say(a, b) {
     const d = a - b, r = Math.pow(10, 1.5 * Math.abs(d)), amp = Math.pow(10, Math.abs(d));
@@ -36,7 +36,7 @@
       <div class="xqpick qfilt">${refs.map((x) => `<button type="button" aria-pressed="${x.k === ref}" data-k="${x.k}">${T(x.ne, x.en)} · ${mag(x.m)}</button>`).join("")}</div>
       <div class="xqfig" id="qsfig">${balls(A, b.m, T(b.ne, b.en))}</div>
       <p class="xqsay" id="qssay">${say(A, b.m)}</p>
-      <p class="meta" style="margin:8px 0 0">${T("गोलोको आयतनले ऊर्जा देखाउँछ। दायाँको भूकम्प: ", "The volume of each ball stands for energy. The quake on the right: ")}${T(b.ne, b.en)}, ${T(b.sne, b.sen)}</p>`;
+      <p class="meta" style="margin:8px 0 0">${T("गोलाको आयतनले ऊर्जा देखाउँछ। दायाँको भूकम्प: ", "The volume of each ball stands for energy. The quake on the right: ")}${T(b.ne, b.en)}, ${T(b.sne, b.sen)}</p>`;
     $("qsr").oninput = (e) => { A = +e.target.value; const bb = B(); $("qsm").textContent = mag(A); $("qsfig").innerHTML = balls(A, bb.m, T(bb.ne, bb.en)); $("qssay").innerHTML = say(A, bb.m); ladder(); };
     $("qsbox").querySelectorAll("[data-k]").forEach((x) => (x.onclick = () => { ref = x.dataset.k; box(); ladder(); }));
   }
@@ -52,7 +52,7 @@
   function note() {
     $("qsnote").innerHTML = `<h2 style="margin-top:0">${T("यो अङ्कले के भन्दैन", "What the number does not tell you")}</h2>
       <ul class="xlist" style="list-style:disc;padding-left:20px"><li>${T("म्याग्निच्युड भूकम्पको आफ्नै आकार हो। तपाईं भएको ठाउँमा कति हल्लिन्छ भन्ने कुरा दूरी, गहिराइ र जमिनमा भर पर्छ।", "Magnitude is the size of the earthquake itself. How hard the ground shakes where you are depends on distance, depth and the ground under you.")}</li>
-      <li>${T("स्केल फरक-फरक छन्। राष्ट्रिय भूकम्प मापन केन्द्रले स्थानीय म्याग्निच्युड (ML) दिन्छ, USGS ले प्रायः अरू स्केल। त्यसैले एउटै भूकम्पको अङ्क अलिकति फरक पर्न सक्छ, र यहाँको तुलना करिब-करिबको हो।", "Scales differ. Nepal's National Earthquake Monitoring and Research Centre reports local magnitude (ML) and USGS mostly uses other scales, so the same quake can carry slightly different numbers and the comparisons here are approximate.")}</li>
+      <li>${T("स्केल फरक-फरक छन्। राष्ट्रिय भूकम्प मापन तथा अनुसन्धान केन्द्रले स्थानीय म्याग्निच्युड (ML) दिन्छ, USGS ले प्रायः अरू स्केल। त्यसैले एउटै भूकम्पको अङ्क अलिकति फरक पर्न सक्छ, र यहाँको तुलना करिब-करिबको हो।", "Scales differ. Nepal's National Earthquake Monitoring and Research Centre reports local magnitude (ML) and USGS mostly uses other scales, so the same quake can carry slightly different numbers and the comparisons here are approximate.")}</li>
       <li>${T("यो हिसाब मात्र हो, पूर्वानुमान होइन।", "This is arithmetic, not a forecast.")}</li></ul>
       <p><a class="xbtn" href="${R}safety/#earthquake">${T("भूकम्प आउँदा के गर्ने", "What to do in an earthquake")}</a></p>
       <p class="meta">${T("स्रोत", "Sources")}: <a href="${USGS1}" rel="noopener">USGS, How much bigger…?</a> · <a href="${USGS2}" rel="noopener">USGS, Earthquake Magnitude, Energy Release, and Shaking Intensity</a> · <a href="${USGS3}" rel="noopener">USGS, M 7.8 Nepal, 2015</a></p>`;

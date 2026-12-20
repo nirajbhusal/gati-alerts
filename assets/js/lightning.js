@@ -49,19 +49,19 @@
     const box = $("lnear"); let code = G.district && G.district.get ? G.district.get() : ""; const nm = code ? dname(code) : ""; if (GEO && !nm) code = "";
     const btn = `<button type="button" class="xbtn" id="lpick">${code ? T("जिल्ला फेर्नुहोस्", "Change district") : T("मेरो जिल्ला छान्नुहोस्", "Choose my district")}</button>`;
     let line, cls = "";
-    if (!code) line = T("आफ्नो जिल्ला छान्नुहोस्, अनि यहाँ तपाईँको जिल्लाको अवस्था देखिन्छ।", "Choose your district to see the outlook for where you are.");
+    if (!code) line = T("आफ्नो जिल्ला छान्नुहोस्, अनि यहाँ तपाईंको जिल्लाको अवस्था देखिन्छ।", "Choose your district to see the outlook for where you are.");
     else if (failed || !FC) line = failed ? T(`${nm}: मौसम मोडेल अहिले खुलेन। केही बेरमा फेरि हेर्नुहोस्।`, `${nm}: the weather model could not be reached just now. Try again in a little while.`) : T("लोड हुँदै…", "Loading…");
     else { const k = look(code, 24);
       if (k && k.n) { cls = " on"; line = T(`${nm}: मोडेलअनुसार ${when(k.first)} तिर मेघगर्जन र चट्याङ हुन सक्छ।`, `${nm}: the model shows a thunderstorm possible around ${when(k.first)}.`); }
-      else line = T(`${nm}: अर्को २४ घण्टामा मोडेलले मेघगर्जन देखाएको छैन।`, `${nm}: the model shows no thunderstorm in the next 24 hours.`); }
+      else line = T(`${nm}: आगामी २४ घण्टामा मोडेलले मेघगर्जन देखाएको छैन।`, `${nm}: the model shows no thunderstorm in the next 24 hours.`); }
     box.className = "card xnear" + cls;
     box.innerHTML = `<div class="xnrow"><span class="xnico" aria-hidden="true">${G.MIC ? G.MIC("lightning", 30) : "⚡"}</span><div><p class="xk">${T("मेरो नजिक", "Near me")}</p><p class="xnline">${E(line)}</p></div></div>
-      <div class="xnact">${btn}${code && FC && !failed ? `<span class="meta">${T("यो अनुमान हो, चट्याङ परेको ठाउँ होइन।", "This is an estimate, not a record of strikes.")}</span>` : ""}</div>`;
+      <div class="xnact">${btn}${code && FC && !failed ? `<span class="meta">${T("यो अनुमान हो, चट्याङ परेको अभिलेख होइन।", "This is an estimate, not a record of strikes.")}</span>` : ""}</div>`;
     const b = $("lpick"); if (b) b.onclick = () => G.district && G.district.open && G.district.open(() => draw());
   }
 
   function drawMap() {
-    $("lwin").innerHTML = WINS.map((h) => `<button type="button" class="chipbtn" aria-pressed="${h === win}" data-h="${h}">${T(`अर्को ${N(h)} घण्टा`, `Next ${h} hours`)}</button>`).join("");
+    $("lwin").innerHTML = WINS.map((h) => `<button type="button" class="chipbtn" aria-pressed="${h === win}" data-h="${h}">${T(`आगामी ${N(h)} घण्टा`, `Next ${h} hours`)}</button>`).join("");
     $("lwin").querySelectorAll("button").forEach((b) => (b.onclick = () => { win = +b.dataset.h; drawMap(); }));
     const rows = []; if (FC && GEO) GEO.features.forEach((f) => { const code = f.id || f.properties.code, k = look(code, win); if (k && k.n) rows.push({ code, k, nm: T(f.properties.ne, f.properties.en) }); });
     rows.sort((a, b) => a.k.first - b.k.first || b.k.n - a.k.n);
@@ -69,7 +69,7 @@
     let body;
     if (failed) body = `<div class="na"><strong>${T("मौसम मोडेल अहिले खुलेन।", "The weather model could not be reached just now.")}</strong> ${T("इन्टरनेट जाँचेर फेरि खोल्नुहोस्। तलको घडी र प्रत्यक्ष नक्साको लिङ्क चल्छन्।", "Check your connection and open the page again. The counter and the live map link below still work.")}</div>`;
     else if (!FC) body = `<p class="meta">${T("लोड हुँदै…", "Loading…")}</p>`;
-    else if (!rows.length) body = `<div class="na"><strong>${T(`अर्को ${N(win)} घण्टामा मोडेलले कुनै जिल्लामा मेघगर्जन देखाएको छैन।`, `The model shows no thunderstorm in any district in the next ${win} hours.`)}</strong> ${T("मोडेलले सानो, स्थानीय मेघगर्जन छुटाउन सक्छ। गर्जन सुन्नुभयो भने घरभित्र जानुहोस्।", "A model can miss a small local storm. If you hear thunder, go indoors.")}</div>`;
+    else if (!rows.length) body = `<div class="na"><strong>${T(`आगामी ${N(win)} घण्टामा मोडेलले कुनै जिल्लामा मेघगर्जन देखाएको छैन।`, `The model shows no thunderstorm in any district in the next ${win} hours.`)}</strong> ${T("मोडेलले सानो, स्थानीय मेघगर्जन छुटाउन सक्छ। गर्जन सुन्नुभयो भने घरभित्र जानुहोस्।", "A model can miss a small local storm. If you hear thunder, go indoors.")}</div>`;
     else body = `<ul class="xlist">${rows.map((r) => `<li><span class="xdot${r.k.n >= 3 ? " hi" : ""}" aria-hidden="true"></span><div><b>${E(r.nm)}</b><span>${T(`${when(r.k.first)} तिरबाट · ${N(r.k.n)} घण्टा`, `from about ${when(r.k.first)} · ${r.k.n} hour${r.k.n === 1 ? "" : "s"}`)}</span></div></li>`).join("")}</ul>`;
     $("llist").innerHTML = head + body + (FC ? srcLine() : "");
     $("lkey").innerHTML = `<p class="xkey"><span><i style="background:#F59E0B"></i>${T("३ घण्टा वा बढी", "3 hours or more")}</span><span><i style="background:#FCD34D"></i>${T("१ देखि २ घण्टा", "1 to 2 hours")}</span><span><i style="background:#f4f7fa;border:1px solid #c9d3dd"></i>${T("मोडेलमा छैन", "None in the model")}</span></p>
@@ -78,7 +78,7 @@
     if (map) { if (lay) map.removeLayer(lay);
       lay = window.L.geoJSON(GEO, { style: (f) => { const k = look(f.id || f.properties.code, win), n = k ? k.n : 0; return { color: "#c9d3dd", weight: 0.7, fillColor: n >= 3 ? "#F59E0B" : n ? "#FCD34D" : "#f4f7fa", fillOpacity: 1 }; },
         onEachFeature: (f, l) => { const k = look(f.id || f.properties.code, win), nm = T(f.properties.ne, f.properties.en);
-          l.bindPopup(`<b>${E(nm)}</b><br>${!FC ? T("मोडेल खुलेन", "Model not loaded") : k && k.n ? T(`${when(k.first)} तिरबाट मेघगर्जन हुन सक्छ`, `Thunderstorm possible from about ${when(k.first)}`) : T(`अर्को ${N(win)} घण्टामा मोडेलमा छैन`, `None in the model for the next ${win} hours`)}`); } }).addTo(map); }
+          l.bindPopup(`<b>${E(nm)}</b><br>${!FC ? T("मोडेल खुलेन", "Model not loaded") : k && k.n ? T(`${when(k.first)} तिरबाट मेघगर्जन हुन सक्छ`, `Thunderstorm possible from about ${when(k.first)}`) : T(`आगामी ${N(win)} घण्टामा मोडेलमा छैन`, `None in the model for the next ${win} hours`)}`); } }).addTo(map); }
   }
 
   /* flash to thunder */
@@ -90,7 +90,7 @@
       <p class="meta">${T("चमक देख्नासाथ थिच्नुहोस्, गर्जन सुन्नासाथ फेरि थिच्नुहोस्।", "Tap when you see the flash, then tap again when you hear the thunder.")}</p>
       <div class="xcnt">${run ? `<p class="xbig" id="lsec">${N("0.0")}</p><p class="xsub">${T("सेकेन्ड", "seconds")}</p>` : res}</div>
       <button type="button" class="xbtn big${run ? " go" : ""}" id="ltap">${run ? T("गर्जन सुनेँ", "I heard the thunder") : last == null ? T("चमक देखेँ", "I saw the flash") : T("फेरि नाप्नुहोस्: चमक देखेँ", "Measure again: I saw the flash")}</button>
-      <p class="xwarn">${T("गर्जन सुन्नुभयो भने चट्याङ पर्न सक्छ; घरभित्र जानुहोस्।", "If you can hear thunder, lightning can reach you; go indoors.")} <a href="${R}safety/#lightning">${T("चट्याङमा के गर्ने", "What to do in lightning")}</a></p>`;
+      <p class="xwarn">${T("गर्जन सुनिन्छ भने चट्याङ तपाईंसम्म पुग्न सक्छ; घरभित्र जानुहोस्।", "If you can hear thunder, lightning can reach you; go indoors.")} <a href="${R}safety/#lightning">${T("चट्याङमा के गर्ने", "What to do in lightning")}</a></p>`;
     $("ltap").onclick = () => { if (!t0) { t0 = performance.now(); last = null; drawCount(); tick = setInterval(() => { const el = $("lsec"); if (el) el.textContent = N(((performance.now() - t0) / 1000).toFixed(1)); if (performance.now() - t0 > 120000) { clearInterval(tick); t0 = 0; drawCount(); } }, 100); }
       else { const s = (performance.now() - t0) / 1000; clearInterval(tick); t0 = 0; last = { s: s.toFixed(1), km: (s * 0.343).toFixed(1) }; drawCount(); } };
   }
@@ -99,7 +99,7 @@
     const now = Date.now(), re = /चट्याङ|मेघगर्जन|lightning|thunder/i;
     const hit = AL ? AL.filter((a) => a.trust === "Official" && !a.expired && !a.supersededBy && Date.parse(a.expires || "2999-01-01") > now && re.test([a.info.ne && a.info.ne.headline, a.info.ne && a.info.ne.description, a.info.en && a.info.en.headline, a.info.en && a.info.en.description].join(" "))) : [];
     $("llive").innerHTML = `<h2 style="margin-top:0">${T("अहिले परिरहेको चट्याङ", "Strikes happening now")}</h2>
-      <p>${T("प्रत्यक्ष चट्याङको नक्सा स्वयंसेवी सञ्जाल Blitzortung.org को हो र आफ्नै साइटमा खुल्छ।", "The live strike map belongs to the volunteer network Blitzortung.org and opens on its own site.")}</p>
+      <p>${T("चट्याङको प्रत्यक्ष नक्सा स्वयंसेवी सञ्जाल Blitzortung.org को हो र आफ्नै साइटमा खुल्छ।", "The live strike map belongs to the volunteer network Blitzortung.org and opens on its own site.")}</p>
       <p><a class="xbtn" href="${LIVE}" target="_blank" rel="noopener">${T("नेपालको प्रत्यक्ष नक्सा खोल्नुहोस्", "Open the live map for Nepal")} ↗</a></p>
       <p class="meta">LightningMaps.org · Blitzortung.org</p>
       <h3>${T("लागू आधिकारिक सूचनामा चट्याङ", "Lightning in the official alerts in force")}</h3>
