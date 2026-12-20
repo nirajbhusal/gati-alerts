@@ -1,6 +1,11 @@
 {
  "updates": [
   {
+   "date": "2026-12-20",
+   "ne": "बिजुली कटौती (power/): नेपाल विद्युत प्राधिकरणको नयाँ सूचना थपियो। रत्नपार्क वितरण केन्द्रका क्षेत्रमा पुस ४ देखि १२ सम्म दिनअनुसार बिजुली बन्द हुने तालिका: कुन दिन, कति बजे, कुन फिडर र कुन ठाउँ। आफ्नो ठाउँ खोज्न मिल्छ, र सूचनाको पूरा पाठ र तालिका पनि छ।",
+   "en": "Power cuts (power/): a new Nepal Electricity Authority notice was added. It is the day by day schedule of shutdowns in the Ratnapark Distribution Centre's area from Poush 4 to 12: which day, what hours, which feeder and which places. You can search for your place, and the notice's full text and table are there too."
+  },
+  {
    "date": "2026-12-18",
    "ne": "पाँच नयाँ पृष्ठ थपिए। चट्याङ (lightning/): जिल्ला अनुसार मेघगर्जनको सम्भावना र चट्याङ कति टाढा पर्‍यो भनी गन्ने साधन। नेपाल अङ्कमा (numbers/): अहिले लागू सूचना, सडक र नदीको गन्ती। समय घुमाउनुहोस् (replay/): पछिल्लो २४ घण्टा र बितेका घटना नक्सामा। डेटा कथा (data-stories/): चक्रवात अर्नबका दस दिन, चार्टसहित। भूकम्प कति ठूलो? (quake-size/): म्याग्निच्युड र ऊर्जाको तुलना।",
    "en": "Five new pages were added. Lightning (lightning/): a thunderstorm outlook by district and a counter for how far away a strike was. Nepal in numbers (numbers/): alerts, roads and rivers right now, counted. Time slider (replay/): the last 24 hours and past events on a map. Data stories (data-stories/): Cyclone Arnab in ten days, with charts. How big is that quake? (quake-size/): compare magnitude and energy."

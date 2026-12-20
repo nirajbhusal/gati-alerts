@@ -28,7 +28,21 @@
     const bs = b ? `${window.BS.ME[b.m - 1]} ${b.d}, ${b.y} BS` : ""; return short ? `${dd} ${MO[m]}` : `${WE[w]}, ${dd} ${MO[m]} ${y}${bs ? ` (${bs})` : ""}`; };
   P.state = (n, now) => { const s = Date.parse(n.start), e = Date.parse(n.end); return now < s ? "soon" : now < e ? "on" : "done"; };
   /* the notice the hero should carry: published, and its window not over yet; the one ending first */
-  P.current = (doc, now) => { const l = ((doc && doc.notices) || []).filter((n) => Date.parse(n.end) > now && Date.parse(n.published + "T00:00:00" + G.tzIso) <= now); l.sort((a, b) => Date.parse(a.end) - Date.parse(b.end)); return l[0] || null; };
+  P.current = (doc, now) => { const l = P.all(doc, now).filter((n) => Date.parse(n.end) > now && Date.parse(n.published + "T00:00:00" + G.tzIso) <= now); l.sort((a, b) => Date.parse(a.end) - Date.parse(b.end)); return l[0] || null; };
+  /* A notice that runs over several days, each day with its own feeders, hours and places, is kept apart in the data
+     ("series"), so a saved older copy of this file, which reads "notices" only, is left alone. For the hero and the
+     status line it is seen as one notice whose window is that of the day that counts now: the first day whose hours are
+     not over yet, else the last. */
+  const iso = (date, hm) => Date.parse(`${date}T${hm}:00${G.tzIso}`);
+  P.rowWin = (d, r) => [iso(d.date, r.start), iso(d.date, r.end)];
+  P.dayWin = (d) => [Math.min(...d.rows.map((r) => iso(d.date, r.start))), Math.max(...d.rows.map((r) => iso(d.date, r.end)))];
+  P.dayOf = (s, now) => s.days.find((d) => P.dayWin(d)[1] > now) || s.days[s.days.length - 1];
+  P.view = (s, now) => { const d = P.dayOf(s, now), w = P.dayWin(d); return Object.assign({}, s, { start: new Date(w[0]).toISOString(), end: new Date(w[1]).toISOString(), series: s, day: d }); };
+  P.all = (doc, now) => ((doc && doc.notices) || []).concat(((doc && doc.series) || []).map((s) => P.view(s, now)));
+  /* "पुस ४ देखि १२ सम्म" / "Poush 4 to 12 (19 to 27 December)" */
+  P.range = (s) => { const a = s.days[0], z = s.days[s.days.length - 1], B = window.BS, am = iso(a.date, "12:00"), zm = iso(z.date, "12:00"), A = np(am), Z = np(zm), one = B && a.bs.m === z.bs.m;
+    if (G.lang === "ne") return one ? `${B.MN[a.bs.m - 1]} ${N(a.bs.d)} देखि ${N(z.bs.d)} सम्म` : `${P.date(am, true)} देखि ${P.date(zm, true)} सम्म`;
+    return `${one ? `${B.ME[a.bs.m - 1]} ${a.bs.d} to ${z.bs.d} ` : ""}(${A.getUTCDate()}${A.getUTCMonth() === Z.getUTCMonth() ? "" : " " + MO[A.getUTCMonth()]} to ${Z.getUTCDate()} ${MO[Z.getUTCMonth()]})`; };
   P.status = (n, now) => { const st = P.state(n, now), s = Date.parse(n.start), e = Date.parse(n.end);
     return st === "on" ? T(`अहिले लागू · ${P.dayWord(e, now)} ${P.clock(e)} बजेसम्म`, `In force now · until ${P.clock(e)} ${P.dayWord(e, now)}`)
       : st === "soon" ? T(`${P.dayWord(s, now)} ${P.clock(s)} बजे सुरु हुन्छ`, `Starts ${P.dayWord(s, now)} at ${P.clock(s)}`)
@@ -68,7 +82,7 @@
   G.power = P;
 
   const out = document.getElementById("pwout"); if (!out || document.body.dataset.page !== "power") return;
-  const V = G.viz, open = { c: "", f: "" }, shut = new Set(), sel = {};
+  const V = G.viz, open = { c: "", f: "", d: null }, shut = new Set(), sel = {};
   const calm = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   let D = null, q = "", failed = false, last = "";
   const norm = (s) => String(s).toLowerCase().replace(/[‌‍]/g, "").replace(/\s+/g, " ").trim();
@@ -119,9 +133,9 @@
     const srcs = st ? st.sources.map((s) => `<a href="${E(s.url)}" target="_blank" rel="noopener">${E(s.name)}</a>`).join(", ") : "";
     return `${q ? `<p class="pwcount${none ? " none" : ""}" role="status">${none ? T("यो नाम दुवै सूचीमा भेटिएन। यसको अर्थ हजुरको ठाउँमा बिजुली जाँदैन भन्ने होइन: हरेक सूचीको अन्त्यमा \"आसपासका क्षेत्रहरु\" पनि भनिएको छ।", "That name is in neither list. That does not mean your area is unaffected: every list also ends with \"and surrounding areas\".") : T(`मिल्ने ${N(a.shown + b.shown)} ठाउँ देखाइएको`, `${a.shown + b.shown} matching place${a.shown + b.shown === 1 ? "" : "s"} shown`)}</p>` : ""}
       ${st && (!q || b.shown) ? `<section class="pwpart">${parthead("hub", T("वितरण केन्द्रअनुसार सबै ठाउँ", "All places, by distribution centre"), T(`${N(nc)} वितरण केन्द्र · ${N(np2)} ठाउँ`, `${nc} distribution centres · ${np2} places`), st.trust)}
-        <p class="meta pwfrom">${T(`प्राधिकरणको विज्ञप्तिलाई उद्धृत गर्ने समाचारबाट: ${srcs}। गतिले जाँचेको ${G.npt(st.checked)}।`, `From news reports that carry the Authority's statement: ${srcs}. Checked by Gati ${G.npt(st.checked)}.`)}</p>${q ? "" : tap()}${b.html}<p class="pwhow">${P.icon("info", 18)}<span>${E(T(st.more.ne, st.more.en))}</span></p></section>` : ""}
+        <p class="meta pwfrom">${T("स्रोत", "Source")}: ${srcs} · ${G.npt(st.checked)}</p>${q ? "" : tap()}${b.html}<p class="pwhow">${P.icon("info", 18)}<span>${E(T(st.more.ne, st.more.en))}</span></p></section>` : ""}
       ${!q || a.shown ? `<section class="pwpart">${parthead("tower", T(`फिडरअनुसार: सूचनाको पृष्ठ ${N(n.pages_shown)}`, `By feeder: page ${n.pages_shown} of the notice`), T(`${N(nf)} फिडर · ${N(np1)} ठाउँ`, `${nf} feeders · ${np1} places`), n.trust)}
-        <p class="meta pwfrom">${T("प्राधिकरणको सूचनाबाटै पढिएको।", "Read from the Authority's notice itself.")}${n.complete ? "" : " " + T(`गतिसँग सूचनाको पृष्ठ ${N(n.pages_shown)} मात्र छ; अरू पृष्ठका फिडर यहाँ छैनन्।`, `Gati holds page ${n.pages_shown} of the notice only; feeders on its other pages are not here.`)} ${T("यो रेखाचित्र हो, नक्सा होइन।", "This is a line diagram, not a map.")}</p>${q ? "" : tap()}${a.html}</section>` : ""}`;
+        <p class="meta pwfrom">${n.complete ? "" : T(`गतिसँग सूचनाको पृष्ठ ${N(n.pages_shown)} मात्र छ; अरू पृष्ठका फिडर यहाँ छैनन्।`, `Gati holds page ${n.pages_shown} of the notice only; feeders on its other pages are not here.`)} ${T("यो रेखाचित्र हो, नक्सा होइन।", "This is a line diagram, not a map.")}</p>${q ? "" : tap()}${a.html}</section>` : ""}`;
   }
   /* the substations the notice names, as a row of pylons; the ones whose feeders Gati holds are filled in. A tap on one
      says under the row what Gati holds for it, counted from the notice's own rows, and nothing the notice does not say */
@@ -138,10 +152,10 @@
     const src = `<a href="${E(n.url)}" target="_blank" rel="noopener">${E(T(n.agency.ne, n.agency.en))}</a>`, win = T(`${P.clock(s)} बजेदेखि ${P.clock(e)} बजेसम्म`, `${P.clock(s)} to ${P.clock(e)}`);
     const each = T(`अधिकतम ${N(n.max_hours_per_feeder)} घण्टा, आवश्यकता अनुसार आलोपालो`, `at most ${n.max_hours_per_feeder} hours, in rotation as needed`);
     return `<article class="pwn ${st}" id="${E(n.id)}">
-      ${V ? `<div class="pviz pwans">${V.answer({ tone: st === "done" ? "calm" : "warn", word: P.word(n, now), say: E(P.status(n, now)), sub: E(`${P.date(s)} · ${win} · ${T("प्रत्येक फिडर", "each feeder")} ${each}`), source: E(T(n.agency.ne, n.agency.en)), url: n.url, time: `${T("गतिले जाँचेको", "checked by Gati")} ${G.npt(n.checked)}` })}</div>` : `<p class="pwst ${st}"><i></i>${E(P.status(n, now))}</p>`}
+      ${V ? `<div class="pviz pwans">${V.answer({ tone: st === "done" ? "calm" : "warn", word: P.word(n, now), say: E(P.status(n, now)), sub: E(`${P.date(s)} · ${win} · ${T("प्रत्येक फिडर", "each feeder")} ${each}`), source: E(T(n.agency.ne, n.agency.en)), url: n.url, time: E(P.date(Date.parse(n.published + "T12:00:00" + G.tzIso), true)) })}</div>` : `<p class="pwst ${st}"><i></i>${E(P.status(n, now))}</p>`}
       <section class="card pwcard">
         <header class="pwhd">${P.art()}<div><h2>${E(T(n.headline.ne, n.headline.en))}</h2><p>${E(T(n.agency.ne, n.agency.en))} · ${E(T(n.region.ne, n.region.en))}</p></div><span class="pwchip ${st}"><i></i>${P.word(n, now)}</span></header>
-        <p class="pwsrc"><span class="pwtr">${G.trustChip(n.trust)}</span> <span class="meta">${T("स्रोत", "Source")}: ${src} · ${T("प्रकाशित", "published")} ${E(P.date(Date.parse(n.published + "T12:00:00" + G.tzIso), true))} · ${T("गतिले जाँचेको", "checked by Gati")} ${G.npt(n.checked)}</span></p>
+        <p class="pwsrc"><span class="pwtr">${G.trustChip(n.trust)}</span> <span class="meta">${T("स्रोत", "Source")}: ${src} · ${E(P.date(Date.parse(n.published + "T12:00:00" + G.tzIso), true))}</span></p>
         ${P.day(n, now)}
         <div class="pwfacts"><div><span class="pwfi" aria-hidden="true">${P.icon("cal", 22)}</span><p><small>${T("मिति", "Date")}</small><b>${E(P.date(s))}</b></p></div>
           <div><span class="pwfi" aria-hidden="true">${P.icon("clock", 22)}</span><p><small>${T("समय", "Time")}</small><b>${E(win)}</b></p></div>
@@ -158,21 +172,71 @@
         <header class="pwhd"><span class="pwhi" aria-hidden="true">${P.icon("doc", 24)}</span><div><h2>${T("सूचनाको पूरा पाठ", "Full text of the notice")}</h2><p>${E(T(n.agency.ne, n.agency.en))}${n.image ? ` · ${T(`पृष्ठ ${N(n.image.page)}`, `page ${n.image.page}`)}` : ""}</p></div></header>
         <div class="pwdoc">${n.image ? `<figure><a class="pwimg" href="${R}${E(n.image.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${R}${E(n.image.src)}" width="${n.image.w}" height="${n.image.h}" alt="${E(T(`नेपाल विद्युत प्राधिकरणको सूचना, पृष्ठ ${N(n.image.page)}`, `Nepal Electricity Authority notice, page ${n.image.page}`))}"></a><figcaption class="meta">${T(`मूल सूचना, पृष्ठ ${N(n.image.page)}। ठूलो हेर्न थिच्नुहोस्।`, `The original notice, page ${n.image.page}. Tap to see it larger.`)}${n.complete ? "" : " " + T("बाँकी पृष्ठ प्राधिकरणको साइटमा छन्:", "The remaining pages are on the Authority's site:") + " " + src}</figcaption></figure>` : ""}
           <div class="pwtxt"><p class="pwoff">${E(T(n.agency.ne, n.agency.en))}<br>${E(T(n.office.ne, n.office.en))}</p><p class="pwttl">${E(T(n.title.ne, n.title.en))}</p>
-            <p lang="ne">${E(n.body.ne)}</p>${G.lang === "ne" ? "" : `<p class="pwtrn"><b>Gati's translation (not the Authority's wording):</b> ${E(n.body.en)}</p>`}</div></div>
+            <p lang="ne">${E(n.body.ne)}</p>${G.lang === "ne" ? "" : `<p class="pwtrn"><b>In English:</b> ${E(n.body.en)}</p>`}</div></div>
       </section>
-      <p class="meta">${T("यो सूचना नेपाल विद्युत प्राधिकरणको हो; गतिले रिले मात्र गरेको हो। नेपाली पाठ र ठाउँका नाम स्रोतमा लेखिएअनुसार छन्।", "This notice is Nepal Electricity Authority's; Gati only relays it. The Nepali text and place names are as written in the source. English place names are Gati's transliteration and may differ from local spellings.")}</p>
     </article>`;
   }
-  const states = (now) => dayNo(now) + ":" + ((D && D.notices) || []).map((n) => P.state(n, now)).join();
+  /* ---- a notice over several days: one card a day, and inside it a row for each line of the notice's table ---- */
+  const span = (a, b) => T(`${P.clock(a)} देखि ${P.clock(b)} सम्म`, `${P.clock(a)} to ${P.clock(b)}`);
+  const nd = (v) => String(v).replace(/\d/g, (c) => "०१२३४५६७८९"[c]);
+  const dkey = (s, d) => `${s.id}:d${d.date}`;
+  const rhit = (r) => !q || [r.substation, r.feeders].concat(r.where).some(hit);
+  const tense = (w, now) => (now < w[0] ? "soon" : now < w[1] ? "on" : "done");
+  function drow(d, r, now) { const w = P.rowWin(d, r), st = tense(w, now);
+    return `<li class="pwrow ${st}"><p class="pwrt">${P.icon("clock", 18)}<b>${E(span(w[0], w[1]))}</b><span>${T(`${N(hrs(r.hours))} घण्टा`, `${hrs(r.hours)} hour${r.hours === 1 ? "" : "s"}`)}</span>${st === "on" ? `<em>${T("अहिले लागू", "In force now")}</em>` : ""}</p>
+      <p class="pwrf">${P.icon("tower", 18)}<span>${E(T(r.substation.ne, r.substation.en))} · ${E(T(r.feeders.ne, r.feeders.en))}</span></p>
+      ${r.where.map((x) => `<p class="pwrw${q && hit(x) ? " hit" : ""}">${G.lang === "ne" ? E(x.ne) : `${E(x.en)}<i lang="ne">${E(x.ne)}</i>`}</p>`).join("")}</li>`; }
+  function dcard(s, d, now) { const rows = d.rows.filter(rhit); if (!rows.length) return "";
+    const key = dkey(s, d), w = P.dayWin(d), st = tense(w, now), today = dayNo(now) === dayNo(w[0]), on = isOpen("d", key), bid = "pwb-" + key.replace(/:/g, "-"), dd = np(iso(d.date, "12:00")), B = window.BS;
+    const main = G.lang === "ne" ? `${B ? B.MN[d.bs.m - 1] + " " : ""}${N(d.bs.d)}, ${WN[dd.getUTCDay()]}` : `${WE[dd.getUTCDay()]}, ${dd.getUTCDate()} ${MO[dd.getUTCMonth()]}`;
+    const alt = G.lang === "ne" ? `${N(dd.getUTCDate())} ${MON[dd.getUTCMonth()]}` : `${B ? B.ME[d.bs.m - 1] + " " : ""}${d.bs.d}`;
+    const tag = today ? `<em class="pwtd ${st}">${st === "on" ? T("आज · अहिले लागू", "Today · in force now") : st === "soon" ? T("आज", "Today") : T("आज · सकियो", "Today · ended")}</em>` : "";
+    return `<li class="pwc pwdc ${st}${on ? " open" : ""}${today ? " today" : ""}" id="pwd-${E(s.id)}-${d.date}"><h4><button type="button" class="pwcb" data-g="d" data-k="${E(key)}" aria-expanded="${on}" aria-controls="${bid}"><b class="pwno">${N(d.bs.d)}</b><span class="pwct">${E(main)} <i>${E(alt)}</i>${tag}<small>${P.icon("clock", 14)}${E(span(w[0], w[1]))}</small></span><span class="pwchev" aria-hidden="true">${P.icon("chev", 20)}</span>${q ? "" : `<span class="pwpv">${rows.map((r) => E(T(r.feeders.ne, r.feeders.en))).join(" · ")}</span>`}</button></h4>
+      <div class="pwcbody" id="${bid}"${on ? "" : " hidden"}><ul class="pwrows">${rows.map((r) => drow(d, r, now)).join("")}</ul></div></li>`; }
+  function slist(s, now) { const cards = s.days.map((d) => dcard(s, d, now)).join(""), k = q ? s.days.reduce((a, d) => a + d.rows.filter(rhit).length, 0) : 0;
+    return `${q ? `<p class="pwcount${k ? "" : " none"}" role="status">${k ? T(`मिल्ने ${N(k)} वटा पङ्क्ति देखाइएको`, `${k} matching row${k === 1 ? "" : "s"} shown`) : T("यो नाम सूचनामा भेटिएन। यसको अर्थ हजुरको ठाउँमा बिजुली जाँदैन भन्ने होइन: हरेक पङ्क्तिको अन्त्यमा \"आसपासका क्षेत्रहरू\" पनि भनिएको छ।", "That name is not in the notice. That does not mean your area is unaffected: every row also ends with \"and surrounding areas\".")}</p>` : `<p class="pwtap">${T("कुनै दिनमा थिच्दा त्यस दिनका फिडर, समय र ठाउँ खुल्छन्।", "Tap a day to open its feeders, hours and places.")}</p>`}${cards ? `<ol class="pwdays">${cards}</ol>` : ""}`; }
+  /* the notice's own table, as printed: always in Nepali, whatever the page's language */
+  const table = (s) => `<div class="pwtw" tabindex="0"><table class="pwtb" lang="ne"><thead><tr><th>क्र.सं.</th><th>मिति</th><th>सबस्टेसन</th><th>अवरुद्ध हुने फिडर</th><th>विद्युत आपूर्ति अवरुद्ध हुने स्थानहरू</th><th>समय</th></tr></thead><tbody>${s.days.map((d) => d.rows.map((r, i) => `<tr><td>${nd(r.no)}.</td>${i ? "" : `<td class="d" rowspan="${d.rows.length}">${E(d.date_printed)}</td>`}<td>${E(r.substation.ne)}</td><td>${E(r.feeders.ne)}</td><td>${r.where.map((x) => E(x.ne)).join("<br>")}</td><td>${E(r.time_printed)}</td></tr>`).join("")).join("")}</tbody></table></div>`;
+  function serie(s, v, now) {
+    const st = P.state(v, now), d = v.day, w = P.dayWin(d), k = dayNo(w[0]) - dayNo(now), src = `<a href="${E(s.url)}" target="_blank" rel="noopener">${E(T(s.agency.ne, s.agency.en))}</a>`, pub = E(P.date(Date.parse(s.published + "T12:00:00" + G.tzIso), true));
+    const when = k === 0 ? T("आजको समय", "Today's hours") : k === 1 ? T("भोलिको समय", "Tomorrow's hours") : T(`${P.date(w[0], true)} को समय`, `Hours on ${P.date(w[0], true)}`);
+    if (open.d == null) open.d = st === "done" ? "" : dkey(s, d);
+    return `<article class="pwn ${st}" id="${E(s.id)}">
+      ${V ? `<div class="pviz pwans">${V.answer({ tone: st === "done" ? "calm" : "warn", word: P.word(v, now), say: E(P.status(v, now)), sub: E(`${P.range(s)} · ${T("दिनअनुसार फरक ठाउँ र समय", "different places and hours each day")}`), source: E(T(s.agency.ne, s.agency.en)), url: s.url, time: pub })}</div>` : `<p class="pwst ${st}"><i></i>${E(P.status(v, now))}</p>`}
+      <section class="card pwcard">
+        <header class="pwhd">${P.art()}<div><h2>${E(T(s.headline.ne, s.headline.en))}</h2><p>${E(T(s.agency.ne, s.agency.en))} · ${E(T(s.region.ne, s.region.en))}</p></div><span class="pwchip ${st}"><i></i>${P.word(v, now)}</span></header>
+        <p class="pwsrc"><span class="pwtr">${G.trustChip(s.trust)}</span> <span class="meta">${T("स्रोत", "Source")}: ${src} · ${pub}</span></p>
+        ${st === "done" ? "" : P.day(v, now)}
+        <div class="pwfacts"><div><span class="pwfi" aria-hidden="true">${P.icon("cal", 22)}</span><p><small>${T("मिति", "Dates")}</small><b>${E(P.range(s))}</b></p></div>
+          ${st === "done" ? "" : `<div><span class="pwfi" aria-hidden="true">${P.icon("clock", 22)}</span><p><small>${when}</small><b>${E(span(w[0], w[1]))}</b></p></div>`}
+          <div><span class="pwfi" aria-hidden="true">${P.icon("info", 22)}</span><p><small>${T("थप जानकारी", "More information")}</small><b>${E(T(s.help.ne, s.help.en))}</b></p></div></div>
+        <p class="pwhow">${P.icon("info", 18)}<span>${E(T(`यो कटौती ${s.work.ne}का लागि हो। ${s.early.ne}`, `These cuts are for ${s.work.en}. ${s.early.en}`))}</span></p>
+      </section>
+      <section class="card pwcard">
+        <header class="pwhd"><span class="pwhi" aria-hidden="true">${P.icon("home", 24)}</span><div><h2>${T("कुन दिन कहाँ बिजुली जान्छ", "Which day, and where")}</h2><p>${T("आफ्नो ठाउँ खोज्नुहोस्, वा दिन छान्नुहोस्।", "Search for your place, or pick a day.")}</p></div></header>
+        <label class="pwfind"><span>${T("आफ्नो ठाउँ, फिडर वा सबस्टेसन खोज्नुहोस्", "Find your place, feeder or substation")}</span><span class="pwfbox">${P.icon("find", 20)}<input id="pwq-${E(s.id)}" data-n="${E(s.id)}" type="search" autocomplete="off" value="${E(q)}" placeholder="${T("जस्तै: ठमेल", "e.g. Thamel")}"></span></label>
+        <div class="pwlist" id="pwl-${E(s.id)}" data-n="${E(s.id)}">${slist(s, now)}</div>
+      </section>
+      <section class="card pwcard pwfull">
+        <header class="pwhd"><span class="pwhi" aria-hidden="true">${P.icon("doc", 24)}</span><div><h2>${T("सूचनाको पूरा पाठ", "Full text of the notice")}</h2><p>${E(T(s.agency.ne, s.agency.en))}</p></div></header>
+        <div class="pwdoc one"><div class="pwtxt"><p class="pwoff">${E(T(s.letterhead.ne, s.letterhead.en))}</p><p class="pwttl">${E(T(s.title.ne, s.title.en))}</p>
+          <p lang="ne">${E(s.body.ne)}</p>${G.lang === "ne" ? "" : `<p class="pwtrn"><b>In English:</b> ${E(s.body.en)}</p>`}
+          <p class="pwttl">${E(T(s.table_title.ne, s.table_title.en))}</p>${table(s)}
+          <p lang="ne">${E(s.foot.ne)}</p>${G.lang === "ne" ? "" : `<p class="pwtrn"><b>In English:</b> ${E(s.foot.en)}</p>`}</div></div>
+      </section>
+    </article>`;
+  }
+  const states = (now) => dayNo(now) + ":" + P.all(D, now).map((n) => P.state(n, now) + (n.day ? n.day.date + n.day.rows.map((r) => tense(P.rowWin(n.day, r), now)[0]).join("") : "")).join();
   function draw() {
     if (failed) { out.innerHTML = `<p class="hmnone">${T("बिजुली कटौतीको सूचना लोड भएन।", "Power cut notices could not load.")}</p>`; return; }
     if (!D) return;
-    const now = Date.now(), l = (D.notices || []).slice().sort((a, b) => (P.state(a, now) === "done") - (P.state(b, now) === "done") || Date.parse(b.start) - Date.parse(a.start));
+    const now = Date.now(), l = (D.notices || []).map((n) => ({ n, v: n })).concat((D.series || []).map((n) => ({ n, v: P.view(n, now), days: true })));
+    l.sort((a, b) => (P.state(a.v, now) === "done") - (P.state(b.v, now) === "done") || Date.parse(b.v.start) - Date.parse(a.v.start));
     last = states(now);
-    out.innerHTML = l.length ? l.map((n) => notice(n, now)).join("") : `<p class="hmnone">${T("अहिले कुनै बिजुली कटौतीको सूचना छैन।", "There is no power cut notice right now.")}</p>`;
+    out.innerHTML = l.length ? l.map((x) => (x.days ? serie(x.n, x.v, now) : notice(x.n, now))).join("") : `<p class="hmnone">${T("अहिले कुनै बिजुली कटौतीको सूचना छैन।", "There is no power cut notice right now.")}</p>`;
   }
-  const find = (id) => D && D.notices.find((x) => x.id === id);
-  const relist = (id) => { const n = find(id), box = n && document.getElementById("pwl-" + n.id); if (box) box.innerHTML = list(n); return box; };
+  const find = (id) => D && ((D.notices || []).find((x) => x.id === id) || (D.series || []).find((x) => x.id === id));
+  const relist = (id) => { const n = find(id), box = n && document.getElementById("pwl-" + n.id); if (box) box.innerHTML = n.days ? slist(n, Date.now()) : list(n); return box; };
   out.addEventListener("input", (e) => { const el = e.target; if (!el.matches || !el.matches(".pwfind input")) return; q = norm(el.value); shut.clear(); relist(el.dataset.n); });
   out.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".pwcb,.pwsb"); if (!b) return;
     if (b.classList.contains("pwsb")) { const art = b.closest(".pwn"), n = art && find(art.id), box = n && document.getElementById("pws-" + n.id), i = +b.dataset.s; if (!box) return;

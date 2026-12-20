@@ -1270,5 +1270,435 @@
     ]
    }
   }
+ ],
+ "series": [
+  {
+   "id": "nea-2083-09-04-ratnapark",
+   "trust": "Official",
+   "agency": {
+    "ne": "नेपाल विद्युत प्राधिकरण",
+    "en": "Nepal Electricity Authority (NEA)"
+   },
+   "office": {
+    "ne": "काठमाडौं उपत्यका मध्य तथा उत्तर वितरण प्रणाली सुदृढीकरण आयोजना तथा रत्नपार्क वितरण केन्द्र",
+    "en": "Kathmandu Valley Central and Northern Distribution System Enhancement Project, and Ratnapark Distribution Centre"
+   },
+   "letterhead": {
+    "ne": "नेपाल विद्युत प्राधिकरण (नेपाल सरकारको स्वामित्व), दरबारमार्ग, काठमाडौं, फोन नं. ११५०",
+    "en": "Nepal Electricity Authority (owned by the Government of Nepal), Durbar Marg, Kathmandu, phone 1150"
+   },
+   "title": {
+    "ne": "विद्युत आपूर्ति बन्द हुने सम्बन्धी सूचना",
+    "en": "Notice about the power supply being shut off"
+   },
+   "headline": {
+    "ne": "काठमाडौंका केही ठाउँमा पुस ४ देखि १२ सम्म दिनअनुसार बिजुली बन्द हुने",
+    "en": "Power to be shut off day by day in parts of Kathmandu, Poush 4 to 12"
+   },
+   "url": "https://nea.org.np/detail/vathayata-aaparata-bnatha-hana-bra-atayanata-jarara-sacana-ratanaparaka-vataranae-kanathara",
+   "published": "2026-12-18",
+   "checked": "2026-12-20T11:40+05:45",
+   "region": {
+    "ne": "काठमाडौं",
+    "en": "Kathmandu"
+   },
+   "work": {
+    "ne": "११ के.भी. भूमिगत केबलको काम (केबल राइजिङ, केबल जडान, बसबार व्यवस्थापन र केबल चार्जिङ)",
+    "en": "11 kV underground cable work (cable raising, cable connection, busbar arrangement and cable charging)"
+   },
+   "help": {
+    "ne": "प्राधिकरणको हटलाइन ११५०, एक्सटेन्सन ३",
+    "en": "NEA hotline 1150, extension 3"
+   },
+   "early": {
+    "ne": "काम सकिएमा तोकिएको समयभन्दा अगावै बिजुली आउनेछ।",
+    "en": "If the work finishes early, power comes back before the stated time."
+   },
+   "body": {
+    "ne": "ने.वि.प्रा. , काठमाडौँ उपत्यका मध्य तथा उत्तर वितरण प्रणाली सुदृढीकरण आयोजना तथा रत्नपार्क वितरण केन्द्रद्वारा मिति २०८३-०९-०४ गते देखि २०८३-०९-१२ गते सम्म यस रत्नपार्क वितरण केन्द्र को कार्यक्षेत्रमा वितरण हुने तपसिल बमोजिमका फिडरहरूमा ११ के.भी. Underground XLPE Cable Raising, Cable Connection, Busbar Arrangement तथा Cable Charging कार्य गर्नका लागि तपसिल बमोजिमको मिति, समय तथा क्षेत्रहरूमा विद्युत आपूर्ती बन्द हुने व्यहोरा सम्बन्धित सबैमा जानकारीको लागि अनुरोध गर्दछौँ।",
+    "en": "NEA's Kathmandu Valley Central and Northern Distribution System Enhancement Project and the Ratnapark Distribution Centre inform all concerned that, from 2083-09-04 to 2083-09-12, the power supply will be shut off on the dates, at the times and in the areas listed below, on the feeders listed below within this Ratnapark Distribution Centre's area, to carry out 11 kV underground XLPE cable raising, cable connection, busbar arrangement and cable charging work."
+   },
+   "table_title": {
+    "ne": "विद्युत आपूर्ती बन्द हुने समय तथा स्थानहरू",
+    "en": "Times and places of the power shutdown"
+   },
+   "foot": {
+    "ne": "थप जानकारीको लागि ने.वि.प्रा. को वेबसाइट www.nea.org.np मा हेर्न वा ने.वि.प्रा. को हटलाइन नम्बर ११५० को एक्सटेन्सन नं. ३ मा डायल गरि बुझ्न सकिने छ। यसबाट पर्न जाने असुविधाप्रति नेपाल विद्युत प्राधिकरण क्षमाप्रार्थी छ। कार्य सम्पन्न भएमा निर्धारित समय अगावै विद्युत सेवा सुचारु हुनेछ।",
+    "en": "For more information, see NEA's website www.nea.org.np or dial extension 3 on NEA's hotline 1150. Nepal Electricity Authority apologises for the inconvenience this causes. If the work is completed, the electricity service will resume before the stated time."
+   },
+   "days": [
+    {
+     "date": "2026-12-19",
+     "bs": {
+      "y": 2083,
+      "m": 9,
+      "d": 4
+     },
+     "date_printed": "२०८३-०९-०४ (शनिबार)",
+     "rows": [
+      {
+       "no": 1,
+       "substation": {
+        "ne": "टेकु",
+        "en": "Teku"
+       },
+       "feeders": {
+        "ne": "क्षेत्रपाटी र कालिमाटी फिडर",
+        "en": "Chhetrapati and Kalimati feeders"
+       },
+       "where": [
+        {
+         "ne": "टेकु, ताम्सिपाखा, ढल्कु, क्षेत्रपाटी, सोह्रखुट्टे र असन, बाङ्गेमुढा, रामघाट, परोपकार, ईन्द्रचोक, बसन्तपुर तथा आसपासका क्षेत्रहरू।",
+         "en": "Teku, Tamsipakha, Dhalku, Chhetrapati, Sorhakhutte and Asan, Bangemudha, Ramghat, Paropakar, Indrachowk, Basantapur and surrounding areas."
+        }
+       ],
+       "start": "10:00",
+       "end": "16:00",
+       "hours": 6,
+       "time_printed": "बिहान १०:०० बजेदेखि बेलुका ४:०० बजेसम्म (६ घन्टा)"
+      },
+      {
+       "no": 2,
+       "substation": {
+        "ne": "थापाथली स्वीचिङ्ग",
+        "en": "Thapathali switching station"
+       },
+       "feeders": {
+        "ne": "टेकु फिडर",
+        "en": "Teku feeder"
+       },
+       "where": [
+        {
+         "ne": "थापाथली चोक, टुकुचा खोला हुँदै त्रिपुरेश्वर चोक, आँखा हस्पिटल, United World Trade Centre, Bluecross Hospital तथा आसपासका क्षेत्रहरू।",
+         "en": "Thapathali Chowk, along the Tukucha Khola to Tripureshwor Chowk, the Eye Hospital, United World Trade Centre, Bluecross Hospital and surrounding areas."
+        }
+       ],
+       "start": "07:00",
+       "end": "16:00",
+       "hours": 9,
+       "time_printed": "बिहान ७:०० बजेदेखि बेलुका ४: बजेसम्म (९ घन्टा)"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-20",
+     "bs": {
+      "y": 2083,
+      "m": 9,
+      "d": 5
+     },
+     "date_printed": "२०८३-०९-०५ (आईतबार)",
+     "rows": [
+      {
+       "no": 3,
+       "substation": {
+        "ne": "थापाथली स्वीचिङ्ग",
+        "en": "Thapathali switching station"
+       },
+       "feeders": {
+        "ne": "टेकु फिडर",
+        "en": "Teku feeder"
+       },
+       "where": [
+        {
+         "ne": "थापाथली चोक, टुकुचा खोला हुँदै त्रिपुरेश्वर चोक, आँखा हस्पिटल, United World Trade Centre, Bluecross Hospital तथा आसपासका क्षेत्रहरू।",
+         "en": "Thapathali Chowk, along the Tukucha Khola to Tripureshwor Chowk, the Eye Hospital, United World Trade Centre, Bluecross Hospital and surrounding areas."
+        }
+       ],
+       "start": "07:00",
+       "end": "16:00",
+       "hours": 9,
+       "time_printed": "बिहान ७:०० बजेदेखि बेलुका ४: बजेसम्म (९ घन्टा)"
+      },
+      {
+       "no": 4,
+       "substation": {
+        "ne": "राजदरबार स्वीचिङ्ग",
+        "en": "Rajdurbar switching station"
+       },
+       "feeders": {
+        "ne": "सचिवालय फिडर",
+        "en": "Sachivalaya (Secretariat) feeder"
+       },
+       "where": [
+        {
+         "ne": "उप-राष्ट्रपति निवास, उत्तरढोका, आर्मी व्यारेक, प्रहरी हेडक्वाटर, अख्तियार, बालुवाटार, प्रधानमन्त्री निवास, राष्ट्रबैङ्क तथा आसपासका क्षेत्रहरू।",
+         "en": "The Vice President's residence, Uttardhoka, the Army barracks, Police Headquarters, Akhtiyar (the anti-corruption commission), Baluwatar, the Prime Minister's residence, Rastra Bank and surrounding areas."
+        }
+       ],
+       "start": "10:00",
+       "end": "11:00",
+       "hours": 1,
+       "time_printed": "बिहान १०:०० बजेदेखि बिहान ११:०० बजेसम्म (१ घन्टा)"
+      },
+      {
+       "no": 5,
+       "substation": {
+        "ne": "लैनचौर सबस्टेसन, के-२ स्वीचिङ्ग",
+        "en": "Lainchaur substation, K-2 switching station"
+       },
+       "feeders": {
+        "ne": "किङ्ग्सवे(लैनचौर), किङ्ग्स्वे (के२)",
+        "en": "Kingsway (Lainchaur), Kingsway (K-2)"
+       },
+       "where": [
+        {
+         "ne": "उपराष्ट्रपती निवास अगाडी, ठमेल चोक, संचयकोष आसपास, दरबारमार्ग, हिटीपोखरी हुँदै जयनेपाल चोक सम्म तथा आसपासका क्षेत्रहरू।",
+         "en": "In front of the Vice President's residence, Thamel Chowk, around Sanchaya Kosh, Durbar Marg, by way of Hitipokhari up to Jai Nepal Chowk, and surrounding areas."
+        },
+        {
+         "ne": "रानिपोखरी डिल, दरबार हाई स्कुल, जमल, कान्तिपथ हुँदै निर्वाचन आयोग, अन्नपूर्ण होटल तथा आसपासका क्षेत्रहरू।",
+         "en": "Ranipokhari Dil, Durbar High School, Jamal, along Kantipath to the Election Commission, Hotel Annapurna and surrounding areas."
+        }
+       ],
+       "start": "10:00",
+       "end": "16:00",
+       "hours": 6,
+       "time_printed": "बिहान १०:०० बजेदेखि बेलुका ४:०० बजेसम्म (६ घन्टा)"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "bs": {
+      "y": 2083,
+      "m": 9,
+      "d": 6
+     },
+     "date_printed": "२०८३-०९-०६ (सोमबार)",
+     "rows": [
+      {
+       "no": 6,
+       "substation": {
+        "ne": "के ३ सबस्टेसन",
+        "en": "K-3 substation"
+       },
+       "feeders": {
+        "ne": "डिल्लीबजार फिडर, भृकुटीमण्डप फिडर",
+        "en": "Dillibazar feeder, Bhrikutimandap feeder"
+       },
+       "where": [
+        {
+         "ne": "कालिकास्थान, डिल्लीबजार, न्यू प्लाजा, चारखाल, पुतलीसडक, ट्रिनिटी कलेज तथा आसपासका क्षेत्रहरू।",
+         "en": "Kalikasthan, Dillibazar, New Plaza, Charkhal, Putalisadak, Trinity College and surrounding areas."
+        },
+        {
+         "ne": "पद्मोदय मोड हुँदै पुतलिसडक, कमलादी मोड, काठमान्डौ महानगरपालिकाको कार्यलय, कृष्ण पाउरोटी, याक एण्ड यती, हात्तीसार, Chinease Embassy, मेरियट होटल, चारढुङ्गे, नन्दिरात्री स्कुल, नारायणचौर तथा आसपासका क्षेत्रहरू।",
+         "en": "From Padmodaya Mod to Putalisadak, Kamaladi Mod, the Kathmandu Metropolitan City office, Krishna Pauroti, Yak and Yeti, Hattisar, the Chinese Embassy, Marriott Hotel, Chardhunge, Nandi Ratri School, Narayanchaur and surrounding areas."
+        }
+       ],
+       "start": "08:00",
+       "end": "11:00",
+       "hours": 3,
+       "time_printed": "बिहान ८:०० बजेदेखि बेलुका ११:०० बजेसम्म (३ घन्टा)"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-22",
+     "bs": {
+      "y": 2083,
+      "m": 9,
+      "d": 7
+     },
+     "date_printed": "२०८३-०९-०७ (मंगलबार)",
+     "rows": [
+      {
+       "no": 7,
+       "substation": {
+        "ne": "थापाथली स्वीचिङ्ग, टेकु सबस्टेसन",
+        "en": "Thapathali switching station, Teku substation"
+       },
+       "feeders": {
+        "ne": "टेकु फिडर, त्रिपुरेश्वर फिडर",
+        "en": "Teku feeder, Tripureshwor feeder"
+       },
+       "where": [
+        {
+         "ne": "थापाथली चोक, टुकुचा खोला हुँदै त्रिपुरेश्वर चोक, आँखा हस्पिटल, United World Trade Centre, Bluecross Hospital तथा आसपासका क्षेत्रहरू।",
+         "en": "Thapathali Chowk, along the Tukucha Khola to Tripureshwor Chowk, the Eye Hospital, United World Trade Centre, Bluecross Hospital and surrounding areas."
+        },
+        {
+         "ne": "टेकु सबस्टेसन, टेकु चोक हुँदै त्रिपुरेश्वर चोक सम्म तथा आसपासका क्षेत्रहरू।",
+         "en": "Teku substation, by way of Teku Chowk up to Tripureshwor Chowk, and surrounding areas."
+        }
+       ],
+       "start": "07:00",
+       "end": "09:00",
+       "hours": 2,
+       "time_printed": "बिहान ७:०० बजेदेखि बेलुका ०९:०० बजेसम्म (२ घन्टा)"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-23",
+     "bs": {
+      "y": 2083,
+      "m": 9,
+      "d": 8
+     },
+     "date_printed": "२०८३-०९-०८ (बुधबार)",
+     "rows": [
+      {
+       "no": 8,
+       "substation": {
+        "ne": "लैनचौर सबस्टेसन",
+        "en": "Lainchaur substation"
+       },
+       "feeders": {
+        "ne": "गैहिधारा फिडर",
+        "en": "Gairidhara feeder"
+       },
+       "where": [
+        {
+         "ne": "लैनचौर चोक, उत्तरढोका, कैलासचौर, खरेल टोल, निलसरस्वती स्थान, उत्तरढोका टुकुचा एरिया, खोलागल मार्ग, गैहिधारा चोक, सनराईज बैङ्क एरिया, बालुवाटार, Chinease Embassy तथा आसपासका क्षेत्रहरू।",
+         "en": "Lainchaur Chowk, Uttardhoka, Kailashchaur, Kharel Tol, Nil Saraswati Sthan, the Uttardhoka Tukucha area, Kholagal Marg, Gairidhara Chowk, the Sunrise Bank area, Baluwatar, the Chinese Embassy and surrounding areas."
+        }
+       ],
+       "start": "07:00",
+       "end": "09:00",
+       "hours": 2,
+       "time_printed": "बिहान ७:०० बजेदेखि बेलुका ०९:०० बजेसम्म (२ घन्टा)"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-24",
+     "bs": {
+      "y": 2083,
+      "m": 9,
+      "d": 9
+     },
+     "date_printed": "२०८३-०९-०९ (बिहिबार)",
+     "rows": [
+      {
+       "no": 9,
+       "substation": {
+        "ne": "के ३ सबस्टेसन",
+        "en": "K-3 substation"
+       },
+       "feeders": {
+        "ne": "कालिकास्थान फिडर",
+        "en": "Kalikasthan feeder"
+       },
+       "where": [
+        {
+         "ne": "कालिकास्थान वरको बोट हुँदै डिल्लीबजार चारखाल, डिल्लीबजार पिपलबोट, घट्टेकुलो, दुर्गा मन्दिर, मैतिदेवि, मैतिदेवि सेतोपुल, मैतिदेवि मन्दिर, ग्यानेश्वर ओरालो, रातोपुल हुँदै सेतोपुल सम्म तथा आसपासका क्षेत्रहरू।",
+         "en": "From the banyan tree at Kalikasthan to Dillibazar Charkhal, Dillibazar Pipalbot, Ghattekulo, Durga Mandir, Maitidevi, Maitidevi Setopul, Maitidevi Mandir, Gyaneshwor Oralo, by way of Ratopul up to Setopul, and surrounding areas."
+        }
+       ],
+       "start": "10:00",
+       "end": "16:00",
+       "hours": 6,
+       "time_printed": "बिहान १०:०० बजेदेखि बेलुका ४:०० बजेसम्म (६ घन्टा)"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-25",
+     "bs": {
+      "y": 2083,
+      "m": 9,
+      "d": 10
+     },
+     "date_printed": "२०८३-०९-१० (शुक्रबार)",
+     "rows": [
+      {
+       "no": 10,
+       "substation": {
+        "ne": "के २ स्वीचिङ्ग, सुन्धारा स्वीचिङ्ग, टेकु सबस्टेसन",
+        "en": "K-2 switching station, Sundhara switching station, Teku substation"
+       },
+       "feeders": {
+        "ne": "बबरमहल फिडर, त्रिपुरेश्वर फिडर, मिन्ट फिडर",
+        "en": "Babarmahal feeder, Tripureshwor feeder, Mint feeder"
+       },
+       "where": [
+        {
+         "ne": "रानिपोखरी प्रहरी प्रभाग, आर्मी हेडक्वाटर, भृकुटीमण्डप, नेपाल टेलिकम, भन्सार कार्यालय, पशु हस्पिटल तथा आसपासका क्षेत्रहरू।",
+         "en": "Ranipokhari Police Division, Army Headquarters, Bhrikutimandap, Nepal Telecom, the Customs Office, the Veterinary Hospital and surrounding areas."
+        },
+        {
+         "ne": "धरहरा, नेपाल टेलिकम एरिया, बागदरबार, सेन्ट्रल जेल, रंगशाला, त्रिपुरेश्वर चोक तथा आसपासका क्षेत्रहरू।",
+         "en": "Dharahara, the Nepal Telecom area, Bagdurbar, the Central Jail, the Stadium (Rangashala), Tripureshwor Chowk and surrounding areas."
+        },
+        {
+         "ne": "टेकु हस्पिटल, स्वास्थ्य सेवा विभाग र सम्बन्धीत सम्पूर्ण कार्यालयहरू तथा आसपासका क्षेत्रहरू।",
+         "en": "Teku Hospital, the Department of Health Services and all related offices, and surrounding areas."
+        }
+       ],
+       "start": "10:00",
+       "end": "16:00",
+       "hours": 6,
+       "time_printed": "बिहान १०:०० बजेदेखि बेलुका ४:०० बजेसम्म (६ घन्टा)"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "bs": {
+      "y": 2083,
+      "m": 9,
+      "d": 11
+     },
+     "date_printed": "२०८३-०९-११ (शनिबार)",
+     "rows": [
+      {
+       "no": 11,
+       "substation": {
+        "ne": "के ३ सबस्टेसन",
+        "en": "K-3 substation"
+       },
+       "feeders": {
+        "ne": "अनामनगर फिडर",
+        "en": "Anamnagar feeder"
+       },
+       "where": [
+        {
+         "ne": "के ३ स.स. (सिंहदरबार) को पर्खाल हुँदै अनामनगर पानी ट्याङ्की, अनामनगर मोड, सिंहदरबार पूर्विगेट, हनुमान स्थान, सिंहदरबार दक्षिण गेट हुँदै अन्नपूर्ण न्यूरो हस्पिटल सम्म, अनामनगर भाटभटेनी, धोविखोला कोरीडोर हुँदै मैतिदेवी सेतो पुल सम्म तथा आसपासका क्षेत्रहरू।",
+         "en": "Along the wall of the K-3 substation (Singha Durbar) to the Anamnagar water tank, Anamnagar Mod, the east gate of Singha Durbar, Hanumansthan, by way of the south gate of Singha Durbar up to Annapurna Neuro Hospital, Anamnagar Bhatbhateni, along the Dhobikhola corridor up to Maitidevi Seto Pul, and surrounding areas."
+        }
+       ],
+       "start": "10:00",
+       "end": "16:00",
+       "hours": 6,
+       "time_printed": "बिहान १०:०० बजेदेखि बेलुका ४:०० बजेसम्म (६ घन्टा)"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "bs": {
+      "y": 2083,
+      "m": 9,
+      "d": 12
+     },
+     "date_printed": "२०८३-०९-१२ (आईतबार)",
+     "rows": [
+      {
+       "no": 12,
+       "substation": {
+        "ne": "टेकु सबस्टेसन",
+        "en": "Teku substation"
+       },
+       "feeders": {
+        "ne": "क्षेत्रपाटी फिडर, कालिमाटी फिडर",
+        "en": "Chhetrapati feeder, Kalimati feeder"
+       },
+       "where": [
+        {
+         "ne": "टेकु, ताम्सिपाखा, ढल्कु, क्षेत्रपाटी, सोह्रखुट्टे र असन, बाङ्गेमुढा, रामघाट, परोपकार, ईन्द्रचोक, बसन्तपुर तथा आसपासका क्षेत्रहरू।",
+         "en": "Teku, Tamsipakha, Dhalku, Chhetrapati, Sorhakhutte and Asan, Bangemudha, Ramghat, Paropakar, Indrachowk, Basantapur and surrounding areas."
+        }
+       ],
+       "start": "10:00",
+       "end": "16:00",
+       "hours": 6,
+       "time_printed": "बिहान १०:०० बजेदेखि बेलुका ४:०० बजेसम्म (६ घन्टा)"
+      }
+     ]
+    }
+   ]
+  }
  ]
 }
