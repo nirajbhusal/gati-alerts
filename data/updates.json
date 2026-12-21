@@ -2,8 +2,13 @@
  "updates": [
   {
    "date": "2026-12-21",
-   "ne": "बिजुली कटौती सूचना (power/) अद्यावधिक: नेपाल विद्युत प्राधिकरण, रत्नपार्क वितरण केन्द्रको २०८३ पुस ३ मा प्रकाशित सूचना थपिएको। ११ के.भी. भूमिगत केबलको कामका लागि पुस ६ देखि १२ (२१ देखि २७ डिसेम्बर २०२६) सम्म दिनैपिच्छे तोकिएका फिडर र क्षेत्रमा बिजुली बन्द हुने: सूचनाको तालिकाका पङ्क्ति ६ देखि १२, हरेक दिनको मिति, समय, फिडर र ठाउँसहित, र मूल सूचनाका चारै पृष्ठ। पुस ४ र ५ का पङ्क्ति गतिले सूचना थप्दा बितिसकेका थिए। यो CAP सूचना होइन, त्यसैले कुनै च्यानलमा प्रसारण हुँदैन।",
-   "en": "Power cut notices (power/) updated: added Nepal Electricity Authority's notice from Ratnapark Distribution Centre, published 18 December 2026. For 11 kV underground cable work, power is to be off on named feeders and areas each day from 21 to 27 December 2026 (Poush 6 to 12, 2083): rows 6 to 12 of the notice's table, each with its date, time, feeders and places, plus all four pages of the original notice. The rows for 19 and 20 December had already passed when Gati added the notice. It is not a CAP alert, so nothing is broadcast to any channel."
+   "ne": "बिजुली कटौती (power/): नेपाल विद्युत प्राधिकरणको नयाँ सूचना थपियो। रत्नपार्क वितरण केन्द्रका क्षेत्रमा पुस ४ देखि १२ सम्म दिनअनुसार बिजुली बन्द हुने तालिका: कुन दिन, कति बजे, कुन फिडर र कुन ठाउँ। आफ्नो ठाउँ खोज्न मिल्छ, र सूचनाको पूरा पाठ र तालिका पनि छ।",
+   "en": "Power cuts (power/): a new Nepal Electricity Authority notice was added. It is the day by day schedule of shutdowns in the Ratnapark Distribution Centre's area from Poush 4 to 12: which day, what hours, which feeder and which places. You can search for your place, and the notice's full text and table are there too."
+  },
+  {
+   "date": "2026-12-21",
+   "ne": "समय घुमाउनुहोस् (replay/) मा रसुवा–भोटेकोशी बाढी थपियो: २६ अगस्ट २०२६ को बिहानदेखि विपद् प्राधिकरणको १६ डिसेम्बरको प्रतिवेदनसम्म ३८ मिति, बाढीको बाटो र जिल्लाअनुसार भेटिएका शवसहित। अङ्क रसुवा–भोटेकोशी बाढी बुलेटिन र विपद् प्राधिकरणका प्रतिवेदनबाट।",
+   "en": "The Rasuwa–Bhotekoshi flood was added to the time slider (replay/): 38 dated steps from the morning of 26 August 2026 to NDRRMA's report of 16 December, with the flood's path and the bodies found in each district. Figures are from the Rasuwa–Bhotekoshi Flood Bulletin and NDRRMA's reports."
   },
   {
    "date": "2026-12-18",

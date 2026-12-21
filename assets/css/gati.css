@@ -4022,7 +4022,7 @@ html[data-theme=dark] .pwn:not(.done),html[data-theme=dark] .ghpw:not(.done){--k
 .pwtn{position:absolute;left:-46px;top:14px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--surface);border:2.5px solid var(--k);color:var(--kd);z-index:1}
 .pwdoc{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:start}
 .pwdoc figure{margin:0}.pwdoc figcaption{margin:6px 0 0}
-.pwimg{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.pwimg img{display:block;width:100%;height:auto}.pwimg+.pwimg{margin-top:8px}
+.pwimg{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.pwimg img{display:block;width:100%;height:auto}
 .pwtxt{padding:16px 18px;border-radius:14px;background:var(--surface2);border:1px solid var(--line)}
 .pwtxt p{margin:8px 0;line-height:1.7}.pwtxt .pwoff{margin-top:0;font-weight:700;text-align:center}.pwtxt .pwttl{font-weight:800;text-align:center;text-decoration:underline;text-underline-offset:4px}
 .pwtxt .pwtrn{padding-top:10px;border-top:1px dashed var(--line);color:var(--slate)}.pwtxt .pwtrn b{color:var(--ink)}
@@ -4032,6 +4032,28 @@ html[data-theme=dark] .pwn:not(.done),html[data-theme=dark] .ghpw:not(.done){--k
   .pwsd{grid-template-columns:auto minmax(0,1fr)}.pwgo{grid-column:1/-1;justify-content:center}.pwcb{padding:12px}
   .pwtfd{margin-left:28px;padding-left:20px}.pwtfd>li::before{left:-21px;width:21px}.pwtn{left:-36px}.pwtsub{padding-left:8px}.pwti{width:40px;height:40px}}
 @media(max-width:480px){.pwdx>.q{display:none}.pwdt>u small{display:none}}
+/* A notice over several days (.pwdays): one card a day (.pwdc, the BS day in its circle), and inside it a row (.pwrow) for each
+   line of the notice's table: the hours, the substation and feeder, then the places as the notice words them. Today's card has
+   a thicker edge and a tag (.pwtd); a day whose hours are over is quieter. .pwtb is the notice's own table as printed. */
+.pwdays{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:10px}
+.pwdc.today>h4>.pwcb{border-color:var(--k);box-shadow:inset 0 0 0 1px var(--k)}
+.pwdc.done>h4>.pwcb{background:var(--surface2)}.pwdc.done .pwno{background:var(--line);color:var(--slate)}
+.pwtd{display:inline-flex;align-items:center;margin-left:6px;padding:1px 10px;border-radius:99px;font-style:normal;font-size:var(--fs-5);font-weight:800;line-height:1.6;vertical-align:middle;white-space:nowrap;background:var(--k);color:var(--kt)}
+.pwtd.done{background:var(--surface);color:var(--slate);border:1px solid var(--line)}
+.pwrows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pwrow{min-width:0;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--k)}
+.pwrow.done{border-left-color:var(--line)}
+main .pwrow p{margin:0}
+.pwrt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:1.06rem;line-height:1.4}.pwrt .pwic{color:var(--kd)}.pwrt>span{color:var(--slate);font-size:var(--fs-5);font-weight:700}
+.pwrt em{font-style:normal;padding:1px 10px;border-radius:99px;background:var(--k);color:var(--kt);font-size:var(--fs-5);font-weight:800;line-height:1.6}
+main .pwrow .pwrf{display:flex;align-items:flex-start;gap:8px;margin-top:4px;font-size:var(--fs-5);font-weight:700;line-height:1.5;color:var(--kd)}.pwrf .pwic{margin-top:2px}
+main .pwrow .pwrw{margin-top:8px;font-size:var(--fs-4);line-height:1.7;overflow-wrap:anywhere}.pwrw i{display:block;font-style:normal;color:var(--slate);font-size:var(--fs-5)}
+main .pwrow .pwrw.hit{padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--k) 14%,var(--surface))}
+.pwdoc.one{grid-template-columns:minmax(0,1fr)}.pwdoc.one .pwtxt{min-width:0}
+.pwtw{overflow-x:auto;margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.pwtw:focus-visible{outline:2px solid #F28C1E;outline-offset:2px}
+.pwtb{width:100%;min-width:720px;border-collapse:collapse;font-size:var(--fs-5);line-height:1.6}
+main .pwtb th,main .pwtb td{font-size:var(--fs-5)}.pwtb th,.pwtb td{padding:8px 10px;border:1px solid var(--line);text-align:left;vertical-align:top}.pwtb th{background:var(--surface2);font-weight:800;white-space:nowrap}
+.pwtb td:first-child,.pwtb td.d{white-space:nowrap}.pwtb tr>:first-child{border-left:0}.pwtb tr>:last-child{border-right:0}.pwtb thead th{border-top:0}.pwtb tbody tr:last-child td{border-bottom:0}
 .ghpw,.ghpw:visited{grid-column:1/-1;position:relative;z-index:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px 20px;padding:16px 20px 16px 18px;border-radius:24px;background:var(--surface);border:1px solid color-mix(in srgb,var(--k) 40%,var(--line));border-left:9px solid var(--k);color:var(--ink)!important;text-decoration:none!important;box-shadow:0 14px 34px color-mix(in srgb,var(--k) 20%,rgba(11,20,36,.07));transition:transform .15s ease}
 .ghpw:hover{transform:translateY(-2px)}.ghpw:focus-visible{outline:2px solid #F28C1E;outline-offset:3px}
 .ghpwt{min-width:0;display:flex;flex-direction:column;gap:3px}

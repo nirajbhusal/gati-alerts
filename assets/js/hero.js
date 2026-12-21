@@ -72,7 +72,7 @@
       tfx = { tone: s.k === "rush" ? "warn" : s.k === "calm" ? "ok" : "mute", icon: ic("traffic"), href: "traffic/", label: T("उपत्यकाको ट्राफिक · घडीअनुसार", "Valley traffic · by the clock"), value: E(s.head), sub: E(s.sub), foot: src ? `${E(T(src.ne, src.en))}${src.date && X.date ? " · " + X.date(src.date, now) : ""}` : "" };
       tiles.push(tileHtml(tfx.tone, tfx.icon, tfx.href, tfx.label, tfx.value, tfx.sub, tfx.foot, "")); } catch (e) { tfx = null; } }
     /* power cut: the NEA notice in force or coming, else that the last one has ended */
-    const P = G.power, pw = D[4], pn = pw && pw.notices ? pw.notices.slice().sort((x, y) => Date.parse(y.end) - Date.parse(x.end)) : [];
+    const P = G.power, pw = D[4], pn = pw && pw.notices ? (P && P.all ? P.all(pw, now) : pw.notices.slice()).sort((x, y) => Date.parse(y.end) - Date.parse(x.end)) : [];
     if (P && P.current && pn.length) { const cur = P.current(pw, now), last = pn[0], chk = (cur || last).checked;
       tiles.push(cur ? tile("warn", ic("power"), `power/#${E(cur.id)}`, T("बिजुली कटौती", "Power cut"), E(P.status(cur, now)), E(T(cur.headline.ne, cur.headline.en)), `${T("आधिकारिक", "Official")} · ${sday(chk)}`, old(chk))
         : tile("mute", ic("power"), "power/", T("बिजुली कटौती", "Power cut"), T("अहिले कुनै कटौती सूचना छैन", "No power cut notice right now"), T(`${sday(last.start)} को कटौती सकियो`, `The ${sday(last.start)} cut has ended`), `${T("आधिकारिक", "Official")} · ${sday(chk)}`, old(chk))); }
@@ -101,10 +101,13 @@
      chips. The helpers are power.js's, and the hero shows nothing without them */
   function power() {
     const P = G.power, doc = D && D[4], now = Date.now(), n = P && P.day && doc ? P.current(doc, now) : null; if (!n) return "";
-    const sn = n.substations_named.map((x) => T(x.ne, x.en)), subs = sn.length > 1 ? sn.slice(0, -1).join(", ") + T(" र ", " and ") + sn[sn.length - 1] : sn.join("");
+    /* a notice over several days: the chips give its dates and the substations of the day that counts now */
+    const sn = n.series ? [] : n.substations_named.map((x) => T(x.ne, x.en)), subs = sn.length > 1 ? sn.slice(0, -1).join(", ") + T(" र ", " and ") + sn[sn.length - 1] : sn.join("");
+    const chips = n.series ? `<span>${P.icon("cal", 16)}${E(P.range(n.series))}</span><span>${P.icon("tower", 16)}${E([...new Set(n.day.rows.map((r) => T(r.substation.ne, r.substation.en)))].join(" · "))}</span>`
+      : `<span>${P.icon("turn", 16)}${T(`प्रत्येक फिडर अधिकतम ${N(n.max_hours_per_feeder)} घण्टा, आलोपालो`, `At most ${n.max_hours_per_feeder} hours per feeder, in rotation`)}</span><span>${P.icon("tower", 16)}${E(T(`${subs} सबस्टेशन`, `${subs} substations`))}</span>`;
     return `<a class="ghpw ${P.state(n, now)}" href="${R}power/#${E(n.id)}">${P.art()}<span class="ghpwt"><span class="ghpwk"><i></i>${T("बिजुली कटौती", "Power cut")} · ${E(T(n.agency.ne, n.agency.en))}</span><b class="ghpwh">${E(T(n.headline.ne, n.headline.en))}</b>
       <span class="ghpws">${E(P.status(n, now))}</span>${P.day(n, now, true)}
-      <span class="ghpwc"><span>${P.icon("turn", 16)}${P.each(n, true)}</span><span>${P.icon("tower", 16)}${E(P.sched(n) ? subs : T(`${subs} सबस्टेशन`, `${subs} substations`))}</span></span></span><span class="ghpwgo">${T("आफ्नो ठाउँ हेर्नुहोस्", "Check your area")} →</span></a>`;
+      <span class="ghpwc">${chips}</span></span><span class="ghpwgo">${T("आफ्नो ठाउँ हेर्नुहोस्", "Check your area")} →</span></a>`;
   }
   function draw() {
     box.innerHTML = `${home ? "" : '<svg class="ghwaves" viewBox="0 0 700 600" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="M124 216A150 150 0 0 1 124 384"/><path d="M224 149A270 270 0 0 1 224 451"/><path d="M323 82A390 390 0 0 1 323 518"/><path d="M423 15A510 510 0 0 1 423 585"/><path d="M522 -52A630 630 0 0 1 522 652"/></svg>'}${power()}<div class="ghmain"><p class="ghk">${T("नेपालका आधिकारिक विपद्, मौसम र सडक सूचना", "Nepal's official disaster, weather and road notices")}</p>
