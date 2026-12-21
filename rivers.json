@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-21",
- "as_of_ne": "डिसेम्बर २१, बिहान ७:१० देखि बिहान ७:४० NPT बीचको पठन",
- "as_of_en": "21 Dec, readings 7:10 AM to 7:40 AM NPT",
+ "as_of": "2026-12-08",
+ "as_of_ne": "डिसेम्बर ८, दिउँसो १२:२० देखि दिउँसो १२:५० NPT बीचको पठन",
+ "as_of_en": "8 Dec, readings 12:20 PM to 12:50 PM NPT",
  "source_ne": "जल तथा मौसम विज्ञान विभाग, नदी निगरानी, dhm.gov.np/hydrology/river-watch",
  "source_en": "Dept. of Hydrology and Meteorology, river watch, dhm.gov.np/hydrology/river-watch",
  "url": "https://dhm.gov.np/hydrology/river-watch",
@@ -82,6 +82,7 @@
    "trend": "steady"
   }
  ],
- "as_of_iso": "2026-12-21T07:40+05:45",
- "checked": "2026-12-21T07:47:25+05:45"
+ "as_of_iso": "2026-12-08T12:50+05:45",
+ "checked": "2026-12-08T12:59:36+05:45",
+ "error": "URLError: <urlopen error timed out>"
 }
