@@ -4049,7 +4049,7 @@ main .pwrow p{margin:0}
 main .pwrow .pwrf{display:flex;align-items:flex-start;gap:8px;margin-top:4px;font-size:var(--fs-5);font-weight:700;line-height:1.5;color:var(--kd)}.pwrf .pwic{margin-top:2px}
 main .pwrow .pwrw{margin-top:8px;font-size:var(--fs-4);line-height:1.7;overflow-wrap:anywhere}.pwrw i{display:block;font-style:normal;color:var(--slate);font-size:var(--fs-5)}
 main .pwrow .pwrw.hit{padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--k) 14%,var(--surface))}
-.pwdoc.one{grid-template-columns:minmax(0,1fr)}.pwdoc.one .pwtxt{min-width:0}
+.pwdoc.one{grid-template-columns:minmax(0,1fr)}.pwdoc.one .pwtxt{min-width:0}.pwpages{margin:14px 0 0}.pwpages>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.pwpages figcaption{margin:6px 0 0}@media(max-width:600px){.pwpages>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pwtw{overflow-x:auto;margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.pwtw:focus-visible{outline:2px solid #F28C1E;outline-offset:2px}
 .pwtb{width:100%;min-width:720px;border-collapse:collapse;font-size:var(--fs-5);line-height:1.6}
 main .pwtb th,main .pwtb td{font-size:var(--fs-5)}.pwtb th,.pwtb td{padding:8px 10px;border:1px solid var(--line);text-align:left;vertical-align:top}.pwtb th{background:var(--surface2);font-weight:800;white-space:nowrap}
