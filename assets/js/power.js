@@ -223,6 +223,7 @@
           <p lang="ne">${E(s.body.ne)}</p>${G.lang === "ne" ? "" : `<p class="pwtrn"><b>In English:</b> ${E(s.body.en)}</p>`}
           <p class="pwttl">${E(T(s.table_title.ne, s.table_title.en))}</p>${table(s)}
           <p lang="ne">${E(s.foot.ne)}</p>${G.lang === "ne" ? "" : `<p class="pwtrn"><b>In English:</b> ${E(s.foot.en)}</p>`}</div></div>
+          ${s.images && s.images.length ? `<figure class="pwpages"><div>${s.images.map((im) => `<a class="pwimg" href="${R}${E(im.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${R}${E(im.src)}" width="${im.w}" height="${im.h}" alt="${E(T(`नेपाल विद्युत प्राधिकरणको सूचना, पृष्ठ ${N(im.page)}`, `Nepal Electricity Authority notice, page ${im.page}`))}"></a>`).join("")}</div><figcaption class="meta">${T(`मूल सूचना, पृष्ठ ${N(1)} देखि ${N(s.images.length)}। ठूलो हेर्न थिच्नुहोस्।`, `The original notice, pages 1 to ${s.images.length}. Tap a page to see it larger.`)}</figcaption></figure>` : ""}</div>
       </section>
     </article>`;
   }
