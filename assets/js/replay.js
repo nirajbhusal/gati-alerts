@@ -51,7 +51,7 @@
     Q.forEach((q) => { if (okHaz("earthquake") && q.t >= t0 && q.t < t1) bins[Math.min(B - 1, Math.floor((q.t - t0) / w))]++; });
     const mx = Math.max(1, ...bins); $("rspark").innerHTML = bins.map((v) => `<i style="height:${v ? Math.max(12, Math.round((100 * v) / mx)) : 4}%"></i>`).join("");
   }
-  const NEPAL = [[26.35, 80.06], [30.48, 88.2]], FLOOD = [[27.3, 83.55], [28.45, 85.75]];
+  const NEPAL = [[26.35, 80.06], [30.48, 88.2]], FLOOD = [[27.3, 83.5], [28.78, 85.85]];
   function mkmap() {
     if (!map && window.L && GEO) { map = window.L.map("rmap", { zoomSnap: 0.1, scrollWheelZoom: false }); map.attributionControl.setPrefix("").addAttribution("COD-AB / OCHA HDX · Open Knowledge Nepal"); map.fitBounds(NEPAL);
       dl = window.L.geoJSON(GEO, { style: { color: "#c9d3dd", weight: 0.7, fillColor: "#f4f7fa", fillOpacity: 1 }, onEachFeature: (f, l) => l.on("click", () => { const c = f.id || f.properties.code; sel = sel === c ? "" : c; draw(); }) }).addTo(map); ql = window.L.layerGroup().addTo(map); pl = window.L.layerGroup().addTo(map); }
