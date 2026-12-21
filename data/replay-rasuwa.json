@@ -1,0 +1,982 @@
+{
+ "id": "rasuwa",
+ "title": {
+  "ne": "रसुवा–भोटेकोशी बाढी",
+  "en": "Rasuwa–Bhotekoshi flood"
+ },
+ "event_date": "2026-08-26",
+ "checked": "2026-12-20",
+ "credit": {
+  "ne": "स्रोत: निरज भुसाल · रसुवा–भोटेकोशी बाढी बुलेटिन",
+  "en": "Source: Niraj Bhusal · Rasuwa–Bhotekoshi Flood Bulletin",
+  "url": "https://nirajbhusal.github.io/rasuwa-flood-bulletin/index.html#overview"
+ },
+ "note": {
+  "ne": "३ अक्टोबरसम्मका अङ्क बुलेटिनबाट; त्यसपछिका विपद् प्राधिकरणका प्रतिवेदनबाट।",
+  "en": "Figures to 3 October are from the bulletin; later ones are from NDRRMA reports."
+ },
+ "sources": {
+  "bul": {
+   "ne": "रसुवा–भोटेकोशी बाढी बुलेटिन",
+   "en": "Rasuwa–Bhotekoshi Flood Bulletin",
+   "url": "https://nirajbhusal.github.io/rasuwa-flood-bulletin/notices.html"
+  },
+  "sci": {
+   "ne": "USGS, ICIMOD, HI-RISK र ESA",
+   "en": "USGS, ICIMOD, HI-RISK and ESA",
+   "url": "https://nirajbhusal.github.io/rasuwa-flood-bulletin/damage.html#path"
+  },
+  "icimod": {
+   "ne": "ICIMOD",
+   "en": "ICIMOD",
+   "url": "https://www.icimod.org/kyirong-rasuwa-flood-2026-nepal-china-border/"
+  },
+  "ffd": {
+   "ne": "बाढी पूर्वानुमान महाशाखा",
+   "en": "Flood Forecasting Division",
+   "url": "https://nirajbhusal.github.io/rasuwa-flood-bulletin/notices.html"
+  },
+  "dhm": {
+   "ne": "जल तथा मौसम विज्ञान विभाग",
+   "en": "Department of Hydrology and Meteorology",
+   "url": "https://nirajbhusal.github.io/rasuwa-flood-bulletin/notices.html"
+  },
+  "board": {
+   "ne": "विपद् प्राधिकरण र गृह मन्त्रालय",
+   "en": "NDRRMA and Ministry of Home Affairs",
+   "url": "https://nirajbhusal.github.io/rasuwa-flood-bulletin/notices.html"
+  },
+  "police": {
+   "ne": "नेपाल प्रहरी",
+   "en": "Nepal Police",
+   "url": "https://nirajbhusal.github.io/rasuwa-flood-bulletin/notices.html"
+  },
+  "ndrrma": {
+   "ne": "विपद् प्राधिकरण",
+   "en": "NDRRMA"
+  },
+  "nd469": {
+   "ne": "विपद् प्राधिकरण",
+   "en": "NDRRMA",
+   "url": "https://ndrrma.gov.np/mediafiles/publications/Bhotekoshi-Trishuli_Flood_Latest_Update_2083.06.30.pdf"
+  },
+  "ndsci": {
+   "ne": "विपद् प्राधिकरण, USGS र ICIMOD",
+   "en": "NDRRMA, USGS and ICIMOD",
+   "url": "https://ndrrma.gov.np/mediafiles/publications/Bhotekoshi-Trishuli_Flood_Latest_Update_2083.06.30.pdf"
+  },
+  "ndbul": {
+   "ne": "विपद् प्राधिकरण; रसुवा–भोटेकोशी बाढी बुलेटिन",
+   "en": "NDRRMA; Rasuwa–Bhotekoshi Flood Bulletin",
+   "url": "https://ndrrma.gov.np/mediafiles/publications/Bhotekoshi-Trishuli_Flood_Latest_Update_2083.06.30.pdf"
+  }
+ },
+ "moments": [
+  {
+   "t": "2026-08-26T08:37:00+05:45",
+   "k": "path",
+   "ne": "लाङटाङ लिरुङको उत्तरी मोहडामा करिब ५,२०० मिटर उचाइबाट हिमनदी र चट्टान खस्यो र लेदोसहितको बाढी लेन्दे खोला हुँदै भोटेकोशीतर्फ बग्यो। ५.२ म्याग्निच्युडको भूकम्पीय सङ्केत रेकर्ड भयो।",
+   "en": "Ice and rock broke off at about 5,200 m on the north flank of Langtang Lirung, and a flood carrying debris ran down the Lhende Khola towards the Bhotekoshi. A seismic signal of magnitude 5.2 was recorded.",
+   "src": "ndsci",
+   "d": [
+    "NP0329"
+   ]
+  },
+  {
+   "t": "2026-08-26T08:45:00+05:45",
+   "k": "path",
+   "ne": "बाढी नेपाल–चीन सीमाको रसुवागढी पुग्यो।",
+   "en": "The flood reached Rasuwagadhi on the Nepal–China border.",
+   "src": "nd469",
+   "p": [
+    {
+     "ll": [
+      28.2778,
+      85.3778
+     ],
+     "ne": "रसुवागढी",
+     "en": "Rasuwagadhi"
+    }
+   ]
+  },
+  {
+   "t": "2026-08-26T08:50:00+05:45",
+   "k": "path",
+   "ne": "बाढीले स्याफ्रुबेँसीको नदी मापन केन्द्र ध्वस्त बनायो। स्याफ्रुबेँसीको बजार र पूर्वाधारमा क्षति भयो।",
+   "en": "The flood destroyed the river gauge at Syaphrubesi. The market and infrastructure there were damaged.",
+   "src": "ndbul",
+   "p": [
+    {
+     "ll": [
+      28.2528,
+      85.3667
+     ],
+     "ne": "टिमुरे",
+     "en": "Timure"
+    },
+    {
+     "ll": [
+      28.1606,
+      85.3437
+     ],
+     "ne": "स्याफ्रुबेँसी",
+     "en": "Syaphrubesi"
+    }
+   ]
+  },
+  {
+   "t": "2026-08-26T09:20:00+05:45",
+   "k": "path",
+   "ne": "बाढीले नुवाकोटको बेत्रावतीको नदी मापन केन्द्र ध्वस्त बनायो। बेत्रावती बजारमा सबैभन्दा बढी क्षति भयो; त्रिशूली बजार र देवीघाट बजार पनि प्रभावित, विदुरको कारागार डुबानमा।",
+   "en": "The flood destroyed the river gauge at Betrawati in Nuwakot. Betrawati market took the worst damage; Trishuli Bazaar and Devighat market were also hit, and the prison at Bidur was flooded.",
+   "src": "ndbul",
+   "d": [
+    "NP0328"
+   ],
+   "p": [
+    {
+     "ll": [
+      27.9731,
+      85.186
+     ],
+     "ne": "बेत्रावती",
+     "en": "Betrawati"
+    },
+    {
+     "ll": [
+      27.918,
+      85.148
+     ],
+     "ne": "त्रिशूली बजार / विदुर",
+     "en": "Trishuli Bazaar / Bidur"
+    }
+   ]
+  },
+  {
+   "t": "2026-08-26T10:28:00+05:45",
+   "k": "path",
+   "ne": "बाढी धादिङको गल्छी पुगेको पुष्टि भयो। त्यहाँको झोलुङ्गे पुल बग्यो।",
+   "en": "The flood was confirmed at Galchhi in Dhading. The suspension bridge there was washed away.",
+   "src": "ffd",
+   "d": [
+    "NP0330"
+   ],
+   "p": [
+    {
+     "ll": [
+      27.7792,
+      84.9873
+     ],
+     "ne": "गल्छी",
+     "en": "Galchhi"
+    }
+   ]
+  },
+  {
+   "t": "2026-08-26T11:40:00+05:45",
+   "k": "path",
+   "ne": "धादिङको फुर्के खोला (मलेखु) मापन केन्द्रको अन्तिम पढाइ १०.४८ मिटर (खतराको तह ८.० मिटर)। त्यसपछि केन्द्र नै बग्यो।",
+   "en": "The Furke Khola (Malekhu) gauge in Dhading last read 10.48 m (danger level 8.0 m). The station itself was then washed away.",
+   "src": "dhm"
+  },
+  {
+   "t": "2026-08-26T13:00:00+05:45",
+   "k": "path",
+   "ne": "बाढी मुग्लिन पार भयो। पृथ्वी राजमार्ग र मुग्लिन–नारायणगढ सडक बन्द।",
+   "en": "The flood passed Mugling. The Prithvi Highway and the Mugling–Narayangadh road were closed.",
+   "src": "dhm",
+   "d": [
+    "NP0335"
+   ]
+  },
+  {
+   "t": "2026-08-26T15:20:00+05:45",
+   "k": "path",
+   "ne": "बाढी चितवनको देवघाट पुग्यो। त्यहाँ नारायणीको सतह १६:०० मा ६.५७ मिटर पुग्यो, त्यस दिनको सबैभन्दा उच्च।",
+   "en": "The flood reached Devghat in Chitwan. The Narayani peaked there at 6.57 m at 4:00 PM.",
+   "src": "dhm"
+  },
+  {
+   "t": "2026-08-26T22:00:00+05:45",
+   "k": "fig",
+   "src": "ndrrma",
+   "fig": [
+    [
+     "dead",
+     123
+    ],
+    [
+     "miss",
+     245
+    ]
+   ],
+   "by": {
+    "NP0335": 64,
+    "NP0436": 19,
+    "NP0330": 18,
+    "NP0328": 11,
+    "NP0440": 9,
+    "NP0329": 1,
+    "NP0447": 1
+   },
+   "url": "https://nirajbhusal.github.io/rasuwa-flood-bulletin/notices.html"
+  },
+  {
+   "t": "2026-08-27T21:00:00+05:45",
+   "k": "fig",
+   "src": "police",
+   "fig": [
+    [
+     "dead",
+     389
+    ]
+   ],
+   "by": {
+    "NP0335": 137,
+    "NP0447": 87,
+    "NP0330": 33,
+    "NP0436": 32,
+    "NP0328": 28,
+    "NP0440": 28,
+    "NP0329": 17,
+    "NP0547": 27
+   }
+  },
+  {
+   "t": "2026-08-28T00:00:00+05:45",
+   "k": "note",
+   "day": true,
+   "src": "icimod",
+   "ne": "बाढीको सुरुआत नेपालतर्फ हिमनदी र चट्टान खसेर भएको हो, हिमताल फुटेर होइन।",
+   "en": "The flood began with an ice and rock avalanche on the Nepal side, not a glacial lake outburst."
+  },
+  {
+   "t": "2026-08-28T19:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     579
+    ],
+    [
+     "miss",
+     1924
+    ],
+    [
+     "resc",
+     4451
+    ]
+   ],
+   "by": {
+    "NP0335": 233,
+    "NP0447": 154,
+    "NP0436": 46,
+    "NP0330": 40,
+    "NP0328": 37,
+    "NP0440": 30,
+    "NP0547": 27,
+    "NP0329": 12
+   }
+  },
+  {
+   "t": "2026-08-29T18:30:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     675
+    ],
+    [
+     "miss",
+     2498
+    ],
+    [
+     "resc",
+     7514
+    ]
+   ],
+   "by": {
+    "NP0335": 246,
+    "NP0447": 165,
+    "NP0547": 63,
+    "NP0436": 57,
+    "NP0328": 51,
+    "NP0330": 45,
+    "NP0440": 35,
+    "NP0329": 13
+   }
+  },
+  {
+   "t": "2026-08-30T18:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     781
+    ],
+    [
+     "miss",
+     2502
+    ],
+    [
+     "resc",
+     9435
+    ]
+   ],
+   "by": {
+    "NP0335": 272,
+    "NP0447": 199,
+    "NP0547": 100,
+    "NP0436": 58,
+    "NP0328": 52,
+    "NP0330": 50,
+    "NP0440": 37,
+    "NP0329": 13
+   }
+  },
+  {
+   "t": "2026-08-31T18:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     939
+    ],
+    [
+     "miss",
+     3925
+    ],
+    [
+     "resc",
+     11379
+    ]
+   ],
+   "by": {
+    "NP0335": 279,
+    "NP0447": 216,
+    "NP0547": 168,
+    "NP0328": 95,
+    "NP0436": 65,
+    "NP0330": 55,
+    "NP0440": 38,
+    "NP0329": 23
+   }
+  },
+  {
+   "t": "2026-09-01T18:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1050
+    ],
+    [
+     "miss",
+     3916
+    ],
+    [
+     "resc",
+     11993
+    ]
+   ],
+   "by": {
+    "NP0335": 321,
+    "NP0447": 216,
+    "NP0547": 170,
+    "NP0328": 142,
+    "NP0436": 65,
+    "NP0330": 57,
+    "NP0440": 38,
+    "NP0329": 41
+   }
+  },
+  {
+   "t": "2026-09-02T18:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1204
+    ],
+    [
+     "miss",
+     4216,
+     1
+    ],
+    [
+     "resc",
+     11993
+    ]
+   ],
+   "by": {
+    "NP0335": 348,
+    "NP0447": 217,
+    "NP0547": 202,
+    "NP0328": 155,
+    "NP0436": 69,
+    "NP0330": 60,
+    "NP0440": 38,
+    "NP0329": 115
+   }
+  },
+  {
+   "t": "2026-09-03T19:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1259
+    ],
+    [
+     "miss",
+     5083,
+     1
+    ],
+    [
+     "resc",
+     12038
+    ]
+   ],
+   "by": {
+    "NP0335": 355,
+    "NP0447": 218,
+    "NP0547": 212,
+    "NP0328": 177,
+    "NP0329": 127,
+    "NP0436": 72,
+    "NP0330": 60,
+    "NP0440": 38
+   }
+  },
+  {
+   "t": "2026-09-04T18:30:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1294
+    ],
+    [
+     "miss",
+     5053,
+     1
+    ],
+    [
+     "resc",
+     13095
+    ]
+   ],
+   "by": {
+    "NP0335": 359,
+    "NP0447": 221,
+    "NP0547": 212,
+    "NP0328": 184,
+    "NP0329": 140,
+    "NP0436": 73,
+    "NP0330": 67,
+    "NP0440": 38
+   }
+  },
+  {
+   "t": "2026-09-05T18:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1331
+    ],
+    [
+     "miss",
+     5000,
+     1
+    ],
+    [
+     "resc",
+     13101
+    ]
+   ],
+   "by": {
+    "NP0335": 360,
+    "NP0447": 222,
+    "NP0547": 219,
+    "NP0328": 195,
+    "NP0329": 156,
+    "NP0436": 74,
+    "NP0330": 67,
+    "NP0440": 38
+   }
+  },
+  {
+   "t": "2026-09-06T18:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1342
+    ],
+    [
+     "miss",
+     4996,
+     1
+    ],
+    [
+     "resc",
+     13391
+    ]
+   ],
+   "by": {
+    "NP0335": 362,
+    "NP0447": 222,
+    "NP0547": 220,
+    "NP0328": 195,
+    "NP0329": 163,
+    "NP0436": 74,
+    "NP0330": 68,
+    "NP0440": 38
+   }
+  },
+  {
+   "t": "2026-09-07T18:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1356
+    ],
+    [
+     "miss",
+     4994,
+     1
+    ],
+    [
+     "resc",
+     13396
+    ]
+   ],
+   "by": {
+    "NP0335": 363,
+    "NP0447": 223,
+    "NP0547": 221,
+    "NP0328": 197,
+    "NP0329": 169,
+    "NP0436": 75,
+    "NP0330": 70,
+    "NP0440": 38
+   }
+  },
+  {
+   "t": "2026-09-08T18:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1358
+    ],
+    [
+     "miss",
+     5326,
+     1
+    ],
+    [
+     "resc",
+     13583
+    ]
+   ],
+   "by": {
+    "NP0335": 363,
+    "NP0447": 223,
+    "NP0547": 222,
+    "NP0328": 197,
+    "NP0329": 170,
+    "NP0436": 75,
+    "NP0330": 70,
+    "NP0440": 38
+   }
+  },
+  {
+   "t": "2026-09-09T18:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1369
+    ],
+    [
+     "miss",
+     5132,
+     1
+    ],
+    [
+     "resc",
+     13646
+    ]
+   ],
+   "by": {
+    "NP0335": 363,
+    "NP0447": 227,
+    "NP0547": 222,
+    "NP0328": 198,
+    "NP0329": 174,
+    "NP0436": 75,
+    "NP0330": 70,
+    "NP0440": 38,
+    "ktm": 2
+   }
+  },
+  {
+   "t": "2026-09-10T11:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1377
+    ],
+    [
+     "miss",
+     5130,
+     1
+    ],
+    [
+     "resc",
+     13656
+    ]
+   ],
+   "by": {
+    "NP0335": 364,
+    "NP0447": 228,
+    "NP0547": 222,
+    "NP0328": 198,
+    "NP0329": 178,
+    "NP0436": 77,
+    "NP0330": 70,
+    "NP0440": 38,
+    "ktm": 2
+   }
+  },
+  {
+   "t": "2026-09-11T11:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1385
+    ],
+    [
+     "miss",
+     5130,
+     1
+    ],
+    [
+     "resc",
+     13676
+    ]
+   ],
+   "by": {
+    "NP0335": 364,
+    "NP0447": 228,
+    "NP0547": 222,
+    "NP0328": 199,
+    "NP0329": 185,
+    "NP0436": 77,
+    "NP0330": 70,
+    "NP0440": 38,
+    "ktm": 2
+   }
+  },
+  {
+   "t": "2026-09-13T19:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1388
+    ],
+    [
+     "miss",
+     5130,
+     1
+    ],
+    [
+     "resc",
+     13728
+    ]
+   ],
+   "by": {
+    "NP0335": 364,
+    "NP0447": 230,
+    "NP0547": 222,
+    "NP0328": 199,
+    "NP0329": 185,
+    "NP0436": 77,
+    "NP0330": 71,
+    "NP0440": 38,
+    "ktm": 2
+   }
+  },
+  {
+   "t": "2026-09-14T19:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1395
+    ],
+    [
+     "miss",
+     5130,
+     1
+    ],
+    [
+     "resc",
+     13737
+    ]
+   ],
+   "by": {
+    "NP0335": 364,
+    "NP0447": 232,
+    "NP0547": 222,
+    "NP0328": 202,
+    "NP0329": 186,
+    "NP0436": 77,
+    "NP0330": 72,
+    "NP0440": 38,
+    "ktm": 2
+   }
+  },
+  {
+   "t": "2026-09-16T19:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1403
+    ],
+    [
+     "miss",
+     6150,
+     1
+    ],
+    [
+     "resc",
+     13742
+    ]
+   ],
+   "by": {
+    "NP0335": 364,
+    "NP0447": 232,
+    "NP0547": 222,
+    "NP0328": 202,
+    "NP0329": 193,
+    "NP0436": 78,
+    "NP0330": 72,
+    "NP0440": 38,
+    "ktm": 2
+   }
+  },
+  {
+   "t": "2026-09-17T19:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1410
+    ],
+    [
+     "miss",
+     6145,
+     1
+    ],
+    [
+     "resc",
+     13756
+    ]
+   ],
+   "by": {
+    "NP0335": 364,
+    "NP0447": 232,
+    "NP0547": 222,
+    "NP0328": 203,
+    "NP0329": 199,
+    "NP0436": 78,
+    "NP0330": 72,
+    "NP0440": 38,
+    "ktm": 2
+   }
+  },
+  {
+   "t": "2026-09-19T19:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1411
+    ],
+    [
+     "miss",
+     5875,
+     1
+    ],
+    [
+     "resc",
+     13784
+    ]
+   ],
+   "by": {
+    "NP0335": 364,
+    "NP0447": 232,
+    "NP0547": 222,
+    "NP0328": 203,
+    "NP0329": 199,
+    "NP0436": 79,
+    "NP0330": 72,
+    "NP0440": 38,
+    "ktm": 2
+   }
+  },
+  {
+   "t": "2026-09-20T19:00:00+05:45",
+   "k": "fig",
+   "src": "board",
+   "fig": [
+    [
+     "dead",
+     1451
+    ],
+    [
+     "miss",
+     5786,
+     1
+    ],
+    [
+     "resc",
+     13784
+    ]
+   ],
+   "by": {
+    "NP0335": 367,
+    "NP0447": 232,
+    "NP0547": 222,
+    "NP0328": 236,
+    "NP0329": 203,
+    "NP0436": 79,
+    "NP0330": 72,
+    "NP0440": 38,
+    "ktm": 2
+   }
+  },
+  {
+   "t": "2026-09-21T00:00:00+05:45",
+   "k": "note",
+   "day": true,
+   "src": "ndrrma",
+   "ne": "बाढीको द्रुत क्षति तथा आवश्यकता आकलन प्रकाशित भयो।",
+   "en": "The rapid damage and needs assessment for the flood was published."
+  },
+  {
+   "t": "2026-10-03T00:00:00+05:45",
+   "k": "fig",
+   "src": "ndrrma",
+   "fig": [
+    [
+     "dead",
+     1455
+    ],
+    [
+     "miss",
+     5285,
+     1
+    ],
+    [
+     "resc",
+     13795
+    ]
+   ],
+   "by": {
+    "NP0335": 369,
+    "NP0329": 236,
+    "NP0447": 232,
+    "NP0547": 222,
+    "NP0328": 204,
+    "NP0436": 79,
+    "NP0330": 73,
+    "NP0440": 38,
+    "ktm": 2
+   },
+   "day": true,
+   "url": "https://ndrrma.gov.np/mediafiles/publications/Rasuwa-Bhotekoshi_Flood_Report_2083_Asoj_17.pdf",
+   "pub": "2026-10-04"
+  },
+  {
+   "t": "2026-10-12T00:00:00+05:45",
+   "k": "note",
+   "day": true,
+   "src": "ndrrma",
+   "ne": "बाढीमा बेपत्ता व्यक्तिको आधिकारिक विवरण यकिन गर्ने प्रक्रिया जारी भयो।",
+   "en": "A procedure was issued for confirming the official record of people missing in the flood."
+  },
+  {
+   "t": "2026-11-25T00:00:00+05:45",
+   "k": "note",
+   "day": true,
+   "src": "ndrrma",
+   "ne": "बाढी प्रभावितका लागि बसोबास र जीविकोपार्जन अनुदान वितरणको प्रक्रिया जारी भयो।",
+   "en": "A procedure was issued for paying housing and livelihood grants to people affected by the flood."
+  },
+  {
+   "t": "2026-12-02T00:00:00+05:45",
+   "k": "note",
+   "day": true,
+   "src": "ndrrma",
+   "ne": "बाढीमा बेपत्ता भई मृत्यु घोषणा भएका स्वदेशी व्यक्तिको विवरण प्रकाशित भयो।",
+   "en": "The list of Nepali citizens missing in the flood who have been declared dead was published.",
+   "url": "https://ndrrma.gov.np/mediafiles/publications/Rasuwa_Bhotekoshi_Compressed.pdf"
+  },
+  {
+   "t": "2026-12-16T00:00:00+05:45",
+   "k": "fig",
+   "src": "ndrrma",
+   "fig": [
+    [
+     "total",
+     4627
+    ],
+    [
+     "decl",
+     3915
+    ],
+    [
+     "dead",
+     1477
+    ],
+    [
+     "resc",
+     13795
+    ]
+   ],
+   "day": true,
+   "ne": "मृत्यु वा बेपत्ता जम्मा ४,६२७: शव पहिचान भई हस्तान्तरण ११२, मृत्यु घोषणा ३,९१५ (स्वदेशी ३,२९२, विदेशी ६२३), घोषणाको प्रक्रियामा ५०५, दाबीको सूचना प्रकाशित भई पर्खिएका ३६, विदेशी बेपत्ता करिब ५९। शव वा मानव अङ्ग भेटिएका १,४७७। उद्धार १३,७९५।",
+   "en": "Dead or missing, 4,627 in all: 112 bodies identified and handed over, 3,915 declared dead (3,292 Nepali, 623 foreign), 505 in the declaration process, 36 awaiting a declaration after a claim notice, about 59 foreign nationals still missing. Bodies or human remains found: 1,477. Rescued: 13,795.",
+   "url": "https://ndrrma.gov.np/mediafiles/publications/Final_Progress_Report_for_Press_Meet_20830901.pdf"
+  }
+ ]
+}
