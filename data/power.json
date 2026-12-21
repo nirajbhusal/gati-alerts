@@ -5,6 +5,1177 @@
  "note": "Planned power interruption notices relayed as NEA published them. Nepali text and place names are copied as printed; English place names are Gati's transliteration. Not CAP messages: nothing here is broadcast.",
  "notices": [
   {
+   "id": "nea-2083-09-04-ratnapark-6",
+   "series": "nea-2083-09-04-ratnapark",
+   "row": 6,
+   "rows_total": 12,
+   "mode": "scheduled",
+   "trust": "Official",
+   "agency": {
+    "ne": "नेपाल विद्युत प्राधिकरण",
+    "en": "Nepal Electricity Authority (NEA)"
+   },
+   "office": {
+    "ne": "दरबारमार्ग, काठमाण्डौ, फोन नं. ११५० · रत्नपार्क वितरण केन्द्र",
+    "en": "Durbar Marg, Kathmandu, phone 1150 · Ratnapark Distribution Centre"
+   },
+   "title": {
+    "ne": "विद्युत आपूर्ति बन्द हुने सम्बन्धी सूचना",
+    "en": "Notice about electricity supply being switched off"
+   },
+   "headline": {
+    "ne": "डिल्लीबजार र भृकुटीमण्डप फिडरमा बिजुली बन्द हुने",
+    "en": "Power to be off on the Dillibazar and Bhrikutimandap feeders"
+   },
+   "url": "https://nea.org.np/detail/vathayata-aaparata-bnatha-hana-bra-atayanata-jarara-sacana-ratanaparaka-vataranae-kanathara",
+   "published": "2026-12-18",
+   "checked": "2026-12-21T10:32:00+05:45",
+   "start": "2026-12-21T08:00:00+05:45",
+   "end": "2026-12-21T11:00:00+05:45",
+   "bs": {
+    "y": 2083,
+    "m": 9,
+    "d": 6
+   },
+   "date_printed": "२०८३-०९-०६ (सोमवार)",
+   "time_printed": "विहान ८:०० बजे देखि वेलुका ११:०० बजे सम्म (३ घण्टा)",
+   "region": {
+    "ne": "काठमाडौं · रत्नपार्क वितरण केन्द्र",
+    "en": "Kathmandu · Ratnapark Distribution Centre"
+   },
+   "example": {
+    "ne": "पुतलीसडक",
+    "en": "Putalisadak"
+   },
+   "body": {
+    "ne": "ने.वि.प्रा. , काठमान्डौ उपत्यका मध्य तथा उत्तर वितरण प्रणाली सुदृढीकरण आयोजना तथा रत्नपार्क वितरण केन्द्रद्वारा मिति २०८३-०९-०४ गते देखि २०८३-०९-१२ गते सम्म यस रत्नपार्क वितरण केन्द्र को कार्यक्षेत्रमा वितरण हुने तपशिल बमोजिमका फिडरहरुमा ११ के.भी. Underground XLPE Cable Raising, Cable Connection, Busbar Arrangement तथा Cable Charging कार्य गर्नको लागि तपशिल वमोजिमको मिति, समय तथा क्षेत्रहरुमा विद्युत आपूर्ती वन्द हुने व्यहोरा सम्बन्धित सबैमा जानकारीको लागि अनुरोध गर्दछौ । थप जानकारीको लागि ने.वि.प्रा. को वेबसाइट www.nea.org.np मा हेर्न या ने.वि.प्रा. को हटलाईन नम्बर ११५० को एक्सटेन्सन नं. ३ मा डायल गरि बुझ्न सकिने छ । यसबाट पर्न जाने असुविधाप्रति नेपाल विद्युत प्राधिकरण क्षमाप्रार्थी छ । कार्य सम्पन्न भएमा निर्धारित समय अगावै विद्युत सेवा सुचारु हुने छ ।",
+    "en": "NEA's Kathmandu Valley Central and Northern Distribution System Strengthening Project and Ratnapark Distribution Centre will carry out 11 kV underground XLPE cable raising, cable connection, busbar arrangement and cable charging work from 2083-09-04 to 2083-09-12 on the feeders listed below, which supply this Ratnapark Distribution Centre's working area. All concerned are requested to note that electricity supply will be off on the dates, at the times and in the areas listed below. For more information, see NEA's website www.nea.org.np or dial extension 3 of NEA's hotline 1150. Nepal Electricity Authority apologises for the inconvenience. If the work is finished, electricity service will resume before the scheduled time."
+   },
+   "substations_named": [
+    {
+     "ne": "के ३ सवस्टेसन",
+     "en": "K-3 Substation"
+    }
+   ],
+   "pages": 4,
+   "pages_shown": 2,
+   "complete": true,
+   "image": {
+    "src": "assets/img/power/nea-2083-09-04-ratnapark-p2.jpg",
+    "w": 1240,
+    "h": 1753,
+    "page": 2
+   },
+   "images": [
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p1.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 1
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p2.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 2
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p3.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 3
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p4.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 4
+    }
+   ],
+   "groups": [
+    {
+     "substation": {
+      "ne": "के ३ सवस्टेसन",
+      "en": "K-3 Substation"
+     },
+     "centres": {
+      "ne": "रत्नपार्क वितरण केन्द्र",
+      "en": "Ratnapark Distribution Centre"
+     },
+     "rows": [
+      {
+       "feeders": [
+        {
+         "ne": "डिल्लीवजार फिडर",
+         "en": "Dillibazar"
+        },
+        {
+         "ne": "भृकुटीमण्डप फिडर",
+         "en": "Bhrikutimandap"
+        }
+       ],
+       "places": [
+        {
+         "ne": "कालिकास्थान",
+         "en": "Kalikasthan"
+        },
+        {
+         "ne": "डिल्लीवजार",
+         "en": "Dillibazar"
+        },
+        {
+         "ne": "न्यू प्लाजा",
+         "en": "New Plaza"
+        },
+        {
+         "ne": "चारखाल",
+         "en": "Charkhal"
+        },
+        {
+         "ne": "पुतलीसडक",
+         "en": "Putalisadak"
+        },
+        {
+         "ne": "ट्रिनिटी कलेज",
+         "en": "Trinity College"
+        },
+        {
+         "ne": "पद्मोदय मोड",
+         "en": "Padmodaya Mod"
+        },
+        {
+         "ne": "पुतलिसडक",
+         "en": "Putalisadak"
+        },
+        {
+         "ne": "कमलादी मोड",
+         "en": "Kamaladi Mod"
+        },
+        {
+         "ne": "काठमान्डौ महानगरपालिकाको कार्यलय",
+         "en": "Kathmandu Metropolitan City office"
+        },
+        {
+         "ne": "कृष्ण पाउरोटी",
+         "en": "Krishna Pauroti"
+        },
+        {
+         "ne": "याक एण्ड यती",
+         "en": "Yak and Yeti"
+        },
+        {
+         "ne": "हात्तीसार",
+         "en": "Hattisar"
+        },
+        {
+         "ne": "Chinease Embassy",
+         "en": "Chinese Embassy"
+        },
+        {
+         "ne": "मेरियट होटल",
+         "en": "Marriott Hotel"
+        },
+        {
+         "ne": "चारढुङ्गे",
+         "en": "Chardhunge"
+        },
+        {
+         "ne": "नन्दिरात्री स्कुल",
+         "en": "Nandi Ratri School"
+        },
+        {
+         "ne": "नारायणचौर",
+         "en": "Narayanchaur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "time_note": {
+    "ne": "सूचनामा समय यसरी छापिएको छ: \"विहान ८:०० बजे देखि वेलुका ११:०० बजे सम्म (३ घण्टा)\"। छापिएको घण्टाको सङ्ख्याअनुसार गतिले अन्त्यको समयलाई बिहानकै समय मानेको छ।",
+    "en": "The notice prints the time as \"विहान ८:०० बजे देखि वेलुका ११:०० बजे सम्म (३ घण्टा)\". Going by the number of hours it states, Gati reads the end time as a morning time."
+   }
+  },
+  {
+   "id": "nea-2083-09-04-ratnapark-7",
+   "series": "nea-2083-09-04-ratnapark",
+   "row": 7,
+   "rows_total": 12,
+   "mode": "scheduled",
+   "trust": "Official",
+   "agency": {
+    "ne": "नेपाल विद्युत प्राधिकरण",
+    "en": "Nepal Electricity Authority (NEA)"
+   },
+   "office": {
+    "ne": "दरबारमार्ग, काठमाण्डौ, फोन नं. ११५० · रत्नपार्क वितरण केन्द्र",
+    "en": "Durbar Marg, Kathmandu, phone 1150 · Ratnapark Distribution Centre"
+   },
+   "title": {
+    "ne": "विद्युत आपूर्ति बन्द हुने सम्बन्धी सूचना",
+    "en": "Notice about electricity supply being switched off"
+   },
+   "headline": {
+    "ne": "टेकु र त्रिपुरेश्वर फिडरमा बिजुली बन्द हुने",
+    "en": "Power to be off on the Teku and Tripureshwor feeders"
+   },
+   "url": "https://nea.org.np/detail/vathayata-aaparata-bnatha-hana-bra-atayanata-jarara-sacana-ratanaparaka-vataranae-kanathara",
+   "published": "2026-12-18",
+   "checked": "2026-12-21T10:32:00+05:45",
+   "start": "2026-12-22T07:00:00+05:45",
+   "end": "2026-12-22T09:00:00+05:45",
+   "bs": {
+    "y": 2083,
+    "m": 9,
+    "d": 7
+   },
+   "date_printed": "२०८३-०९-०७ (मंगलवार)",
+   "time_printed": "विहान ७:०० बजे देखि वेलुका ०९:०० बजे सम्म (२ घण्टा)",
+   "region": {
+    "ne": "काठमाडौं · रत्नपार्क वितरण केन्द्र",
+    "en": "Kathmandu · Ratnapark Distribution Centre"
+   },
+   "example": {
+    "ne": "त्रिपुरेश्वर",
+    "en": "Tripureshwor"
+   },
+   "body": {
+    "ne": "ने.वि.प्रा. , काठमान्डौ उपत्यका मध्य तथा उत्तर वितरण प्रणाली सुदृढीकरण आयोजना तथा रत्नपार्क वितरण केन्द्रद्वारा मिति २०८३-०९-०४ गते देखि २०८३-०९-१२ गते सम्म यस रत्नपार्क वितरण केन्द्र को कार्यक्षेत्रमा वितरण हुने तपशिल बमोजिमका फिडरहरुमा ११ के.भी. Underground XLPE Cable Raising, Cable Connection, Busbar Arrangement तथा Cable Charging कार्य गर्नको लागि तपशिल वमोजिमको मिति, समय तथा क्षेत्रहरुमा विद्युत आपूर्ती वन्द हुने व्यहोरा सम्बन्धित सबैमा जानकारीको लागि अनुरोध गर्दछौ । थप जानकारीको लागि ने.वि.प्रा. को वेबसाइट www.nea.org.np मा हेर्न या ने.वि.प्रा. को हटलाईन नम्बर ११५० को एक्सटेन्सन नं. ३ मा डायल गरि बुझ्न सकिने छ । यसबाट पर्न जाने असुविधाप्रति नेपाल विद्युत प्राधिकरण क्षमाप्रार्थी छ । कार्य सम्पन्न भएमा निर्धारित समय अगावै विद्युत सेवा सुचारु हुने छ ।",
+    "en": "NEA's Kathmandu Valley Central and Northern Distribution System Strengthening Project and Ratnapark Distribution Centre will carry out 11 kV underground XLPE cable raising, cable connection, busbar arrangement and cable charging work from 2083-09-04 to 2083-09-12 on the feeders listed below, which supply this Ratnapark Distribution Centre's working area. All concerned are requested to note that electricity supply will be off on the dates, at the times and in the areas listed below. For more information, see NEA's website www.nea.org.np or dial extension 3 of NEA's hotline 1150. Nepal Electricity Authority apologises for the inconvenience. If the work is finished, electricity service will resume before the scheduled time."
+   },
+   "substations_named": [
+    {
+     "ne": "थापाथली स्वीचिङ्ग",
+     "en": "Thapathali Switching Station"
+    },
+    {
+     "ne": "टेकु सवस्टेसन",
+     "en": "Teku Substation"
+    }
+   ],
+   "pages": 4,
+   "pages_shown": 2,
+   "complete": true,
+   "image": {
+    "src": "assets/img/power/nea-2083-09-04-ratnapark-p2.jpg",
+    "w": 1240,
+    "h": 1753,
+    "page": 2
+   },
+   "images": [
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p1.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 1
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p2.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 2
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p3.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 3
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p4.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 4
+    }
+   ],
+   "groups": [
+    {
+     "substation": {
+      "ne": "थापाथली स्वीचिङ्ग, टेकु सवस्टेसन",
+      "en": "Thapathali Switching Station, Teku Substation"
+     },
+     "centres": {
+      "ne": "रत्नपार्क वितरण केन्द्र",
+      "en": "Ratnapark Distribution Centre"
+     },
+     "rows": [
+      {
+       "feeders": [
+        {
+         "ne": "टेकु फिडर",
+         "en": "Teku"
+        },
+        {
+         "ne": "त्रिपुरेश्वर फिडर",
+         "en": "Tripureshwor"
+        }
+       ],
+       "places": [
+        {
+         "ne": "थापाथली चोक",
+         "en": "Thapathali Chowk"
+        },
+        {
+         "ne": "टुकुचा खोला",
+         "en": "Tukucha Khola"
+        },
+        {
+         "ne": "त्रिपुरेश्वर चोक",
+         "en": "Tripureshwor Chowk"
+        },
+        {
+         "ne": "आँखा हस्पिटल",
+         "en": "Eye Hospital"
+        },
+        {
+         "ne": "United World Trade Centre",
+         "en": "United World Trade Centre"
+        },
+        {
+         "ne": "Bluecross Hospital",
+         "en": "Bluecross Hospital"
+        },
+        {
+         "ne": "टेकु सवस्टेसन",
+         "en": "Teku Substation"
+        },
+        {
+         "ne": "टेकु चोक",
+         "en": "Teku Chowk"
+        },
+        {
+         "ne": "त्रिपुरेश्वर चोक",
+         "en": "Tripureshwor Chowk"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "time_note": {
+    "ne": "सूचनामा समय यसरी छापिएको छ: \"विहान ७:०० बजे देखि वेलुका ०९:०० बजे सम्म (२ घण्टा)\"। छापिएको घण्टाको सङ्ख्याअनुसार गतिले अन्त्यको समयलाई बिहानकै समय मानेको छ।",
+    "en": "The notice prints the time as \"विहान ७:०० बजे देखि वेलुका ०९:०० बजे सम्म (२ घण्टा)\". Going by the number of hours it states, Gati reads the end time as a morning time."
+   }
+  },
+  {
+   "id": "nea-2083-09-04-ratnapark-8",
+   "series": "nea-2083-09-04-ratnapark",
+   "row": 8,
+   "rows_total": 12,
+   "mode": "scheduled",
+   "trust": "Official",
+   "agency": {
+    "ne": "नेपाल विद्युत प्राधिकरण",
+    "en": "Nepal Electricity Authority (NEA)"
+   },
+   "office": {
+    "ne": "दरबारमार्ग, काठमाण्डौ, फोन नं. ११५० · रत्नपार्क वितरण केन्द्र",
+    "en": "Durbar Marg, Kathmandu, phone 1150 · Ratnapark Distribution Centre"
+   },
+   "title": {
+    "ne": "विद्युत आपूर्ति बन्द हुने सम्बन्धी सूचना",
+    "en": "Notice about electricity supply being switched off"
+   },
+   "headline": {
+    "ne": "गैह्रिधारा फिडरमा बिजुली बन्द हुने",
+    "en": "Power to be off on the Gairidhara feeder"
+   },
+   "url": "https://nea.org.np/detail/vathayata-aaparata-bnatha-hana-bra-atayanata-jarara-sacana-ratanaparaka-vataranae-kanathara",
+   "published": "2026-12-18",
+   "checked": "2026-12-21T10:32:00+05:45",
+   "start": "2026-12-23T07:00:00+05:45",
+   "end": "2026-12-23T09:00:00+05:45",
+   "bs": {
+    "y": 2083,
+    "m": 9,
+    "d": 8
+   },
+   "date_printed": "२०८३-०९-०८ (बुधवार)",
+   "time_printed": "विहान ७:०० बजे देखि वेलुका ०९:०० बजे सम्म (२ घण्टा)",
+   "region": {
+    "ne": "काठमाडौं · रत्नपार्क वितरण केन्द्र",
+    "en": "Kathmandu · Ratnapark Distribution Centre"
+   },
+   "example": {
+    "ne": "बालुवाटार",
+    "en": "Baluwatar"
+   },
+   "body": {
+    "ne": "ने.वि.प्रा. , काठमान्डौ उपत्यका मध्य तथा उत्तर वितरण प्रणाली सुदृढीकरण आयोजना तथा रत्नपार्क वितरण केन्द्रद्वारा मिति २०८३-०९-०४ गते देखि २०८३-०९-१२ गते सम्म यस रत्नपार्क वितरण केन्द्र को कार्यक्षेत्रमा वितरण हुने तपशिल बमोजिमका फिडरहरुमा ११ के.भी. Underground XLPE Cable Raising, Cable Connection, Busbar Arrangement तथा Cable Charging कार्य गर्नको लागि तपशिल वमोजिमको मिति, समय तथा क्षेत्रहरुमा विद्युत आपूर्ती वन्द हुने व्यहोरा सम्बन्धित सबैमा जानकारीको लागि अनुरोध गर्दछौ । थप जानकारीको लागि ने.वि.प्रा. को वेबसाइट www.nea.org.np मा हेर्न या ने.वि.प्रा. को हटलाईन नम्बर ११५० को एक्सटेन्सन नं. ३ मा डायल गरि बुझ्न सकिने छ । यसबाट पर्न जाने असुविधाप्रति नेपाल विद्युत प्राधिकरण क्षमाप्रार्थी छ । कार्य सम्पन्न भएमा निर्धारित समय अगावै विद्युत सेवा सुचारु हुने छ ।",
+    "en": "NEA's Kathmandu Valley Central and Northern Distribution System Strengthening Project and Ratnapark Distribution Centre will carry out 11 kV underground XLPE cable raising, cable connection, busbar arrangement and cable charging work from 2083-09-04 to 2083-09-12 on the feeders listed below, which supply this Ratnapark Distribution Centre's working area. All concerned are requested to note that electricity supply will be off on the dates, at the times and in the areas listed below. For more information, see NEA's website www.nea.org.np or dial extension 3 of NEA's hotline 1150. Nepal Electricity Authority apologises for the inconvenience. If the work is finished, electricity service will resume before the scheduled time."
+   },
+   "substations_named": [
+    {
+     "ne": "लैनचौर सवस्टेसन",
+     "en": "Lainchaur Substation"
+    }
+   ],
+   "pages": 4,
+   "pages_shown": 2,
+   "complete": true,
+   "image": {
+    "src": "assets/img/power/nea-2083-09-04-ratnapark-p2.jpg",
+    "w": 1240,
+    "h": 1753,
+    "page": 2
+   },
+   "images": [
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p1.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 1
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p2.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 2
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p3.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 3
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p4.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 4
+    }
+   ],
+   "groups": [
+    {
+     "substation": {
+      "ne": "लैनचौर सवस्टेसन",
+      "en": "Lainchaur Substation"
+     },
+     "centres": {
+      "ne": "रत्नपार्क वितरण केन्द्र",
+      "en": "Ratnapark Distribution Centre"
+     },
+     "rows": [
+      {
+       "feeders": [
+        {
+         "ne": "गैह्रिधारा फिडर",
+         "en": "Gairidhara"
+        }
+       ],
+       "places": [
+        {
+         "ne": "लैनचौर चोक",
+         "en": "Lainchaur Chowk"
+        },
+        {
+         "ne": "उत्तरढोका",
+         "en": "Uttardhoka"
+        },
+        {
+         "ne": "कैलासचौर",
+         "en": "Kailashchaur"
+        },
+        {
+         "ne": "खरेल टोल",
+         "en": "Kharel Tol"
+        },
+        {
+         "ne": "निलसरस्वती स्थान",
+         "en": "Nil Saraswati Sthan"
+        },
+        {
+         "ne": "उत्तरढोका टुकुचा एरिया",
+         "en": "Uttardhoka Tukucha area"
+        },
+        {
+         "ne": "खोलागल मार्ग",
+         "en": "Kholagal Marg"
+        },
+        {
+         "ne": "गैह्रिधारा चोक",
+         "en": "Gairidhara Chowk"
+        },
+        {
+         "ne": "सनराईज बैङ्क एरिया",
+         "en": "Sunrise Bank area"
+        },
+        {
+         "ne": "बालुवाटार",
+         "en": "Baluwatar"
+        },
+        {
+         "ne": "Chinease Embassy",
+         "en": "Chinese Embassy"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "time_note": {
+    "ne": "सूचनामा समय यसरी छापिएको छ: \"विहान ७:०० बजे देखि वेलुका ०९:०० बजे सम्म (२ घण्टा)\"। छापिएको घण्टाको सङ्ख्याअनुसार गतिले अन्त्यको समयलाई बिहानकै समय मानेको छ।",
+    "en": "The notice prints the time as \"विहान ७:०० बजे देखि वेलुका ०९:०० बजे सम्म (२ घण्टा)\". Going by the number of hours it states, Gati reads the end time as a morning time."
+   }
+  },
+  {
+   "id": "nea-2083-09-04-ratnapark-9",
+   "series": "nea-2083-09-04-ratnapark",
+   "row": 9,
+   "rows_total": 12,
+   "mode": "scheduled",
+   "trust": "Official",
+   "agency": {
+    "ne": "नेपाल विद्युत प्राधिकरण",
+    "en": "Nepal Electricity Authority (NEA)"
+   },
+   "office": {
+    "ne": "दरबारमार्ग, काठमाण्डौ, फोन नं. ११५० · रत्नपार्क वितरण केन्द्र",
+    "en": "Durbar Marg, Kathmandu, phone 1150 · Ratnapark Distribution Centre"
+   },
+   "title": {
+    "ne": "विद्युत आपूर्ति बन्द हुने सम्बन्धी सूचना",
+    "en": "Notice about electricity supply being switched off"
+   },
+   "headline": {
+    "ne": "कालिकास्थान फिडरमा बिजुली बन्द हुने",
+    "en": "Power to be off on the Kalikasthan feeder"
+   },
+   "url": "https://nea.org.np/detail/vathayata-aaparata-bnatha-hana-bra-atayanata-jarara-sacana-ratanaparaka-vataranae-kanathara",
+   "published": "2026-12-18",
+   "checked": "2026-12-21T10:32:00+05:45",
+   "start": "2026-12-24T10:00:00+05:45",
+   "end": "2026-12-24T16:00:00+05:45",
+   "bs": {
+    "y": 2083,
+    "m": 9,
+    "d": 9
+   },
+   "date_printed": "२०८३-०९-०९ (बिहिवार)",
+   "time_printed": "विहान १०:०० बजे देखि वेलुका ४:०० बजे सम्म (६ घण्टा)",
+   "region": {
+    "ne": "काठमाडौं · रत्नपार्क वितरण केन्द्र",
+    "en": "Kathmandu · Ratnapark Distribution Centre"
+   },
+   "example": {
+    "ne": "मैतिदेवि",
+    "en": "Maitidevi"
+   },
+   "body": {
+    "ne": "ने.वि.प्रा. , काठमान्डौ उपत्यका मध्य तथा उत्तर वितरण प्रणाली सुदृढीकरण आयोजना तथा रत्नपार्क वितरण केन्द्रद्वारा मिति २०८३-०९-०४ गते देखि २०८३-०९-१२ गते सम्म यस रत्नपार्क वितरण केन्द्र को कार्यक्षेत्रमा वितरण हुने तपशिल बमोजिमका फिडरहरुमा ११ के.भी. Underground XLPE Cable Raising, Cable Connection, Busbar Arrangement तथा Cable Charging कार्य गर्नको लागि तपशिल वमोजिमको मिति, समय तथा क्षेत्रहरुमा विद्युत आपूर्ती वन्द हुने व्यहोरा सम्बन्धित सबैमा जानकारीको लागि अनुरोध गर्दछौ । थप जानकारीको लागि ने.वि.प्रा. को वेबसाइट www.nea.org.np मा हेर्न या ने.वि.प्रा. को हटलाईन नम्बर ११५० को एक्सटेन्सन नं. ३ मा डायल गरि बुझ्न सकिने छ । यसबाट पर्न जाने असुविधाप्रति नेपाल विद्युत प्राधिकरण क्षमाप्रार्थी छ । कार्य सम्पन्न भएमा निर्धारित समय अगावै विद्युत सेवा सुचारु हुने छ ।",
+    "en": "NEA's Kathmandu Valley Central and Northern Distribution System Strengthening Project and Ratnapark Distribution Centre will carry out 11 kV underground XLPE cable raising, cable connection, busbar arrangement and cable charging work from 2083-09-04 to 2083-09-12 on the feeders listed below, which supply this Ratnapark Distribution Centre's working area. All concerned are requested to note that electricity supply will be off on the dates, at the times and in the areas listed below. For more information, see NEA's website www.nea.org.np or dial extension 3 of NEA's hotline 1150. Nepal Electricity Authority apologises for the inconvenience. If the work is finished, electricity service will resume before the scheduled time."
+   },
+   "substations_named": [
+    {
+     "ne": "के ३ सवस्टेसन",
+     "en": "K-3 Substation"
+    }
+   ],
+   "pages": 4,
+   "pages_shown": 3,
+   "complete": true,
+   "image": {
+    "src": "assets/img/power/nea-2083-09-04-ratnapark-p3.jpg",
+    "w": 1240,
+    "h": 1753,
+    "page": 3
+   },
+   "images": [
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p1.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 1
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p2.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 2
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p3.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 3
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p4.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 4
+    }
+   ],
+   "groups": [
+    {
+     "substation": {
+      "ne": "के ३ सवस्टेसन",
+      "en": "K-3 Substation"
+     },
+     "centres": {
+      "ne": "रत्नपार्क वितरण केन्द्र",
+      "en": "Ratnapark Distribution Centre"
+     },
+     "rows": [
+      {
+       "feeders": [
+        {
+         "ne": "कालिकास्थान फिडर",
+         "en": "Kalikasthan"
+        }
+       ],
+       "places": [
+        {
+         "ne": "कालिकास्थान वरको बोट",
+         "en": "Kalikasthan Bar ko Bot"
+        },
+        {
+         "ne": "डिल्लीबजार चारखाल",
+         "en": "Dillibazar Charkhal"
+        },
+        {
+         "ne": "डिल्लीवजार पिपलबोट",
+         "en": "Dillibazar Pipalbot"
+        },
+        {
+         "ne": "घट्टेकुलो",
+         "en": "Ghattekulo"
+        },
+        {
+         "ne": "दुर्गा मन्दिर",
+         "en": "Durga Mandir"
+        },
+        {
+         "ne": "मैतिदेवि",
+         "en": "Maitidevi"
+        },
+        {
+         "ne": "मैतिदेवि सेतोपुल",
+         "en": "Maitidevi Setopul"
+        },
+        {
+         "ne": "मैतिदेवि मन्दिर",
+         "en": "Maitidevi Mandir"
+        },
+        {
+         "ne": "ग्यानेश्वर ओरालो",
+         "en": "Gyaneshwor Oralo"
+        },
+        {
+         "ne": "रातोपुल",
+         "en": "Ratopul"
+        },
+        {
+         "ne": "सेतोपुल",
+         "en": "Setopul"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nea-2083-09-04-ratnapark-10",
+   "series": "nea-2083-09-04-ratnapark",
+   "row": 10,
+   "rows_total": 12,
+   "mode": "scheduled",
+   "trust": "Official",
+   "agency": {
+    "ne": "नेपाल विद्युत प्राधिकरण",
+    "en": "Nepal Electricity Authority (NEA)"
+   },
+   "office": {
+    "ne": "दरबारमार्ग, काठमाण्डौ, फोन नं. ११५० · रत्नपार्क वितरण केन्द्र",
+    "en": "Durbar Marg, Kathmandu, phone 1150 · Ratnapark Distribution Centre"
+   },
+   "title": {
+    "ne": "विद्युत आपूर्ति बन्द हुने सम्बन्धी सूचना",
+    "en": "Notice about electricity supply being switched off"
+   },
+   "headline": {
+    "ne": "बबरमहल, त्रिपुरेश्वर र मिन्ट फिडरमा बिजुली बन्द हुने",
+    "en": "Power to be off on the Babarmahal, Tripureshwor and Mint feeders"
+   },
+   "url": "https://nea.org.np/detail/vathayata-aaparata-bnatha-hana-bra-atayanata-jarara-sacana-ratanaparaka-vataranae-kanathara",
+   "published": "2026-12-18",
+   "checked": "2026-12-21T10:32:00+05:45",
+   "start": "2026-12-25T10:00:00+05:45",
+   "end": "2026-12-25T16:00:00+05:45",
+   "bs": {
+    "y": 2083,
+    "m": 9,
+    "d": 10
+   },
+   "date_printed": "२०८३-०९-१० (शुक्रवार)",
+   "time_printed": "विहान १०:०० बजे देखि वेलुका ४:०० बजे सम्म (६ घण्टा)",
+   "region": {
+    "ne": "काठमाडौं · रत्नपार्क वितरण केन्द्र",
+    "en": "Kathmandu · Ratnapark Distribution Centre"
+   },
+   "example": {
+    "ne": "धरहरा",
+    "en": "Dharahara"
+   },
+   "body": {
+    "ne": "ने.वि.प्रा. , काठमान्डौ उपत्यका मध्य तथा उत्तर वितरण प्रणाली सुदृढीकरण आयोजना तथा रत्नपार्क वितरण केन्द्रद्वारा मिति २०८३-०९-०४ गते देखि २०८३-०९-१२ गते सम्म यस रत्नपार्क वितरण केन्द्र को कार्यक्षेत्रमा वितरण हुने तपशिल बमोजिमका फिडरहरुमा ११ के.भी. Underground XLPE Cable Raising, Cable Connection, Busbar Arrangement तथा Cable Charging कार्य गर्नको लागि तपशिल वमोजिमको मिति, समय तथा क्षेत्रहरुमा विद्युत आपूर्ती वन्द हुने व्यहोरा सम्बन्धित सबैमा जानकारीको लागि अनुरोध गर्दछौ । थप जानकारीको लागि ने.वि.प्रा. को वेबसाइट www.nea.org.np मा हेर्न या ने.वि.प्रा. को हटलाईन नम्बर ११५० को एक्सटेन्सन नं. ३ मा डायल गरि बुझ्न सकिने छ । यसबाट पर्न जाने असुविधाप्रति नेपाल विद्युत प्राधिकरण क्षमाप्रार्थी छ । कार्य सम्पन्न भएमा निर्धारित समय अगावै विद्युत सेवा सुचारु हुने छ ।",
+    "en": "NEA's Kathmandu Valley Central and Northern Distribution System Strengthening Project and Ratnapark Distribution Centre will carry out 11 kV underground XLPE cable raising, cable connection, busbar arrangement and cable charging work from 2083-09-04 to 2083-09-12 on the feeders listed below, which supply this Ratnapark Distribution Centre's working area. All concerned are requested to note that electricity supply will be off on the dates, at the times and in the areas listed below. For more information, see NEA's website www.nea.org.np or dial extension 3 of NEA's hotline 1150. Nepal Electricity Authority apologises for the inconvenience. If the work is finished, electricity service will resume before the scheduled time."
+   },
+   "substations_named": [
+    {
+     "ne": "के २ स्वीचिङ्ग",
+     "en": "K-2 Switching Station"
+    },
+    {
+     "ne": "सुन्धारा स्वीचिङ्ग",
+     "en": "Sundhara Switching Station"
+    },
+    {
+     "ne": "टेकु सवस्टेसन",
+     "en": "Teku Substation"
+    }
+   ],
+   "pages": 4,
+   "pages_shown": 3,
+   "complete": true,
+   "image": {
+    "src": "assets/img/power/nea-2083-09-04-ratnapark-p3.jpg",
+    "w": 1240,
+    "h": 1753,
+    "page": 3
+   },
+   "images": [
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p1.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 1
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p2.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 2
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p3.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 3
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p4.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 4
+    }
+   ],
+   "groups": [
+    {
+     "substation": {
+      "ne": "के २ स्वीचिङ्ग, सुन्धारा स्वीचिङ्ग, टेकु सवस्टेसन",
+      "en": "K-2 Switching Station, Sundhara Switching Station, Teku Substation"
+     },
+     "centres": {
+      "ne": "रत्नपार्क वितरण केन्द्र",
+      "en": "Ratnapark Distribution Centre"
+     },
+     "rows": [
+      {
+       "feeders": [
+        {
+         "ne": "बबरमहल फिडर",
+         "en": "Babarmahal"
+        },
+        {
+         "ne": "त्रिपुरेश्वर फिडर",
+         "en": "Tripureshwor"
+        },
+        {
+         "ne": "मिन्ट फिडर",
+         "en": "Mint"
+        }
+       ],
+       "places": [
+        {
+         "ne": "रानिपोखरी प्रहरी प्रभाग",
+         "en": "Ranipokhari Police Circle"
+        },
+        {
+         "ne": "आर्मी हेडक्वाटर",
+         "en": "Army Headquarters"
+        },
+        {
+         "ne": "भृकुटीमण्डप",
+         "en": "Bhrikutimandap"
+        },
+        {
+         "ne": "नेपाल टेलिकम",
+         "en": "Nepal Telecom"
+        },
+        {
+         "ne": "भन्सार कार्यालय",
+         "en": "Customs Office"
+        },
+        {
+         "ne": "पशु हस्पिटल",
+         "en": "Veterinary Hospital"
+        },
+        {
+         "ne": "धरहरा",
+         "en": "Dharahara"
+        },
+        {
+         "ne": "नेपाल टेलिकम एरिया",
+         "en": "Nepal Telecom area"
+        },
+        {
+         "ne": "बागदरवार",
+         "en": "Bagdurbar"
+        },
+        {
+         "ne": "सेन्ट्रल जेल",
+         "en": "Central Jail"
+        },
+        {
+         "ne": "रंगशाला",
+         "en": "Stadium (Rangashala)"
+        },
+        {
+         "ne": "त्रिपुरेश्वर चोक",
+         "en": "Tripureshwor Chowk"
+        },
+        {
+         "ne": "टेकु हस्पिटल",
+         "en": "Teku Hospital"
+        },
+        {
+         "ne": "स्वास्थ्य सेवा विभाग र सम्वन्धीत सम्पूर्ण कार्यालयहरु",
+         "en": "Department of Health Services and all related offices"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nea-2083-09-04-ratnapark-11",
+   "series": "nea-2083-09-04-ratnapark",
+   "row": 11,
+   "rows_total": 12,
+   "mode": "scheduled",
+   "trust": "Official",
+   "agency": {
+    "ne": "नेपाल विद्युत प्राधिकरण",
+    "en": "Nepal Electricity Authority (NEA)"
+   },
+   "office": {
+    "ne": "दरबारमार्ग, काठमाण्डौ, फोन नं. ११५० · रत्नपार्क वितरण केन्द्र",
+    "en": "Durbar Marg, Kathmandu, phone 1150 · Ratnapark Distribution Centre"
+   },
+   "title": {
+    "ne": "विद्युत आपूर्ति बन्द हुने सम्बन्धी सूचना",
+    "en": "Notice about electricity supply being switched off"
+   },
+   "headline": {
+    "ne": "अनामनगर फिडरमा बिजुली बन्द हुने",
+    "en": "Power to be off on the Anamnagar feeder"
+   },
+   "url": "https://nea.org.np/detail/vathayata-aaparata-bnatha-hana-bra-atayanata-jarara-sacana-ratanaparaka-vataranae-kanathara",
+   "published": "2026-12-18",
+   "checked": "2026-12-21T10:32:00+05:45",
+   "start": "2026-12-26T10:00:00+05:45",
+   "end": "2026-12-26T16:00:00+05:45",
+   "bs": {
+    "y": 2083,
+    "m": 9,
+    "d": 11
+   },
+   "date_printed": "२०८३-०९-११ (शनिवार)",
+   "time_printed": "विहान १०:०० बजे देखि वेलुका ४:०० बजे सम्म (६ घण्टा)",
+   "region": {
+    "ne": "काठमाडौं · रत्नपार्क वितरण केन्द्र",
+    "en": "Kathmandu · Ratnapark Distribution Centre"
+   },
+   "example": {
+    "ne": "अनामनगर",
+    "en": "Anamnagar"
+   },
+   "body": {
+    "ne": "ने.वि.प्रा. , काठमान्डौ उपत्यका मध्य तथा उत्तर वितरण प्रणाली सुदृढीकरण आयोजना तथा रत्नपार्क वितरण केन्द्रद्वारा मिति २०८३-०९-०४ गते देखि २०८३-०९-१२ गते सम्म यस रत्नपार्क वितरण केन्द्र को कार्यक्षेत्रमा वितरण हुने तपशिल बमोजिमका फिडरहरुमा ११ के.भी. Underground XLPE Cable Raising, Cable Connection, Busbar Arrangement तथा Cable Charging कार्य गर्नको लागि तपशिल वमोजिमको मिति, समय तथा क्षेत्रहरुमा विद्युत आपूर्ती वन्द हुने व्यहोरा सम्बन्धित सबैमा जानकारीको लागि अनुरोध गर्दछौ । थप जानकारीको लागि ने.वि.प्रा. को वेबसाइट www.nea.org.np मा हेर्न या ने.वि.प्रा. को हटलाईन नम्बर ११५० को एक्सटेन्सन नं. ३ मा डायल गरि बुझ्न सकिने छ । यसबाट पर्न जाने असुविधाप्रति नेपाल विद्युत प्राधिकरण क्षमाप्रार्थी छ । कार्य सम्पन्न भएमा निर्धारित समय अगावै विद्युत सेवा सुचारु हुने छ ।",
+    "en": "NEA's Kathmandu Valley Central and Northern Distribution System Strengthening Project and Ratnapark Distribution Centre will carry out 11 kV underground XLPE cable raising, cable connection, busbar arrangement and cable charging work from 2083-09-04 to 2083-09-12 on the feeders listed below, which supply this Ratnapark Distribution Centre's working area. All concerned are requested to note that electricity supply will be off on the dates, at the times and in the areas listed below. For more information, see NEA's website www.nea.org.np or dial extension 3 of NEA's hotline 1150. Nepal Electricity Authority apologises for the inconvenience. If the work is finished, electricity service will resume before the scheduled time."
+   },
+   "substations_named": [
+    {
+     "ne": "के ३ सवस्टेसन",
+     "en": "K-3 Substation"
+    }
+   ],
+   "pages": 4,
+   "pages_shown": 3,
+   "complete": true,
+   "image": {
+    "src": "assets/img/power/nea-2083-09-04-ratnapark-p3.jpg",
+    "w": 1240,
+    "h": 1753,
+    "page": 3
+   },
+   "images": [
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p1.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 1
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p2.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 2
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p3.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 3
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p4.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 4
+    }
+   ],
+   "groups": [
+    {
+     "substation": {
+      "ne": "के ३ सवस्टेसन",
+      "en": "K-3 Substation"
+     },
+     "centres": {
+      "ne": "रत्नपार्क वितरण केन्द्र",
+      "en": "Ratnapark Distribution Centre"
+     },
+     "rows": [
+      {
+       "feeders": [
+        {
+         "ne": "अनामनगर फिडर",
+         "en": "Anamnagar"
+        }
+       ],
+       "places": [
+        {
+         "ne": "के ३ स.स. (सिंहदरवार) को पर्खाल",
+         "en": "Wall of K-3 Substation (Singha Durbar)"
+        },
+        {
+         "ne": "अनामनगर पानी ट्याङ्की",
+         "en": "Anamnagar water tank"
+        },
+        {
+         "ne": "अनामनगर मोड",
+         "en": "Anamnagar Mod"
+        },
+        {
+         "ne": "सिंहदरवार पूर्वीगेट",
+         "en": "Singha Durbar east gate"
+        },
+        {
+         "ne": "हनुमान स्थान",
+         "en": "Hanuman Sthan"
+        },
+        {
+         "ne": "सिंहदरवार दक्षिण गेट",
+         "en": "Singha Durbar south gate"
+        },
+        {
+         "ne": "अन्नपूर्ण न्यूरो हस्पिटल",
+         "en": "Annapurna Neuro Hospital"
+        },
+        {
+         "ne": "अनामनगर भाटभटेनी",
+         "en": "Anamnagar Bhatbhateni"
+        },
+        {
+         "ne": "धोविखोला कोरिडोर",
+         "en": "Dhobikhola Corridor"
+        },
+        {
+         "ne": "मैतिदेवी सेतो पुल",
+         "en": "Maitidevi Seto Pul"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nea-2083-09-04-ratnapark-12",
+   "series": "nea-2083-09-04-ratnapark",
+   "row": 12,
+   "rows_total": 12,
+   "mode": "scheduled",
+   "trust": "Official",
+   "agency": {
+    "ne": "नेपाल विद्युत प्राधिकरण",
+    "en": "Nepal Electricity Authority (NEA)"
+   },
+   "office": {
+    "ne": "दरबारमार्ग, काठमाण्डौ, फोन नं. ११५० · रत्नपार्क वितरण केन्द्र",
+    "en": "Durbar Marg, Kathmandu, phone 1150 · Ratnapark Distribution Centre"
+   },
+   "title": {
+    "ne": "विद्युत आपूर्ति बन्द हुने सम्बन्धी सूचना",
+    "en": "Notice about electricity supply being switched off"
+   },
+   "headline": {
+    "ne": "क्षेत्रपाटी र कालिमाटी फिडरमा बिजुली बन्द हुने",
+    "en": "Power to be off on the Chhetrapati and Kalimati feeders"
+   },
+   "url": "https://nea.org.np/detail/vathayata-aaparata-bnatha-hana-bra-atayanata-jarara-sacana-ratanaparaka-vataranae-kanathara",
+   "published": "2026-12-18",
+   "checked": "2026-12-21T10:32:00+05:45",
+   "start": "2026-12-27T10:00:00+05:45",
+   "end": "2026-12-27T16:00:00+05:45",
+   "bs": {
+    "y": 2083,
+    "m": 9,
+    "d": 12
+   },
+   "date_printed": "२०८३-०९-१२ (आईतवार)",
+   "time_printed": "विहान १०:०० बजे देखि वेलुका ४:०० बजे सम्म (६ घण्टा)",
+   "region": {
+    "ne": "काठमाडौं · रत्नपार्क वितरण केन्द्र",
+    "en": "Kathmandu · Ratnapark Distribution Centre"
+   },
+   "example": {
+    "ne": "असन",
+    "en": "Asan"
+   },
+   "body": {
+    "ne": "ने.वि.प्रा. , काठमान्डौ उपत्यका मध्य तथा उत्तर वितरण प्रणाली सुदृढीकरण आयोजना तथा रत्नपार्क वितरण केन्द्रद्वारा मिति २०८३-०९-०४ गते देखि २०८३-०९-१२ गते सम्म यस रत्नपार्क वितरण केन्द्र को कार्यक्षेत्रमा वितरण हुने तपशिल बमोजिमका फिडरहरुमा ११ के.भी. Underground XLPE Cable Raising, Cable Connection, Busbar Arrangement तथा Cable Charging कार्य गर्नको लागि तपशिल वमोजिमको मिति, समय तथा क्षेत्रहरुमा विद्युत आपूर्ती वन्द हुने व्यहोरा सम्बन्धित सबैमा जानकारीको लागि अनुरोध गर्दछौ । थप जानकारीको लागि ने.वि.प्रा. को वेबसाइट www.nea.org.np मा हेर्न या ने.वि.प्रा. को हटलाईन नम्बर ११५० को एक्सटेन्सन नं. ३ मा डायल गरि बुझ्न सकिने छ । यसबाट पर्न जाने असुविधाप्रति नेपाल विद्युत प्राधिकरण क्षमाप्रार्थी छ । कार्य सम्पन्न भएमा निर्धारित समय अगावै विद्युत सेवा सुचारु हुने छ ।",
+    "en": "NEA's Kathmandu Valley Central and Northern Distribution System Strengthening Project and Ratnapark Distribution Centre will carry out 11 kV underground XLPE cable raising, cable connection, busbar arrangement and cable charging work from 2083-09-04 to 2083-09-12 on the feeders listed below, which supply this Ratnapark Distribution Centre's working area. All concerned are requested to note that electricity supply will be off on the dates, at the times and in the areas listed below. For more information, see NEA's website www.nea.org.np or dial extension 3 of NEA's hotline 1150. Nepal Electricity Authority apologises for the inconvenience. If the work is finished, electricity service will resume before the scheduled time."
+   },
+   "substations_named": [
+    {
+     "ne": "टेकु सवस्टेसन",
+     "en": "Teku Substation"
+    }
+   ],
+   "pages": 4,
+   "pages_shown": 3,
+   "complete": true,
+   "image": {
+    "src": "assets/img/power/nea-2083-09-04-ratnapark-p3.jpg",
+    "w": 1240,
+    "h": 1753,
+    "page": 3
+   },
+   "images": [
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p1.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 1
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p2.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 2
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p3.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 3
+    },
+    {
+     "src": "assets/img/power/nea-2083-09-04-ratnapark-p4.jpg",
+     "w": 1240,
+     "h": 1753,
+     "page": 4
+    }
+   ],
+   "groups": [
+    {
+     "substation": {
+      "ne": "टेकु सवस्टेसन",
+      "en": "Teku Substation"
+     },
+     "centres": {
+      "ne": "रत्नपार्क वितरण केन्द्र",
+      "en": "Ratnapark Distribution Centre"
+     },
+     "rows": [
+      {
+       "feeders": [
+        {
+         "ne": "क्षेत्रपाटी फिडर",
+         "en": "Chhetrapati"
+        },
+        {
+         "ne": "कालिमाटी फिडर",
+         "en": "Kalimati"
+        }
+       ],
+       "places": [
+        {
+         "ne": "टेकु",
+         "en": "Teku"
+        },
+        {
+         "ne": "ताम्सिपाखा",
+         "en": "Tamsipakha"
+        },
+        {
+         "ne": "ढल्कु",
+         "en": "Dhalku"
+        },
+        {
+         "ne": "क्षेत्रपाटी",
+         "en": "Chhetrapati"
+        },
+        {
+         "ne": "सोह्रखुट्टे",
+         "en": "Sorhakhutte"
+        },
+        {
+         "ne": "असन",
+         "en": "Asan"
+        },
+        {
+         "ne": "बाङ्गेमुढा",
+         "en": "Bangemudha"
+        },
+        {
+         "ne": "रामघाट",
+         "en": "Ramghat"
+        },
+        {
+         "ne": "परोपकार",
+         "en": "Paropakar"
+        },
+        {
+         "ne": "ईन्द्रचोक",
+         "en": "Indrachowk"
+        },
+        {
+         "ne": "बसन्तपुर",
+         "en": "Basantapur"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "nea-2083-08-26-syuchatar",
    "trust": "Official",
    "agency": {

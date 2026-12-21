@@ -4022,7 +4022,7 @@ html[data-theme=dark] .pwn:not(.done),html[data-theme=dark] .ghpw:not(.done){--k
 .pwtn{position:absolute;left:-46px;top:14px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--surface);border:2.5px solid var(--k);color:var(--kd);z-index:1}
 .pwdoc{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:start}
 .pwdoc figure{margin:0}.pwdoc figcaption{margin:6px 0 0}
-.pwimg{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.pwimg img{display:block;width:100%;height:auto}
+.pwimg{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.pwimg img{display:block;width:100%;height:auto}.pwimg+.pwimg{margin-top:8px}
 .pwtxt{padding:16px 18px;border-radius:14px;background:var(--surface2);border:1px solid var(--line)}
 .pwtxt p{margin:8px 0;line-height:1.7}.pwtxt .pwoff{margin-top:0;font-weight:700;text-align:center}.pwtxt .pwttl{font-weight:800;text-align:center;text-decoration:underline;text-underline-offset:4px}
 .pwtxt .pwtrn{padding-top:10px;border-top:1px dashed var(--line);color:var(--slate)}.pwtxt .pwtrn b{color:var(--ink)}

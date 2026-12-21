@@ -1,7 +1,8 @@
 /* Power cuts page: planned power interruption notices from Nepal Electricity Authority (NEA), relayed as published
    (data/power.json). Nepali text and place names are shown exactly as printed in the notice; the English place names
-   are Gati's transliteration. A notice gives a time window and says each feeder is cut in rotation, so the page never
-   says a given place is without power at a given minute.
+   are Gati's transliteration. A notice gives a time window: either each feeder is cut in rotation inside it, or (mode
+   "scheduled", one entry for each row of the notice's table) the listed feeders are off for it and power may return
+   early. Either way the page never says a given place is without power at a given minute.
    G.power (window state, day label, clock, the day strip and the icons) is shared with the hero (hero.js), which loads
    this file's data too. The page is laid out like the site's other sections: an answer strip from the shared chart kit
    (viz.js), then cards. Its drawings (the day strip, the ring, the substation line diagram) are pictures of the notice's
@@ -65,6 +66,10 @@
       <span class="pwdt"><i style="left:0;width:25%"></i><i style="left:75%;width:25%"></i><u style="left:${pc(sm)}%;width:${pc(em - sm)}%">${P.bolt(mini ? 13 : 16)}<small>${E(len)}</small></u>${same ? `<b class="pwnow" style="left:${pc(nm)}%"></b>` : ""}</span>
       ${mini ? "" : `<span class="pwdx">${tk.map(([x, ic, l, c]) => `<span class="t${x}${c}" style="left:${x}%">${ic ? P.icon(ic, 14) : ""}${l}</span>`).join("")}</span>
       <span class="pwdk"><span><i class="k"></i>${T("बिजुली काटिन सक्ने अवधि", "When power may be cut")}</span>${same ? `<span><i class="n"></i>${T("अहिले", "Now")}</span>` : ""}</span>`}</span>`; };
+  P.sched = (n) => n.mode === "scheduled";
+  /* what the notice says happens inside its window, in a few words */
+  P.each = (n, short) => P.sched(n) ? (short ? T("काम सकिए समयअगावै सुचारु", "Restored earlier if the work finishes") : T("सूचीका फिडरमा बिजुली बन्द; काम सम्पन्न भएमा समयअगावै सुचारु", "power off on the listed feeders; restored earlier if the work finishes"))
+    : short ? T(`प्रत्येक फिडर अधिकतम ${N(n.max_hours_per_feeder)} घण्टा, आलोपालो`, `At most ${n.max_hours_per_feeder} hours per feeder, in rotation`) : T(`अधिकतम ${N(n.max_hours_per_feeder)} घण्टा, आवश्यकता अनुसार आलोपालो`, `at most ${n.max_hours_per_feeder} hours, in rotation as needed`);
   G.power = P;
 
   const out = document.getElementById("pwout"); if (!out || document.body.dataset.page !== "power") return;
@@ -121,7 +126,7 @@
       ${st && (!q || b.shown) ? `<section class="pwpart">${parthead("hub", T("वितरण केन्द्रअनुसार सबै ठाउँ", "All places, by distribution centre"), T(`${N(nc)} वितरण केन्द्र · ${N(np2)} ठाउँ`, `${nc} distribution centres · ${np2} places`), st.trust)}
         <p class="meta pwfrom">${T(`प्राधिकरणको विज्ञप्तिलाई उद्धृत गर्ने समाचारबाट: ${srcs}। गतिले जाँचेको ${G.npt(st.checked)}।`, `From news reports that carry the Authority's statement: ${srcs}. Checked by Gati ${G.npt(st.checked)}.`)}</p>${q ? "" : tap()}${b.html}<p class="pwhow">${P.icon("info", 18)}<span>${E(T(st.more.ne, st.more.en))}</span></p></section>` : ""}
       ${!q || a.shown ? `<section class="pwpart">${parthead("tower", T(`फिडरअनुसार: सूचनाको पृष्ठ ${N(n.pages_shown)}`, `By feeder: page ${n.pages_shown} of the notice`), T(`${N(nf)} फिडर · ${N(np1)} ठाउँ`, `${nf} feeders · ${np1} places`), n.trust)}
-        <p class="meta pwfrom">${T("प्राधिकरणको सूचनाबाटै पढिएको।", "Read from the Authority's notice itself.")}${n.complete ? "" : " " + T(`गतिसँग सूचनाको पृष्ठ ${N(n.pages_shown)} मात्र छ; अरू पृष्ठका फिडर यहाँ छैनन्।`, `Gati holds page ${n.pages_shown} of the notice only; feeders on its other pages are not here.`)} ${T("यो रेखाचित्र हो, नक्सा होइन।", "This is a line diagram, not a map.")}</p>${q ? "" : tap()}${a.html}</section>` : ""}`;
+        <p class="meta pwfrom">${T("प्राधिकरणको सूचनाबाटै पढिएको।", "Read from the Authority's notice itself.")}${n.complete ? "" : " " + T(`गतिसँग सूचनाको पृष्ठ ${N(n.pages_shown)} मात्र छ; अरू पृष्ठका फिडर यहाँ छैनन्।`, `Gati holds page ${n.pages_shown} of the notice only; feeders on its other pages are not here.`)}${n.row ? " " + T(`सूचनाको तालिकाका ${N(n.rows_total)} पङ्क्तिमध्ये पङ्क्ति ${N(n.row)}। सूचनाले कुन फिडरले कुन ठाउँमा बिजुली दिन्छ भनेर छुट्याएको छैन, त्यसैले यहाँ पनि छुट्याइएको छैन।`, `Row ${n.row} of the ${n.rows_total} in the notice's table. The notice does not say which feeder supplies which place, so neither does this list.`) : ""} ${T("यो रेखाचित्र हो, नक्सा होइन।", "This is a line diagram, not a map.")}</p>${q ? "" : tap()}${a.html}</section>` : ""}`;
   }
   /* the substations the notice names, as a row of pylons; the ones whose feeders Gati holds are filled in. A tap on one
      says under the row what Gati holds for it, counted from the notice's own rows, and nothing the notice does not say */
@@ -133,33 +138,33 @@
       else panel = `<div class="pwsd none"><span class="pwti" aria-hidden="true">${P.icon("tower", 24)}</span><div><b>${E(T(x.ne + " सबस्टेशन", x.en + " substation"))}</b><p>${n.complete ? T("सूचनामा यस सबस्टेशनका फिडर दिइएको छैन।", "The notice gives no feeders for this substation.") : T(`गतिसँग सूचनाको पृष्ठ ${N(n.pages_shown)} मात्र छ, र त्यसमा यस सबस्टेशनका फिडर छैनन्।`, `Gati holds page ${n.pages_shown} of the notice only, and this substation's feeders are not on it.`)}${n.statement ? " " + T("ठाउँहरू तल वितरण केन्द्रअनुसारको सूचीमा छन्।", "The places are in the list by distribution centre below.") : ""} ${T("पूरा सूचना प्राधिकरणको साइटमा:", "The full notice is on the Authority's site:")} ${src}</p></div></div>`; }
     return `<p>${T(`सूचनामा नाम आएका ${N(n.substations_named.length)} सबस्टेशन। विवरण हेर्न थिच्नुहोस्।`, `The ${n.substations_named.length} substations the notice names. Tap one for details.`)}</p><ul>${n.substations_named.map((x, i) => { const on = groupsOf(n, x).length > 0;
       return `<li><button type="button" class="pwsb${on ? " on" : ""}" data-s="${i}" aria-pressed="${s === i}">${P.icon("tower", 22)}<b>${E(T(x.ne, x.en))}</b>${on ? `<small>${T("फिडर तल छन्", "feeders below")}</small>` : ""}</button></li>`; }).join("")}</ul>${panel}`; }
-  function notice(n, now) {
-    const st = P.state(n, now), s = Date.parse(n.start), e = Date.parse(n.end), frac = Math.max(0, Math.min(1, n.max_hours_per_feeder / ((e - s) / 3600000)));
+  function notice(n, now, ref) {
+    const st = P.state(n, now), s = Date.parse(n.start), e = Date.parse(n.end), sc = P.sched(n), frac = sc ? 0 : Math.max(0, Math.min(1, n.max_hours_per_feeder / ((e - s) / 3600000)));
     const src = `<a href="${E(n.url)}" target="_blank" rel="noopener">${E(T(n.agency.ne, n.agency.en))}</a>`, win = T(`${P.clock(s)} बजेदेखि ${P.clock(e)} बजेसम्म`, `${P.clock(s)} to ${P.clock(e)}`);
-    const each = T(`अधिकतम ${N(n.max_hours_per_feeder)} घण्टा, आवश्यकता अनुसार आलोपालो`, `at most ${n.max_hours_per_feeder} hours, in rotation as needed`);
+    const each = P.each(n), imgs = n.images || (n.image ? [n.image] : []);
     return `<article class="pwn ${st}" id="${E(n.id)}">
-      ${V ? `<div class="pviz pwans">${V.answer({ tone: st === "done" ? "calm" : "warn", word: P.word(n, now), say: E(P.status(n, now)), sub: E(`${P.date(s)} · ${win} · ${T("प्रत्येक फिडर", "each feeder")} ${each}`), source: E(T(n.agency.ne, n.agency.en)), url: n.url, time: `${T("गतिले जाँचेको", "checked by Gati")} ${G.npt(n.checked)}` })}</div>` : `<p class="pwst ${st}"><i></i>${E(P.status(n, now))}</p>`}
+      ${V ? `<div class="pviz pwans">${V.answer({ tone: st === "done" ? "calm" : "warn", word: P.word(n, now), say: E(P.status(n, now)), sub: E(`${P.date(s)} · ${win} · ${sc ? "" : T("प्रत्येक फिडर", "each feeder") + " "}${each}`), source: E(T(n.agency.ne, n.agency.en)), url: n.url, time: `${T("गतिले जाँचेको", "checked by Gati")} ${G.npt(n.checked)}` })}</div>` : `<p class="pwst ${st}"><i></i>${E(P.status(n, now))}</p>`}
       <section class="card pwcard">
         <header class="pwhd">${P.art()}<div><h2>${E(T(n.headline.ne, n.headline.en))}</h2><p>${E(T(n.agency.ne, n.agency.en))} · ${E(T(n.region.ne, n.region.en))}</p></div><span class="pwchip ${st}"><i></i>${P.word(n, now)}</span></header>
         <p class="pwsrc"><span class="pwtr">${G.trustChip(n.trust)}</span> <span class="meta">${T("स्रोत", "Source")}: ${src} · ${T("प्रकाशित", "published")} ${E(P.date(Date.parse(n.published + "T12:00:00" + G.tzIso), true))} · ${T("गतिले जाँचेको", "checked by Gati")} ${G.npt(n.checked)}</span></p>
         ${P.day(n, now)}
         <div class="pwfacts"><div><span class="pwfi" aria-hidden="true">${P.icon("cal", 22)}</span><p><small>${T("मिति", "Date")}</small><b>${E(P.date(s))}</b></p></div>
           <div><span class="pwfi" aria-hidden="true">${P.icon("clock", 22)}</span><p><small>${T("समय", "Time")}</small><b>${E(win)}</b></p></div>
-          <div><span class="pwfi ring" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="18"/><circle class="v" cx="22" cy="22" r="18" stroke-dasharray="${(frac * 113.1).toFixed(1)} 113.1" transform="rotate(-90 22 22)"/></svg><b>${N(n.max_hours_per_feeder)}</b></span><p><small>${T("प्रत्येक फिडर", "Each feeder")}</small><b>${each}</b></p></div></div>
-        <p class="pwhow">${P.icon("info", 18)}<span>${T("सूचनाले समयको अवधि मात्र दिएको छ। कुन फिडर कति बजे काटिन्छ भनेर सूचनामा लेखिएको छैन, त्यसैले गतिले कुनै ठाउँमा अहिले बिजुली छ वा छैन भन्दैन।", "The notice gives the time window only. It does not say at what time each feeder is cut, so Gati does not say whether a given place has power right now.")}</span></p>
+          ${sc ? `<div><span class="pwfi" aria-hidden="true">${P.icon("turn", 22)}</span><p><small>${T("यस अवधिमा", "During this time")}</small><b>${each}</b></p></div></div>` : `<div><span class="pwfi ring" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="18"/><circle class="v" cx="22" cy="22" r="18" stroke-dasharray="${(frac * 113.1).toFixed(1)} 113.1" transform="rotate(-90 22 22)"/></svg><b>${N(n.max_hours_per_feeder)}</b></span><p><small>${T("प्रत्येक फिडर", "Each feeder")}</small><b>${each}</b></p></div></div>`}
+        <p class="pwhow">${P.icon("info", 18)}<span>${sc ? T("सूचनाले यो मिति र समयका लागि तलका फिडर र क्षेत्र तोकेको छ, र काम सम्पन्न भएमा निर्धारित समयअगावै सेवा सुचारु हुने भनेको छ। त्यसैले गतिले कुनै ठाउँमा अहिले बिजुली छ वा छैन भन्दैन।", "The notice names the feeders and areas below for this date and time, and says service resumes before the scheduled time if the work is finished. So Gati does not say whether a given place has power right now.") + (n.time_note ? " " + E(T(n.time_note.ne, n.time_note.en)) : "") : T("सूचनाले समयको अवधि मात्र दिएको छ। कुन फिडर कति बजे काटिन्छ भनेर सूचनामा लेखिएको छैन, त्यसैले गतिले कुनै ठाउँमा अहिले बिजुली छ वा छैन भन्दैन।", "The notice gives the time window only. It does not say at what time each feeder is cut, so Gati does not say whether a given place has power right now.")}</span></p>
       </section>
       <section class="card pwcard">
         <header class="pwhd"><span class="pwhi" aria-hidden="true">${P.icon("home", 24)}</span><div><h2>${T("कहाँ कहाँ बिजुली जान सक्छ", "Where power may go off")}</h2><p>${T("आफ्नो ठाउँ खोज्नुहोस्, वा तलका सूची हेर्नुहोस्।", "Search for your place, or read the lists below.")}</p></div></header>
-        <div class="pwsubs" id="pws-${E(n.id)}">${subs(n)}</div>
-        <label class="pwfind"><span>${T("आफ्नो ठाउँ, फिडर वा वितरण केन्द्र खोज्नुहोस्", "Find your place, feeder or distribution centre")}</span><span class="pwfbox">${P.icon("find", 20)}<input id="pwq-${E(n.id)}" data-n="${E(n.id)}" type="search" autocomplete="off" value="${E(q)}" placeholder="${T("जस्तै: नैकाप", "e.g. Naikap")}"></span></label>
+        ${sc ? "" : `<div class="pwsubs" id="pws-${E(n.id)}">${subs(n)}</div>`}
+        <label class="pwfind"><span>${T("आफ्नो ठाउँ, फिडर वा वितरण केन्द्र खोज्नुहोस्", "Find your place, feeder or distribution centre")}</span><span class="pwfbox">${P.icon("find", 20)}<input id="pwq-${E(n.id)}" data-n="${E(n.id)}" type="search" autocomplete="off" value="${E(q)}" placeholder="${E(n.example ? T("जस्तै: " + n.example.ne, "e.g. " + n.example.en) : T("जस्तै: नैकाप", "e.g. Naikap"))}"></span></label>
         <div class="pwlist" id="pwl-${E(n.id)}" data-n="${E(n.id)}">${list(n)}</div>
       </section>
-      <section class="card pwcard pwfull">
-        <header class="pwhd"><span class="pwhi" aria-hidden="true">${P.icon("doc", 24)}</span><div><h2>${T("सूचनाको पूरा पाठ", "Full text of the notice")}</h2><p>${E(T(n.agency.ne, n.agency.en))}${n.image ? ` · ${T(`पृष्ठ ${N(n.image.page)}`, `page ${n.image.page}`)}` : ""}</p></div></header>
-        <div class="pwdoc">${n.image ? `<figure><a class="pwimg" href="${R}${E(n.image.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${R}${E(n.image.src)}" width="${n.image.w}" height="${n.image.h}" alt="${E(T(`नेपाल विद्युत प्राधिकरणको सूचना, पृष्ठ ${N(n.image.page)}`, `Nepal Electricity Authority notice, page ${n.image.page}`))}"></a><figcaption class="meta">${T(`मूल सूचना, पृष्ठ ${N(n.image.page)}। ठूलो हेर्न थिच्नुहोस्।`, `The original notice, page ${n.image.page}. Tap to see it larger.`)}${n.complete ? "" : " " + T("बाँकी पृष्ठ प्राधिकरणको साइटमा छन्:", "The remaining pages are on the Authority's site:") + " " + src}</figcaption></figure>` : ""}
+      ${ref ? `<p class="pwhow">${P.icon("doc", 18)}<span>${T("यो उही सूचनाको अर्को पङ्क्ति हो। सूचनाको पूरा पाठ र मूल पृष्ठ:", "This is another row of the same notice. Its full text and original pages:")} <a href="#${E(ref)}-full">${T("माथि हेर्नुहोस्", "see above")}</a></span></p>` : `<section class="card pwcard pwfull" id="${E(n.id)}-full">
+        <header class="pwhd"><span class="pwhi" aria-hidden="true">${P.icon("doc", 24)}</span><div><h2>${T("सूचनाको पूरा पाठ", "Full text of the notice")}</h2><p>${E(T(n.agency.ne, n.agency.en))}${imgs.length > 1 ? ` · ${T(`पृष्ठ ${N(imgs[0].page)} देखि ${N(imgs[imgs.length - 1].page)}`, `pages ${imgs[0].page} to ${imgs[imgs.length - 1].page}`)}` : imgs.length ? ` · ${T(`पृष्ठ ${N(imgs[0].page)}`, `page ${imgs[0].page}`)}` : ""}</p></div></header>
+        <div class="pwdoc">${imgs.length ? `<figure>${imgs.map((im) => `<a class="pwimg" href="${R}${E(im.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${R}${E(im.src)}" width="${im.w}" height="${im.h}" alt="${E(T(`नेपाल विद्युत प्राधिकरणको सूचना, पृष्ठ ${N(im.page)}`, `Nepal Electricity Authority notice, page ${im.page}`))}"></a>`).join("")}<figcaption class="meta">${imgs.length > 1 ? T(`मूल सूचना, पृष्ठ ${N(imgs[0].page)} देखि ${N(imgs[imgs.length - 1].page)}। ठूलो हेर्न थिच्नुहोस्।`, `The original notice, pages ${imgs[0].page} to ${imgs[imgs.length - 1].page}. Tap a page to see it larger.`) : T(`मूल सूचना, पृष्ठ ${N(imgs[0].page)}। ठूलो हेर्न थिच्नुहोस्।`, `The original notice, page ${imgs[0].page}. Tap to see it larger.`)}${n.complete ? "" : " " + T("बाँकी पृष्ठ प्राधिकरणको साइटमा छन्:", "The remaining pages are on the Authority's site:") + " " + src}</figcaption></figure>` : ""}
           <div class="pwtxt"><p class="pwoff">${E(T(n.agency.ne, n.agency.en))}<br>${E(T(n.office.ne, n.office.en))}</p><p class="pwttl">${E(T(n.title.ne, n.title.en))}</p>
             <p lang="ne">${E(n.body.ne)}</p>${G.lang === "ne" ? "" : `<p class="pwtrn"><b>Gati's translation (not the Authority's wording):</b> ${E(n.body.en)}</p>`}</div></div>
-      </section>
+      </section>`}
       <p class="meta">${T("यो सूचना नेपाल विद्युत प्राधिकरणको हो; गतिले रिले मात्र गरेको हो। नेपाली पाठ र ठाउँका नाम स्रोतमा लेखिएअनुसार छन्।", "This notice is Nepal Electricity Authority's; Gati only relays it. The Nepali text and place names are as written in the source. English place names are Gati's transliteration and may differ from local spellings.")}</p>
     </article>`;
   }
@@ -167,9 +172,9 @@
   function draw() {
     if (failed) { out.innerHTML = `<p class="hmnone">${T("बिजुली कटौतीको सूचना लोड भएन।", "Power cut notices could not load.")}</p>`; return; }
     if (!D) return;
-    const now = Date.now(), l = (D.notices || []).slice().sort((a, b) => (P.state(a, now) === "done") - (P.state(b, now) === "done") || Date.parse(b.start) - Date.parse(a.start));
+    const now = Date.now(), l = (D.notices || []).slice().sort((a, b) => { const x = P.state(a, now) === "done", y = P.state(b, now) === "done"; return x - y || (x ? Date.parse(b.start) - Date.parse(a.start) : Date.parse(a.start) - Date.parse(b.start)); }), first = {};
     last = states(now);
-    out.innerHTML = l.length ? l.map((n) => notice(n, now)).join("") : `<p class="hmnone">${T("अहिले कुनै बिजुली कटौतीको सूचना छैन।", "There is no power cut notice right now.")}</p>`;
+    out.innerHTML = l.length ? l.map((n) => { const ref = n.series ? first[n.series] : ""; if (n.series && !ref) first[n.series] = n.id; return notice(n, now, ref || ""); }).join("") : `<p class="hmnone">${T("अहिले कुनै बिजुली कटौतीको सूचना छैन।", "There is no power cut notice right now.")}</p>`;
   }
   const find = (id) => D && D.notices.find((x) => x.id === id);
   const relist = (id) => { const n = find(id), box = n && document.getElementById("pwl-" + n.id); if (box) box.innerHTML = list(n); return box; };

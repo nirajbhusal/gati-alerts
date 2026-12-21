@@ -1,6 +1,11 @@
 {
  "updates": [
   {
+   "date": "2026-12-21",
+   "ne": "बिजुली कटौती सूचना (power/) अद्यावधिक: नेपाल विद्युत प्राधिकरण, रत्नपार्क वितरण केन्द्रको २०८३ पुस ३ मा प्रकाशित सूचना थपिएको। ११ के.भी. भूमिगत केबलको कामका लागि पुस ६ देखि १२ (२१ देखि २७ डिसेम्बर २०२६) सम्म दिनैपिच्छे तोकिएका फिडर र क्षेत्रमा बिजुली बन्द हुने: सूचनाको तालिकाका पङ्क्ति ६ देखि १२, हरेक दिनको मिति, समय, फिडर र ठाउँसहित, र मूल सूचनाका चारै पृष्ठ। पुस ४ र ५ का पङ्क्ति गतिले सूचना थप्दा बितिसकेका थिए। यो CAP सूचना होइन, त्यसैले कुनै च्यानलमा प्रसारण हुँदैन।",
+   "en": "Power cut notices (power/) updated: added Nepal Electricity Authority's notice from Ratnapark Distribution Centre, published 18 December 2026. For 11 kV underground cable work, power is to be off on named feeders and areas each day from 21 to 27 December 2026 (Poush 6 to 12, 2083): rows 6 to 12 of the notice's table, each with its date, time, feeders and places, plus all four pages of the original notice. The rows for 19 and 20 December had already passed when Gati added the notice. It is not a CAP alert, so nothing is broadcast to any channel."
+  },
+  {
    "date": "2026-12-18",
    "ne": "पाँच नयाँ पृष्ठ थपिए। चट्याङ (lightning/): जिल्ला अनुसार मेघगर्जनको सम्भावना र चट्याङ कति टाढा पर्‍यो भनी गन्ने साधन। नेपाल अङ्कमा (numbers/): अहिले लागू सूचना, सडक र नदीको गन्ती। समय घुमाउनुहोस् (replay/): पछिल्लो २४ घण्टा र बितेका घटना नक्सामा। डेटा कथा (data-stories/): चक्रवात अर्नबका दस दिन, चार्टसहित। भूकम्प कति ठूलो? (quake-size/): म्याग्निच्युड र ऊर्जाको तुलना।",
    "en": "Five new pages were added. Lightning (lightning/): a thunderstorm outlook by district and a counter for how far away a strike was. Nepal in numbers (numbers/): alerts, roads and rivers right now, counted. Time slider (replay/): the last 24 hours and past events on a map. Data stories (data-stories/): Cyclone Arnab in ten days, with charts. How big is that quake? (quake-size/): compare magnitude and energy."
