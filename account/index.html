@@ -1,0 +1,101 @@
+<!doctype html><html lang="ne"><head>
+<title>खाता · Account · गति Gati</title>
+<meta charset="utf-8"><script>/* first paint: theme before CSS applies */try{var t=localStorage.getItem("gati-theme-pref")||localStorage.getItem("gati-theme")||"paper";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(["paper","light","dark"].indexOf(t)<0)t="light";document.documentElement.dataset.theme=t}catch(e){}try{document.documentElement.lang=localStorage.getItem("gati-lang")==="en"?"en":"ne"}catch(e){document.documentElement.lang="ne"}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1424">
+<link rel="icon" href="../assets/img/brand/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="../assets/img/brand/favicon-64.png" sizes="64x64" type="image/png"><link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="preload" href="../assets/fonts/mukta-latin-bef5c820.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/inter-latin-f11d729b.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/mukta-devanagari-5591b6d0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/mukta-devanagari-7cefa967.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/atom+xml" title="Gati CAP feed" href="../atom.xml">
+<link rel="stylesheet" href="../assets/css/gati.css">
+<meta name="description" content="Optional Gati account for alert preferences and citizen reports. Public alerts stay open without sign-in.">
+<meta property="og:title" content="खाता · Account · गति Gati">
+<meta property="og:description" content="सही सूचना, सही समयमा । The right alert, right on time. Gati relays official disaster alerts for Nepal with source and time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gatialerts.com/account/">
+<meta property="og:site_name" content="Gati">
+<meta property="og:image" content="https://gatialerts.com/assets/img/brand/og-cover.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="गति Gati: सही सूचना, सही समयमा । The right alert, right on time.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="खाता · Account · गति Gati">
+<meta name="twitter:description" content="सही सूचना, सही समयमा । The right alert, right on time. Gati relays official disaster alerts for Nepal with source and time.">
+<meta name="twitter:image" content="https://gatialerts.com/assets/img/brand/og-cover.png?v=2">
+</head>
+<body data-page="account" data-root="../">
+<main id="main" class="wrap acctpage" style="max-width:720px">
+  <h1><span class="ne-only">खाता</span><span class="en-only">Account</span></h1>
+  <p class="lead"><span class="ne-only">सूचना, सडक, नदी र अरू सबै पेज खाता बिना नै खुला रहन्छन्। खाताले जिल्ला पछ्याउने, भाषा र इमेल प्राथमिकता राख्ने, र नागरिक रिपोर्ट पठाउने सुविधा थप्छ।</span><span class="en-only">Alerts, roads, rivers and every other page stay open without an account. An account adds followed districts, language and email preferences, and citizen reports.</span></p>
+  <p class="note" role="note"><span class="trust t-Unverified"><span class="ne-only">अप्रमाणित</span><span class="en-only">Unverified</span></span> <span class="ne-only">नागरिक रिपोर्ट आधिकारिक सूचना होइनन्। जाँचपछि मात्र हेरिन्छन्, र आधिकारिक चेतावनीका रूपमा कहिल्यै देखाइँदैनन्। गतिले सूचना फैलाउँछ, जारी गर्दैन।</span><span class="en-only">Citizen reports are not official notices. They are reviewed, and they are never shown as official alerts. Gati relays notices and never issues them.</span></p>
+
+  <section class="card" id="acct-out" hidden>
+    <h2 style="margin-top:0"><span class="ne-only">इमेलको एकपटकको लिङ्कले प्रवेश</span><span class="en-only">Sign in with a one-time email link</span></h2>
+    <p class="meta"><span class="ne-only">पासवर्ड चाहिँदैन। हजुरको इमेलमा लिङ्क पठाइन्छ। साइन-इन अहिले परीक्षणमा छ।</span><span class="en-only">No password is needed. A link is sent to your email. Sign-in is currently in testing.</span></p>
+    <form id="acct-otp" novalidate>
+      <label for="acct-name"><span class="ne-only">नाम (चाहे मात्र)</span><span class="en-only">Name (optional)</span>
+        <input id="acct-name" name="name" type="text" maxlength="100" autocomplete="name"></label>
+      <label for="acct-email"><span class="ne-only">इमेल</span><span class="en-only">Email</span>
+        <input id="acct-email" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="120"></label>
+      <p id="acct-err" class="note" role="alert" hidden></p>
+      <p id="acct-ok" class="note ok" role="status" hidden></p>
+      <button class="btn" type="submit" id="acct-send"><span class="ne-only">लिङ्क पठाउनुहोस्</span><span class="en-only">Send the link</span></button>
+    </form>
+  </section>
+
+  <section id="acct-in" hidden>
+    <div class="card">
+      <h2 style="margin-top:0"><span class="ne-only">प्रोफाइल</span><span class="en-only">Profile</span></h2>
+      <p class="meta" id="acct-who"></p>
+      <form id="acct-prof" novalidate>
+        <label for="acct-dname"><span class="ne-only">देखिने नाम</span><span class="en-only">Display name</span>
+          <input id="acct-dname" name="display_name" type="text" maxlength="100" autocomplete="name"></label>
+        <fieldset class="acctlang">
+          <legend><span class="ne-only">रुचाइएको भाषा</span><span class="en-only">Preferred language</span></legend>
+          <label class="check"><input type="radio" name="preferred_lang" value="ne"> <span class="ne-only">नेपाली</span><span class="en-only">Nepali</span></label>
+          <label class="check"><input type="radio" name="preferred_lang" value="en"> <span>English</span></label>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="acct-mail">
+          <span><span class="ne-only">इमेल सूचना चाहन्छु</span><span class="en-only">I want email alerts</span>
+          <span class="h"><span class="ne-only">यो प्राथमिकता मात्र राखिन्छ। इमेल पठाउने काम चाँडै आउँदैछ।</span><span class="en-only">This stores the preference only. Sending email is coming soon.</span></span></span></label>
+        <p id="acct-prof-msg" class="note" role="status" hidden></p>
+        <div class="controls">
+          <button class="btn" type="submit"><span class="ne-only">सुरक्षित गर्नुहोस्</span><span class="en-only">Save</span></button>
+          <button class="btn alt" type="button" id="acct-outbtn"><span class="ne-only">बाहिरिनुहोस्</span><span class="en-only">Sign out</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0"><span class="ne-only">पछ्याइएका जिल्ला</span><span class="en-only">Followed districts</span></h2>
+      <p class="meta"><span class="ne-only">जिल्ला छान्नुहोस्। नगर वा गाउँपालिका चाहे मात्र लेख्नुहोस्।</span><span class="en-only">Choose a district. A municipality is optional.</span></p>
+      <form id="acct-follow" class="acctfollow" novalidate>
+        <label for="acct-dist"><span class="ne-only">जिल्ला</span><span class="en-only">District</span>
+          <select id="acct-dist" required></select></label>
+        <label for="acct-muni"><span class="ne-only">नगर/गाउँपालिका (चाहे मात्र)</span><span class="en-only">Municipality (optional)</span>
+          <input id="acct-muni" type="text" maxlength="150" autocomplete="off"></label>
+        <button class="btn" type="submit"><span class="ne-only">पछ्याउनुहोस्</span><span class="en-only">Follow</span></button>
+      </form>
+      <p id="acct-follow-msg" class="note" role="status" hidden></p>
+      <ul class="acctlist" id="acct-follows"></ul>
+    </div>
+
+    <div class="card" id="reports">
+      <h2 style="margin-top:0"><span class="ne-only">मेरा रिपोर्ट</span><span class="en-only">My reports</span></h2>
+      <p class="meta"><span class="ne-only">यी अप्रमाणित नागरिक रिपोर्ट हुन्। जाँच भइरहेको, जाँचिएको, अस्वीकृत वा अभिलेख भएको अवस्था देखिन्छ। आधिकारिक सूचना होइनन्।</span><span class="en-only">These are unverified citizen reports. Each one shows pending, verified, rejected or archived. They are not official notices.</span></p>
+      <p><a class="btn" href="../report/"><span class="ne-only">रिपोर्ट पठाउनुहोस्</span><span class="en-only">Send a report</span></a></p>
+      <div id="acct-reports" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="card" id="privacy">
+    <h2 style="margin-top:0"><span class="ne-only">गोपनीयता</span><span class="en-only">Privacy</span></h2>
+    <p class="ne-only">खाता खोल्दा इमेल, नाम, पछ्याइएका जिल्ला, नागरिक रिपोर्ट र तस्विर राखिन्छ। यो सूचना प्राथमिकता र रिपोर्ट जाँचका लागि हो। रिपोर्ट मेटिँदैन, अभिलेखमा राखिन्छ। सहयोग चाहियो भने <a href="../contact/">सम्पर्क पेज</a> प्रयोग गर्नुहोस्।</p>
+    <p class="en-only">An account stores email, name, followed districts, citizen reports and photos. This is for alert preferences and report review. Reports are kept and archived rather than deleted. For help, use the <a href="../contact/">contact page</a>.</p>
+  </section>
+</main>
+<script src="../assets/js/bs.js"></script>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/auth-config.js"></script>
+<script src="../assets/vendor/supabase/supabase.js"></script>
+<script src="../assets/js/account.js"></script>
+</body></html>

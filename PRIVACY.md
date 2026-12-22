@@ -2,15 +2,19 @@
 
 [नेपालीमा](PRIVACY.ne.md) · On the site: https://gatialerts.com/privacy/
 
-Last updated: 2026-12-15. If the English and Nepali texts differ, the English text is the reference. This describes the live site at https://gatialerts.com/ and the code
+Last updated: 2026-12-22. If the English and Nepali texts differ, the English text is the reference. This describes the live site at https://gatialerts.com/ and the code
 in this repository. A fork run by someone else must publish its own policy.
 
 ## In short
 
-- No accounts, no cookies, no advertising, and nothing that follows you from page to page.
+- Public pages stay open without an account. An optional account uses an email one-time link. No password is needed. There are no cookies, ads, or anything that follows you from page to page.
 - Gati counts page views only as totals per page per day (see "Page totals and feedback"). Nothing about you or your device is kept with them.
-- Gati has no database of its users. The site is static files.
+- For public notices the site is static files. If you open an account, email, display name, language, followed districts, the email-alert preference, citizen reports and their photos are stored with Supabase.
 - Your settings stay in your own browser.
+
+## Account
+
+An account is optional. Sign-in uses an email one-time link, not a password. Stored items are email, display name, language, followed districts, the email-alert preference, citizen reports and their photos. These are kept for alert preferences and report review. The data is stored with Supabase, in the Mumbai, India region. Access is limited to you and Gati moderators. Citizen reports are unverified, reviewed, never shown as official alerts, and kept and archived rather than deleted. For help or to ask for account removal, use the [contact page](https://gatialerts.com/contact/).
 
 ## Page totals and feedback
 
@@ -60,6 +64,7 @@ Your browser contacts these services directly, so they see your IP address as an
 | Gati Worker, live reports (Cloudflare) | Pages that show live reports, when that option is switched on, and when you send or answer one | A request for the public reports. For a report, its kind and your position. For an answer, your choice. |
 | Gati Worker, page totals (Cloudflare) | Every page, unless your browser asks not to be tracked | The page's address on Gati. No identifier. |
 | Gati Worker, feedback (Cloudflare) | Only if you press Useful, Unclear or Wrong | The page's address, your choice, and a note if you wrote one. |
+| Supabase | When you open an account, save preferences, or send a report from an account | Account details, preferences, the report, and a photo if you added one. Region Mumbai, India. |
 
 Fonts and the map library are served from Gati itself, not from a third party.
 
@@ -73,7 +78,7 @@ Gati answers from local data and nothing is sent.
 
 ## Citizen reports
 
-There are two ways to send a report. Both create a **public GitHub issue**.
+A report sent through GitHub, or without an account, creates a **public GitHub issue**. A citizen report sent from an account goes to the review queue and does not create a public GitHub issue.
 
 **With your GitHub account.** Your GitHub username, the text, the location and any photos you attach are public and
 are handled by GitHub under its terms.
@@ -115,7 +120,7 @@ The Gati Chrome extension reads only four public files from the Gati site (alert
 
 ## Children, sale of data, profiling
 
-Gati does not knowingly collect data from anyone, sells nothing, and does no profiling.
+For public use, Gati does not knowingly collect data from anyone. If you open an account, only the items listed above are kept. Gati sells nothing and does no profiling.
 
 ## Law
 
