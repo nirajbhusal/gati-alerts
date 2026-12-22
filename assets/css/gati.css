@@ -5046,3 +5046,24 @@ html:root body #vpatro.pv2 .pvda a{flex:1 1 100%;order:2;color:var(--ink)!import
 html:root body #vpatro.pv2 .pvda a:hover{text-decoration:underline!important}
 html:root body #vpatro.pv2 .pvda small{order:3;margin-left:0!important}
 #vpatro.pv2 #ppanel h4{margin:6px 0 10px;font-size:1rem}
+/* Optional account: header entry, follows, and My reports. Public pages stay open without sign-in. */
+.acctbtn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink)!important;background:transparent;text-decoration:none;font-size:var(--fs-6);font-weight:600;white-space:nowrap}
+.acctbtn[aria-current=page]{background:var(--surface2)}
+nav.main a.navacct{min-height:44px}
+.acctpage .btn,.acctpage .acctunf{min-height:44px}
+.acctlang{border:0;padding:0;margin:0 0 14px}
+.acctlang legend{font-weight:600;margin-bottom:6px}
+.acctfollow{display:grid;gap:8px}
+.acctlist{list-style:none;padding:0;margin:12px 0 0}
+.acctlist li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 0;border-top:1px solid var(--line)}
+.acctrep{padding:12px 0;border-top:1px solid var(--line)}
+.acctrep h3{margin:6px 0;font-size:var(--fs-4)}
+.acctstat{display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;border-radius:999px;border:1.5px solid var(--line);font-size:var(--fs-6);font-weight:600}
+.acct-pending{color:var(--slate)}.acct-verified{color:var(--teal)}.acct-rejected{color:var(--severe)}.acct-archived{color:var(--slate)}
+.acctphoto{max-width:100%;max-height:220px;border-radius:10px;margin-top:8px}
+.acctoffer .btn,.accttip a{min-height:44px}
+.acctoffer .check,.acctpage .check{display:flex;flex-direction:row;align-items:flex-start;gap:8px;min-height:44px;font-weight:400}
+.acctoffer .check input,.acctpage .check input{width:22px;height:22px;margin-top:4px;flex:none}
+@media(max-width:720px){
+  header.top .bar .hr .acctbtn{min-width:44px;min-height:44px;padding:0 8px;font-size:var(--fs-6)}
+}
