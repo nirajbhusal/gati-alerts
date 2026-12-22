@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>np.gati.dhm-5day-bulletin-2026-12-22-0800</identifier>
+  <sender>hydrology.gov.np</sender>
+  <sent>2026-12-22T09:27:13+05:45</sent>
+  <status>Actual</status>
+  <msgType>Update</msgType>
+  <source>Department of Hydrology and Meteorology (DHM), Meteorological Forecasting Division</source>
+  <scope>Public</scope>
+  <note>Relayed by Gati (गति), an independent citizen verification project. Gati does not issue official warnings (Disaster Risk Reduction and Management Act 2074). Original: DHM Meteorological Forecasting Division, 5-day weather bulletin issued 2083 Poush 7 at 8:00 AM, published on the department's official X account @NMD_Weather (dhm.gov.np/mfd did not load when checked). Source: https://x.com/NMD_Weather/status/2135203572178661491</note>
+  <references>hydrology.gov.np,np.gati.dhm-5day-bulletin-2026-12-21-0800,2026-12-21T09:16:28+05:45</references>
+  <info>
+    <language>ne-NP</language>
+    <category>Met</category>
+    <event>मौसम पूर्वानुमान बुलेटिन (५ दिने)</event>
+    <responseType>Monitor</responseType>
+    <urgency>Future</urgency>
+    <severity>Minor</severity>
+    <certainty>Likely</certainty>
+    <effective>2026-12-22T08:00:00+05:45</effective>
+    <onset>2026-12-22T08:00:00+05:45</onset>
+    <expires>2026-12-26T23:59:00+05:45</expires>
+    <senderName>जल तथा मौसम विज्ञान विभाग, मौसम पूर्वानुमान महाशाखा · गति मार्फत प्रसारित</senderName>
+    <headline>DHM: पुस ७, ८ र ९ मा मधेस र लुम्बिनीका १४ तराई जिल्ला, पुस १० र ११ मा कोशी र सुदूरपश्चिमसहित १९ तराई जिल्ला पहेँलो (अद्यावधिक रहनुहोस्; कुहिरो)</headline>
+    <description>अद्यावधिक, आधिकारिक (जल तथा मौसम विज्ञान विभाग, मौसम पूर्वानुमान महाशाखाको आगामी पाँच दिनको मौसम बुलेटिन, जारी २०८३ पुस ७ बिहान ८:०० बजे, विभागको आधिकारिक एक्स खाता @NMD_Weather मा प्रकाशित; जाँच गर्दा dhm.gov.np/mfd खुलेन; पुस ६ को बुलेटिनको ठाउँमा): पुस ७ (मंगलबार, २२ डिसेम्बर), पुस ८ (बुधबार, २३ डिसेम्बर) र पुस ९ (बिहीबार, २४ डिसेम्बर) का चेतावनी/परामर्श नक्सामा १४ तराई जिल्ला पहेँलो (अद्यावधिक रहनुहोस्; सतर्क वा प्रतिकार्य तह होइन), कुहिरोको चिह्नसहित: सप्तरी, सिराहा, धनुषा, महोत्तरी, सर्लाही, रौतहट, बारा र पर्सा (मधेस प्रदेश) र नवलपरासी पश्चिम, रुपन्देही, कपिलवस्तु, दाङ, बाँके र बर्दिया (लुम्बिनी प्रदेश)। कोशीका झापा, मोरङ, सुनसरी र सुदूरपश्चिमका कैलाली, कञ्चनपुर यी तीन दिन हरियो छन्। पुस ६ को बुलेटिनमा पुस ७ का लागि मधेसका ८ जिल्ला मात्र पहेँलो थिए; आज लुम्बिनीका ६ तराई जिल्ला पनि पहेँलो छन्। पुस १० (शुक्रबार, २५ डिसेम्बर) र पुस ११ (शनिबार, २६ डिसेम्बर) का नक्सामा यी १४ जिल्लासँगै कोशी प्रदेशका झापा, मोरङ र सुनसरी र सुदूरपश्चिम प्रदेशका कैलाली र कञ्चनपुर पनि पहेँलो छन् (१९ जिल्ला)। बाँकी जिल्ला हरियो (चेतावनी छैन)। रातो वा सुन्तला चेतावनी छैन।</description>
+    <instruction>बिहान हुस्सु/कुहिरोमा सवारी चलाउँदा सावधानी अपनाउनुहोस्; हिमालमा यात्रा गर्नुअघि पछिल्लो पूर्वानुमान हेर्नुहोस् (फोन ११५५)।</instruction>
+    <web>https://x.com/NMD_Weather/status/2135203572178661491</web>
+    <contact>Meteorological Forecasting Division, Babarmahal, Kathmandu · phone 1155</contact>
+    <parameter><valueName>gati:trustLevel</valueName><value>Official</value></parameter>
+    <parameter><valueName>gati:sourceUrl</valueName><value>https://x.com/NMD_Weather/status/2135203572178661491</value></parameter>
+    <parameter><valueName>gati:sourceTime</valueName><value>2026-12-22T08:00:00+05:45</value></parameter>
+    <parameter><valueName>gati:hazard</valueName><value>weather</value></parameter>
+    <parameter><valueName>gati:bulletinFile</valueName><value>https://pbs.twimg.com/media/HaHEVDcawAAs1oV.jpg</value></parameter>
+    <parameter><valueName>gati:summary160</valueName><value>DHM: पुस ७, ८ र ९ मा मधेस र लुम्बिनीका १४ तराई जिल्ला, पुस १० र ११ मा १९ तराई जिल्ला पहेँलो (अद्यावधिक रहनुहोस्; कुहिरो)</value></parameter>
+    <area>
+      <areaDesc>नेपाल; पुस ७, ८ र ९ मा मधेस र लुम्बिनीका १४ तराई जिल्ला, पुस १० र ११ मा कोशी र सुदूरपश्चिमसहित १९ तराई जिल्ला पहेँलो, बाँकी हरियो</areaDesc>
+      <geocode><valueName>ISO3166-1</valueName><value>NP</value></geocode>
+    </area>
+  </info>
+  <info>
+    <language>en</language>
+    <category>Met</category>
+    <event>Weather forecast bulletin (5 days)</event>
+    <responseType>Monitor</responseType>
+    <urgency>Future</urgency>
+    <severity>Minor</severity>
+    <certainty>Likely</certainty>
+    <effective>2026-12-22T08:00:00+05:45</effective>
+    <onset>2026-12-22T08:00:00+05:45</onset>
+    <expires>2026-12-26T23:59:00+05:45</expires>
+    <senderName>Department of Hydrology and Meteorology (DHM), Meteorological Forecasting Division · relayed by Gati</senderName>
+    <headline>DHM: yellow (be updated; fog) for 14 Terai districts of Madhesh and Lumbini on Poush 7, 8 and 9, and 19 districts including Koshi and Sudurpashchim on Poush 10 and 11</headline>
+    <description>Update, official (DHM Meteorological Forecasting Division 5-day weather bulletin, issued 2083 Poush 7 at 8:00 AM, published on the department's official X account @NMD_Weather; dhm.gov.np/mfd did not load when checked; replaces the Poush 6 bulletin): on the warning/advisory maps for Poush 7 (Tue 22 Dec), Poush 8 (Wed 23 Dec) and Poush 9 (Thu 24 Dec), 14 Terai districts are yellow (be updated; not the be-prepared or take-action level), marked with fog symbols: Saptari, Siraha, Dhanusha, Mahottari, Sarlahi, Rautahat, Bara and Parsa (Madhesh Province) and Nawalparasi West, Rupandehi, Kapilbastu, Dang, Banke and Bardiya (Lumbini Province). Jhapa, Morang and Sunsari in Koshi and Kailali and Kanchanpur in Sudurpashchim are green on these three days. The Poush 6 bulletin showed only the 8 Madhesh districts yellow for Poush 7; today the 6 Terai districts of Lumbini are yellow too. On the maps for Poush 10 (Fri 25 Dec) and Poush 11 (Sat 26 Dec), Jhapa, Morang and Sunsari (Koshi Province) and Kailali and Kanchanpur (Sudurpashchim Province) are also yellow, with those 14 districts (19 districts). The other districts are green (no warning). No red or orange warning.</description>
+    <instruction>Drive carefully in morning mist and fog; check the latest forecast before travelling in the mountains (phone 1155).</instruction>
+    <web>https://x.com/NMD_Weather/status/2135203572178661491</web>
+    <contact>Meteorological Forecasting Division, Babarmahal, Kathmandu · phone 1155</contact>
+    <parameter><valueName>gati:trustLevel</valueName><value>Official</value></parameter>
+    <parameter><valueName>gati:sourceUrl</valueName><value>https://x.com/NMD_Weather/status/2135203572178661491</value></parameter>
+    <parameter><valueName>gati:sourceTime</valueName><value>2026-12-22T08:00:00+05:45</value></parameter>
+    <parameter><valueName>gati:hazard</valueName><value>weather</value></parameter>
+    <parameter><valueName>gati:bulletinFile</valueName><value>https://pbs.twimg.com/media/HaHEVDcawAAs1oV.jpg</value></parameter>
+    <parameter><valueName>gati:summary160</valueName><value>DHM: yellow (be updated; fog) for 14 Terai districts of Madhesh and Lumbini on Poush 7, 8 and 9, and 19 on Poush 10 and 11</value></parameter>
+    <area>
+      <areaDesc>Nepal; Poush 7, 8 and 9 yellow for 14 Terai districts of Madhesh and Lumbini, Poush 10 and 11 yellow for 19 including Koshi and Sudurpashchim, green elsewhere</areaDesc>
+      <geocode><valueName>ISO3166-1</valueName><value>NP</value></geocode>
+    </area>
+  </info>
+</alert>
