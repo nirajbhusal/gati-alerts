@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-22T21:31:13+05:45",
- "reachable": true,
+ "checked": "2026-12-23T03:08:29+05:45",
+ "reachable": false,
  "source_en": "Airport weather report (METAR), via NOAA Aviation Weather Center",
  "source_ne": "विमानस्थलको मौसम प्रतिवेदन (METAR), NOAA Aviation Weather Center मार्फत",
  "asked": [
@@ -47,5 +47,6 @@
    "qnh": 1020,
    "cavok": false
   }
- }
+ },
+ "error": "HTTP Error 502: Bad Gateway"
 }
