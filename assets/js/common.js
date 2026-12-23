@@ -26,7 +26,7 @@
      headline is shown as it is. */
   const WXCOL = { ne: [["पहेँलो", "अद्यावधिक रहनुहोस्", "हुन सक्छ", ""], ["सुन्तले", "तयार रहनुहोस्", "हुने सम्भावना बढी छ", "तयार रहनुहोस्"], ["रातो", "प्रतिकार्य गर्नुहोस्", "हुँदै छ", "तुरुन्त सुरक्षित हुनुहोस्"]],
     en: [["yellow", "be updated", "possible", ""], ["orange", "be prepared", "likely", "be prepared"], ["red", "take action", "expected", "act now to stay safe"]] };
-  const wxPlain = (a, i, h) => { if (!/dhm-5day-bulletin/.test(a.identifier || "")) return null; const ne = /[ऀ-ॿ]/.test(h), d = String(i.description || ""), cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const wxPlain = (a, i, h) => { if (!/dhm-5day-bulletin/.test(a.identifier || "") || i.headline0) return null; const ne = /[ऀ-ॿ]/.test(h), d = String(i.description || ""), cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
     if (ne) { if (/देशभर कुनै मौसम (चेतावनी|सतर्कता) छैन/.test(h)) return h.replace(/\s*\(हरियो\)/, "").replace("पाँचै दिन ", "").replace(/चेतावनी/g, "सतर्कता") + "।";
       const hz = /हिमपात/.test(d) ? "हिमपात" : /वर्षा/.test(d) ? "भारी वर्षा" : /हावाहुरी|आँधी/.test(d) ? "हावाहुरी" : "मौसम खराब";
       for (const c of WXCOL.ne) { const m = h.match(new RegExp("^(.*?)\\s+(मा|सम्म)\\s+(.*?)\\s*भाग\\s+" + c[0] + "\\s*\\([^)]*\\),?\\s*(.*)$")); if (m) return `${m[1]} ${m[2]} ${m[3]} भागमा ${hz} ${c[2]}${c[3] ? "; " + c[3] : ""}।${m[4] ? " " + m[4].replace(/चेतावनी छैन$/, "मौसम सतर्कता छैन") + "।" : ""}`; }   /* "… मा" for named days, "… देखि … सम्म" for a run of days */
@@ -35,11 +35,50 @@
     const hz = /snow/i.test(d) ? "Snow" : /rain/i.test(d) ? "Heavy rain" : /wind|storm/i.test(d) ? "Strong wind" : "Bad weather";
     for (const c of WXCOL.en) { const m = h.match(new RegExp("^(.*?)\\s+" + c[0] + "\\s*\\([^)]*\\)\\s+(on|from)\\s+(.*?)(?:;\\s*(.*))?$", "i")); if (m) return `${hz} ${c[2]} in ${m[1]} ${m[2].toLowerCase()} ${m[3]}${c[3] ? "; " + c[3] : ""}.${m[4] ? " " + cap(m[4]).replace(/^No (?:warning|alert)/, "No weather alert") + "." : ""}`; }
     return null; };
+  /* Any other wording of the bulletin (a headline wxPlain does not know, a day's line, the long text): the map colour
+     words are taken out and the plain words put in their place, so no page says "yellow (be updated)". The colour itself
+     is shown by the design: the chip, the card's edge, the map. Hazard words (fog, snow) and every name and date stay. */
+  const WXW = { ne: [
+      [/\s*\((?:अद्यावधिक रहनुहोस्|तयार रहनुहोस्|प्रतिकार्य गर्नुहोस्)\s*(?:;\s*([^)]*))?\)/g, (m, h) => (h ? ` (${h})` : "")],
+      [/(हरियो)\s*\((?:चेतावनी|सतर्कता) छैन\)/g, "$1"], [/\s*\((?:सबै )?हरियो\)/g, ""], [/:\s*अद्यावधिक रहनुहोस्/g, ""],
+      [/रातो वा सुन्तल[ाे] छैन/g, "माथिल्लो तहको सतर्कता छैन"],
+      [/देशभर(?: सबै जिल्ला)? हरियो/g, "देशभर मौसम सतर्कता छैन"], [/सबै जिल्ला हरियो(?:\s*\(कुनै (?:चेतावनी|सतर्कता) छैन\))?/g, "कुनै जिल्लामा मौसम सतर्कता छैन"], [/सबै हरियो/g, "कतै मौसम सतर्कता छैन"], [/बाँकी(?: जिल्ला)? हरियो/g, "बाँकी जिल्लामा सतर्कता छैन"],
+      [/पहे[ँं]लो\s+(देख)/g, "मौसम खराब हुन सक्ने $1"], [/सुन्तल[ाे]\s+(देख)/g, "मौसम खराब हुने सम्भावना बढी $1"],
+      [/(\S)\s+हरियो/g, "$1मा सतर्कता छैन"], [/(\S)\s+पहे[ँं]लो/g, "$1मा मौसम खराब हुन सक्छ"], [/(\S)\s+सुन्तल[ाे]/g, "$1मा मौसम खराब हुने सम्भावना बढी छ; तयार रहनुहोस्"], [/(\S)\s+रातो/g, "$1मा मौसम खराब हुँदै छ; तुरुन्त सुरक्षित हुनुहोस्"],
+      [/हरियो/g, "सतर्कता छैन"], [/पहे[ँं]लो/g, "मौसम खराब हुन सक्छ"], [/सुन्तल[ाे]/g, "तयार रहनुहोस्"] ],
+    en: [
+      [/\s*\((?:be updated|be prepared|take action)\s*(?:;\s*([^)]*))?\)/gi, (m, h) => (h ? ` (${h})` : "")],
+      [/(green(?: nationwide)?)\s*\(no (?:warning|alert)\)/gi, "$1"], [/\s*\((?:all )?green\)/gi, ""], [/:\s*be updated\b/gi, ""],
+      [/\bno red or orange\b/gi, "no higher-level alert"],
+      [/\ball districts (?:are |were )?green\b(?:\s*\(no (?:warning|alert)\))?/gi, "no weather alert in any district"], [/\b(?:every district (?:is |was )?|all )?green nationwide\b|\bevery district (?:is |was )?green\b|\ball green\b/gi, "no weather alert anywhere"],
+      [/\bgreen elsewhere\b/gi, "no alert elsewhere"], [/\b(?:is|are|was|were) green\b/gi, "have no alert"],
+      [/\bshown (.+?) yellow for\b/gi, "shown bad weather possible in $1 for"],
+      [/^(\d+ (?:[A-Za-z]+ )?districts) yellow( \([^)]*\))?/i, "Bad weather possible$2 in $1"], [/^(\d+ (?:[A-Za-z]+ )?districts) orange( \([^)]*\))?/i, "Bad weather likely$2 in $1; be prepared"],
+      [/\byellow( \([^)]*\))? for\b/gi, "bad weather possible$1 in"], [/\borange( \([^)]*\))? for\b/gi, "bad weather likely$1 in"], [/\bred( \([^)]*\))? for\b/gi, "bad weather expected$1 in"],
+      [/\b(?:is|are) yellow\b/gi, "may have bad weather"], [/\b(?:is|are) orange\b/gi, "are likely to have bad weather; be prepared"], [/\b(?:is|are) red\b/gi, "have bad weather expected; act now to stay safe"],
+      [/\bgreen\b/gi, "no alert"], [/\byellow\b/gi, "bad weather possible"], [/\borange\b/gi, "bad weather likely"] ] };
+  G.wxWords = (t) => { const s0 = String(t == null ? "" : t); let s = s0; if (!s) return s; const ne = /[ऀ-ॿ]/.test(s);
+    for (const [re, to] of WXW[ne ? "ne" : "en"]) s = s.replace(re, to);
+    return s === s0 ? s0 : s.replace(/\s{2,}/g, " ").replace(/\s+([,;:.।])/g, "$1").replace(/^[a-z]/, (c) => c.toUpperCase()); };
+  /* the same, for the two files as pages load them: every line of the five-day bulletin in weather.json, and the headline,
+     long text, area line and short summary of its notice in alerts.json. The headline as published stays in headline0. */
+  const wxDeep = (o) => { if (!o || typeof o !== "object") return; for (const k of Object.keys(o)) { const v = o[k]; if (typeof v === "string") { if (!/^(?:id|url|url_map|level|issued|posted|trust|ad|bs|hazard)$/.test(k) && !/^https?:/.test(v)) o[k] = G.wxWords(v); } else wxDeep(v); } };
+  const wxFile = (p, d) => { try {
+    if (p === "data/weather.json" && d) { wxDeep(d.bulletin5); for (const k of ["advisory_ne", "advisory_en", "note_ne", "note_en"]) if (typeof d[k] === "string") d[k] = G.wxWords(d[k]); }
+    if (p === "data/alerts.json" && d && d.alerts) for (const a of d.alerts) { if (!/dhm-5day-bulletin|dhm-weather-\d/.test(a.identifier || "")) continue;
+      for (const l of ["ne", "en"]) { const i = (a.info || {})[l]; if (!i) continue;
+        if (i.headline && !i.headline0) { const h = String(i.headline), m = h.match(/^[A-Z]{2,8}:\s*/), bare = m ? h.slice(m[0].length) : h, px = wxPlain(a, i, bare) || G.wxWords(bare); i.headline0 = h; i.headline = (m ? m[0] : "") + px; }
+        for (const k of ["description", "instruction"]) if (i[k]) i[k] = G.wxWords(i[k]);
+        if (i.params && i.params["gati:summary160"]) i.params["gati:summary160"] = G.wxWords(i.params["gati:summary160"]);
+        for (const ar of i.areas || []) if (ar && ar.desc) ar.desc = G.wxWords(ar.desc); }
+      for (const ar of a.areas || []) for (const l of ["ne", "en"]) if (ar && typeof ar[l] === "string") ar[l] = G.wxWords(ar[l]); }
+  } catch (e) {} return d; };
   /* DHM's five-day bulletin on a day it shows no warning anywhere is a forecast, not an alert in force: it stays in the
      alert list and the feed, but the homepage's top card, its alert count and the Nepal Now count leave it out */
-  G.calm5 = (a) => { if (!/dhm-5day-bulletin/.test((a && a.identifier) || "")) return false; const h = String(((a.info || {}).ne || {}).headline || "");
+  G.calm5 = (a) => { if (!/dhm-5day-bulletin/.test((a && a.identifier) || "")) return false; const ne = (a.info || {}).ne || {}, h = String(ne.headline0 || ne.headline || "");
     return /देशभर कुनै मौसम (चेतावनी|सतर्कता) छैन/.test(h) && !/पहेँलो|सुन्तले|सुन्तला|रातो/.test(h); };
   G.headline = (a, i) => { const h0 = String((i && i.headline) || ""), s0 = String(G.agencyOf(a) || ""), bare = /^[A-Z]{2,8}$/.test(s0) && h0.indexOf(s0 + ":") === 0 ? h0.slice(s0.length + 1).trim() : h0, px = i ? wxPlain(a, i, bare) : null; if (px) return px;
+    if (/dhm-5day-bulletin/.test((a && a.identifier) || "")) return G.wxWords(bare);
     const h = String((i && i.headline) || ""), s = String(G.agencyOf(a) || ""); return /^[A-Z]{2,8}$/.test(s) && h.indexOf(s + ":") === 0 ? h.slice(s.length + 1).trim().replace(/^[a-z]/, (c) => c.toUpperCase()) : h; };
   G.srcLabel = (a, i) => `<abbr class="srcl" title="${String(G.agencyFull(i)).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]))}">${String(G.agencyOf(a)).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]))}</abbr>`;
   /* Display preferences, kept in this browser only. */
@@ -604,7 +643,7 @@
   const shipped = (p) => fetch(ROOT + p, { cache: "no-cache" }).then((r) => {
       if (p === "data/alerts.json" && navigator.onLine) try { localStorage.setItem("gati-last-sync", new Date().toISOString()); } catch (e) {}
       return r.text(); });
-  const rawJson = (p) => rawText(p).then((s) => JSON.parse(s));
+  const rawJson = (p) => rawText(p).then((s) => wxFile(p, JSON.parse(s)));
   G.rawJson = rawJson;   /* the file as published, without the road overlay G.json adds to roads.json */
   /* DoR NAVIGATE overlay: data/navigate.json "routes" (resolved by scripts/fetch_navigate.py: newer report wins,
      disagreement in the same window = not confirmed with both sources) is applied on top of data/roads.json. */

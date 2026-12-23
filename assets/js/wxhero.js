@@ -23,7 +23,10 @@
   const pic = (t) => (/snow|हिम/i.test(t) ? "snow" : /rain|shower|thunder|वर्षा|पानी/i.test(t) ? "rain" : /mist|fog|haze|हुस्सु|कुहिरो/i.test(t) ? "mist" : /cloud|बादल|बदली/i.test(t) ? "cloud" : "sun");
   const wd = (iso) => { const d = new Date(iso + "T00:00:00Z").getUTCDay(); return window.BS ? T(BS.WN[d], BS.WE[d]) : ""; };
   const day = (ms) => new Date(ms + G.tzMs).toISOString().slice(0, 10);
-  let W = null;
+  let W = null, sel = "";
+  /* what the bulletin says for the day whose card was tapped, under the row of cards */
+  const more = (d, l, today) => `<div class="wx5more ${l[0]}" id="wx5more" style="--k:${l[3]}"><p class="wx5mh"><i aria-hidden="true"></i><b>${d.ad === today ? T("आज", "Today") + " · " : ""}${E(wd(d.ad))}, ${G.lang === "ne" ? E(d.bs) : new Date(d.ad + "T12:00:00" + G.tzIso).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}</b><span>${T(l[1], l[2])}</span></p>
+      <p>${E(T(d.ne, d.en))}</p><p class="wxsrc"><a href="#wxmap">${T("नक्सामा हेर्नुहोस्", "See it on the map")} ↓</a> · <a href="#wx5">${T("पाँचै दिन", "All five days")} ↓</a></p></div>`;
   function draw() {
     if (!W) return; const b5 = W.bulletin5, kt = W.forecast24 && W.forecast24.kathmandu, co = W.forecast24 && W.forecast24.country, so = W.station_obs, today = day(Date.now());
     const days = (b5 && b5.days) || [], td = days.find((d) => d.ad === today) || days[0], L = td ? LV[td.level] || LV.green : null;
@@ -41,10 +44,13 @@
           <div class="wxdn"><div class="wxd"><span class="wxpic">${IC[pic(T(kt.day_ne, kt.day_en))]}</span><b>${kt.day_from_c != null ? N(kt.day_from_c) + "°" : "–"}</b><small>${T("दिन", "Day")} · ${E(T(kt.day_ne, kt.day_en))}</small></div>
             <div class="wxd night"><span class="wxpic">${IC[/mist|fog|हुस्सु|कुहिरो/i.test(T(kt.night_ne, kt.night_en)) ? "mist" : "moon"]}</span><b>${kt.night_from_c != null ? N(kt.night_from_c) + "°" : "–"}</b><small>${T("रात", "Night")} · ${E(T(kt.night_ne, kt.night_en))}</small></div></div>
           ${kt.day_rain_pct != null ? `<p class="wxrainp">${IC.drop}${T("पानी पर्ने सम्भावना", "Chance of rain")} <b>${N(kt.day_rain_pct)}%</b></p>` : ""}</div>` : ""}</div>
-      ${days.length ? `<ol class="wx5d" aria-label="${T("५ दिनको सतर्कता", "5-day alert")}">${days.map((d) => { const l = LV[d.level] || LV.green; return `<li class="${l[0]}${d.ad === today ? " on" : ""}" style="--k:${l[3]}" title="${E(T(d.ne, d.en))}"><span class="wx5w">${d.ad === today ? T("आज", "Today") : E(wd(d.ad))}</span><span class="wx5p">${IC[hz(d)]}</span><b>${T(l[1], l[2])}</b><small>${G.lang === "ne" ? E(d.bs) : new Date(d.ad + "T12:00:00" + G.tzIso).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</small></li>`; }).join("")}</ol>` : ""}
+      ${days.length ? `<ol class="wx5d" aria-label="${T("५ दिनको सतर्कता", "5-day alert")}">${days.map((d) => { const l = LV[d.level] || LV.green; return `<li class="${l[0]}${d.ad === today ? " on" : ""}${d.ad === sel ? " sel" : ""}" style="--k:${l[3]}"><button type="button" class="wx5b" data-ad="${E(d.ad)}" aria-expanded="${d.ad === sel}" aria-controls="wx5more"><span class="wx5w">${d.ad === today ? T("आज", "Today") : E(wd(d.ad))}</span><span class="wx5p">${IC[hz(d)]}</span><b>${T(l[1], l[2])}</b><small>${G.lang === "ne" ? E(d.bs) : new Date(d.ad + "T12:00:00" + G.tzIso).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</small><span class="wx5c" aria-hidden="true"></span></button></li>`; }).join("")}</ol>${(() => { const d = days.find((x) => x.ad === sel); return d ? more(d, LV[d.level] || LV.green, today) : ""; })()}` : ""}
       ${st.length ? `<div class="wxstats">${hot ? stat("hot", "hot", N(hot.tmax_c) + "°C", T("सबैभन्दा तातो: ", "Warmest: ") + E(T(hot.ne, hot.en))) : ""}${cold ? stat("hot", "cold", N(cold.tmin_c) + "°C", T("सबैभन्दा चिसो: ", "Coldest: ") + E(T(cold.ne, cold.en))) : ""}${stat("drop", wet.length ? "wet" : "dry", wet.length ? N(wet[0].rain_mm) + T(" मि.मि.", " mm") : T("पानी परेन", "No rain"), wet.length ? T("सबैभन्दा बढी वर्षा: ", "Most rain: ") + E(T(wet[0].ne, wet[0].en)) : T(`${N(st.length)} केन्द्रमा नापिएको`, `measured at ${st.length} stations`))}</div><p class="wxsrc">${T("मौसम केन्द्रमा नापिएको, पूर्वानुमान होइन", "Measured at weather stations, not a forecast")} · ${G.npt(so.issued)}</p>` : ""}
       <nav class="wxjump" aria-label="${T("यस पृष्ठमा", "On this page")}"><a href="#mydist">${T("मेरो जिल्ला", "My district")}</a><a href="#wxmap">${T("नक्सा", "Map")}</a><a href="#air">${T("हावा", "Air")}</a><a href="#wxmodel">${T("सहरको पूर्वानुमान", "City forecast")}</a></nav>`;
     main.classList.add("haswxhero");
   }
+  /* a day card is a button: a tap opens that day under the row, a second tap closes it */
+  box.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".wx5b"); if (!b) return; const ad = b.dataset.ad; sel = sel === ad ? "" : ad; draw();
+    const again = box.querySelector(`.wx5b[data-ad="${ad}"]`); if (again) again.focus(); });
   G.json("data/weather.json").then((w) => { W = w; draw(); G.onLang(draw); }).catch(() => box.remove());
 })();

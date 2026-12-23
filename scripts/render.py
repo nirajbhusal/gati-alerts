@@ -399,7 +399,7 @@ def permalink(a, by, now):
 <p class="meta"><a href="../../">{b("← सबै सूचना", "← All alerts")}</a></p>
 <article class="card alert s-{a["severity"]}{"" if active else " expired"}" id="{e(ident)}">
 <div class="chips">{chips}<span class="tag">{b(e(ne["event"]), e(en["event"]))}</span></div>
-<h1 style="font-size:1.45rem">{b(e(ne["headline"]), e(en["headline"]))}</h1>
+<h1 style="font-size:1.45rem">{b(e(wx_head(a, ne["headline"])), e(wx_head(a, en["headline"])))}</h1>
 <p class="meta">📍 {b(e(areas_ne), e(areas_en))}</p>
 <p class="meta">🕒 {b("स्रोतको समय", "Source time")}: {b(npt(src_time(a, ne), "ne"), npt(src_time(a, en), "en"))} · {b("म्याद", "Expires")}: {b(npt(a["expires"], "ne"), npt(a["expires"], "en"))}</p>
 {corr}{chain}{instr}
@@ -424,6 +424,43 @@ DISC_EN = ("Gati relays and verifies notices from the mandated government agenci
 RW = {"open": ("खुला", "Open"), "oneway": ("एकतर्फी", "One-way"), "night": ("राति बन्द", "Closed at night"), "closed": ("बन्द", "Blocked"), "none": ("स्थिति पुष्टि भएन", "Not confirmed")}
 
 
+# The five-day bulletin's map colour words, said in plain words (the site's G.wxWords in assets/js/common.js; keep the
+# two in step). The colour is shown by the design, so the Lite page and the alert list do not print "yellow (be updated)".
+_WXW = {"ne": [
+    (r"\s*\((?:अद्यावधिक रहनुहोस्|तयार रहनुहोस्|प्रतिकार्य गर्नुहोस्)\s*(?:;\s*([^)]*))?\)", lambda m: f" ({m.group(1)})" if m.group(1) else ""),
+    (r"(हरियो)\s*\((?:चेतावनी|सतर्कता) छैन\)", r"\1"), (r"\s*\((?:सबै )?हरियो\)", ""), (r":\s*अद्यावधिक रहनुहोस्", ""),
+    (r"रातो वा सुन्तल[ाे] छैन", "माथिल्लो तहको सतर्कता छैन"),
+    (r"देशभर(?: सबै जिल्ला)? हरियो", "देशभर मौसम सतर्कता छैन"), (r"सबै जिल्ला हरियो(?:\s*\(कुनै (?:चेतावनी|सतर्कता) छैन\))?", "कुनै जिल्लामा मौसम सतर्कता छैन"),
+    (r"सबै हरियो", "कतै मौसम सतर्कता छैन"), (r"बाँकी(?: जिल्ला)? हरियो", "बाँकी जिल्लामा सतर्कता छैन"),
+    (r"पहे[ँं]लो\s+(देख)", r"मौसम खराब हुन सक्ने \1"), (r"सुन्तल[ाे]\s+(देख)", r"मौसम खराब हुने सम्भावना बढी \1"),
+    (r"(\S)\s+हरियो", r"\1मा सतर्कता छैन"), (r"(\S)\s+पहे[ँं]लो", r"\1मा मौसम खराब हुन सक्छ"),
+    (r"(\S)\s+सुन्तल[ाे]", r"\1मा मौसम खराब हुने सम्भावना बढी छ; तयार रहनुहोस्"), (r"(\S)\s+रातो", r"\1मा मौसम खराब हुँदै छ; तुरुन्त सुरक्षित हुनुहोस्"),
+    (r"हरियो", "सतर्कता छैन"), (r"पहे[ँं]लो", "मौसम खराब हुन सक्छ"), (r"सुन्तल[ाे]", "तयार रहनुहोस्")],
+  "en": [
+    (r"\s*\((?:be updated|be prepared|take action)\s*(?:;\s*([^)]*))?\)", lambda m: f" ({m.group(1)})" if m.group(1) else ""),
+    (r"(green(?: nationwide)?)\s*\(no (?:warning|alert)\)", r"\1"), (r"\s*\((?:all )?green\)", ""), (r":\s*be updated\b", ""),
+    (r"\bno red or orange\b", "no higher-level alert"),
+    (r"\ball districts (?:are |were )?green\b(?:\s*\(no (?:warning|alert)\))?", "no weather alert in any district"),
+    (r"\b(?:every district (?:is |was )?|all )?green nationwide\b|\bevery district (?:is |was )?green\b|\ball green\b", "no weather alert anywhere"),
+    (r"\bgreen elsewhere\b", "no alert elsewhere"), (r"\b(?:is|are|was|were) green\b", "have no alert"),
+    (r"\bshown (.+?) yellow for\b", r"shown bad weather possible in \1 for"),
+    (r"^(\d+ (?:[A-Za-z]+ )?districts) yellow( \([^)]*\))?", r"Bad weather possible\2 in \1"), (r"^(\d+ (?:[A-Za-z]+ )?districts) orange( \([^)]*\))?", r"Bad weather likely\2 in \1; be prepared"),
+    (r"\byellow( \([^)]*\))? for\b", r"bad weather possible\1 in"), (r"\borange( \([^)]*\))? for\b", r"bad weather likely\1 in"), (r"\bred( \([^)]*\))? for\b", r"bad weather expected\1 in"),
+    (r"\b(?:is|are) yellow\b", "may have bad weather"), (r"\b(?:is|are) orange\b", "are likely to have bad weather; be prepared"), (r"\b(?:is|are) red\b", "have bad weather expected; act now to stay safe"),
+    (r"\bgreen\b", "no alert"), (r"\byellow\b", "bad weather possible"), (r"\borange\b", "bad weather likely")]}
+def wx_words(t):
+    s = t or ""
+    for pat, to in _WXW["ne" if re.search(r"[ऀ-ॿ]", s) else "en"]:
+        s = re.sub(pat, to, s, flags=re.I)
+    if s == (t or ""): return s
+    s = re.sub(r"\s+([,;:.।])", r"\1", re.sub(r"\s{2,}", " ", s))
+    return s[:1].upper() + s[1:]
+def wx_head(a, h):
+    """A bulletin headline with the agency's short name kept in front and the colour words taken out."""
+    if not re.search(r"dhm-5day-bulletin|dhm-weather-\d", a.get("identifier", "")): return h
+    m = re.match(r"^[A-Z]{2,8}:\s*", h)
+    return (m.group(0) if m else "") + wx_words(h[m.end():] if m else h)
+
 def lite(alerts, now):
     roads = json.loads((ROOT / "data/roads.json").read_text(encoding="utf-8"))
     rivers = json.loads((ROOT / "data/rivers.json").read_text(encoding="utf-8"))
@@ -432,7 +469,7 @@ def lite(alerts, now):
         i = a["info"][lang]
         s = SEV.get(a["severity"], SEV["Unknown"]); t = TRUST.get(a["trust"], ("", "", ""))
         lab = f"{s[0] if lang == 'ne' else s[1]} · {t[0] if lang == 'ne' else t[1]}"
-        return (f'<li><b>[{e(lab)}]</b> {e(i["headline"])}<br><small>{"स्रोत" if lang == "ne" else "Source"}: '
+        return (f'<li><b>[{e(lab)}]</b> {e(wx_head(a, i["headline"]))}<br><small>{"स्रोत" if lang == "ne" else "Source"}: '
                 f'<a href="{e(i["web"])}">{e(agency(i))}</a>, {npt(src_time(a, i), lang)} · '
                 f'<a href="../alerts/{e(a["identifier"])}/">{"पूरा" if lang == "ne" else "More"}</a></small></li>')
     def sec(lang):
@@ -509,7 +546,7 @@ def main():
         permalink(a, by, now)
         share_png(a, ROOT / "alerts" / a["identifier"] / "share.png", now)
         story_png(a, ROOT / "stories/img" / (a["identifier"] + ".png"), now)
-    idx = "".join(f'<li><a href="{e(a["identifier"])}/">{e(re.sub(r"\s*\(हरियो\)", "", a["info"]["ne"]["headline"]))}</a> <span class="meta">{npt(a["sent"], "ne")}</span></li>' for a in alerts)
+    idx = "".join(f'<li><a href="{e(a["identifier"])}/">{e(wx_head(a, re.sub(r"\s*\(हरियो\)", "", a["info"]["ne"]["headline"])))}</a> <span class="meta">{npt(a["sent"], "ne")}</span></li>' for a in alerts)
     body = (ROOT / "scripts/alerts_list.html").read_text(encoding="utf-8")
     (ROOT / "alerts/index.html").write_text(f'''<!doctype html><html lang="ne"><head><meta charset="utf-8"><script>/* first paint: theme before CSS applies */try{{var t=localStorage.getItem("gati-theme-pref")||localStorage.getItem("gati-theme")||"paper";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(["paper","light","dark"].indexOf(t)<0)t="light";document.documentElement.dataset.theme=t}}catch(e){{}}try{{document.documentElement.lang=localStorage.getItem("gati-lang")==="en"?"en":"ne"}}catch(e){{document.documentElement.lang="ne"}}</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>सबै सूचना · All alerts · गति Gati</title><meta name="description" content="Gati: every relayed alert with filters, charts and the full archive. Expired notices are never deleted.">

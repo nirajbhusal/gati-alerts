@@ -52,6 +52,29 @@
      names turned into what may happen. An unfamiliar headline is shown as it is. */
   const WXCOL = { ne: [["पहेँलो", "हुन सक्छ", ""], ["सुन्तले", "हुने सम्भावना बढी छ", "तयार रहनुहोस्"], ["रातो", "हुँदै छ", "तुरुन्त सुरक्षित हुनुहोस्"]],
     en: [["yellow", "possible", ""], ["orange", "likely", "be prepared"], ["red", "expected", "act now to stay safe"]] };
+  /* the site's G.wxWords: any other wording of the bulletin, with the map colour words taken out */
+  const WXW = { ne: [
+      [/\s*\((?:अद्यावधिक रहनुहोस्|तयार रहनुहोस्|प्रतिकार्य गर्नुहोस्)\s*(?:;\s*([^)]*))?\)/g, (m, h) => (h ? ` (${h})` : "")],
+      [/(हरियो)\s*\((?:चेतावनी|सतर्कता) छैन\)/g, "$1"], [/\s*\((?:सबै )?हरियो\)/g, ""], [/:\s*अद्यावधिक रहनुहोस्/g, ""],
+      [/रातो वा सुन्तल[ाे] छैन/g, "माथिल्लो तहको सतर्कता छैन"],
+      [/देशभर(?: सबै जिल्ला)? हरियो/g, "देशभर मौसम सतर्कता छैन"], [/सबै जिल्ला हरियो(?:\s*\(कुनै (?:चेतावनी|सतर्कता) छैन\))?/g, "कुनै जिल्लामा मौसम सतर्कता छैन"], [/सबै हरियो/g, "कतै मौसम सतर्कता छैन"], [/बाँकी(?: जिल्ला)? हरियो/g, "बाँकी जिल्लामा सतर्कता छैन"],
+      [/पहे[ँं]लो\s+(देख)/g, "मौसम खराब हुन सक्ने $1"], [/सुन्तल[ाे]\s+(देख)/g, "मौसम खराब हुने सम्भावना बढी $1"],
+      [/(\S)\s+हरियो/g, "$1मा सतर्कता छैन"], [/(\S)\s+पहे[ँं]लो/g, "$1मा मौसम खराब हुन सक्छ"], [/(\S)\s+सुन्तल[ाे]/g, "$1मा मौसम खराब हुने सम्भावना बढी छ; तयार रहनुहोस्"], [/(\S)\s+रातो/g, "$1मा मौसम खराब हुँदै छ; तुरुन्त सुरक्षित हुनुहोस्"],
+      [/हरियो/g, "सतर्कता छैन"], [/पहे[ँं]लो/g, "मौसम खराब हुन सक्छ"], [/सुन्तल[ाे]/g, "तयार रहनुहोस्"] ],
+    en: [
+      [/\s*\((?:be updated|be prepared|take action)\s*(?:;\s*([^)]*))?\)/gi, (m, h) => (h ? ` (${h})` : "")],
+      [/(green(?: nationwide)?)\s*\(no (?:warning|alert)\)/gi, "$1"], [/\s*\((?:all )?green\)/gi, ""], [/:\s*be updated\b/gi, ""],
+      [/\bno red or orange\b/gi, "no higher-level alert"],
+      [/\ball districts (?:are |were )?green\b(?:\s*\(no (?:warning|alert)\))?/gi, "no weather alert in any district"], [/\b(?:every district (?:is |was )?|all )?green nationwide\b|\bevery district (?:is |was )?green\b|\ball green\b/gi, "no weather alert anywhere"],
+      [/\bgreen elsewhere\b/gi, "no alert elsewhere"], [/\b(?:is|are|was|were) green\b/gi, "have no alert"],
+      [/\bshown (.+?) yellow for\b/gi, "shown bad weather possible in $1 for"],
+      [/^(\d+ (?:[A-Za-z]+ )?districts) yellow( \([^)]*\))?/i, "Bad weather possible$2 in $1"], [/^(\d+ (?:[A-Za-z]+ )?districts) orange( \([^)]*\))?/i, "Bad weather likely$2 in $1; be prepared"],
+      [/\byellow( \([^)]*\))? for\b/gi, "bad weather possible$1 in"], [/\borange( \([^)]*\))? for\b/gi, "bad weather likely$1 in"], [/\bred( \([^)]*\))? for\b/gi, "bad weather expected$1 in"],
+      [/\b(?:is|are) yellow\b/gi, "may have bad weather"], [/\b(?:is|are) orange\b/gi, "are likely to have bad weather; be prepared"], [/\b(?:is|are) red\b/gi, "have bad weather expected; act now to stay safe"],
+      [/\bgreen\b/gi, "no alert"], [/\byellow\b/gi, "bad weather possible"], [/\borange\b/gi, "bad weather likely"] ] };
+  const wxWords = (t) => { const s0 = String(t == null ? "" : t); let s = s0; if (!s) return s; const ne = /[ऀ-ॿ]/.test(s);
+    for (const [re, to] of WXW[ne ? "ne" : "en"]) s = s.replace(re, to);
+    return s === s0 ? s0 : s.replace(/\s{2,}/g, " ").replace(/\s+([,;:.।])/g, "$1").replace(/^[a-z]/, (c) => c.toUpperCase()); };
   function headline(a) {
     const i = (a.info || {})[lang] || (a.info || {}).ne || (a.info || {}).en || {}, h0 = String(i.headline || ""), s = AGENCY[a.sender], cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
     const h = s && h0.indexOf(s + ":") === 0 ? h0.slice(s.length + 1).trim() : h0;
@@ -59,10 +82,10 @@
     const ne = /[ऀ-ॿ]/.test(h), d = String(i.description || "");
     if (ne) { const hzn = /हिमपात/.test(d) ? "हिमपात" : /वर्षा/.test(d) ? "भारी वर्षा" : /हावाहुरी|आँधी/.test(d) ? "हावाहुरी" : "मौसम खराब";
       for (const c of WXCOL.ne) { const m = h.match(new RegExp("^(.*?)\\s+(मा|सम्म)\\s+(.*?)\\s*भाग\\s+" + c[0] + "\\s*\\([^)]*\\),?\\s*(.*)$")); if (m) return `${m[1]} ${m[2]} ${m[3]} भागमा ${hzn} ${c[1]}${c[2] ? "; " + c[2] : ""}।${m[4] ? " " + m[4].replace(/चेतावनी छैन$/, "मौसम सतर्कता छैन") + "।" : ""}`; }
-      return h; }
+      return wxWords(h); }
     const hze = /snow/i.test(d) ? "Snow" : /rain/i.test(d) ? "Heavy rain" : /wind|storm/i.test(d) ? "Strong wind" : "Bad weather";
     for (const c of WXCOL.en) { const m = h.match(new RegExp("^(.*?)\\s+" + c[0] + "\\s*\\([^)]*\\)\\s+(on|from)\\s+(.*?)(?:;\\s*(.*))?$", "i")); if (m) return `${hze} ${c[1]} in ${m[1]} ${m[2].toLowerCase()} ${m[3]}${c[2] ? "; " + c[2] : ""}.${m[4] ? " " + cap(m[4]).replace(/^No (?:warning|alert)/, "No weather alert") + "." : ""}`; }
-    return cap(h);
+    return wxWords(h);
   }
   /* Valley traffic: where the clock stands against the rush hours the traffic police gave (data/traffic.json, the site's
      traffic.js). The widget measures nothing. k: "rush" inside a window, "calm" outside one, "off" on a day offices are closed. */
