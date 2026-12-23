@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>np.gati.dhm-5day-bulletin-2026-12-23-0800</identifier>
+  <sender>hydrology.gov.np</sender>
+  <sent>2026-12-23T09:21:53+05:45</sent>
+  <status>Actual</status>
+  <msgType>Update</msgType>
+  <source>Department of Hydrology and Meteorology (DHM), Meteorological Forecasting Division</source>
+  <scope>Public</scope>
+  <note>Relayed by Gati (गति), an independent citizen verification project. Gati does not issue official warnings (Disaster Risk Reduction and Management Act 2074). Original: DHM Meteorological Forecasting Division, 5-day weather warnings issued 2083 Poush 8 at 8:00 AM, published on the department's official X account @NMD_Weather (the dhm.gov.np/mfd API returned 504 when checked). Source: https://x.com/NMD_Weather/status/2135571807096975852</note>
+  <references>hydrology.gov.np,np.gati.dhm-5day-bulletin-2026-12-22-0800,2026-12-22T09:27:13+05:45</references>
+  <info>
+    <language>ne-NP</language>
+    <category>Met</category>
+    <event>मौसम पूर्वानुमान बुलेटिन (५ दिने)</event>
+    <responseType>Monitor</responseType>
+    <urgency>Future</urgency>
+    <severity>Minor</severity>
+    <certainty>Likely</certainty>
+    <effective>2026-12-23T08:00:00+05:45</effective>
+    <onset>2026-12-23T08:00:00+05:45</onset>
+    <expires>2026-12-27T23:59:00+05:45</expires>
+    <senderName>जल तथा मौसम विज्ञान विभाग, मौसम पूर्वानुमान महाशाखा · गति मार्फत प्रसारित</senderName>
+    <headline>DHM: पुस ८ मा देशभर हरियो; पुस ९ मा १४, पुस १० मा १९ तराई जिल्ला, पुस ११ मा हिमालीसहित २४ र पुस १२ मा २८ जिल्ला पहेँलो (अद्यावधिक रहनुहोस्)</headline>
+    <description>अद्यावधिक, आधिकारिक (जल तथा मौसम विज्ञान विभाग, मौसम पूर्वानुमान महाशाखाको 'आगामी पाँच दिनका लागि मौसम चेतावनी', जारी २०८३ पुस ८ बिहान ८:०० बजे, विभागको आधिकारिक एक्स खाता @NMD_Weather मा प्रकाशित; जाँच गर्दा dhm.gov.np/mfd को API ले ५०४ दियो; पुस ७ को बुलेटिनको ठाउँमा): पुस ८ (बुधबार, २३ डिसेम्बर) को चेतावनी/परामर्श नक्सामा देशभर सबै जिल्ला हरियो (चेतावनी छैन); पुस ७ को बुलेटिनले आजका लागि १४ तराई जिल्ला पहेँलो देखाएको थियो। पुस ९ (बिहीबार, २४ डिसेम्बर) मा १४ तराई जिल्ला पहेँलो (अद्यावधिक रहनुहोस्; सतर्क वा प्रतिकार्य तह होइन), कुहिरोको चिह्नसहित: सप्तरी, सिराहा, धनुषा, महोत्तरी, सर्लाही, रौतहट, बारा र पर्सा (मधेस प्रदेश) र नवलपरासी पश्चिम, रुपन्देही, कपिलवस्तु, दाङ, बाँके र बर्दिया (लुम्बिनी प्रदेश)। कोशीका झापा, मोरङ, सुनसरी र सुदूरपश्चिमका कैलाली, कञ्चनपुर यो दिन हरियो छन्। पुस १० (शुक्रबार, २५ डिसेम्बर) मा १९ तराई जिल्ला पहेँलो: झापा, मोरङ र सुनसरी (कोशी प्रदेश), सप्तरी, सिराहा, धनुषा, महोत्तरी, सर्लाही, रौतहट, बारा र पर्सा (मधेस प्रदेश) र नवलपरासी पश्चिम, रुपन्देही, कपिलवस्तु, दाङ, बाँके र बर्दिया (लुम्बिनी प्रदेश) र कैलाली र कञ्चनपुर (सुदूरपश्चिम प्रदेश)। पुस ११ (शनिबार, २६ डिसेम्बर) मा २४ जिल्ला पहेँलो: माथिका १९ तराई जिल्ला र हिमाली दार्चुला, बझाङ र बाजुरा (सुदूरपश्चिम प्रदेश) र हुम्ला र मुगु (कर्णाली प्रदेश) (हिमपातको चिह्नसहित)। पुस १२ (आइतबार, २७ डिसेम्बर) मा २८ जिल्ला पहेँलो: १९ तराई जिल्ला र हिमाली दार्चुला, बझाङ र बाजुरा (सुदूरपश्चिम प्रदेश), हुम्ला, मुगु, जुम्ला र डोल्पा (कर्णाली प्रदेश) र मुस्ताङ र मनाङ (गण्डकी प्रदेश) (हिमपातको चिह्नसहित)। बाँकी जिल्ला हरियो। रातो वा सुन्तला चेतावनी छैन। विभागको बुलेटिनअनुसार पुस १०, ११ र १२ मा पश्चिमी न्यून चापीय प्रणालीको प्रभावले देशका हिमाली भू-भागका केही स्थानमा मध्यम हिमपात र बिहान उपत्यका, खोँच र तराईका धेरै स्थानमा हुस्सु/कुहिरोको सम्भावना छ।</description>
+    <instruction>बिहान हुस्सु/कुहिरोमा सवारी चलाउँदा सावधानी अपनाउनुहोस्; पुस १० देखि १२ सम्म हिमालमा यात्रा गर्नुअघि पछिल्लो पूर्वानुमान हेर्नुहोस् (फोन ११५५)।</instruction>
+    <web>https://x.com/NMD_Weather/status/2135571807096975852</web>
+    <contact>Meteorological Forecasting Division, Babarmahal, Kathmandu · phone 1155</contact>
+    <parameter><valueName>gati:trustLevel</valueName><value>Official</value></parameter>
+    <parameter><valueName>gati:sourceUrl</valueName><value>https://x.com/NMD_Weather/status/2135571807096975852</value></parameter>
+    <parameter><valueName>gati:sourceTime</valueName><value>2026-12-23T08:00:00+05:45</value></parameter>
+    <parameter><valueName>gati:hazard</valueName><value>weather</value></parameter>
+    <parameter><valueName>gati:bulletinFile</valueName><value>https://pbs.twimg.com/media/HaMTPKMbYAAilkC.jpg</value></parameter>
+    <parameter><valueName>gati:summary160</valueName><value>DHM: पुस ८ मा देशभर हरियो; पुस ९ मा १४ र पुस १० मा १९ तराई जिल्ला, पुस ११ मा २४ र पुस १२ मा हिमालीसहित २८ जिल्ला पहेँलो (अद्यावधिक रहनुहोस्)</value></parameter>
+    <area>
+      <areaDesc>नेपाल; पुस ८ मा देशभर हरियो, पुस ९ मा १४ र पुस १० मा १९ तराई जिल्ला, पुस ११ मा हिमालीसहित २४ र पुस १२ मा २८ जिल्ला पहेँलो, बाँकी हरियो</areaDesc>
+      <geocode><valueName>ISO3166-1</valueName><value>NP</value></geocode>
+    </area>
+  </info>
+  <info>
+    <language>en</language>
+    <category>Met</category>
+    <event>Weather forecast bulletin (5 days)</event>
+    <responseType>Monitor</responseType>
+    <urgency>Future</urgency>
+    <severity>Minor</severity>
+    <certainty>Likely</certainty>
+    <effective>2026-12-23T08:00:00+05:45</effective>
+    <onset>2026-12-23T08:00:00+05:45</onset>
+    <expires>2026-12-27T23:59:00+05:45</expires>
+    <senderName>Department of Hydrology and Meteorology (DHM), Meteorological Forecasting Division · relayed by Gati</senderName>
+    <headline>DHM: green nationwide on Poush 8; yellow (be updated) for 14 Terai districts on Poush 9, 19 on Poush 10, 24 including mountain districts on Poush 11 and 28 on Poush 12</headline>
+    <description>Update, official (DHM Meteorological Forecasting Division 'Five days weather warnings', issued 2083 Poush 8 at 8:00 AM, published on the department's official X account @NMD_Weather; the dhm.gov.np/mfd API returned 504 when checked; replaces the Poush 7 bulletin): on the warning/advisory map for Poush 8 (Wed 23 Dec), every district is green (no warning); the Poush 7 bulletin had shown 14 Terai districts yellow for today. On Poush 9 (Thu 24 Dec), 14 Terai districts are yellow (be updated; not the be-prepared or take-action level), marked with fog symbols: Saptari, Siraha, Dhanusha, Mahottari, Sarlahi, Rautahat, Bara and Parsa (Madhesh Province) and Nawalparasi West, Rupandehi, Kapilbastu, Dang, Banke and Bardiya (Lumbini Province). Jhapa, Morang and Sunsari in Koshi and Kailali and Kanchanpur in Sudurpashchim are green that day. On Poush 10 (Fri 25 Dec), 19 Terai districts are yellow: Jhapa, Morang and Sunsari (Koshi Province), Saptari, Siraha, Dhanusha, Mahottari, Sarlahi, Rautahat, Bara and Parsa (Madhesh Province) and Nawalparasi West, Rupandehi, Kapilbastu, Dang, Banke and Bardiya (Lumbini Province), and Kailali and Kanchanpur (Sudurpashchim Province). On Poush 11 (Sat 26 Dec), 24 districts are yellow: those 19 Terai districts plus the mountain districts Darchula, Bajhang and Bajura (Sudurpashchim Province) and Humla and Mugu (Karnali Province) (with snow symbols). On Poush 12 (Sun 27 Dec), 28 districts are yellow: the 19 Terai districts plus the mountain districts Darchula, Bajhang and Bajura (Sudurpashchim Province), Humla, Mugu, Jumla and Dolpa (Karnali Province), and Mustang and Manang (Gandaki Province) (with snow symbols). The other districts are green. No red or orange warning. The department's bulletin says that on Poush 10, 11 and 12 moderate snowfall is likely at some places in the Himalayan regions because of a western low-pressure system, and mist/fog is likely at many places in the valleys and gorges and in the Terai during the morning.</description>
+    <instruction>Drive carefully in morning mist and fog; check the latest forecast before travelling in the mountains on Poush 10 to 12 (phone 1155).</instruction>
+    <web>https://x.com/NMD_Weather/status/2135571807096975852</web>
+    <contact>Meteorological Forecasting Division, Babarmahal, Kathmandu · phone 1155</contact>
+    <parameter><valueName>gati:trustLevel</valueName><value>Official</value></parameter>
+    <parameter><valueName>gati:sourceUrl</valueName><value>https://x.com/NMD_Weather/status/2135571807096975852</value></parameter>
+    <parameter><valueName>gati:sourceTime</valueName><value>2026-12-23T08:00:00+05:45</value></parameter>
+    <parameter><valueName>gati:hazard</valueName><value>weather</value></parameter>
+    <parameter><valueName>gati:bulletinFile</valueName><value>https://pbs.twimg.com/media/HaMTPKMbYAAilkC.jpg</value></parameter>
+    <parameter><valueName>gati:summary160</valueName><value>DHM: green nationwide on Poush 8; yellow (be updated) for 14 Terai districts on Poush 9, 19 on Poush 10, 24 on Poush 11 and 28 on Poush 12</value></parameter>
+    <area>
+      <areaDesc>Nepal; Poush 8 green nationwide, Poush 9 yellow for 14 and Poush 10 for 19 Terai districts, Poush 11 for 24 and Poush 12 for 28 including mountain districts, green elsewhere</areaDesc>
+      <geocode><valueName>ISO3166-1</valueName><value>NP</value></geocode>
+    </area>
+  </info>
+</alert>

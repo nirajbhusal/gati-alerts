@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://gatialerts.com/</loc></url>
 <url><loc>https://gatialerts.com/about/</loc></url>
+<url><loc>https://gatialerts.com/account/</loc></url>
 <url><loc>https://gatialerts.com/affected/</loc></url>
 <url><loc>https://gatialerts.com/api/</loc></url>
 <url><loc>https://gatialerts.com/ask/</loc></url>
@@ -39,6 +40,7 @@
 <url><loc>https://gatialerts.com/trek/</loc></url>
 <url><loc>https://gatialerts.com/weather/</loc></url>
 <url><loc>https://gatialerts.com/alerts/</loc></url>
+<url><loc>https://gatialerts.com/alerts/np.gati.dhm-5day-bulletin-2026-12-23-0800/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://gatialerts.com/alerts/np.gati.dhm-5day-bulletin-2026-12-22-0800/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://gatialerts.com/alerts/np.gati.dhm-5day-bulletin-2026-12-21-0800/</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://gatialerts.com/alerts/np.gati.dhm-5day-bulletin-2026-12-20-0800/</loc><lastmod>2026-12-20</lastmod></url>
