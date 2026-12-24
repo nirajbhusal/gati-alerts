@@ -1,7 +1,379 @@
 {
- "generated": "2026-12-23T03:37:01+00:00",
- "count": 167,
+ "generated": "2026-12-24T03:30:31+00:00",
+ "count": 168,
  "alerts": [
+  {
+   "identifier": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+   "sender": "hydrology.gov.np",
+   "sent": "2026-12-24T09:15:17+05:45",
+   "status": "Actual",
+   "msgType": "Update",
+   "scope": "Public",
+   "note": "Relayed by Gati (गति), an independent citizen verification project. Gati does not issue official warnings (Disaster Risk Reduction and Management Act 2074). Original: DHM Meteorological Forecasting Division (dhm.gov.np/mfd), 5-day weather warnings issued 2083 Poush 9 at 8:00 AM. Source: https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12538",
+   "references": "hydrology.gov.np,np.gati.dhm-5day-bulletin-2026-12-23-0800,2026-12-23T09:21:53+05:45",
+   "file": "data/alerts/dhm-5day-bulletin-2026-12-24-0800.xml",
+   "info": {
+    "ne": {
+     "category": "Met",
+     "event": "मौसम पूर्वानुमान बुलेटिन (५ दिने)",
+     "responseType": "Monitor",
+     "urgency": "Future",
+     "severity": "Minor",
+     "certainty": "Likely",
+     "effective": "2026-12-24T08:00:00+05:45",
+     "onset": "2026-12-24T08:00:00+05:45",
+     "expires": "2026-12-28T23:59:00+05:45",
+     "contact": "Meteorological Forecasting Division, Babarmahal, Kathmandu · phone 1155",
+     "senderName": "जल तथा मौसम विज्ञान विभाग, मौसम पूर्वानुमान महाशाखा · गति मार्फत प्रसारित",
+     "headline": "DHM: पुस ९ र १० मा देशभर हरियो; पुस ११ मा १२ जिल्ला, पुस १२ मा ९ हिमाली जिल्ला र पुस १३ मा २४ जिल्ला पहेँलो (अद्यावधिक रहनुहोस्)",
+     "description": "अद्यावधिक, आधिकारिक (जल तथा मौसम विज्ञान विभाग, मौसम पूर्वानुमान महाशाखाको 'आगामी पाँच दिनका लागि मौसम चेतावनी', जारी २०८३ पुस ९ बिहान ८:०० बजे, dhm.gov.np/mfd पृष्ठ १२५३८; पुस ८ को बुलेटिनको ठाउँमा): पुस ९ (बिहीबार, २४ डिसेम्बर) र पुस १० (शुक्रबार, २५ डिसेम्बर) का चेतावनी/परामर्श नक्सामा देशभर सबै जिल्ला हरियो (चेतावनी छैन); पुस ८ को बुलेटिनले पुस ९ का लागि १४ र पुस १० का लागि १९ तराई जिल्ला पहेँलो देखाएको थियो। पुस ११ (शनिबार, २६ डिसेम्बर) मा १२ जिल्ला पहेँलो (अद्यावधिक रहनुहोस्; सतर्क वा प्रतिकार्य तह होइन): सप्तरी, सिराहा, धनुषा, महोत्तरी, सर्लाही, रौतहट, बारा र पर्सा (मधेस प्रदेश), कुहिरोको चिह्नसहित, र हिमाली दार्चुला र बझाङ (सुदूरपश्चिम प्रदेश) र हुम्ला र मुगु (कर्णाली प्रदेश), हिमपातको चिह्नसहित। पुस १२ (आइतबार, २७ डिसेम्बर) मा ९ हिमाली जिल्ला पहेँलो, हिमपातको चिह्नसहित: दार्चुला, बझाङ र बाजुरा (सुदूरपश्चिम प्रदेश), हुम्ला, मुगु, जुम्ला र डोल्पा (कर्णाली प्रदेश) र मुस्ताङ र मनाङ (गण्डकी प्रदेश); तराईका जिल्ला यो दिन हरियो छन्। पुस १३ (सोमबार, २८ डिसेम्बर) मा २४ जिल्ला पहेँलो, हिमपातको चिह्नसहित: ताप्लेजुङ, सङ्खुवासभा र सोलुखुम्बु (कोशी प्रदेश), गोरखा, मनाङ, म्याग्दी र मुस्ताङ (गण्डकी प्रदेश), दैलेख, डोल्पा, हुम्ला, जाजरकोट, जुम्ला, कालिकोट, मुगु, पश्चिम रुकुम, सल्यान र सुर्खेत (कर्णाली प्रदेश) र अछाम, बैतडी, बझाङ, बाजुरा, डडेलधुरा, दार्चुला र डोटी (सुदूरपश्चिम प्रदेश)। बाँकी जिल्ला हरियो। रातो वा सुन्तला चेतावनी छैन।",
+     "instruction": "बिहान हुस्सु/कुहिरोमा सवारी चलाउँदा सावधानी अपनाउनुहोस्; पुस ११ देखि १३ सम्म हिमालमा यात्रा गर्नुअघि पछिल्लो पूर्वानुमान हेर्नुहोस् (फोन ११५५)।",
+     "web": "https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12538",
+     "params": {
+      "gati:trustLevel": "Official",
+      "gati:sourceUrl": "https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12538",
+      "gati:sourceTime": "2026-12-24T08:00:00+05:45",
+      "gati:hazard": "weather",
+      "gati:bulletinFile": "https://dhm.gov.np/mfd/api/image/weather-map/2026/12/24/warning-map-day-1-1798079927735.png",
+      "gati:summary160": "DHM: पुस ९ र १० मा देशभर हरियो; पुस ११ मा १२ जिल्ला, पुस १२ मा ९ हिमाली र पुस १३ मा २४ जिल्ला पहेँलो (अद्यावधिक रहनुहोस्)"
+     },
+     "areas": [
+      {
+       "desc": "नेपाल; पुस ९ र १० मा देशभर हरियो, पुस ११ मा १२ जिल्ला, पुस १२ मा ९ हिमाली जिल्ला र पुस १३ मा २४ जिल्ला पहेँलो, बाँकी हरियो",
+       "circles": [],
+       "geocodes": {
+        "ISO3166-1": "NP"
+       }
+      }
+     ]
+    },
+    "en": {
+     "category": "Met",
+     "event": "Weather forecast bulletin (5 days)",
+     "responseType": "Monitor",
+     "urgency": "Future",
+     "severity": "Minor",
+     "certainty": "Likely",
+     "effective": "2026-12-24T08:00:00+05:45",
+     "onset": "2026-12-24T08:00:00+05:45",
+     "expires": "2026-12-28T23:59:00+05:45",
+     "contact": "Meteorological Forecasting Division, Babarmahal, Kathmandu · phone 1155",
+     "senderName": "Department of Hydrology and Meteorology (DHM), Meteorological Forecasting Division · relayed by Gati",
+     "headline": "DHM: green nationwide on Poush 9 and 10; yellow (be updated) for 12 districts on Poush 11, 9 mountain districts on Poush 12 and 24 districts on Poush 13",
+     "description": "Update, official (DHM Meteorological Forecasting Division 'Five days weather warnings', issued 2083 Poush 9 at 8:00 AM, dhm.gov.np/mfd page 12538; replaces the Poush 8 bulletin): on the warning/advisory maps for Poush 9 (Thu 24 Dec) and Poush 10 (Fri 25 Dec), every district is green (no warning); the Poush 8 bulletin had shown 14 Terai districts yellow for Poush 9 and 19 for Poush 10. On Poush 11 (Sat 26 Dec), 12 districts are yellow (be updated; not the be-prepared or take-action level): Saptari, Siraha, Dhanusha, Mahottari, Sarlahi, Rautahat, Bara and Parsa (Madhesh Province), with fog symbols, and the mountain districts Darchula and Bajhang (Sudurpashchim Province) and Humla and Mugu (Karnali Province), with snow symbols. On Poush 12 (Sun 27 Dec), 9 mountain districts are yellow, with snow symbols: Darchula, Bajhang and Bajura (Sudurpashchim Province), Humla, Mugu, Jumla and Dolpa (Karnali Province), and Mustang and Manang (Gandaki Province); the Terai districts are green that day. On Poush 13 (Mon 28 Dec), 24 districts are yellow, with snow symbols: Taplejung, Sankhuwasabha and Solukhumbu (Koshi Province), Gorkha, Manang, Myagdi and Mustang (Gandaki Province), Dailekh, Dolpa, Humla, Jajarkot, Jumla, Kalikot, Mugu, Rukum West, Salyan and Surkhet (Karnali Province), and Achham, Baitadi, Bajhang, Bajura, Dadeldhura, Darchula and Doti (Sudurpashchim Province). The other districts are green. No red or orange warning.",
+     "instruction": "Drive carefully in morning mist and fog; check the latest forecast before travelling in the mountains on Poush 11 to 13 (phone 1155).",
+     "web": "https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12538",
+     "params": {
+      "gati:trustLevel": "Official",
+      "gati:sourceUrl": "https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12538",
+      "gati:sourceTime": "2026-12-24T08:00:00+05:45",
+      "gati:hazard": "weather",
+      "gati:bulletinFile": "https://dhm.gov.np/mfd/api/image/weather-map/2026/12/24/warning-map-day-1-1798079927735.png",
+      "gati:summary160": "DHM: green nationwide on Poush 9 and 10; yellow (be updated) for 12 districts on Poush 11, 9 mountain districts on Poush 12 and 24 on Poush 13"
+     },
+     "areas": [
+      {
+       "desc": "Nepal; Poush 9 and 10 green nationwide, Poush 11 yellow for 12 districts, Poush 12 for 9 mountain districts and Poush 13 for 24 districts, green elsewhere",
+       "circles": [],
+       "geocodes": {
+        "ISO3166-1": "NP"
+       }
+      }
+     ]
+    }
+   },
+   "trust": "Official",
+   "state": null,
+   "hazard": "weather",
+   "severity": "Minor",
+   "expires": "2026-12-28T23:59:00+05:45",
+   "districts": [],
+   "expired": false,
+   "areas": [
+    {
+     "code": null,
+     "circles": [],
+     "ne": "नेपाल; पुस ९ र १० मा देशभर हरियो, पुस ११ मा १२ जिल्ला, पुस १२ मा ९ हिमाली जिल्ला र पुस १३ मा २४ जिल्ला पहेँलो, बाँकी हरियो",
+     "en": "Nepal; Poush 9 and 10 green nationwide, Poush 11 yellow for 12 districts, Poush 12 for 9 mountain districts and Poush 13 for 24 districts, green elsewhere"
+    }
+   ],
+   "refIds": [
+    "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   ],
+   "chain": [
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-10-25",
+     "msgType": "Alert",
+     "sent": "2026-10-25T08:41:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-10-26",
+     "msgType": "Update",
+     "sent": "2026-10-26T08:22:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-10-27",
+     "msgType": "Update",
+     "sent": "2026-10-27T08:31:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-10-31",
+     "msgType": "Update",
+     "sent": "2026-10-31T18:52:50+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-02",
+     "msgType": "Update",
+     "sent": "2026-11-02T08:03:05+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-03",
+     "msgType": "Update",
+     "sent": "2026-11-03T08:01:58+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-04",
+     "msgType": "Update",
+     "sent": "2026-11-04T07:14:11+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-05",
+     "msgType": "Update",
+     "sent": "2026-11-05T07:31:16+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-06",
+     "msgType": "Update",
+     "sent": "2026-11-06T07:35:19+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-08",
+     "msgType": "Update",
+     "sent": "2026-11-08T07:18:34+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-09",
+     "msgType": "Update",
+     "sent": "2026-11-09T07:45:28+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-10",
+     "msgType": "Update",
+     "sent": "2026-11-10T07:54:35+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-12",
+     "msgType": "Update",
+     "sent": "2026-11-12T08:22:04+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-13",
+     "msgType": "Update",
+     "sent": "2026-11-13T09:20:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-14",
+     "msgType": "Update",
+     "sent": "2026-11-14T08:55:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-15",
+     "msgType": "Update",
+     "sent": "2026-11-15T09:20:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-15-1800",
+     "msgType": "Update",
+     "sent": "2026-11-15T22:30:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-16-0800",
+     "msgType": "Update",
+     "sent": "2026-11-16T09:20:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-17-0800",
+     "msgType": "Update",
+     "sent": "2026-11-17T09:20:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-18-0800",
+     "msgType": "Update",
+     "sent": "2026-11-18T09:25:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-19-0800",
+     "msgType": "Update",
+     "sent": "2026-11-19T09:20:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-20-0800",
+     "msgType": "Update",
+     "sent": "2026-11-20T09:25:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-21-0800",
+     "msgType": "Update",
+     "sent": "2026-11-21T09:25:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-22-0800",
+     "msgType": "Update",
+     "sent": "2026-11-22T09:25:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-23-0800",
+     "msgType": "Update",
+     "sent": "2026-11-23T09:25:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-24-0800",
+     "msgType": "Update",
+     "sent": "2026-11-24T09:25:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-25-0800",
+     "msgType": "Update",
+     "sent": "2026-11-25T09:30:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-26-0800",
+     "msgType": "Update",
+     "sent": "2026-11-26T09:30:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-27-0800",
+     "msgType": "Update",
+     "sent": "2026-11-27T09:30:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-28-0800",
+     "msgType": "Update",
+     "sent": "2026-11-28T09:30:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-29-0800",
+     "msgType": "Update",
+     "sent": "2026-11-29T09:30:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-11-30-0800",
+     "msgType": "Update",
+     "sent": "2026-11-30T09:30:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-01-0800",
+     "msgType": "Update",
+     "sent": "2026-12-01T09:20:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-02-0800",
+     "msgType": "Update",
+     "sent": "2026-12-02T09:25:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-03-0800",
+     "msgType": "Update",
+     "sent": "2026-12-03T09:25:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-04-0800",
+     "msgType": "Update",
+     "sent": "2026-12-04T09:30:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-15-0800",
+     "msgType": "Update",
+     "sent": "2026-12-15T09:40:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-16-0800",
+     "msgType": "Update",
+     "sent": "2026-12-16T09:26:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-17-0800",
+     "msgType": "Update",
+     "sent": "2026-12-17T09:32:00+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-18-0800",
+     "msgType": "Update",
+     "sent": "2026-12-18T09:23:40+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-20-0800",
+     "msgType": "Update",
+     "sent": "2026-12-20T09:21:46+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-21-0800",
+     "msgType": "Update",
+     "sent": "2026-12-21T09:16:28+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-22-0800",
+     "msgType": "Update",
+     "sent": "2026-12-22T09:27:13+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-23-0800",
+     "msgType": "Update",
+     "sent": "2026-12-23T09:21:53+05:45",
+     "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
+    }
+   ],
+   "supersededBy": null
+  },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-12-23-0800",
    "sender": "hydrology.gov.np",
@@ -364,9 +736,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": null
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-12-22-0800",
@@ -730,9 +1108,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-12-21-0800",
@@ -1096,9 +1480,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-12-20-0800",
@@ -1462,9 +1852,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-12-18-0800",
@@ -1828,9 +2224,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-12-17-0800",
@@ -2194,9 +2596,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-12-16-0800",
@@ -2560,9 +2968,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-12-15-0800",
@@ -2926,9 +3340,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-12-04-0800",
@@ -3292,9 +3712,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-12-03-0800",
@@ -3658,9 +4084,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-12-02-0800",
@@ -4024,9 +4456,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-12-01-0800",
@@ -4390,9 +4828,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-11-30-0800",
@@ -4756,9 +5200,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-11-29-0800",
@@ -5122,9 +5572,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-11-28-0800",
@@ -5488,9 +5944,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-11-27-0800",
@@ -5854,9 +6316,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-27-0530",
@@ -6934,9 +7402,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-26-0600",
@@ -8014,9 +8488,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-25-0800",
@@ -9094,9 +9574,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-23-1800",
@@ -10174,9 +10660,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-23-0700",
@@ -11254,9 +11746,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-22-0600",
@@ -12334,9 +12832,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-21-0900",
@@ -13412,9 +13916,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-20-0900",
@@ -14326,9 +14836,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-river-roshi-kavre-2026-11-18",
@@ -15345,9 +15861,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-river-lohandra-belbari-2026-11-18",
@@ -16379,9 +16901,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-river-lohandra-belbari-2026-11-17",
@@ -17411,9 +17939,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-16-0900",
@@ -18325,9 +18859,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-11-15",
@@ -18691,9 +19231,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-15-0900",
@@ -19704,9 +20250,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-13-0900",
@@ -20618,9 +21170,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-12-0900",
@@ -21532,9 +22090,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.usgs-quake-us7000txpk-2026-11-12",
@@ -23387,9 +23951,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-09-0840",
@@ -24069,9 +24639,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-chitwan-prithvi-ghopte-bhir-2026-11-09-0500",
@@ -24805,9 +25381,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-07-2049",
@@ -25487,9 +26069,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-06-0720",
@@ -26592,9 +27180,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-tihar-special-bulletin-1-2026-11-04",
@@ -27057,9 +27651,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-04-0540",
@@ -28329,9 +28929,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-11-02-1520",
@@ -29329,9 +29935,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-special-bulletin-1-cyclone-murasu-2026-11-01",
@@ -30987,9 +31599,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.dhm-rivers-warning-level-2026-10-31",
@@ -33740,9 +34358,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.police-road-aarughat-soti-2026-10-26-2008",
@@ -34658,9 +35282,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.reported-dhm-24h-forecast-2026-10-26",
@@ -35862,9 +36492,15 @@
      "msgType": "Update",
      "sent": "2026-12-23T09:21:53+05:45",
      "state": null
+    },
+    {
+     "id": "np.gati.dhm-5day-bulletin-2026-12-24-0800",
+     "msgType": "Update",
+     "sent": "2026-12-24T09:15:17+05:45",
+     "state": null
     }
    ],
-   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-23-0800"
+   "supersededBy": "np.gati.dhm-5day-bulletin-2026-12-24-0800"
   },
   {
    "identifier": "np.gati.reported-dhm-24h-forecast-2026-10-25",
