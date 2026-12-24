@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-24",
- "as_of_ne": "डिसेम्बर २४, राति १०:५० देखि राति ११:२० NPT बीचको पठन",
- "as_of_en": "24 Dec, readings 10:50 PM to 11:20 PM NPT",
+ "as_of": "2026-12-25",
+ "as_of_ne": "डिसेम्बर २५, बिहान ४:१० देखि बिहान ४:३० NPT बीचको पठन",
+ "as_of_en": "25 Dec, readings 4:10 AM to 4:30 AM NPT",
  "source_ne": "जल तथा मौसम विज्ञान विभाग, नदी निगरानी, dhm.gov.np/hydrology/river-watch",
  "source_en": "Dept. of Hydrology and Meteorology, river watch, dhm.gov.np/hydrology/river-watch",
  "url": "https://dhm.gov.np/hydrology/river-watch",
@@ -15,10 +15,10 @@
     27.71,
     84.43
    ],
-   "level": 2.89,
+   "level": 3.03,
    "warning": 7.3,
    "danger": 9.0,
-   "t": "2026-12-24T22:50+05:45",
+   "t": "2026-12-25T04:10+05:45",
    "trend": "steady"
   },
   {
@@ -33,7 +33,7 @@
    "level": 3.43,
    "warning": 10.0,
    "danger": 10.8,
-   "t": "2026-12-24T23:20+05:45",
+   "t": "2026-12-25T04:30+05:45",
    "trend": "steady"
   },
   {
@@ -45,11 +45,11 @@
     26.71,
     87.88
    ],
-   "level": 2.22,
+   "level": 2.21,
    "warning": 3.8,
    "danger": 4.3,
-   "t": "2026-12-24T23:20+05:45",
-   "trend": "steady"
+   "t": "2026-12-25T04:30+05:45",
+   "trend": "falling"
   },
   {
    "ne": "बबई · चेपाङ",
@@ -63,7 +63,7 @@
    "level": 2.04,
    "warning": 5.5,
    "danger": 6.8,
-   "t": "2026-12-24T23:10+05:45",
+   "t": "2026-12-25T04:20+05:45",
    "trend": "steady"
   },
   {
@@ -75,13 +75,13 @@
     29.17,
     80.26
    ],
-   "level": 3.34,
+   "level": 3.29,
    "warning": 6.8,
    "danger": 8.0,
-   "t": "2026-12-24T23:10+05:45",
+   "t": "2026-12-25T04:10+05:45",
    "trend": "steady"
   }
  ],
- "as_of_iso": "2026-12-24T23:20+05:45",
- "checked": "2026-12-24T23:29:01+05:45"
+ "as_of_iso": "2026-12-25T04:30+05:45",
+ "checked": "2026-12-25T04:38:04+05:45"
 }
