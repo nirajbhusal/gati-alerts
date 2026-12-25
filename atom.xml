@@ -3,12 +3,25 @@
   <id>https://gatialerts.com/atom.xml</id>
   <title>गति (Gati) — relayed CAP 1.2 alerts</title>
   <subtitle>सही सूचना, सही समयमा । / The right alert, right on time. Gati relays and verifies official notices.</subtitle>
-  <updated>2026-12-24T03:30:31+00:00</updated>
+  <updated>2026-12-25T03:34:19+00:00</updated>
   <link href="https://gatialerts.com/atom.xml" rel="self"/>
   <link href="https://gatialerts.com/" rel="alternate"/>
   <author>
     <name>Gati (Niraj Bhusal, maintainer)</name>
   </author>
+  <entry>
+    <id>np.gati.dhm-5day-bulletin-2026-12-25-0800</id>
+    <title>DHM: green nationwide on Poush 10 and 11; yellow (be updated) for 8 mountain districts on Poush 12, 21 districts on Poush 13 and 22 on Poush 14</title>
+    <updated>2026-12-25T09:19:10+05:45</updated>
+    <published>2026-12-25T09:19:10+05:45</published>
+    <summary>[Official] Minor · Department of Hydrology and Meteorology (DHM), Meteorological Forecasting Division · relayed by Gati · expires 2026-12-29T23:59:00+05:45</summary>
+    <link href="https://gatialerts.com/cap/np.gati.dhm-5day-bulletin-2026-12-25-0800.xml" rel="alternate" type="application/cap+xml"/>
+    <link href="https://gatialerts.com/alerts/np.gati.dhm-5day-bulletin-2026-12-25-0800/" rel="related" type="text/html"/>
+    <link href="https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12542" rel="via"/>
+    <author>
+      <name>hydrology.gov.np</name>
+    </author>
+  </entry>
   <entry>
     <id>np.gati.dhm-5day-bulletin-2026-12-24-0800</id>
     <title>DHM: green nationwide on Poush 9 and 10; yellow (be updated) for 12 districts on Poush 11, 9 mountain districts on Poush 12 and 24 districts on Poush 13</title>
