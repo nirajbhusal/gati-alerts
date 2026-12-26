@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-26T03:37:20+00:00",
- "count": 170,
+ "generated": "2026-12-26T05:41:35+00:00",
+ "count": 171,
  "alerts": [
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-12-26-0800",
@@ -11305,6 +11305,113 @@
     }
    ],
    "supersededBy": "np.gati.police-road-gulmi-kaligandaki-corridor-2026-11-27-0530"
+  },
+  {
+   "identifier": "np.gati.usgs-quake-us6000ud3i-2026-11-24",
+   "sender": "earthquake.usgs.gov",
+   "sent": "2026-11-24T07:17:41+05:45",
+   "status": "Actual",
+   "msgType": "Alert",
+   "scope": "Public",
+   "note": "Relayed by Gati (गति), an independent citizen verification project. Gati does not issue official warnings (Disaster Risk Reduction and Management Act 2074). Original: U.S. Geological Survey (USGS). Source: https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud3i",
+   "references": null,
+   "file": "data/alerts/usgs-quake-us6000ud3i-2026-11-24.xml",
+   "info": {
+    "ne": {
+     "category": "Geo",
+     "event": "भूकम्प",
+     "responseType": "None",
+     "urgency": "Past",
+     "severity": "Unknown",
+     "certainty": "Observed",
+     "effective": "2026-11-24T07:17:41+05:45",
+     "onset": "2026-11-24T07:17:41+05:45",
+     "expires": "2026-11-25T07:17:41+05:45",
+     "contact": "USGS National Earthquake Information Center · https://earthquake.usgs.gov/",
+     "senderName": "अमेरिकी भूगर्भ सर्वेक्षण (USGS) · गति मार्फत प्रसारित",
+     "headline": "भूकम्प: M५.३ (mb), ताप्लेजुङ जिल्ला, 69 km WNW of Mangan, India (USGS)",
+     "description": "अमेरिकी भूगर्भ सर्वेक्षण (USGS) अनुसार २०२६-११-२४ ०७:१७ NPT मा ताप्लेजुङ जिल्ला, ६९ km WNW of Mangan, India क्षेत्रमा M५.३ (mb) को भूकम्प गयो। केन्द्रबिन्दु: २७.८५°N, ८७.९३°E।",
+     "instruction": "धक्का फेरि आए घुँडा टेक्नुहोस्, टाउको छोप्नुहोस्, समात्नुहोस्। चर्केका घर र भिरालो ठाउँबाट टाढा रहनुहोस्।",
+     "web": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud3i",
+     "params": {
+      "gati:trustLevel": "Official",
+      "gati:sourceUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud3i",
+      "gati:sourceTime": "2026-11-24T07:17:41+05:45",
+      "gati:hazard": "earthquake",
+      "gati:summary160": "भूकम्प: M५.३ (mb), ताप्लेजुङ जिल्ला, 69 km WNW of Mangan, India (USGS)",
+      "gati:magnitude": "M5.3 (mb)"
+     },
+     "areas": [
+      {
+       "desc": "ताप्लेजुङ जिल्ला",
+       "circles": [
+        "27.8532,87.9299 0"
+       ],
+       "geocodes": {
+        "NP-DISTRICT": "NP0101"
+       }
+      }
+     ]
+    },
+    "en": {
+     "category": "Geo",
+     "event": "Earthquake",
+     "responseType": "None",
+     "urgency": "Past",
+     "severity": "Unknown",
+     "certainty": "Observed",
+     "effective": "2026-11-24T07:17:41+05:45",
+     "onset": "2026-11-24T07:17:41+05:45",
+     "expires": "2026-11-25T07:17:41+05:45",
+     "contact": "USGS National Earthquake Information Center · https://earthquake.usgs.gov/",
+     "senderName": "U.S. Geological Survey (USGS) · relayed by Gati",
+     "headline": "Earthquake: M5.3 (mb), 69 km WNW of Mangan, India (USGS)",
+     "description": "According to U.S. Geological Survey (USGS), an earthquake of M5.3 (mb) occurred at 2026-11-24 07:17 NPT, 69 km WNW of Mangan, India. Epicentre: 27.85°N, 87.93°E.",
+     "instruction": "If shaking returns: drop, cover and hold on. Stay away from cracked buildings and steep slopes.",
+     "web": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud3i",
+     "params": {
+      "gati:trustLevel": "Official",
+      "gati:sourceUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud3i",
+      "gati:sourceTime": "2026-11-24T07:17:41+05:45",
+      "gati:hazard": "earthquake",
+      "gati:summary160": "Earthquake: M5.3 (mb), 69 km WNW of Mangan, India (USGS)",
+      "gati:magnitude": "M5.3 (mb)"
+     },
+     "areas": [
+      {
+       "desc": "Taplejung district",
+       "circles": [
+        "27.8532,87.9299 0"
+       ],
+       "geocodes": {
+        "NP-DISTRICT": "NP0101"
+       }
+      }
+     ]
+    }
+   },
+   "trust": "Official",
+   "state": null,
+   "hazard": "earthquake",
+   "severity": "Unknown",
+   "expires": "2026-11-25T07:17:41+05:45",
+   "districts": [
+    "NP0101"
+   ],
+   "expired": true,
+   "areas": [
+    {
+     "code": "NP0101",
+     "circles": [
+      "27.8532,87.9299 0"
+     ],
+     "ne": "ताप्लेजुङ जिल्ला",
+     "en": "Taplejung district"
+    }
+   ],
+   "refIds": [],
+   "chain": [],
+   "supersededBy": null
   },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-11-23-0800",
