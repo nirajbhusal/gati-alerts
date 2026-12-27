@@ -3,12 +3,25 @@
   <id>https://gatialerts.com/atom.xml</id>
   <title>गति (Gati) — relayed CAP 1.2 alerts</title>
   <subtitle>सही सूचना, सही समयमा । / The right alert, right on time. Gati relays and verifies official notices.</subtitle>
-  <updated>2026-12-27T03:34:38+00:00</updated>
+  <updated>2026-12-27T06:41:53+00:00</updated>
   <link href="https://gatialerts.com/atom.xml" rel="self"/>
   <link href="https://gatialerts.com/" rel="alternate"/>
   <author>
     <name>Gati (Niraj Bhusal, maintainer)</name>
   </author>
+  <entry>
+    <id>np.gati.unverified-heli-dolakha-kabhrebhir-2026-12-27</id>
+    <title>Dolakha, Kabhrebhir: Simrik Air helicopter crash, unverified</title>
+    <updated>2026-12-27T12:22:00+05:45</updated>
+    <published>2026-12-27T12:22:00+05:45</published>
+    <summary>[Unverified] Unknown · Gati · unverified (not an official notice) · expires 2027-01-03T12:22:00+05:45</summary>
+    <link href="https://gatialerts.com/cap/np.gati.unverified-heli-dolakha-kabhrebhir-2026-12-27.xml" rel="alternate" type="application/cap+xml"/>
+    <link href="https://gatialerts.com/alerts/np.gati.unverified-heli-dolakha-kabhrebhir-2026-12-27/" rel="related" type="text/html"/>
+    <link href="https://gatialerts.com/about/#trust" rel="via"/>
+    <author>
+      <name>gatialerts.com</name>
+    </author>
+  </entry>
   <entry>
     <id>np.gati.dhm-5day-bulletin-2026-12-27-0800</id>
     <title>DHM: orange (be prepared) warning for 6 mountain districts on Poush 13 (28 Dec) and 9 on Poush 14 (29 Dec)</title>
