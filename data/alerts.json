@@ -1,7 +1,106 @@
 {
- "generated": "2026-12-27T03:34:38+00:00",
- "count": 171,
+ "generated": "2026-12-27T06:41:53+00:00",
+ "count": 172,
  "alerts": [
+  {
+   "identifier": "np.gati.unverified-heli-dolakha-kabhrebhir-2026-12-27",
+   "sender": "gatialerts.com",
+   "sent": "2026-12-27T12:22:00+05:45",
+   "status": "Actual",
+   "msgType": "Alert",
+   "scope": "Public",
+   "note": "Published by Gati (गति), an independent citizen verification project, as an Unverified item. This is not an official warning (Disaster Risk Reduction and Management Act 2074). The source is Gati itself. No notice from CAAN or Nepal Police had been found when this item was written. It will be replaced by the agency notice when one is issued.",
+   "references": null,
+   "file": "data/alerts/unverified-heli-dolakha-kabhrebhir-2026-12-27.xml",
+   "info": {
+    "ne": {
+     "category": "Transport",
+     "event": "हेलिकप्टर दुर्घटना",
+     "responseType": "Monitor",
+     "urgency": "Past",
+     "severity": "Unknown",
+     "certainty": "Unknown",
+     "effective": "2026-12-27T10:35:00+05:45",
+     "onset": "2026-12-27T10:35:00+05:45",
+     "expires": "2027-01-03T12:22:00+05:45",
+     "contact": "Nepal Police · 100 · CAAN",
+     "senderName": "गति · पुष्टि नभएको (आधिकारिक सूचना होइन)",
+     "headline": "दोलखा, काभ्रेभीर: सिम्रिक एयरको हेलिकप्टर दुर्घटना, पुष्टि नभएको",
+     "description": "पुष्टि नभएको: आइतबार २७ डिसेम्बर २०२६ (पुस १२, २०८३) बिहान करिब १०:३५ बजे NPT मा सिम्रिक एयरको हेलिकप्टर ९एन-एकेडी दोलखाको बिगु गाउँपालिका-१, लामाबगरस्थित काभ्रेभीरमा दुर्घटना भएको छ। सिप्रिङ खोला जलविद्युत् आयोजनाको काममा जाँदा जलविद्युत्को तुइन वा रोपवे केबलमा ठोक्किएर भिरबाट खसेको र आगो लागेको बताइएको छ। हेलिकप्टरमा क्याप्टेन विमल शर्मा सापकोटासहित चार जना सवार थिए। चारै जनाको मृत्यु भएको बताइएको छ। यो आधिकारिक सूचना होइन। क्यान र नेपाल प्रहरीको आधिकारिक पुष्टि पर्खिएको छ। स्रोतको समय, २७ डिसेम्बर २०२६ दिउँसो १२:२२ बजे NPT मा ती निकायका साइटमा यस दुर्घटनाको सूचना भेटिएन। गतिले सूचना फैलाउँछ, जारी गर्दैन।",
+     "instruction": "घटनास्थल र भिरबाट टाढा रहनुहोस्। क्यान र नेपाल प्रहरीको आधिकारिक पुष्टि पर्खनुहोस्। आपत्कालमा १०० मा फोन गर्नुहोस्।",
+     "web": "https://gatialerts.com/about/#trust",
+     "params": {
+      "gati:trustLevel": "Unverified",
+      "gati:sourceUrl": "https://gatialerts.com/about/#trust",
+      "gati:sourceTime": "2026-12-27T12:22:00+05:45",
+      "gati:hazard": "other",
+      "gati:summary160": "दोलखा काभ्रेभीरमा सिम्रिक एयर ९एन-एकेडी दुर्घटना, पुष्टि नभएको; क्यान र प्रहरीको आधिकारिक सूचना पर्खिएको"
+     },
+     "areas": [
+      {
+       "desc": "दोलखा जिल्ला, बिगु गाउँपालिका-१, लामाबगर, काभ्रेभीर",
+       "circles": [],
+       "geocodes": {
+        "NP-DISTRICT": "NP0322"
+       }
+      }
+     ]
+    },
+    "en": {
+     "category": "Transport",
+     "event": "Helicopter crash",
+     "responseType": "Monitor",
+     "urgency": "Past",
+     "severity": "Unknown",
+     "certainty": "Unknown",
+     "effective": "2026-12-27T10:35:00+05:45",
+     "onset": "2026-12-27T10:35:00+05:45",
+     "expires": "2027-01-03T12:22:00+05:45",
+     "contact": "Nepal Police · 100 · CAAN",
+     "senderName": "Gati · unverified (not an official notice)",
+     "headline": "Dolakha, Kabhrebhir: Simrik Air helicopter crash, unverified",
+     "description": "Unverified: at about 10:35 AM NPT on Sunday 27 December 2026 (Poush 12, 2083), Simrik Air helicopter 9N-AKD crashed at Kabhrebhir in Bigu Rural Municipality-1, Lamabagar, Dolakha district. It is reported to have struck a hydropower tuin or ropeway cable while on work for the Sipring Khola hydropower project, fallen down a slope, and caught fire. Four people were aboard, including Captain Bimal Sharma Sapkota. All four are reported to have died. This is not an official notice. It is awaiting official confirmation from CAAN and Nepal Police. At the source time, 27 Dec 2026, 12:22 PM NPT, no notice of this crash was found on those agencies' sites. Gati relays notices and never issues them.",
+     "instruction": "Keep away from the crash site and the slope. Wait for official confirmation from CAAN and Nepal Police. In an emergency, call 100.",
+     "web": "https://gatialerts.com/about/#trust",
+     "params": {
+      "gati:trustLevel": "Unverified",
+      "gati:sourceUrl": "https://gatialerts.com/about/#trust",
+      "gati:sourceTime": "2026-12-27T12:22:00+05:45",
+      "gati:hazard": "other",
+      "gati:summary160": "Dolakha Kabhrebhir: Simrik Air 9N-AKD crash, unverified; awaiting CAAN and Nepal Police confirmation"
+     },
+     "areas": [
+      {
+       "desc": "Dolakha district, Bigu Rural Municipality-1, Lamabagar, Kabhrebhir",
+       "circles": [],
+       "geocodes": {
+        "NP-DISTRICT": "NP0322"
+       }
+      }
+     ]
+    }
+   },
+   "trust": "Unverified",
+   "state": null,
+   "hazard": "other",
+   "severity": "Unknown",
+   "expires": "2027-01-03T12:22:00+05:45",
+   "districts": [
+    "NP0322"
+   ],
+   "expired": false,
+   "areas": [
+    {
+     "code": "NP0322",
+     "circles": [],
+     "ne": "दोलखा जिल्ला, बिगु गाउँपालिका-१, लामाबगर, काभ्रेभीर",
+     "en": "Dolakha district, Bigu Rural Municipality-1, Lamabagar, Kabhrebhir"
+    }
+   ],
+   "refIds": [],
+   "chain": [],
+   "supersededBy": null
+  },
   {
    "identifier": "np.gati.dhm-5day-bulletin-2026-12-27-0800",
    "sender": "hydrology.gov.np",
