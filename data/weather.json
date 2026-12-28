@@ -1,67 +1,67 @@
 {
- "checked": "2026-12-23T09:21:53+05:45",
+ "checked": "2026-12-28T09:16:22+05:45",
  "official": {
   "name_ne": "जल तथा मौसम विज्ञान विभाग, मौसम पूर्वानुमान महाशाखा",
   "name_en": "Dept. of Hydrology and Meteorology, Meteorological Forecasting Division",
   "url": "https://www.mfd.gov.np/",
   "warningUrl": "https://dhm.gov.np/mfd/#/weather/pages/weather-warning",
-  "reachable": false
+  "reachable": true
  },
- "note_ne": "जल तथा मौसम विज्ञान विभागको मौसम पूर्वानुमान महाशाखाको साइट dhm.gov.np/mfd का API (/mfd/api/recent-page, country-forecast, weather, manual-observation) ले आज यो जाँचमा ५०४ (प्रक्सी त्रुटि) दिए, त्यसैले आजको बुलेटिन विभागकै आधिकारिक एक्स खाता @NMD_Weather मा प्रकाशित सामग्रीबाट पढिएको हो। पुस ८ बिहान ८:०० बजे जारी 'आगामी पाँच दिनका लागि मौसम चेतावनी' (अंग्रेजी पोस्ट बिहान ८:४७ मा प्रकाशित) सबैभन्दा पछिल्लो हो। पुस ८ (२३ डिसेम्बर) को नक्सामा देशभर सबै जिल्ला हरियो (चेतावनी छैन); पुस ७ को बुलेटिनले आजका लागि १४ तराई जिल्ला पहेँलो देखाएको थियो। पुस ९ (२४ डिसेम्बर) मा १४ तराई जिल्ला पहेँलो (अद्यावधिक रहनुहोस्), कुहिरोको चिह्नसहित: सप्तरी, सिराहा, धनुषा, महोत्तरी, सर्लाही, रौतहट, बारा र पर्सा (मधेस प्रदेश) र नवलपरासी पश्चिम, रुपन्देही, कपिलवस्तु, दाङ, बाँके र बर्दिया (लुम्बिनी प्रदेश)। पुस १० (२५ डिसेम्बर) मा १९ तराई जिल्ला पहेँलो: झापा, मोरङ र सुनसरी (कोशी प्रदेश), सप्तरी, सिराहा, धनुषा, महोत्तरी, सर्लाही, रौतहट, बारा र पर्सा (मधेस प्रदेश) र नवलपरासी पश्चिम, रुपन्देही, कपिलवस्तु, दाङ, बाँके र बर्दिया (लुम्बिनी प्रदेश) र कैलाली र कञ्चनपुर (सुदूरपश्चिम प्रदेश)। पुस ११ (२६ डिसेम्बर) मा २४ जिल्ला पहेँलो: १९ तराई जिल्ला र हिमाली दार्चुला, बझाङ र बाजुरा (सुदूरपश्चिम प्रदेश) र हुम्ला र मुगु (कर्णाली प्रदेश)। पुस १२ (२७ डिसेम्बर) मा २८ जिल्ला पहेँलो: १९ तराई जिल्ला र हिमाली दार्चुला, बझाङ र बाजुरा (सुदूरपश्चिम प्रदेश), हुम्ला, मुगु, जुम्ला र डोल्पा (कर्णाली प्रदेश) र मुस्ताङ र मनाङ (गण्डकी प्रदेश)। बाँकी जिल्ला हरियो; रातो वा सुन्तला छैन। पुस ७ साँझ ६:०० बजेको ५ दिने बुलेटिन र ७:३० बजेको पोस्ट (देशभर आंशिकदेखि साधारणतया बादल; राति गण्डकी र कर्णालीका हिमाली भू-भागका एक-दुई स्थानमा हल्का वर्षा/हिमपातको सम्भावना) जानकारीका लागि मात्र हेरिएको हो। पुस ७ को 'मौसम पूर्वानुमान लाइभ' पोस्ट (बिहान १०:१६): तराईमा लागेको हुस्सु/कुहिरो दिउँसो सुधार हुने सम्भावना। यी छुट्टै सतर्कता सूचनाका रूपमा राखिएका छैनन्। विपद् पोर्टल (BIPAD) का नदी स्टेसनहरूमध्ये पुस ७ यताका पठन भएका सबै १६१ स्टेसन सतर्कता तहभन्दा तल छन्। BIPAD मा नयाँ बाढी चेतावनी छैन; पछिल्लो बाढी चेतावनी सल्यान कालिमाटी–७ को (अलर्ट ४६६१५, पुस ५) समाप्त भइसकेको छ। नयाँ BIPAD प्रविष्टिहरू वातावरण विभागका प्रदूषण अलर्ट मात्र हुन्।",
- "note_en": "The Department of Hydrology and Meteorology forecasting site's APIs (dhm.gov.np/mfd/api/recent-page, country-forecast, weather, manual-observation) returned 504 (proxy error) for this check today, so today's bulletin was read from the material published on the department's own official X account, @NMD_Weather. The 'Five days weather warnings' issued at 8:00 AM Poush 8 (English post published at 8:47 AM) is the latest. On the map for Poush 8 (23 Dec), every district is green (no warning); the Poush 7 bulletin had shown 14 Terai districts yellow for today. On Poush 9 (24 Dec), 14 Terai districts are yellow (be updated), with fog symbols: Saptari, Siraha, Dhanusha, Mahottari, Sarlahi, Rautahat, Bara and Parsa (Madhesh Province) and Nawalparasi West, Rupandehi, Kapilbastu, Dang, Banke and Bardiya (Lumbini Province). On Poush 10 (25 Dec), 19 Terai districts are yellow: Jhapa, Morang and Sunsari (Koshi Province), Saptari, Siraha, Dhanusha, Mahottari, Sarlahi, Rautahat, Bara and Parsa (Madhesh Province) and Nawalparasi West, Rupandehi, Kapilbastu, Dang, Banke and Bardiya (Lumbini Province), and Kailali and Kanchanpur (Sudurpashchim Province). On Poush 11 (26 Dec), 24 districts are yellow: the 19 Terai districts plus the mountain districts Darchula, Bajhang and Bajura (Sudurpashchim Province) and Humla and Mugu (Karnali Province). On Poush 12 (27 Dec), 28 districts are yellow: the 19 Terai districts plus the mountain districts Darchula, Bajhang and Bajura (Sudurpashchim Province), Humla, Mugu, Jumla and Dolpa (Karnali Province), and Mustang and Manang (Gandaki Province). The other districts are green; no red or orange. The 5-day bulletin of 6:00 PM Poush 7 and the 7:30 PM post (partly to generally cloudy nationwide; light rain/snowfall likely at one or two places in the Himalayan parts of Gandaki and Karnali at night) were checked for information only. The 'live weather forecast' post of Poush 7 (10:16 AM) said the mist/fog in the Terai was likely to improve during the day. These are not added as separate alerts. Of the river stations on the BIPAD portal, all 161 with readings since Poush 7 are below warning level. BIPAD has no new flood warning; the latest flood warning, for Kalimati-7, Salyan (alert 46615, Poush 5), has expired. The new BIPAD entries are only Department of Environment pollution alerts.",
+ "note_ne": "जल तथा मौसम विज्ञान विभागको dhm.gov.np/mfd का API आज पढ्न सकियो। पुस १३ बिहान ८:०० बजे जारी 'आगामी पाँच दिनका लागि मौसम चेतावनी' (पृष्ठ १२५५३) सबैभन्दा पछिल्लो हो। पुस १३: ७ जिल्ला सुन्तला (सतर्क रहनुहोस्): बझाङ, बाजुरा, दार्चुला, डोल्पा, हुम्ला, जुम्ला र मुगु; २४ जिल्ला पहेँलो: अछाम, बागलुङ, बैतडी, डडेलधुरा, दैलेख, दोलखा, डोटी, गोरखा, जाजरकोट, कालिकोट, कास्की, लमजुङ, मनाङ, मुस्ताङ, म्याग्दी, रसुवा, पूर्वी रुकुम, पश्चिम रुकुम, सल्यान, सङ्खुवासभा, सिन्धुपाल्चोक, सोलुखुम्बु, सुर्खेत र ताप्लेजुङ; बाँकी हरियो। पुस १४: १० जिल्ला सुन्तला (सतर्क रहनुहोस्): बझाङ, बाजुरा, दार्चुला, डोल्पा, हुम्ला, जुम्ला, कालिकोट, मनाङ, मुगु र मुस्ताङ; २७ जिल्ला पहेँलो: अछाम, बागलुङ, बैतडी, डडेलधुरा, दैलेख, धादिङ, दोलखा, डोटी, गोरखा, गुल्मी, जाजरकोट, कास्की, लमजुङ, म्याग्दी, नुवाकोट, पर्वत, प्युठान, रसुवा, रोल्पा, पूर्वी रुकुम, पश्चिम रुकुम, सल्यान, सङ्खुवासभा, सिन्धुपाल्चोक, सोलुखुम्बु, सुर्खेत र ताप्लेजुङ; बाँकी हरियो। पुस १५: देशभर सबै जिल्ला हरियो (चेतावनी छैन)। पुस १६: देशभर सबै जिल्ला हरियो (चेतावनी छैन)। पुस १७: देशभर सबै जिल्ला हरियो (चेतावनी छैन)। पुस १२ को बुलेटिनको तुलनामा पुस १३ का लागि जुम्ला अब सुन्तला छ (पहिले पहेँलो थियो), र पुस १४ का लागि कालिकोट अब सुन्तला छ (पहिले पहेँलो थियो)। विभागको हिउँदे मौसमको विशेष बुलेटिन-२ (पुस १० दिउँसो ३:०० बजे) अनुसार पश्चिमी न्यून चापीय प्रणालीका कारण पुस १३ र १४ मा सुदूरपश्चिम र कर्णालीका हिमाली भेगका थोरै स्थानमा तथा लुम्बिनी र गण्डकीका हिमाली भेगका एक-दुई स्थानमा भारी हिमपातको सम्भावना छ। BIPAD का पुस १२ यताका पठन भएका १६२ नदी स्टेसनहरूमध्ये १६१ सतर्कता तहभन्दा तल छन्। BIPAD मा सुरुङ्गा-४, सप्तरीको बलान खोला ब्रिजमा पुस १२ दिउँसो ४:१० बजेदेखिको बाढी चेतावनी देखिन्छ, तर त्यहाँको जल सतह १२९९.२३२ देखाइएको छ (सतर्कता तह १०५, खतरा तह १०६), जुन स्टेसनको रेकर्ड अधिकतम १०६.८ भन्दा धेरै माथि छ; विभागको नदी निगरानीमा यही स्टेसनको हालको पठन छैन र यो सतर्कता तहभन्दा तल देखाइएको छ, र नदी निगरानीका सबै ३३५ स्टेसन सतर्कता तहभन्दा तल छन्। त्यसैले यसलाई सेन्सर त्रुटि मानी बाढी चेतावनीका रूपमा थपिएको छैन। BIPAD का अन्य नयाँ प्रविष्टिहरू वातावरण विभागका प्रदूषण अलर्ट हुन्।",
+ "note_en": "DHM's forecasting APIs (dhm.gov.np/mfd) could be read today. The 'Five days weather warnings' issued at 8:00 AM Poush 13 (page 12553) is the latest. Poush 13 (28 Dec): 7 districts orange (be prepared): Bajhang, Bajura, Darchula, Dolpa, Humla, Jumla and Mugu; 24 districts yellow: Achham, Baglung, Baitadi, Dadeldhura, Dailekh, Dolakha, Doti, Gorkha, Jajarkot, Kalikot, Kaski, Lamjung, Manang, Mustang, Myagdi, Rasuwa, Rukum East, Rukum West, Salyan, Sankhuwasabha, Sindhupalchok, Solukhumbu, Surkhet and Taplejung; green elsewhere. Poush 14 (29 Dec): 10 districts orange (be prepared): Bajhang, Bajura, Darchula, Dolpa, Humla, Jumla, Kalikot, Manang, Mugu and Mustang; 27 districts yellow: Achham, Baglung, Baitadi, Dadeldhura, Dailekh, Dhading, Dolakha, Doti, Gorkha, Gulmi, Jajarkot, Kaski, Lamjung, Myagdi, Nuwakot, Parbat, Pyuthan, Rasuwa, Rolpa, Rukum East, Rukum West, Salyan, Sankhuwasabha, Sindhupalchok, Solukhumbu, Surkhet and Taplejung; green elsewhere. Poush 15 (30 Dec): Every district green nationwide (no warning). Poush 16 (31 Dec): Every district green nationwide (no warning). Poush 17 (1 Jan): Every district green nationwide (no warning). Compared with the Poush 12 bulletin, Jumla is now orange for Poush 13 (it was yellow), and Kalikot is now orange for Poush 14 (it was yellow). DHM's Special Winter Weather Bulletin 2 (3:00 PM Poush 10) says a western disturbance may bring heavy snowfall on Poush 13 and 14 at a few places in the Himalayan regions of Sudurpashchim and Karnali and at one or two places in those of Lumbini and Gandaki. Of the 162 BIPAD river stations with readings since Poush 12, 161 are below warning level. BIPAD shows a flood warning at Balan Khola Bridge, Surunga-4, Saptari, from 4:10 PM Poush 12, but its water level reads 1299.232 (warning level 105, danger level 106), far above the station's recorded maximum of 106.8; DHM's river watch shows no current reading for this station and lists it below warning level, and all 335 river watch stations are below warning level. Gati therefore treats it as a sensor fault and does not add it as a flood warning. The other new BIPAD entries are Department of Environment pollution alerts.",
  "rainfall": null,
  "rainfall_note_ne": "२४ घण्टाको स्टेसन वर्षा: उपलब्ध छैन।",
  "rainfall_note_en": "24 h station rainfall: not available.",
  "rainfallUrl": "https://www.dhm.gov.np/hydrology/rainfall-watch",
  "bulletin5": {
-  "id": "np.gati.dhm-5day-bulletin-2026-12-23-0800",
-  "issued": "2026-12-23T08:00:00+05:45",
-  "posted": "2026-12-23T08:47:50+05:45",
-  "url": "https://x.com/NMD_Weather/status/2135571807096975852",
+  "id": "np.gati.dhm-5day-bulletin-2026-12-28-0800",
+  "issued": "2026-12-28T08:00:00+05:45",
+  "posted": "2026-12-28T07:36:13+05:45",
+  "url": "https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12553",
   "trust": "Official",
   "days": [
    {
-    "bs": "पुस ८",
-    "ad": "2026-12-23",
+    "bs": "पुस १३",
+    "ad": "2026-12-28",
+    "level": "orange",
+    "ne": "७ जिल्ला सुन्तला (सतर्क रहनुहोस्): बझाङ, बाजुरा, दार्चुला, डोल्पा, हुम्ला, जुम्ला र मुगु; २४ जिल्ला पहेँलो: अछाम, बागलुङ, बैतडी, डडेलधुरा, दैलेख, दोलखा, डोटी, गोरखा, जाजरकोट, कालिकोट, कास्की, लमजुङ, मनाङ, मुस्ताङ, म्याग्दी, रसुवा, पूर्वी रुकुम, पश्चिम रुकुम, सल्यान, सङ्खुवासभा, सिन्धुपाल्चोक, सोलुखुम्बु, सुर्खेत र ताप्लेजुङ; बाँकी हरियो",
+    "en": "7 districts orange (be prepared): Bajhang, Bajura, Darchula, Dolpa, Humla, Jumla and Mugu; 24 districts yellow: Achham, Baglung, Baitadi, Dadeldhura, Dailekh, Dolakha, Doti, Gorkha, Jajarkot, Kalikot, Kaski, Lamjung, Manang, Mustang, Myagdi, Rasuwa, Rukum East, Rukum West, Salyan, Sankhuwasabha, Sindhupalchok, Solukhumbu, Surkhet and Taplejung; green elsewhere"
+   },
+   {
+    "bs": "पुस १४",
+    "ad": "2026-12-29",
+    "level": "orange",
+    "ne": "१० जिल्ला सुन्तला (सतर्क रहनुहोस्): बझाङ, बाजुरा, दार्चुला, डोल्पा, हुम्ला, जुम्ला, कालिकोट, मनाङ, मुगु र मुस्ताङ; २७ जिल्ला पहेँलो: अछाम, बागलुङ, बैतडी, डडेलधुरा, दैलेख, धादिङ, दोलखा, डोटी, गोरखा, गुल्मी, जाजरकोट, कास्की, लमजुङ, म्याग्दी, नुवाकोट, पर्वत, प्युठान, रसुवा, रोल्पा, पूर्वी रुकुम, पश्चिम रुकुम, सल्यान, सङ्खुवासभा, सिन्धुपाल्चोक, सोलुखुम्बु, सुर्खेत र ताप्लेजुङ; बाँकी हरियो",
+    "en": "10 districts orange (be prepared): Bajhang, Bajura, Darchula, Dolpa, Humla, Jumla, Kalikot, Manang, Mugu and Mustang; 27 districts yellow: Achham, Baglung, Baitadi, Dadeldhura, Dailekh, Dhading, Dolakha, Doti, Gorkha, Gulmi, Jajarkot, Kaski, Lamjung, Myagdi, Nuwakot, Parbat, Pyuthan, Rasuwa, Rolpa, Rukum East, Rukum West, Salyan, Sankhuwasabha, Sindhupalchok, Solukhumbu, Surkhet and Taplejung; green elsewhere"
+   },
+   {
+    "bs": "पुस १५",
+    "ad": "2026-12-30",
     "level": "green",
-    "ne": "देशभर सबै जिल्ला हरियो (चेतावनी छैन); पुस ७ को बुलेटिनले आजका लागि १४ तराई जिल्ला पहेँलो देखाएको थियो",
-    "en": "Every district green nationwide (no warning); the Poush 7 bulletin had shown 14 Terai districts yellow for today"
+    "ne": "देशभर सबै जिल्ला हरियो (चेतावनी छैन)",
+    "en": "Every district green nationwide (no warning)"
    },
    {
-    "bs": "पुस ९",
-    "ad": "2026-12-24",
-    "level": "yellow",
-    "ne": "१४ तराई जिल्ला पहेँलो (अद्यावधिक रहनुहोस्; कुहिरो): सप्तरी, सिराहा, धनुषा, महोत्तरी, सर्लाही, रौतहट, बारा र पर्सा (मधेस प्रदेश) र नवलपरासी पश्चिम, रुपन्देही, कपिलवस्तु, दाङ, बाँके र बर्दिया (लुम्बिनी प्रदेश); कोशीका झापा, मोरङ, सुनसरी र सुदूरपश्चिमका कैलाली, कञ्चनपुर हरियो; बाँकी हरियो",
-    "en": "14 Terai districts yellow (be updated; fog): Saptari, Siraha, Dhanusha, Mahottari, Sarlahi, Rautahat, Bara and Parsa (Madhesh Province) and Nawalparasi West, Rupandehi, Kapilbastu, Dang, Banke and Bardiya (Lumbini Province); Jhapa, Morang and Sunsari in Koshi and Kailali and Kanchanpur in Sudurpashchim are green; green elsewhere"
+    "bs": "पुस १६",
+    "ad": "2026-12-31",
+    "level": "green",
+    "ne": "देशभर सबै जिल्ला हरियो (चेतावनी छैन)",
+    "en": "Every district green nationwide (no warning)"
    },
    {
-    "bs": "पुस १०",
-    "ad": "2026-12-25",
-    "level": "yellow",
-    "ne": "१९ तराई जिल्ला पहेँलो (अद्यावधिक रहनुहोस्; कुहिरो): झापा, मोरङ र सुनसरी (कोशी प्रदेश), सप्तरी, सिराहा, धनुषा, महोत्तरी, सर्लाही, रौतहट, बारा र पर्सा (मधेस प्रदेश) र नवलपरासी पश्चिम, रुपन्देही, कपिलवस्तु, दाङ, बाँके र बर्दिया (लुम्बिनी प्रदेश) र कैलाली र कञ्चनपुर (सुदूरपश्चिम प्रदेश); बाँकी हरियो",
-    "en": "19 Terai districts yellow (be updated; fog): Jhapa, Morang and Sunsari (Koshi Province), Saptari, Siraha, Dhanusha, Mahottari, Sarlahi, Rautahat, Bara and Parsa (Madhesh Province) and Nawalparasi West, Rupandehi, Kapilbastu, Dang, Banke and Bardiya (Lumbini Province), and Kailali and Kanchanpur (Sudurpashchim Province); green elsewhere"
-   },
-   {
-    "bs": "पुस ११",
-    "ad": "2026-12-26",
-    "level": "yellow",
-    "ne": "२४ जिल्ला पहेँलो (अद्यावधिक रहनुहोस्): १९ तराई जिल्ला (झापा, मोरङ र सुनसरी (कोशी प्रदेश), सप्तरी, सिराहा, धनुषा, महोत्तरी, सर्लाही, रौतहट, बारा र पर्सा (मधेस प्रदेश) र नवलपरासी पश्चिम, रुपन्देही, कपिलवस्तु, दाङ, बाँके र बर्दिया (लुम्बिनी प्रदेश) र कैलाली र कञ्चनपुर (सुदूरपश्चिम प्रदेश)) र हिमाली दार्चुला, बझाङ र बाजुरा (सुदूरपश्चिम प्रदेश) र हुम्ला र मुगु (कर्णाली प्रदेश) (हिमपातको चिह्नसहित); बाँकी हरियो",
-    "en": "24 districts yellow (be updated): 19 Terai districts (Jhapa, Morang and Sunsari (Koshi Province), Saptari, Siraha, Dhanusha, Mahottari, Sarlahi, Rautahat, Bara and Parsa (Madhesh Province) and Nawalparasi West, Rupandehi, Kapilbastu, Dang, Banke and Bardiya (Lumbini Province), and Kailali and Kanchanpur (Sudurpashchim Province)) and the mountain districts Darchula, Bajhang and Bajura (Sudurpashchim Province) and Humla and Mugu (Karnali Province) (with snow symbols); green elsewhere"
-   },
-   {
-    "bs": "पुस १२",
-    "ad": "2026-12-27",
-    "level": "yellow",
-    "ne": "२८ जिल्ला पहेँलो (अद्यावधिक रहनुहोस्): १९ तराई जिल्ला (झापा, मोरङ र सुनसरी (कोशी प्रदेश), सप्तरी, सिराहा, धनुषा, महोत्तरी, सर्लाही, रौतहट, बारा र पर्सा (मधेस प्रदेश) र नवलपरासी पश्चिम, रुपन्देही, कपिलवस्तु, दाङ, बाँके र बर्दिया (लुम्बिनी प्रदेश) र कैलाली र कञ्चनपुर (सुदूरपश्चिम प्रदेश)) र हिमाली दार्चुला, बझाङ र बाजुरा (सुदूरपश्चिम प्रदेश), हुम्ला, मुगु, जुम्ला र डोल्पा (कर्णाली प्रदेश) र मुस्ताङ र मनाङ (गण्डकी प्रदेश) (हिमपातको चिह्नसहित); बाँकी हरियो",
-    "en": "28 districts yellow (be updated): 19 Terai districts (Jhapa, Morang and Sunsari (Koshi Province), Saptari, Siraha, Dhanusha, Mahottari, Sarlahi, Rautahat, Bara and Parsa (Madhesh Province) and Nawalparasi West, Rupandehi, Kapilbastu, Dang, Banke and Bardiya (Lumbini Province), and Kailali and Kanchanpur (Sudurpashchim Province)) and the mountain districts Darchula, Bajhang and Bajura (Sudurpashchim Province), Humla, Mugu, Jumla and Dolpa (Karnali Province), and Mustang and Manang (Gandaki Province) (with snow symbols); green elsewhere"
+    "bs": "पुस १७",
+    "ad": "2027-01-01",
+    "level": "green",
+    "ne": "देशभर सबै जिल्ला हरियो (चेतावनी छैन)",
+    "en": "Every district green nationwide (no warning)"
    }
   ],
-  "advisory_ne": "पुस ८ (२३ डिसेम्बर) मा देशभर सबै जिल्ला हरियो (चेतावनी छैन)। पुस ९ (२४ डिसेम्बर) मा १४ तराई जिल्ला पहेँलो (अद्यावधिक रहनुहोस्; कुहिरो): सप्तरी, सिराहा, धनुषा, महोत्तरी, सर्लाही, रौतहट, बारा र पर्सा (मधेस प्रदेश) र नवलपरासी पश्चिम, रुपन्देही, कपिलवस्तु, दाङ, बाँके र बर्दिया (लुम्बिनी प्रदेश)। पुस १० (२५ डिसेम्बर) मा १९ तराई जिल्ला पहेँलो। पुस ११ (२६ डिसेम्बर) मा हिमाली जिल्लासहित २४ र पुस १२ (२७ डिसेम्बर) मा २८ जिल्ला पहेँलो। बाँकी जिल्ला हरियो; रातो वा सुन्तला छैन।",
-  "advisory_en": "On Poush 8 (23 Dec), every district is green nationwide (no warning). On Poush 9 (24 Dec), 14 Terai districts are yellow (be updated; fog): Saptari, Siraha, Dhanusha, Mahottari, Sarlahi, Rautahat, Bara and Parsa (Madhesh Province) and Nawalparasi West, Rupandehi, Kapilbastu, Dang, Banke and Bardiya (Lumbini Province). On Poush 10 (25 Dec), 19 Terai districts are yellow. On Poush 11 (26 Dec), 24 districts are yellow, and on Poush 12 (27 Dec) 28, including mountain districts. The other districts are green; no red or orange.",
-  "map_note_ne": "५ दिने सतर्कता नक्सामा तराईका पहेँलो जिल्लाहरू कुहिरोको चिह्नसहित र पुस ११ र १२ का हिमाली पहेँलो जिल्लाहरू हिमपातको चिह्नसहित छन्। नक्साका मौसम चिह्न (कुहिरो, हुस्सु, हिमपात) ले मौसमको अवस्था देखाउँछन्; रङले सतर्कताको तह देखाउँछ।",
-  "map_note_en": "On the 5-day alert maps, the yellow Terai districts carry fog symbols, and the yellow mountain districts on Poush 11 and 12 carry snow symbols. The weather symbols on the maps (fog, mist, snow) show the weather; the colour shows the alert level.",
-  "url_map": "https://x.com/NMD_Weather/status/2135571807096975852",
-  "mfd_id": null
+  "advisory_ne": "पुस १३ मा ७ र पुस १४ मा १० हिमाली जिल्लामा सुन्तला (सतर्क रहनुहोस्) चेतावनी। पुस १५, १६ र १७ मा देशभर हरियो। रातो चेतावनी छैन।",
+  "advisory_en": "orange (be prepared) warning for 7 mountain districts on Poush 13 (28 Dec) and 10 on Poush 14 (29 Dec). Poush 15, 16 and 17: green nationwide. No red warning.",
+  "map_note_ne": "५ दिने नक्सामा सुन्तला हिमाली जिल्लाहरू हिमपातको चिह्नसहित छन्। रङले सतर्कता तह र चिह्नले मौसम देखाउँछ।",
+  "map_note_en": "On the 5-day alert maps, the orange mountain districts carry snow symbols. The colour shows the alert level; the symbols show the weather.",
+  "url_map": "https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12553",
+  "mfd_id": "12553"
  },
  "observed": {
   "time": "2026-11-03T18:20:00+05:45",
@@ -70,44 +70,44 @@
  },
  "forecast24": {
   "country": {
-   "id": null,
-   "issued": "2026-12-23T08:00:00+05:45",
-   "url": "https://x.com/NMD_Weather/status/2135571077510402436",
+   "id": "1563",
+   "issued": "2026-12-28T08:00:00+05:45",
+   "url": "https://dhm.gov.np/mfd/#/weather/country",
    "api": "https://dhm.gov.np/mfd/api/country-forecast",
-   "analysis_ne": "हाल नेपालमा पश्चिमी न्यून चापीय प्रणालीको आंशिक प्रभाव रहेको छ।",
-   "analysis_en": "Currently, Nepal is under the partial influence of a Western Low-Pressure System.",
-   "day_ne": "गण्डकी प्रदेशका हिमाली तथा पहाडी भू-भाग र बागमती, कर्णाली तथा लुम्बिनी प्रदेशका हिमाली भू-भागमा साधारणतया बादल लाग्नेछ। बाँकी क्षेत्रमा आंशिक बादल लाग्नेछ। गण्डकी र कर्णाली प्रदेशका हिमाली भू-भागका एक-दुई स्थानमा हल्का वर्षा/हिमपातको सम्भावना छ।",
-   "day_en": "Generally cloudy conditions will prevail in the Himalayan and Hilly regions of Gandaki Province, and in the Himalayan regions of Bagmati, Karnali and Lumbini provinces. Partly cloudy conditions will prevail in the remaining areas. Light rain/snowfall is likely at one or two places in the Himalayan region of Gandaki and Karnali Provinces.",
-   "night_ne": "कोशी, मधेस, बागमती र गण्डकी प्रदेशमा आंशिक बादल लाग्नेछ। बाँकी प्रदेशमा मौसम मुख्यतया सफा रहनेछ। गण्डकी प्रदेशका हिमाली भू-भागका एक-दुई स्थानमा हल्का वर्षा/हिमपातको सम्भावना छ। बिहानपख उपत्यका र खोँचहरूका साथै तराई भू-भागका धेरै स्थानमा हुस्सु/कुहिरो लाग्नेछ।",
-   "night_en": "Partly cloudy conditions will prevail in Koshi, Madhesh, Bagmati and Gandaki provinces. The weather will remain mainly fair in the remaining provinces. Light rain/snowfall is likely at one or two places in the Himalayan region of Gandaki Province. Mist/fog is likely at many places in the valleys and gorges, as well as in the Terai regions during the early morning."
+   "analysis_ne": "हाल नेपालमा पश्चिमी न्यूनचापीय प्रणालीको प्रभाव रहेको छ ।",
+   "analysis_en": "Currently, Nepal is under the influence of a Western Low Pressure System.",
+   "day_ne": "देशका हिमाली क्षेत्रमा अधिकांश बादल लाग्नेछ । देशका पहाडी क्षेत्र तथा मधेश प्रदेश लगायत कोशी,लुम्बिनी र सुदूरपश्चिम प्रदेशका तराई क्षेत्रमा साधारणतया बादल लाग्नेछ। बाँकी क्षेत्रमा आंशिक बादल लाग्नेछ। गण्डकी, लुम्बिनी, कर्णाली र सुदूरपश्चिम प्रदेशका हिमाली भू-भागका केही स्थानमा तथा कोशी र बागमती प्रदेशका हिमाली भू-भागका थोरै स्थानमा मध्यमसम्मको वर्षा/हिमपातको सम्भावना छ। कर्णाली र सुदूरपश्चिम प्रदेशका पहाडी भू-भागका थोरै स्थानमा मेघगर्जन/चट्याङ्ग सहित मध्यमसम्मको वर्षाको सम्भावना छ। गण्डकी र लुम्बिनी प्रदेशको पहाडी भू-भागको थोरै स्थानमा तथा लुम्बिनी र सुदूरपश्चिम प्रदेशको तराई भू-भागको एक-दुई स्थानमा मेघगर्जन/चट्याङ्ग सहित हल्का वर्षाको सम्भावना छ।",
+   "day_en": "Mostly cloudy in the Himalayan regions of the country. Generally cloudy in the Hilly regions of the country, as well as in Madhesh Province and the Terai regions of Koshi, Lumbini and Sudurpaschim Provinces. Partly cloudy in the remaining areas. Moderate rainfall/snowfall is likely at some places in the Himalayan regions of Gandaki, Lumbini, Karnali and Sudurpaschim Provinces, and at a few places in the Himalayan regions of Koshi and Bagmati Provinces. Moderate rainfall accompanied by thunder and lightning is likely at a few places in the Hilly regions of Karnali and Sudurpaschim Provinces. Light rainfall accompanied by thunder and lightning is likely at a few places in the Hilly regions of Gandaki and Lumbini Provinces, and at one or two places in the Terai regions of Lumbini and Sudurpaschim Provinces.",
+   "night_ne": "कर्णाली प्रदेश लगायत देशको हिमाली क्षेत्रमा अधिकांश बादल लाग्नेछ। बागमती, गण्डकी र लुम्बिनी प्रदेशका पहाडी क्षेत्र तथा सुदूरपश्चिम प्रदेशको पहाडी र तराई क्षेत्रमा साधारणतया बादल लाग्नेछ। देशको बाँकी क्षेत्रमा आंशिक बादल लाग्नेछ। कर्णाली र सुदूरपश्चिम प्रदेशको हिमाली भू-भागका धेरै स्थानमा, गण्डकी र लुम्बिनी प्रदेशका हिमाली भू-भागका केही स्थानमा तथा कोशी र बागमती प्रदेशको हिमाली भू-भागका थोरै स्थानमा मध्यमसम्मको वर्षा/हिमपातको सम्भावना छ। कर्णाली र सुदूरपश्चिम प्रदेशको पहाडी भू-भागका केही स्थानमा मेघगर्जन/चट्याङ्ग सहित मध्यमसम्मको वर्षा तथा बागमती, गण्डकी र लुम्बिनी प्रदेशको पहाडी भू-भागको एक-दुई स्थानमा मेघगर्जन/चट्याङ्ग सहित हल्का वर्षाको सम्भावना छ। सुदूरपश्चिम प्रदेशको तराई भू-भागको थोरै स्थानमा मध्यमसम्मको वर्षाको साथै लुम्बिनी प्रदेशको तराई भू-भागको एक-दुई स्थानमा हल्का वर्षाको सम्भावना छ। गण्डकी, कर्णाली र सुदूरपश्चिम प्रदेशका हिमाली भू-भागका एक-दुई स्थानमा भारी हिमपातको समेत सम्भावना छ। बिहानपख उपत्यका र खोँचहरूका साथै तराई भू-भागका थोरै स्थानमा हुस्सु/कुहिरो लाग्नेछ।",
+   "night_en": "Mostly cloudy in the Himalayan region of the country, including Karnali Province. Generally cloudy in the Hilly regions of Bagmati, Gandaki and Lumbini Provinces, as well as in the Hilly and Terai regions of Sudurpaschim Province. Partly cloudy in the remaining areas. Mist/fog will occur at a few places in valleys and gorges, as well as in the Terai, during the early morning. Moderate rainfall/snowfall is likely at many places in the Himalayan regions of Karnali and Sudurpaschim Provinces, at some places in the Himalayan regions of Gandaki and Lumbini Provinces, and at a few places in the Himalayan regions of Koshi and Bagmati Provinces. Moderate rainfall accompanied by thunder and lightning is likely at some places in the Hilly regions of Karnali and Sudurpaschim Provinces, while light rainfall accompanied by thunder and lightning is likely at one or two places in the Hilly regions of Bagmati, Gandaki and Lumbini Provinces. Moderate rainfall is likely at a few places in the Terai region of Sudurpaschim Province, while light rainfall is likely at one or two places in the Terai region of Lumbini Province. Heavy snowfall is also likely at one or two places in the Himalayan regions of Gandaki, Karnali and Sudurpaschim Provinces."
   },
   "kathmandu": {
-   "id": null,
-   "issued": "2026-12-23T08:00:00+05:45",
-   "url": "https://x.com/NMD_Weather/status/2135570062614618231",
+   "id": "2021",
+   "issued": "2026-12-28T08:00:00+05:45",
+   "url": "https://dhm.gov.np/mfd/#/weather/city",
    "api": "https://dhm.gov.np/mfd/api/weather",
    "name_ne": "काठमाडौँ",
    "name_en": "Kathmandu",
-   "day_ne": "आंशिक बादल",
-   "day_en": "Partly Cloudy",
-   "night_ne": "बिहानीपख हुस्सु",
-   "night_en": "Morning mist",
+   "day_ne": "साथारणतया बादल",
+   "day_en": "Generally Cloudy",
+   "night_ne": "साथारणतया बादल",
+   "night_en": "Generally Cloudy",
    "day_from_c": 16,
    "day_to_c": 18,
-   "night_from_c": 6,
-   "night_to_c": 8,
+   "night_from_c": 9,
+   "night_to_c": 11,
    "day_rain_pct": 0
   }
  },
  "dhm_ids": {
-  "recent": null,
+  "recent": "12553",
   "special": "12493",
-  "warning": null,
+  "warning": "12553",
   "nowcast": "12429",
-  "country_forecast": null
+  "country_forecast": "1563"
  },
  "station_obs": {
-  "issued": "2026-12-21T08:45:00+05:45",
+  "issued": "2026-12-28T08:45:00+05:45",
   "url": "https://dhm.gov.np/mfd/#/weather/observation",
   "api": "https://dhm.gov.np/mfd/api/manual-observation",
   "stations": [
@@ -118,9 +118,9 @@
      29.3,
      80.5833
     ],
-    "rain_mm": 0,
-    "tmin_c": 8.7,
-    "tmax_c": 18.2
+    "rain_mm": 2,
+    "tmin_c": 8.1,
+    "tmax_c": 17.8
    },
    {
     "en": "Dipayal",
@@ -129,9 +129,9 @@
      29.2667,
      80.9333
     ],
-    "rain_mm": 0,
-    "tmin_c": 8.4,
-    "tmax_c": 21.5
+    "rain_mm": 0.01,
+    "tmin_c": 11,
+    "tmax_c": 18.4
    },
    {
     "en": "Dhangadi",
@@ -140,9 +140,9 @@
      28.6833,
      80.6
     ],
-    "rain_mm": 0,
-    "tmin_c": 7.6,
-    "tmax_c": 21.6
+    "rain_mm": 0.01,
+    "tmin_c": 12.5,
+    "tmax_c": 20
    },
    {
     "en": "Birendranagar",
@@ -151,9 +151,9 @@
      28.6,
      81.6333
     ],
-    "rain_mm": 0,
-    "tmin_c": 4.5,
-    "tmax_c": 15.4
+    "rain_mm": 0.6,
+    "tmin_c": 11.5,
+    "tmax_c": 21.2
    },
    {
     "en": "Nepalgunj",
@@ -162,9 +162,9 @@
      28.05,
      81.6167
     ],
-    "rain_mm": 0,
-    "tmin_c": 8,
-    "tmax_c": 22.1
+    "rain_mm": 0.01,
+    "tmin_c": 15,
+    "tmax_c": 25.5
    },
    {
     "en": "Jumla",
@@ -173,9 +173,9 @@
      29.2753,
      82.1833
     ],
-    "rain_mm": 0,
-    "tmin_c": -3.5,
-    "tmax_c": 19
+    "rain_mm": 0.5,
+    "tmin_c": 2.5,
+    "tmax_c": 15
    },
    {
     "en": "Ghorahi",
@@ -184,9 +184,9 @@
      28,
      82.2667
     ],
-    "rain_mm": 0,
-    "tmin_c": 7.8,
-    "tmax_c": 20.7
+    "rain_mm": 0.01,
+    "tmin_c": 12.9,
+    "tmax_c": 21.5
    },
    {
     "en": "Pokhara",
@@ -195,9 +195,9 @@
      28.188621,
      84.0169252
     ],
-    "rain_mm": 0,
-    "tmin_c": 7,
-    "tmax_c": 19.1
+    "rain_mm": 0.01,
+    "tmin_c": 11.5,
+    "tmax_c": 17.4
    },
    {
     "en": "Bhairahawa",
@@ -206,9 +206,9 @@
      27.5,
      83.45
     ],
-    "rain_mm": 0,
-    "tmin_c": 8,
-    "tmax_c": 21.8
+    "rain_mm": 0.01,
+    "tmin_c": 13.2,
+    "tmax_c": 22.2
    },
    {
     "en": "Simara",
@@ -218,8 +218,8 @@
      84.98
     ],
     "rain_mm": 0,
-    "tmin_c": 5,
-    "tmax_c": 20.8
+    "tmin_c": 13.8,
+    "tmax_c": 25.7
    },
    {
     "en": "Kathmandu",
@@ -228,9 +228,9 @@
      27.7,
      85.37
     ],
-    "rain_mm": 0,
-    "tmin_c": 4.2,
-    "tmax_c": 16.6
+    "rain_mm": 0.01,
+    "tmin_c": 9,
+    "tmax_c": 16.8
    },
    {
     "en": "Okhaldhunga",
@@ -240,8 +240,8 @@
      86.5
     ],
     "rain_mm": 0,
-    "tmin_c": 7.8,
-    "tmax_c": 17.7
+    "tmin_c": 10.8,
+    "tmax_c": 18.5
    },
    {
     "en": "Dhankuta",
@@ -251,8 +251,8 @@
      87.3333
     ],
     "rain_mm": 0,
-    "tmin_c": 7.5,
-    "tmax_c": 23.2
+    "tmin_c": 11.8,
+    "tmax_c": 19.8
    },
    {
     "en": "Biratnagar",
@@ -262,8 +262,8 @@
      87.2797
     ],
     "rain_mm": 0,
-    "tmin_c": 10,
-    "tmax_c": 23.8
+    "tmin_c": 15.2,
+    "tmax_c": 25.5
    },
    {
     "en": "Jomsom",
@@ -295,8 +295,8 @@
      85.9
     ],
     "rain_mm": 0,
-    "tmin_c": 10.4,
-    "tmax_c": 20.4
+    "tmin_c": 16.2,
+    "tmax_c": 26.5
    },
    {
     "en": "Jiri",
@@ -317,8 +317,8 @@
      87.67
     ],
     "rain_mm": 0,
-    "tmin_c": 6.5,
-    "tmax_c": 16.4
+    "tmin_c": 10.6,
+    "tmax_c": 16.8
    },
    {
     "en": "Chandragadi Airport",
@@ -328,8 +328,8 @@
      88.075144
     ],
     "rain_mm": 0,
-    "tmin_c": 8.2,
-    "tmax_c": 24.5
+    "tmin_c": 14.8,
+    "tmax_c": 24
    },
    {
     "en": "Lumle",

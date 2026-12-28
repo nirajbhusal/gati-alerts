@@ -54,27 +54,30 @@
     en: [["yellow", "possible", ""], ["orange", "likely", "be prepared"], ["red", "expected", "act now to stay safe"]] };
   /* the site's G.wxWords: any other wording of the bulletin, with the map colour words taken out */
   const WXW = { ne: [
-      [/\s*\((?:अद्यावधिक रहनुहोस्|तयार रहनुहोस्|प्रतिकार्य गर्नुहोस्)\s*(?:;\s*([^)]*))?\)/g, (m, h) => (h ? ` (${h})` : "")],
+      [/\s*\((?:अद्यावधिक रहनुहोस्|तयार रहनुहोस्|सतर्क रहनुहोस्|प्रतिकार्य गर्नुहोस्)\s*(?:;\s*([^)]*))?\)/g, (m, h) => (h ? ` (${h})` : "")],
       [/(हरियो)\s*\((?:चेतावनी|सतर्कता) छैन\)/g, "$1"], [/\s*\((?:सबै )?हरियो\)/g, ""], [/:\s*अद्यावधिक रहनुहोस्/g, ""],
-      [/रातो वा सुन्तल[ाे] छैन/g, "माथिल्लो तहको सतर्कता छैन"],
+      [/रातो वा सुन्तल[ाे] छैन/g, "माथिल्लो तहको सतर्कता छैन"], [/रातो (?:चेतावनी|सतर्कता) छैन/g, "सबैभन्दा माथिल्लो तहको सतर्कता छैन"],
+      [/(?:पहे[ँं]लो|सुन्तल[ाे]|रातो)\s+((?:\S+\s+)?जिल्ला)/g, "सतर्कता भएका $1"],
+      [/मा\s+हरियो(?:\s+चेतावनी)?/g, "मा सतर्कता छैन"], [/मा\s+पहे[ँं]लो(?:\s+चेतावनी)?/g, "मा मौसम खराब हुन सक्छ"], [/मा\s+सुन्तल[ाे](?:\s+चेतावनी)?/g, "मा मौसम खराब हुने सम्भावना बढी छ (तयार रहनुहोस्)"], [/मा\s+रातो(?:\s+चेतावनी)?/g, "मा मौसम खराब हुँदै छ (तुरुन्त सुरक्षित हुनुहोस्)"],
       [/देशभर(?: सबै जिल्ला)? हरियो/g, "देशभर मौसम सतर्कता छैन"], [/सबै जिल्ला हरियो(?:\s*\(कुनै (?:चेतावनी|सतर्कता) छैन\))?/g, "कुनै जिल्लामा मौसम सतर्कता छैन"], [/सबै हरियो/g, "कतै मौसम सतर्कता छैन"], [/बाँकी(?: जिल्ला)? हरियो/g, "बाँकी जिल्लामा सतर्कता छैन"],
       [/पहे[ँं]लो\s+(देख)/g, "मौसम खराब हुन सक्ने $1"], [/सुन्तल[ाे]\s+(देख)/g, "मौसम खराब हुने सम्भावना बढी $1"],
-      [/(\S)\s+हरियो/g, "$1मा सतर्कता छैन"], [/(\S)\s+पहे[ँं]लो/g, "$1मा मौसम खराब हुन सक्छ"], [/(\S)\s+सुन्तल[ाे]/g, "$1मा मौसम खराब हुने सम्भावना बढी छ; तयार रहनुहोस्"], [/(\S)\s+रातो/g, "$1मा मौसम खराब हुँदै छ; तुरुन्त सुरक्षित हुनुहोस्"],
+      [/(\S)\s+हरियो/g, "$1मा सतर्कता छैन"], [/(\S)\s+पहे[ँं]लो/g, "$1मा मौसम खराब हुन सक्छ"], [/(\S)\s+सुन्तल[ाे]/g, "$1मा मौसम खराब हुने सम्भावना बढी छ (तयार रहनुहोस्)"], [/(\S)\s+रातो/g, "$1मा मौसम खराब हुँदै छ (तुरुन्त सुरक्षित हुनुहोस्)"],
       [/हरियो/g, "सतर्कता छैन"], [/पहे[ँं]लो/g, "मौसम खराब हुन सक्छ"], [/सुन्तल[ाे]/g, "तयार रहनुहोस्"] ],
     en: [
       [/\s*\((?:be updated|be prepared|take action)\s*(?:;\s*([^)]*))?\)/gi, (m, h) => (h ? ` (${h})` : "")],
       [/(green(?: nationwide)?)\s*\(no (?:warning|alert)\)/gi, "$1"], [/\s*\((?:all )?green\)/gi, ""], [/:\s*be updated\b/gi, ""],
-      [/\bno red or orange\b/gi, "no higher-level alert"],
+      [/\bno red or orange\b/gi, "no higher-level alert"], [/\bno red (?:warning|alert)\b/gi, "no top-level alert"],
+      [/\bthe (?:yellow|orange|red) ((?:[A-Za-z]+ )?districts)\b/gi, "the $1 with an alert"], [/\byellow warning for ([^.;]*)/gi, "bad weather possible in $1"], [/\borange warning for ([^.;]*)/gi, "bad weather likely in $1; be prepared"], [/\bred warning for ([^.;]*)/gi, "bad weather expected in $1; act now to stay safe"],
       [/\ball districts (?:are |were )?green\b(?:\s*\(no (?:warning|alert)\))?/gi, "no weather alert in any district"], [/\b(?:every district (?:is |was )?|all )?green nationwide\b|\bevery district (?:is |was )?green\b|\ball green\b/gi, "no weather alert anywhere"],
       [/\bgreen elsewhere\b/gi, "no alert elsewhere"], [/\b(?:is|are|was|were) green\b/gi, "have no alert"],
       [/\bshown (.+?) yellow for\b/gi, "shown bad weather possible in $1 for"],
-      [/^(\d+ (?:[A-Za-z]+ )?districts) yellow( \([^)]*\))?/i, "Bad weather possible$2 in $1"], [/^(\d+ (?:[A-Za-z]+ )?districts) orange( \([^)]*\))?/i, "Bad weather likely$2 in $1; be prepared"],
+      [/(\d+ (?:[A-Za-z]+ )?districts) yellow( \([^)]*\))?(?! for)/gi, "bad weather possible$2 in $1"], [/(\d+ (?:[A-Za-z]+ )?districts) orange( \([^)]*\))?(?! for)/gi, "bad weather likely$2 in $1 (be prepared)"], [/(\d+ (?:[A-Za-z]+ )?districts) red( \([^)]*\))?(?! for)/gi, "bad weather expected$2 in $1 (act now to stay safe)"],
       [/\byellow( \([^)]*\))? for\b/gi, "bad weather possible$1 in"], [/\borange( \([^)]*\))? for\b/gi, "bad weather likely$1 in"], [/\bred( \([^)]*\))? for\b/gi, "bad weather expected$1 in"],
       [/\b(?:is|are) yellow\b/gi, "may have bad weather"], [/\b(?:is|are) orange\b/gi, "are likely to have bad weather; be prepared"], [/\b(?:is|are) red\b/gi, "have bad weather expected; act now to stay safe"],
       [/\bgreen\b/gi, "no alert"], [/\byellow\b/gi, "bad weather possible"], [/\borange\b/gi, "bad weather likely"] ] };
   const wxWords = (t) => { const s0 = String(t == null ? "" : t); let s = s0; if (!s) return s; const ne = /[ऀ-ॿ]/.test(s);
     for (const [re, to] of WXW[ne ? "ne" : "en"]) s = s.replace(re, to);
-    return s === s0 ? s0 : s.replace(/\s{2,}/g, " ").replace(/\s+([,;:.।])/g, "$1").replace(/^[a-z]/, (c) => c.toUpperCase()); };
+    return s === s0 ? s0 : s.replace(/\s{2,}/g, " ").replace(/\s+([,;:.।])/g, "$1").replace(/(^|[.।]\s+)([a-z])/g, (m, a, c) => a + c.toUpperCase()); };
   function headline(a) {
     const i = (a.info || {})[lang] || (a.info || {}).ne || (a.info || {}).en || {}, h0 = String(i.headline || ""), s = AGENCY[a.sender], cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
     const h = s && h0.indexOf(s + ":") === 0 ? h0.slice(s.length + 1).trim() : h0;

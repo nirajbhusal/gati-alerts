@@ -427,24 +427,29 @@ RW = {"open": ("खुला", "Open"), "oneway": ("एकतर्फी", "One
 # The five-day bulletin's map colour words, said in plain words (the site's G.wxWords in assets/js/common.js; keep the
 # two in step). The colour is shown by the design, so the Lite page and the alert list do not print "yellow (be updated)".
 _WXW = {"ne": [
-    (r"\s*\((?:अद्यावधिक रहनुहोस्|तयार रहनुहोस्|प्रतिकार्य गर्नुहोस्)\s*(?:;\s*([^)]*))?\)", lambda m: f" ({m.group(1)})" if m.group(1) else ""),
+    (r"\s*\((?:अद्यावधिक रहनुहोस्|तयार रहनुहोस्|सतर्क रहनुहोस्|प्रतिकार्य गर्नुहोस्)\s*(?:;\s*([^)]*))?\)", lambda m: f" ({m.group(1)})" if m.group(1) else ""),
     (r"(हरियो)\s*\((?:चेतावनी|सतर्कता) छैन\)", r"\1"), (r"\s*\((?:सबै )?हरियो\)", ""), (r":\s*अद्यावधिक रहनुहोस्", ""),
-    (r"रातो वा सुन्तल[ाे] छैन", "माथिल्लो तहको सतर्कता छैन"),
+    (r"रातो वा सुन्तल[ाे] छैन", "माथिल्लो तहको सतर्कता छैन"), (r"रातो (?:चेतावनी|सतर्कता) छैन", "सबैभन्दा माथिल्लो तहको सतर्कता छैन"),
+    (r"(?:पहे[ँं]लो|सुन्तल[ाे]|रातो)\s+((?:\S+\s+)?जिल्ला)", r"सतर्कता भएका \1"),
+    (r"मा\s+हरियो(?:\s+चेतावनी)?", "मा सतर्कता छैन"), (r"मा\s+पहे[ँं]लो(?:\s+चेतावनी)?", "मा मौसम खराब हुन सक्छ"),
+    (r"मा\s+सुन्तल[ाे](?:\s+चेतावनी)?", "मा मौसम खराब हुने सम्भावना बढी छ (तयार रहनुहोस्)"), (r"मा\s+रातो(?:\s+चेतावनी)?", "मा मौसम खराब हुँदै छ (तुरुन्त सुरक्षित हुनुहोस्)"),
     (r"देशभर(?: सबै जिल्ला)? हरियो", "देशभर मौसम सतर्कता छैन"), (r"सबै जिल्ला हरियो(?:\s*\(कुनै (?:चेतावनी|सतर्कता) छैन\))?", "कुनै जिल्लामा मौसम सतर्कता छैन"),
     (r"सबै हरियो", "कतै मौसम सतर्कता छैन"), (r"बाँकी(?: जिल्ला)? हरियो", "बाँकी जिल्लामा सतर्कता छैन"),
     (r"पहे[ँं]लो\s+(देख)", r"मौसम खराब हुन सक्ने \1"), (r"सुन्तल[ाे]\s+(देख)", r"मौसम खराब हुने सम्भावना बढी \1"),
     (r"(\S)\s+हरियो", r"\1मा सतर्कता छैन"), (r"(\S)\s+पहे[ँं]लो", r"\1मा मौसम खराब हुन सक्छ"),
-    (r"(\S)\s+सुन्तल[ाे]", r"\1मा मौसम खराब हुने सम्भावना बढी छ; तयार रहनुहोस्"), (r"(\S)\s+रातो", r"\1मा मौसम खराब हुँदै छ; तुरुन्त सुरक्षित हुनुहोस्"),
+    (r"(\S)\s+सुन्तल[ाे]", r"\1मा मौसम खराब हुने सम्भावना बढी छ (तयार रहनुहोस्)"), (r"(\S)\s+रातो", r"\1मा मौसम खराब हुँदै छ (तुरुन्त सुरक्षित हुनुहोस्)"),
     (r"हरियो", "सतर्कता छैन"), (r"पहे[ँं]लो", "मौसम खराब हुन सक्छ"), (r"सुन्तल[ाे]", "तयार रहनुहोस्")],
   "en": [
     (r"\s*\((?:be updated|be prepared|take action)\s*(?:;\s*([^)]*))?\)", lambda m: f" ({m.group(1)})" if m.group(1) else ""),
     (r"(green(?: nationwide)?)\s*\(no (?:warning|alert)\)", r"\1"), (r"\s*\((?:all )?green\)", ""), (r":\s*be updated\b", ""),
-    (r"\bno red or orange\b", "no higher-level alert"),
+    (r"\bno red or orange\b", "no higher-level alert"), (r"\bno red (?:warning|alert)\b", "no top-level alert"),
+    (r"\bthe (?:yellow|orange|red) ((?:[A-Za-z]+ )?districts)\b", r"the \1 with an alert"),
+    (r"\byellow warning for ([^.;]*)", r"bad weather possible in \1"), (r"\borange warning for ([^.;]*)", r"bad weather likely in \1; be prepared"), (r"\bred warning for ([^.;]*)", r"bad weather expected in \1; act now to stay safe"),
     (r"\ball districts (?:are |were )?green\b(?:\s*\(no (?:warning|alert)\))?", "no weather alert in any district"),
     (r"\b(?:every district (?:is |was )?|all )?green nationwide\b|\bevery district (?:is |was )?green\b|\ball green\b", "no weather alert anywhere"),
     (r"\bgreen elsewhere\b", "no alert elsewhere"), (r"\b(?:is|are|was|were) green\b", "have no alert"),
     (r"\bshown (.+?) yellow for\b", r"shown bad weather possible in \1 for"),
-    (r"^(\d+ (?:[A-Za-z]+ )?districts) yellow( \([^)]*\))?", r"Bad weather possible\2 in \1"), (r"^(\d+ (?:[A-Za-z]+ )?districts) orange( \([^)]*\))?", r"Bad weather likely\2 in \1; be prepared"),
+    (r"(\d+ (?:[A-Za-z]+ )?districts) yellow( \([^)]*\))?(?! for)", r"bad weather possible\2 in \1"), (r"(\d+ (?:[A-Za-z]+ )?districts) orange( \([^)]*\))?(?! for)", r"bad weather likely\2 in \1 (be prepared)"), (r"(\d+ (?:[A-Za-z]+ )?districts) red( \([^)]*\))?(?! for)", r"bad weather expected\2 in \1 (act now to stay safe)"),
     (r"\byellow( \([^)]*\))? for\b", r"bad weather possible\1 in"), (r"\borange( \([^)]*\))? for\b", r"bad weather likely\1 in"), (r"\bred( \([^)]*\))? for\b", r"bad weather expected\1 in"),
     (r"\b(?:is|are) yellow\b", "may have bad weather"), (r"\b(?:is|are) orange\b", "are likely to have bad weather; be prepared"), (r"\b(?:is|are) red\b", "have bad weather expected; act now to stay safe"),
     (r"\bgreen\b", "no alert"), (r"\byellow\b", "bad weather possible"), (r"\borange\b", "bad weather likely")]}
@@ -454,7 +459,7 @@ def wx_words(t):
         s = re.sub(pat, to, s, flags=re.I)
     if s == (t or ""): return s
     s = re.sub(r"\s+([,;:.।])", r"\1", re.sub(r"\s{2,}", " ", s))
-    return s[:1].upper() + s[1:]
+    return re.sub(r"(^|[.।]\s+)([a-z])", lambda m: m.group(1) + m.group(2).upper(), s)
 def wx_head(a, h):
     """A bulletin headline with the agency's short name kept in front and the colour words taken out."""
     if not re.search(r"dhm-5day-bulletin|dhm-weather-\d", a.get("identifier", "")): return h

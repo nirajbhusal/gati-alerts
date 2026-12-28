@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>np.gati.dhm-5day-bulletin-2026-12-25-0800</identifier>
+  <sender>hydrology.gov.np</sender>
+  <sent>2026-12-25T09:19:10+05:45</sent>
+  <status>Actual</status>
+  <msgType>Update</msgType>
+  <source>Department of Hydrology and Meteorology (DHM), Meteorological Forecasting Division</source>
+  <scope>Public</scope>
+  <note>Relayed by Gati (गति), an independent citizen verification project. Gati does not issue official warnings (Disaster Risk Reduction and Management Act 2074). Original: DHM Meteorological Forecasting Division (dhm.gov.np/mfd), 5-day weather warnings issued 2083 Poush 10 at 8:00 AM. Source: https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12542</note>
+  <references>hydrology.gov.np,np.gati.dhm-5day-bulletin-2026-12-24-0800,2026-12-24T09:15:17+05:45</references>
+  <info>
+    <language>ne-NP</language>
+    <category>Met</category>
+    <event>मौसम पूर्वानुमान बुलेटिन (५ दिने)</event>
+    <responseType>Monitor</responseType>
+    <urgency>Future</urgency>
+    <severity>Minor</severity>
+    <certainty>Likely</certainty>
+    <effective>2026-12-25T08:00:00+05:45</effective>
+    <onset>2026-12-25T08:00:00+05:45</onset>
+    <expires>2026-12-29T23:59:00+05:45</expires>
+    <senderName>जल तथा मौसम विज्ञान विभाग, मौसम पूर्वानुमान महाशाखा · गति मार्फत प्रसारित</senderName>
+    <headline>DHM: पुस १० र ११ मा देशभर हरियो; पुस १२ मा ८ हिमाली जिल्ला, पुस १३ मा २१ जिल्ला र पुस १४ मा २२ जिल्ला पहेँलो (अद्यावधिक रहनुहोस्)</headline>
+    <description>अद्यावधिक, आधिकारिक (जल तथा मौसम विज्ञान विभाग, मौसम पूर्वानुमान महाशाखाको 'आगामी पाँच दिनका लागि मौसम चेतावनी', जारी २०८३ पुस १० बिहान ८:०० बजे, dhm.gov.np/mfd पृष्ठ १२५४२; पुस ९ को बुलेटिनको ठाउँमा): पुस १० (शुक्रबार, २५ डिसेम्बर) र पुस ११ (शनिबार, २६ डिसेम्बर) का चेतावनी/परामर्श नक्सामा देशभर सबै जिल्ला हरियो (चेतावनी छैन); पुस ९ को बुलेटिनले पुस ११ का लागि १२ जिल्ला (मधेसका ८ तराई जिल्ला र हिमाली दार्चुला, बझाङ, हुम्ला र मुगु) पहेँलो देखाएको थियो। पुस १२ (आइतबार, २७ डिसेम्बर) मा ८ हिमाली जिल्ला पहेँलो (अद्यावधिक रहनुहोस्; सतर्क वा प्रतिकार्य तह होइन), हिमपातको चिह्नसहित: दार्चुला, बझाङ र बाजुरा (सुदूरपश्चिम प्रदेश), हुम्ला, मुगु र डोल्पा (कर्णाली प्रदेश) र मुस्ताङ र मनाङ (गण्डकी प्रदेश); पुस ९ को बुलेटिनमा यो दिन ९ हिमाली जिल्ला (जुम्लासहित) पहेँलो थिए। पुस १३ (सोमबार, २८ डिसेम्बर) मा २१ जिल्ला पहेँलो, हिमपात र वर्षाको चिह्नसहित: मनाङ र मुस्ताङ (गण्डकी प्रदेश), दैलेख, डोल्पा, हुम्ला, जाजरकोट, जुम्ला, कालिकोट, मुगु, पूर्वी रुकुम, पश्चिम रुकुम र सुर्खेत (कर्णाली प्रदेश) र अछाम, बैतडी, बझाङ, बाजुरा, डडेलधुरा, दार्चुला, डोटी, कैलाली र कञ्चनपुर (सुदूरपश्चिम प्रदेश)। पुस १४ (मंगलबार, २९ डिसेम्बर) मा २२ जिल्ला पहेँलो, हिमपात र वर्षाको चिह्नसहित: गोरखा, मनाङ, म्याग्दी र मुस्ताङ (गण्डकी प्रदेश), दैलेख, डोल्पा, हुम्ला, जाजरकोट, जुम्ला, कालिकोट, मुगु, पूर्वी रुकुम, पश्चिम रुकुम, सल्यान र सुर्खेत (कर्णाली प्रदेश) र अछाम, बैतडी, बझाङ, बाजुरा, डडेलधुरा, दार्चुला र डोटी (सुदूरपश्चिम प्रदेश)। बाँकी जिल्ला हरियो। रातो वा सुन्तला चेतावनी छैन।</description>
+    <instruction>हिमालमा यात्रा गर्नुअघि पछिल्लो मौसमी सूचना र पूर्वानुमान हेर्नुहोस् (फोन ११५५); बिहान हुस्सु/कुहिरोमा सवारी चलाउँदा सावधानी अपनाउनुहोस्।</instruction>
+    <web>https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12542</web>
+    <contact>Meteorological Forecasting Division, Babarmahal, Kathmandu · phone 1155</contact>
+    <parameter><valueName>gati:trustLevel</valueName><value>Official</value></parameter>
+    <parameter><valueName>gati:sourceUrl</valueName><value>https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12542</value></parameter>
+    <parameter><valueName>gati:sourceTime</valueName><value>2026-12-25T08:00:00+05:45</value></parameter>
+    <parameter><valueName>gati:hazard</valueName><value>weather</value></parameter>
+    <parameter><valueName>gati:bulletinFile</valueName><value>https://dhm.gov.np/mfd/api/image/weather-map/2026/12/25/warning-map-day-1-1798164443929.png</value></parameter>
+    <parameter><valueName>gati:summary160</valueName><value>DHM: पुस १० र ११ मा देशभर हरियो; पुस १२ मा ८ हिमाली जिल्ला, पुस १३ मा २१ र पुस १४ मा २२ जिल्ला पहेँलो (अद्यावधिक रहनुहोस्)</value></parameter>
+    <area>
+      <areaDesc>नेपाल; पुस १० र ११ मा देशभर हरियो, पुस १२ मा ८ हिमाली जिल्ला, पुस १३ मा २१ जिल्ला र पुस १४ मा २२ जिल्ला पहेँलो, बाँकी हरियो</areaDesc>
+      <geocode><valueName>ISO3166-1</valueName><value>NP</value></geocode>
+    </area>
+  </info>
+  <info>
+    <language>en</language>
+    <category>Met</category>
+    <event>Weather forecast bulletin (5 days)</event>
+    <responseType>Monitor</responseType>
+    <urgency>Future</urgency>
+    <severity>Minor</severity>
+    <certainty>Likely</certainty>
+    <effective>2026-12-25T08:00:00+05:45</effective>
+    <onset>2026-12-25T08:00:00+05:45</onset>
+    <expires>2026-12-29T23:59:00+05:45</expires>
+    <senderName>Department of Hydrology and Meteorology (DHM), Meteorological Forecasting Division · relayed by Gati</senderName>
+    <headline>DHM: green nationwide on Poush 10 and 11; yellow (be updated) for 8 mountain districts on Poush 12, 21 districts on Poush 13 and 22 on Poush 14</headline>
+    <description>Update, official (DHM Meteorological Forecasting Division 'Five days weather warnings', issued 2083 Poush 10 at 8:00 AM, dhm.gov.np/mfd page 12542; replaces the Poush 9 bulletin): on the warning/advisory maps for Poush 10 (Fri 25 Dec) and Poush 11 (Sat 26 Dec), every district is green (no warning); the Poush 9 bulletin had shown 12 districts yellow for Poush 11 (the 8 Terai districts of Madhesh and the mountain districts Darchula, Bajhang, Humla and Mugu). On Poush 12 (Sun 27 Dec), 8 mountain districts are yellow (be updated; not the be-prepared or take-action level), with snow symbols: Darchula, Bajhang and Bajura (Sudurpashchim Province), Humla, Mugu and Dolpa (Karnali Province), and Mustang and Manang (Gandaki Province); the Poush 9 bulletin had shown 9 mountain districts (including Jumla) yellow that day. On Poush 13 (Mon 28 Dec), 21 districts are yellow, with snow and rain symbols: Manang and Mustang (Gandaki Province), Dailekh, Dolpa, Humla, Jajarkot, Jumla, Kalikot, Mugu, Rukum East, Rukum West and Surkhet (Karnali Province), and Achham, Baitadi, Bajhang, Bajura, Dadeldhura, Darchula, Doti, Kailali and Kanchanpur (Sudurpashchim Province). On Poush 14 (Tue 29 Dec), 22 districts are yellow, with snow and rain symbols: Gorkha, Manang, Myagdi and Mustang (Gandaki Province), Dailekh, Dolpa, Humla, Jajarkot, Jumla, Kalikot, Mugu, Rukum East, Rukum West, Salyan and Surkhet (Karnali Province), and Achham, Baitadi, Bajhang, Bajura, Dadeldhura, Darchula and Doti (Sudurpashchim Province). The other districts are green. No red or orange warning.</description>
+    <instruction>Check the latest weather information and forecast before travelling in the mountains (phone 1155); drive carefully in morning mist and fog.</instruction>
+    <web>https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12542</web>
+    <contact>Meteorological Forecasting Division, Babarmahal, Kathmandu · phone 1155</contact>
+    <parameter><valueName>gati:trustLevel</valueName><value>Official</value></parameter>
+    <parameter><valueName>gati:sourceUrl</valueName><value>https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12542</value></parameter>
+    <parameter><valueName>gati:sourceTime</valueName><value>2026-12-25T08:00:00+05:45</value></parameter>
+    <parameter><valueName>gati:hazard</valueName><value>weather</value></parameter>
+    <parameter><valueName>gati:bulletinFile</valueName><value>https://dhm.gov.np/mfd/api/image/weather-map/2026/12/25/warning-map-day-1-1798164443929.png</value></parameter>
+    <parameter><valueName>gati:summary160</valueName><value>DHM: green nationwide on Poush 10 and 11; yellow (be updated) for 8 mountain districts on Poush 12, 21 districts on Poush 13 and 22 on Poush 14</value></parameter>
+    <area>
+      <areaDesc>Nepal; Poush 10 and 11 green nationwide, Poush 12 yellow for 8 mountain districts, Poush 13 for 21 districts and Poush 14 for 22 districts, green elsewhere</areaDesc>
+      <geocode><valueName>ISO3166-1</valueName><value>NP</value></geocode>
+    </area>
+  </info>
+</alert>

@@ -30,7 +30,7 @@
   function draw() {
     if (!W) return; const b5 = W.bulletin5, kt = W.forecast24 && W.forecast24.kathmandu, co = W.forecast24 && W.forecast24.country, so = W.station_obs, today = day(Date.now());
     const days = (b5 && b5.days) || [], td = days.find((d) => d.ad === today) || days[0], L = td ? LV[td.level] || LV.green : null;
-    const hz = (d) => (d.level === "green" ? "sun" : pic(T(d.ne, d.en)));
+    const hz = (d) => (d.level === "green" ? "sun" : pic((d.hazard || "") + " " + T(d.ne, d.en)));
     const coming = days.filter((d) => d.ad > today && d.level !== "green");
     const head = !td ? T("आजको मौसम सतर्कता उपलब्ध छैन", "Today's weather alert is not available") : td.level === "green" ? T("आज देशभर मौसम सतर्कता छैन", "No weather alert anywhere in Nepal today") : T(`आज: ${L[1]}`, `Today: ${L[2]}`);
     const sub = !td ? "" : td.level !== "green" ? T(td.ne, td.en) : coming.length ? T(`आउँदा दिनमा: ${coming.map((d) => wd(d.ad)).join(", ")} मा सतर्कता छ।`, `Coming days: an alert on ${coming.map((d) => wd(d.ad)).join(", ")}.`) : T("आउँदा चार दिनमा पनि सतर्कता छैन।", "No alert on the next four days either.");
