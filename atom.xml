@@ -3,12 +3,38 @@
   <id>https://gatialerts.com/atom.xml</id>
   <title>गति (Gati) — relayed CAP 1.2 alerts</title>
   <subtitle>सही सूचना, सही समयमा । / The right alert, right on time. Gati relays and verifies official notices.</subtitle>
-  <updated>2026-12-27T06:41:53+00:00</updated>
+  <updated>2026-12-28T03:31:40+00:00</updated>
   <link href="https://gatialerts.com/atom.xml" rel="self"/>
   <link href="https://gatialerts.com/" rel="alternate"/>
   <author>
     <name>Gati (Niraj Bhusal, maintainer)</name>
   </author>
+  <entry>
+    <id>np.gati.caan-heli-dolakha-bigu-2026-12-27</id>
+    <title>Dolakha, Bigu Rural Municipality-1: Simrik Air 9N-AKD crash confirmed by CAAN; 4 dead, including the pilot</title>
+    <updated>2026-12-28T09:16:22+05:45</updated>
+    <published>2026-12-28T09:16:22+05:45</published>
+    <summary>[Official] Unknown · Civil Aviation Authority of Nepal (Search and Rescue Coordination Centre, Tribhuvan International Airport) · relayed by Gati · expires 2027-01-03T12:22:00+05:45</summary>
+    <link href="https://gatialerts.com/cap/np.gati.caan-heli-dolakha-bigu-2026-12-27.xml" rel="alternate" type="application/cap+xml"/>
+    <link href="https://gatialerts.com/alerts/np.gati.caan-heli-dolakha-bigu-2026-12-27/" rel="related" type="text/html"/>
+    <link href="https://caanepal.gov.np/news/post/press-release-2-tia" rel="via"/>
+    <author>
+      <name>caanepal.gov.np</name>
+    </author>
+  </entry>
+  <entry>
+    <id>np.gati.dhm-5day-bulletin-2026-12-28-0800</id>
+    <title>DHM: orange (be prepared) warning for 7 mountain districts on Poush 13 (28 Dec) and 10 on Poush 14 (29 Dec)</title>
+    <updated>2026-12-28T09:16:22+05:45</updated>
+    <published>2026-12-28T09:16:22+05:45</published>
+    <summary>[Official] Moderate · Department of Hydrology and Meteorology (DHM), Meteorological Forecasting Division · relayed by Gati · expires 2027-01-01T23:59:00+05:45</summary>
+    <link href="https://gatialerts.com/cap/np.gati.dhm-5day-bulletin-2026-12-28-0800.xml" rel="alternate" type="application/cap+xml"/>
+    <link href="https://gatialerts.com/alerts/np.gati.dhm-5day-bulletin-2026-12-28-0800/" rel="related" type="text/html"/>
+    <link href="https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12553" rel="via"/>
+    <author>
+      <name>hydrology.gov.np</name>
+    </author>
+  </entry>
   <entry>
     <id>np.gati.unverified-heli-dolakha-kabhrebhir-2026-12-27</id>
     <title>Dolakha, Kabhrebhir: Simrik Air helicopter crash, unverified</title>
