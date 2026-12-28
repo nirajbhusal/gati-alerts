@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
   <identifier>np.gati.unverified-heli-dolakha-kabhrebhir-2026-12-27</identifier>
-  <sender>nepalpolice.gov.np</sender>
-  <sent>2026-12-27T12:53:00+05:45</sent>
+  <sender>gatialerts.com</sender>
+  <sent>2026-12-27T12:22:00+05:45</sent>
   <status>Actual</status>
   <msgType>Alert</msgType>
-  <source>Nepal Police Headquarters</source>
+  <source>Gati (गति)</source>
   <scope>Public</scope>
-  <note>Relayed by Gati (गति), an independent citizen verification project. Gati does not issue official warnings (Disaster Risk Reduction and Management Act 2074). Original: Nepal Police Headquarters. Source: https://x.com/NepalPoliceHQ/status/2137083305724166397 ; earlier Nepal Police post, 11:34 AM NPT 27 Dec 2026: https://x.com/NepalPoliceHQ/status/2137063275791868037</note>
+  <note>Published by Gati (गति), an independent citizen verification project, as an Unverified item. This is not an official warning (Disaster Risk Reduction and Management Act 2074). The source is Gati itself. No notice from CAAN or Nepal Police had been found when this item was written. It will be replaced by the agency notice when one is issued.</note>
   <info>
     <language>ne-NP</language>
     <category>Transport</category>
@@ -15,24 +15,23 @@
     <responseType>Monitor</responseType>
     <urgency>Past</urgency>
     <severity>Unknown</severity>
-    <certainty>Observed</certainty>
-    <effective>2026-12-27T10:15:00+05:45</effective>
-    <onset>2026-12-27T10:15:00+05:45</onset>
+    <certainty>Unknown</certainty>
+    <effective>2026-12-27T10:35:00+05:45</effective>
+    <onset>2026-12-27T10:35:00+05:45</onset>
     <expires>2027-01-03T12:22:00+05:45</expires>
-    <senderName>नेपाल प्रहरी प्रधान कार्यालय · गति मार्फत प्रसारित</senderName>
-    <headline>दोलखा, लामाबगर: सिम्रिक एयरको हेलिकप्टर दुर्घटना, चारै जनाको मृत्यु</headline>
-    <description>नेपाल प्रहरी, २७ डिसेम्बर २०२६ दिउँसो १२:५३ बजे NPT: दोलखाको बिगु गाउँपालिका-१, छेदछेदस्थित लामाबगरमा सिम्रिक एयरको हेलिकप्टर दुर्घटना हुँदा सवार चारै जनाको मृत्यु भएको छ। २०८३ पुस १२ गते बिहान करिब १०:१५ बजे लामाबगरबाट गौरीशंकर गाउँपालिका-९ स्थित सिप्रिङ हाइड्रोपावरको सामान लिएर जाँदै गरेको हेलिकप्टर दुर्घटना भएको हो। मृत्यु भएका चारै जनाको पहिचान खुलेको छ: पाइलटसहित हाइड्रोपावरका तीन कर्मचारी। दुर्घटनाको खबर बिहान १०:२० बजे जिल्ला प्रहरी कार्यालय दोलखामा प्राप्त भएको थियो। प्रहरी टोली र सशस्त्र प्रहरी घटनास्थलमा खटिएका थिए। प्रहरीको बिहान ११:३४ बजेको सूचनामा दुर्घटना दोलखाको रिकु जंगल नजिक तामाकोशी खोलामा भएको उल्लेख छ।</description>
-    <instruction>घटनास्थलबाट टाढा रहनुहोस्। आपत्कालमा १०० मा फोन गर्नुहोस्।</instruction>
-    <web>https://x.com/NepalPoliceHQ/status/2137083305724166397</web>
-    <contact>Nepal Police · 100 · https://www.nepalpolice.gov.np/</contact>
-    <parameter><valueName>gati:trustLevel</valueName><value>Official</value></parameter>
-    <parameter><valueName>gati:sourceUrl</valueName><value>https://x.com/NepalPoliceHQ/status/2137083305724166397</value></parameter>
-    <parameter><valueName>gati:sourceTime</valueName><value>2026-12-27T12:53:00+05:45</value></parameter>
+    <senderName>गति · पुष्टि नभएको (आधिकारिक सूचना होइन)</senderName>
+    <headline>दोलखा, काभ्रेभीर: सिम्रिक एयरको हेलिकप्टर दुर्घटना, पुष्टि नभएको</headline>
+    <description>पुष्टि नभएको: आइतबार २७ डिसेम्बर २०२६ (पुस १२, २०८३) बिहान करिब १०:३५ बजे NPT मा सिम्रिक एयरको हेलिकप्टर ९एन-एकेडी दोलखाको बिगु गाउँपालिका-१, लामाबगरस्थित काभ्रेभीरमा दुर्घटना भएको छ। सिप्रिङ खोला जलविद्युत् आयोजनाको काममा जाँदा जलविद्युत्को तुइन वा रोपवे केबलमा ठोक्किएर भिरबाट खसेको र आगो लागेको बताइएको छ। हेलिकप्टरमा क्याप्टेन विमल शर्मा सापकोटासहित चार जना सवार थिए। चारै जनाको मृत्यु भएको बताइएको छ। यो आधिकारिक सूचना होइन। क्यान र नेपाल प्रहरीको आधिकारिक पुष्टि पर्खिएको छ। स्रोतको समय, २७ डिसेम्बर २०२६ दिउँसो १२:२२ बजे NPT मा ती निकायका साइटमा यस दुर्घटनाको सूचना भेटिएन। गतिले सूचना फैलाउँछ, जारी गर्दैन।</description>
+    <instruction>घटनास्थल र भिरबाट टाढा रहनुहोस्। क्यान र नेपाल प्रहरीको आधिकारिक पुष्टि पर्खनुहोस्। आपत्कालमा १०० मा फोन गर्नुहोस्।</instruction>
+    <web>https://gatialerts.com/about/#trust</web>
+    <contact>Nepal Police · 100 · CAAN</contact>
+    <parameter><valueName>gati:trustLevel</valueName><value>Unverified</value></parameter>
+    <parameter><valueName>gati:sourceUrl</valueName><value>https://gatialerts.com/about/#trust</value></parameter>
+    <parameter><valueName>gati:sourceTime</valueName><value>2026-12-27T12:22:00+05:45</value></parameter>
     <parameter><valueName>gati:hazard</valueName><value>other</value></parameter>
-    <parameter><valueName>gati:sourceUrl2</valueName><value>https://x.com/NepalPoliceHQ/status/2137063275791868037</value></parameter>
-    <parameter><valueName>gati:summary160</valueName><value>दोलखा लामाबगरमा सिम्रिक एयरको हेलिकप्टर दुर्घटना, सवार चारै जनाको मृत्यु (नेपाल प्रहरी)</value></parameter>
+    <parameter><valueName>gati:summary160</valueName><value>दोलखा काभ्रेभीरमा सिम्रिक एयर ९एन-एकेडी दुर्घटना, पुष्टि नभएको; क्यान र प्रहरीको आधिकारिक सूचना पर्खिएको</value></parameter>
     <area>
-      <areaDesc>दोलखा जिल्ला, बिगु गाउँपालिका-१, लामाबगर</areaDesc>
+      <areaDesc>दोलखा जिल्ला, बिगु गाउँपालिका-१, लामाबगर, काभ्रेभीर</areaDesc>
       <geocode><valueName>NP-DISTRICT</valueName><value>NP0322</value></geocode>
     </area>
   </info>
@@ -43,24 +42,23 @@
     <responseType>Monitor</responseType>
     <urgency>Past</urgency>
     <severity>Unknown</severity>
-    <certainty>Observed</certainty>
-    <effective>2026-12-27T10:15:00+05:45</effective>
-    <onset>2026-12-27T10:15:00+05:45</onset>
+    <certainty>Unknown</certainty>
+    <effective>2026-12-27T10:35:00+05:45</effective>
+    <onset>2026-12-27T10:35:00+05:45</onset>
     <expires>2027-01-03T12:22:00+05:45</expires>
-    <senderName>Nepal Police Headquarters · relayed by Gati</senderName>
-    <headline>Dolakha, Lamabagar: Simrik Air helicopter crash, all four aboard died</headline>
-    <description>Nepal Police, 27 Dec 2026, 12:53 PM NPT: a Simrik Air helicopter crashed at Lamabagar in Bigu Rural Municipality-1, Chhedchhed, Dolakha, and all four people aboard died. At about 10:15 AM on Poush 12, 2083, the helicopter was carrying Sipring hydropower materials from Lamabagar toward Gaurishankar Rural Municipality-9. Police say the identities of the four who died have been released: the pilot and three hydropower employees. The report reached District Police Office Dolakha at 10:20 AM. Police teams and the Armed Police Force were deployed to the scene. Nepal Police's 11:34 AM post said the crash was near Riku forest on the Tamakoshi river in Dolakha.</description>
-    <instruction>Keep away from the crash site. In an emergency, call 100.</instruction>
-    <web>https://x.com/NepalPoliceHQ/status/2137083305724166397</web>
-    <contact>Nepal Police · 100 · https://www.nepalpolice.gov.np/</contact>
-    <parameter><valueName>gati:trustLevel</valueName><value>Official</value></parameter>
-    <parameter><valueName>gati:sourceUrl</valueName><value>https://x.com/NepalPoliceHQ/status/2137083305724166397</value></parameter>
-    <parameter><valueName>gati:sourceTime</valueName><value>2026-12-27T12:53:00+05:45</value></parameter>
+    <senderName>Gati · unverified (not an official notice)</senderName>
+    <headline>Dolakha, Kabhrebhir: Simrik Air helicopter crash, unverified</headline>
+    <description>Unverified: at about 10:35 AM NPT on Sunday 27 December 2026 (Poush 12, 2083), Simrik Air helicopter 9N-AKD crashed at Kabhrebhir in Bigu Rural Municipality-1, Lamabagar, Dolakha district. It is reported to have struck a hydropower tuin or ropeway cable while on work for the Sipring Khola hydropower project, fallen down a slope, and caught fire. Four people were aboard, including Captain Bimal Sharma Sapkota. All four are reported to have died. This is not an official notice. It is awaiting official confirmation from CAAN and Nepal Police. At the source time, 27 Dec 2026, 12:22 PM NPT, no notice of this crash was found on those agencies' sites. Gati relays notices and never issues them.</description>
+    <instruction>Keep away from the crash site and the slope. Wait for official confirmation from CAAN and Nepal Police. In an emergency, call 100.</instruction>
+    <web>https://gatialerts.com/about/#trust</web>
+    <contact>Nepal Police · 100 · CAAN</contact>
+    <parameter><valueName>gati:trustLevel</valueName><value>Unverified</value></parameter>
+    <parameter><valueName>gati:sourceUrl</valueName><value>https://gatialerts.com/about/#trust</value></parameter>
+    <parameter><valueName>gati:sourceTime</valueName><value>2026-12-27T12:22:00+05:45</value></parameter>
     <parameter><valueName>gati:hazard</valueName><value>other</value></parameter>
-    <parameter><valueName>gati:sourceUrl2</valueName><value>https://x.com/NepalPoliceHQ/status/2137063275791868037</value></parameter>
-    <parameter><valueName>gati:summary160</valueName><value>Dolakha, Lamabagar: Simrik Air helicopter crash, all four aboard died (Nepal Police)</value></parameter>
+    <parameter><valueName>gati:summary160</valueName><value>Dolakha Kabhrebhir: Simrik Air 9N-AKD crash, unverified; awaiting CAAN and Nepal Police confirmation</value></parameter>
     <area>
-      <areaDesc>Dolakha district, Bigu Rural Municipality-1, Lamabagar</areaDesc>
+      <areaDesc>Dolakha district, Bigu Rural Municipality-1, Lamabagar, Kabhrebhir</areaDesc>
       <geocode><valueName>NP-DISTRICT</valueName><value>NP0322</value></geocode>
     </area>
   </info>
