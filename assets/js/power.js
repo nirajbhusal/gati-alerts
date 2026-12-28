@@ -234,7 +234,10 @@
     const now = Date.now(), l = (D.notices || []).map((n) => ({ n, v: n })).concat((D.series || []).map((n) => ({ n, v: P.view(n, now), days: true })));
     l.sort((a, b) => (P.state(a.v, now) === "done") - (P.state(b.v, now) === "done") || Date.parse(b.v.start) - Date.parse(a.v.start));
     last = states(now);
-    out.innerHTML = l.length ? l.map((x) => (x.days ? serie(x.n, x.v, now) : notice(x.n, now))).join("") : `<p class="hmnone">${T("अहिले कुनै बिजुली कटौतीको सूचना छैन।", "There is no power cut notice right now.")}</p>`;
+    /* when Gati last looked at the Authority's notice list, and what it found: said above the notices, so that a page
+       of ended notices is not read as a page nobody has looked at */
+    const seen = D.checked && D.checked_note ? `<p class="meta pwseen">${P.icon("clock", 16)}<span>${E(T(D.checked_note.ne, D.checked_note.en))} <a href="${E(D.checked_url || D.source_url)}" target="_blank" rel="noopener">${T("स्रोत", "Source")}</a> · ${T("जाँचेको", "checked")} ${G.npt(D.checked)}</span></p>` : "";
+    out.innerHTML = seen + (l.length ? l.map((x) => (x.days ? serie(x.n, x.v, now) : notice(x.n, now))).join("") : `<p class="hmnone">${T("अहिले कुनै बिजुली कटौतीको सूचना छैन।", "There is no power cut notice right now.")}</p>`);
   }
   const find = (id) => D && ((D.notices || []).find((x) => x.id === id) || (D.series || []).find((x) => x.id === id));
   const relist = (id) => { const n = find(id), box = n && document.getElementById("pwl-" + n.id); if (box) box.innerHTML = n.days ? slist(n, Date.now()) : list(n); return box; };
