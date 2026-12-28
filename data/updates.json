@@ -2,8 +2,8 @@
  "updates": [
   {
    "date": "2026-12-28",
-   "ne": "बिजुली कटौती र सडक सूचना फेरि जाँचियो: नेपाल विद्युत प्राधिकरणको सूचना सूचीमा बिजुली कटौतीको नयाँ सूचना छैन (पुस ४ देखि १२ को सूचनाको समय सकियो), र बिजुली कटौती पृष्ठको माथि अब पछिल्लो पटक जाँचेको समय देखिन्छ। नेपाल प्रहरीको सडक अवरोध सूचना (पुस १३ बिहान ७:०० बजेसम्म) र सडक विभागको NAVIGATE बिहानदेखि फेरिएका छैनन्, त्यसैले सडकको अवस्था उस्तै छ।",
-   "en": "Power cut and road notices checked again: Nepal Electricity Authority's notice list has no new power cut notice (the Poush 4 to 12 notice has ended), and the Power cuts page now shows at its top when the list was last checked. Nepal Police's road-blockage notice (to 7:00 AM Poush 13) and the Department of Roads' NAVIGATE have not changed since the morning, so road statuses are the same."
+   "ne": "बिजुली कटौती र सडक सूचना फेरि जाँचियो: नेपाल विद्युत प्राधिकरणको सूचना सूचीमा बिजुली कटौतीको नयाँ सूचना छैन (पुस ४ देखि १२ को सूचनाको समय सकियो), र बिजुली कटौती पृष्ठको माथि अब पछिल्लो पटक जाँचेको समय देखिन्छ। नेपाल प्रहरीको सडक अवरोध सूचना (पुस १३ बिहान ७:०० बजेसम्म) र सडक विभागको NAVIGATE बिहानदेखि फेरिएका छैनन्, त्यसैले सडकको अवस्था उस्तै छ। साथै, लगनखेल वितरण केन्द्रको पुस २ (डिसेम्बर १७) को एक दिने कटौती सूचना, जुन पहिले छुटेको थियो, अभिलेखका लागि थपियो: ८ फिडर, ठाउँ र समय, र मूल सूचनाको पृष्ठ।",
+   "en": "Power cut and road notices checked again: Nepal Electricity Authority's notice list has no new power cut notice (the Poush 4 to 12 notice has ended), and the Power cuts page now shows at its top when the list was last checked. Nepal Police's road-blockage notice (to 7:00 AM Poush 13) and the Department of Roads' NAVIGATE have not changed since the morning, so road statuses are the same. Also added for the record: the Lagankhel Distribution Centre's one-day notice for Poush 2 (17 December), which had been missed, with its 8 feeders, places and hours and the original page."
   },
   {
    "date": "2026-12-23",
