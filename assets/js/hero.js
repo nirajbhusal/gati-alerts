@@ -103,7 +103,7 @@
     const P = G.power, doc = D && D[4], now = Date.now(), n = P && P.day && doc ? P.current(doc, now) : null; if (!n) return "";
     /* a notice over several days: the chips give its dates and the substations of the day that counts now */
     const sn = n.series ? [] : n.substations_named.map((x) => T(x.ne, x.en)), subs = sn.length > 1 ? sn.slice(0, -1).join(", ") + T(" र ", " and ") + sn[sn.length - 1] : sn.join("");
-    const chips = n.series ? `<span>${P.icon("cal", 16)}${E(P.range(n.series))}</span><span>${P.icon("tower", 16)}${E([...new Set(n.day.rows.map((r) => T(r.substation.ne, r.substation.en)))].join(" · "))}</span>`
+    const chips = n.series ? `<span>${P.icon("cal", 16)}${E(P.range(n.series))}</span><span>${P.icon("tower", 16)}${E([...new Set(n.day.rows.map((r) => (r.substation ? T(r.substation.ne, r.substation.en) : T(r.feeders.ne, r.feeders.en))))].join(" · "))}</span>`
       : `<span>${P.icon("turn", 16)}${T(`प्रत्येक फिडर अधिकतम ${N(n.max_hours_per_feeder)} घण्टा, आलोपालो`, `At most ${n.max_hours_per_feeder} hours per feeder, in rotation`)}</span><span>${P.icon("tower", 16)}${E(T(`${subs} सबस्टेशन`, `${subs} substations`))}</span>`;
     return `<a class="ghpw ${P.state(n, now)}" href="${R}power/#${E(n.id)}">${P.art()}<span class="ghpwt"><span class="ghpwk"><i></i>${T("बिजुली कटौती", "Power cut")} · ${E(T(n.agency.ne, n.agency.en))}</span><b class="ghpwh">${E(T(n.headline.ne, n.headline.en))}</b>
       <span class="ghpws">${E(P.status(n, now))}</span>${P.day(n, now, true)}

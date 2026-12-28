@@ -41,6 +41,7 @@
   P.all = (doc, now) => ((doc && doc.notices) || []).concat(((doc && doc.series) || []).map((s) => P.view(s, now)));
   /* "पुस ४ देखि १२ सम्म" / "Poush 4 to 12 (19 to 27 December)" */
   P.range = (s) => { const a = s.days[0], z = s.days[s.days.length - 1], B = window.BS, am = iso(a.date, "12:00"), zm = iso(z.date, "12:00"), A = np(am), Z = np(zm), one = B && a.bs.m === z.bs.m;
+    if (a === z) return G.lang === "ne" ? P.date(am, true) : `${B ? `${B.ME[a.bs.m - 1]} ${a.bs.d} ` : ""}(${A.getUTCDate()} ${MO[A.getUTCMonth()]})`;
     if (G.lang === "ne") return one ? `${B.MN[a.bs.m - 1]} ${N(a.bs.d)} देखि ${N(z.bs.d)} सम्म` : `${P.date(am, true)} देखि ${P.date(zm, true)} सम्म`;
     return `${one ? `${B.ME[a.bs.m - 1]} ${a.bs.d} to ${z.bs.d} ` : ""}(${A.getUTCDate()}${A.getUTCMonth() === Z.getUTCMonth() ? "" : " " + MO[A.getUTCMonth()]} to ${Z.getUTCDate()} ${MO[Z.getUTCMonth()]})`; };
   P.status = (n, now) => { const st = P.state(n, now), s = Date.parse(n.start), e = Date.parse(n.end);
@@ -180,11 +181,11 @@
   const span = (a, b) => T(`${P.clock(a)} देखि ${P.clock(b)} सम्म`, `${P.clock(a)} to ${P.clock(b)}`);
   const nd = (v) => String(v).replace(/\d/g, (c) => "०१२३४५६७८९"[c]);
   const dkey = (s, d) => `${s.id}:d${d.date}`;
-  const rhit = (r) => !q || [r.substation, r.feeders].concat(r.where).some(hit);
+  const rhit = (r) => !q || [r.substation, r.feeders].concat(r.where).filter(Boolean).some(hit);
   const tense = (w, now) => (now < w[0] ? "soon" : now < w[1] ? "on" : "done");
   function drow(d, r, now) { const w = P.rowWin(d, r), st = tense(w, now);
     return `<li class="pwrow ${st}"><p class="pwrt">${P.icon("clock", 18)}<b>${E(span(w[0], w[1]))}</b><span>${T(`${N(hrs(r.hours))} घण्टा`, `${hrs(r.hours)} hour${r.hours === 1 ? "" : "s"}`)}</span>${st === "on" ? `<em>${T("अहिले लागू", "In force now")}</em>` : ""}</p>
-      <p class="pwrf">${P.icon("tower", 18)}<span>${E(T(r.substation.ne, r.substation.en))} · ${E(T(r.feeders.ne, r.feeders.en))}</span></p>
+      <p class="pwrf">${P.icon("tower", 18)}<span>${r.substation ? E(T(r.substation.ne, r.substation.en)) + " · " : ""}${E(T(r.feeders.ne, r.feeders.en))}</span></p>
       ${r.where.map((x) => `<p class="pwrw${q && hit(x) ? " hit" : ""}">${G.lang === "ne" ? E(x.ne) : `${E(x.en)}<i lang="ne">${E(x.ne)}</i>`}</p>`).join("")}</li>`; }
   function dcard(s, d, now) { const rows = d.rows.filter(rhit); if (!rows.length) return "";
     const key = dkey(s, d), w = P.dayWin(d), st = tense(w, now), today = dayNo(now) === dayNo(w[0]), on = isOpen("d", key), bid = "pwb-" + key.replace(/:/g, "-"), dd = np(iso(d.date, "12:00")), B = window.BS;
@@ -196,24 +197,24 @@
   function slist(s, now) { const cards = s.days.map((d) => dcard(s, d, now)).join(""), k = q ? s.days.reduce((a, d) => a + d.rows.filter(rhit).length, 0) : 0;
     return `${q ? `<p class="pwcount${k ? "" : " none"}" role="status">${k ? T(`मिल्ने ${N(k)} वटा पङ्क्ति देखाइएको`, `${k} matching row${k === 1 ? "" : "s"} shown`) : T("यो नाम सूचनामा भेटिएन। यसको अर्थ हजुरको ठाउँमा बिजुली जाँदैन भन्ने होइन: हरेक पङ्क्तिको अन्त्यमा \"आसपासका क्षेत्रहरू\" पनि भनिएको छ।", "That name is not in the notice. That does not mean your area is unaffected: every row also ends with \"and surrounding areas\".")}</p>` : `<p class="pwtap">${T("कुनै दिनमा थिच्दा त्यस दिनका फिडर, समय र ठाउँ खुल्छन्।", "Tap a day to open its feeders, hours and places.")}</p>`}${cards ? `<ol class="pwdays">${cards}</ol>` : ""}`; }
   /* the notice's own table, as printed: always in Nepali, whatever the page's language */
-  const table = (s) => `<div class="pwtw" tabindex="0"><table class="pwtb" lang="ne"><thead><tr><th>क्र.सं.</th><th>मिति</th><th>सबस्टेसन</th><th>अवरुद्ध हुने फिडर</th><th>विद्युत आपूर्ति अवरुद्ध हुने स्थानहरू</th><th>समय</th></tr></thead><tbody>${s.days.map((d) => d.rows.map((r, i) => `<tr><td>${nd(r.no)}.</td>${i ? "" : `<td class="d" rowspan="${d.rows.length}">${E(d.date_printed)}</td>`}<td>${E(r.substation.ne)}</td><td>${E(r.feeders.ne)}</td><td>${r.where.map((x) => E(x.ne)).join("<br>")}</td><td>${E(r.time_printed)}</td></tr>`).join("")).join("")}</tbody></table></div>`;
+  const table = (s) => { const sub = s.days.some((d) => d.rows.some((r) => r.substation)), dt = s.days.some((d) => d.date_printed); return `<div class="pwtw" tabindex="0"><table class="pwtb" lang="ne"><thead><tr><th>क्र.सं.</th>${dt ? "<th>मिति</th>" : ""}${sub ? "<th>सबस्टेसन</th>" : ""}<th>अवरुद्ध हुने फिडर</th><th>विद्युत आपूर्ति अवरुद्ध हुने स्थानहरू</th><th>समय</th></tr></thead><tbody>${s.days.map((d) => d.rows.map((r, i) => `<tr><td>${nd(r.no)}.</td>${i || !dt ? "" : `<td class="d" rowspan="${d.rows.length}">${E(d.date_printed)}</td>`}${sub ? `<td>${E(r.substation ? r.substation.ne : "")}</td>` : ""}<td>${E(r.feeders.ne)}</td><td>${r.where.map((x) => E(x.ne)).join("<br>")}</td><td>${E(r.time_printed)}</td></tr>`).join("")).join("")}</tbody></table></div>`; };
   function serie(s, v, now) {
     const st = P.state(v, now), d = v.day, w = P.dayWin(d), k = dayNo(w[0]) - dayNo(now), src = `<a href="${E(s.url)}" target="_blank" rel="noopener">${E(T(s.agency.ne, s.agency.en))}</a>`, pub = E(P.date(Date.parse(s.published + "T12:00:00" + G.tzIso), true));
     const when = k === 0 ? T("आजको समय", "Today's hours") : k === 1 ? T("भोलिको समय", "Tomorrow's hours") : T(`${P.date(w[0], true)} को समय`, `Hours on ${P.date(w[0], true)}`);
     if (open.d == null) open.d = st === "done" ? "" : dkey(s, d);
     return `<article class="pwn ${st}" id="${E(s.id)}">
-      ${V ? `<div class="pviz pwans">${V.answer({ tone: st === "done" ? "calm" : "warn", word: P.word(v, now), say: E(P.status(v, now)), sub: E(`${P.range(s)} · ${T("दिनअनुसार फरक ठाउँ र समय", "different places and hours each day")}`), source: E(T(s.agency.ne, s.agency.en)), url: s.url, time: pub })}</div>` : `<p class="pwst ${st}"><i></i>${E(P.status(v, now))}</p>`}
+      ${V ? `<div class="pviz pwans">${V.answer({ tone: st === "done" ? "calm" : "warn", word: P.word(v, now), say: E(P.status(v, now)), sub: E(`${P.range(s)} · ${s.days.length > 1 ? T("दिनअनुसार फरक ठाउँ र समय", "different places and hours each day") : T("फिडरअनुसार फरक समय", "different hours for each feeder")}`), source: E(T(s.agency.ne, s.agency.en)), url: s.url, time: pub })}</div>` : `<p class="pwst ${st}"><i></i>${E(P.status(v, now))}</p>`}
       <section class="card pwcard">
         <header class="pwhd">${P.art()}<div><h2>${E(T(s.headline.ne, s.headline.en))}</h2><p>${E(T(s.agency.ne, s.agency.en))} · ${E(T(s.region.ne, s.region.en))}</p></div><span class="pwchip ${st}"><i></i>${P.word(v, now)}</span></header>
         <p class="pwsrc"><span class="pwtr">${G.trustChip(s.trust)}</span> <span class="meta">${T("स्रोत", "Source")}: ${src} · ${pub}</span></p>
         ${st === "done" ? "" : P.day(v, now)}
-        <div class="pwfacts"><div><span class="pwfi" aria-hidden="true">${P.icon("cal", 22)}</span><p><small>${T("मिति", "Dates")}</small><b>${E(P.range(s))}</b></p></div>
+        <div class="pwfacts"><div><span class="pwfi" aria-hidden="true">${P.icon("cal", 22)}</span><p><small>${s.days.length > 1 ? T("मिति", "Dates") : T("मिति", "Date")}</small><b>${E(P.range(s))}</b></p></div>
           ${st === "done" ? "" : `<div><span class="pwfi" aria-hidden="true">${P.icon("clock", 22)}</span><p><small>${when}</small><b>${E(span(w[0], w[1]))}</b></p></div>`}
           <div><span class="pwfi" aria-hidden="true">${P.icon("info", 22)}</span><p><small>${T("थप जानकारी", "More information")}</small><b>${E(T(s.help.ne, s.help.en))}</b></p></div></div>
         <p class="pwhow">${P.icon("info", 18)}<span>${E(T(`यो कटौती ${s.work.ne}का लागि हो। ${s.early.ne}`, `These cuts are for ${s.work.en}. ${s.early.en}`))}</span></p>
       </section>
       <section class="card pwcard">
-        <header class="pwhd"><span class="pwhi" aria-hidden="true">${P.icon("home", 24)}</span><div><h2>${T("कुन दिन कहाँ बिजुली जान्छ", "Which day, and where")}</h2><p>${T("आफ्नो ठाउँ खोज्नुहोस्, वा दिन छान्नुहोस्।", "Search for your place, or pick a day.")}</p></div></header>
+        <header class="pwhd"><span class="pwhi" aria-hidden="true">${P.icon("home", 24)}</span><div><h2>${s.days.length > 1 ? T("कुन दिन कहाँ बिजुली जान्छ", "Which day, and where") : T("कहाँ, कति बजे", "Where, and at what time")}</h2><p>${s.days.length > 1 ? T("आफ्नो ठाउँ खोज्नुहोस्, वा दिन छान्नुहोस्।", "Search for your place, or pick a day.") : T("आफ्नो ठाउँ खोज्नुहोस्, वा दिनको कार्ड खोल्नुहोस्।", "Search for your place, or open the day's card.")}</p></div></header>
         <label class="pwfind"><span>${T("आफ्नो ठाउँ, फिडर वा सबस्टेसन खोज्नुहोस्", "Find your place, feeder or substation")}</span><span class="pwfbox">${P.icon("find", 20)}<input id="pwq-${E(s.id)}" data-n="${E(s.id)}" type="search" autocomplete="off" value="${E(q)}" placeholder="${T("जस्तै: ठमेल", "e.g. Thamel")}"></span></label>
         <div class="pwlist" id="pwl-${E(s.id)}" data-n="${E(s.id)}">${slist(s, now)}</div>
       </section>
@@ -223,7 +224,7 @@
           <p lang="ne">${E(s.body.ne)}</p>${G.lang === "ne" ? "" : `<p class="pwtrn"><b>In English:</b> ${E(s.body.en)}</p>`}
           <p class="pwttl">${E(T(s.table_title.ne, s.table_title.en))}</p>${table(s)}
           <p lang="ne">${E(s.foot.ne)}</p>${G.lang === "ne" ? "" : `<p class="pwtrn"><b>In English:</b> ${E(s.foot.en)}</p>`}</div></div>
-          ${s.images && s.images.length ? `<figure class="pwpages"><div>${s.images.map((im) => `<a class="pwimg" href="${R}${E(im.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${R}${E(im.src)}" width="${im.w}" height="${im.h}" alt="${E(T(`नेपाल विद्युत प्राधिकरणको सूचना, पृष्ठ ${N(im.page)}`, `Nepal Electricity Authority notice, page ${im.page}`))}"></a>`).join("")}</div><figcaption class="meta">${T(`मूल सूचना, पृष्ठ ${N(1)} देखि ${N(s.images.length)}। ठूलो हेर्न थिच्नुहोस्।`, `The original notice, pages 1 to ${s.images.length}. Tap a page to see it larger.`)}</figcaption></figure>` : ""}</div>
+          ${s.images && s.images.length ? `<figure class="pwpages"><div>${s.images.map((im) => `<a class="pwimg" href="${R}${E(im.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${R}${E(im.src)}" width="${im.w}" height="${im.h}" alt="${E(T(`नेपाल विद्युत प्राधिकरणको सूचना, पृष्ठ ${N(im.page)}`, `Nepal Electricity Authority notice, page ${im.page}`))}"></a>`).join("")}</div><figcaption class="meta">${s.images.length > 1 ? T(`मूल सूचना, पृष्ठ ${N(1)} देखि ${N(s.images.length)}। ठूलो हेर्न थिच्नुहोस्।`, `The original notice, pages 1 to ${s.images.length}. Tap a page to see it larger.`) : T("मूल सूचना। ठूलो हेर्न थिच्नुहोस्।", "The original notice. Tap to see it larger.")}</figcaption></figure>` : ""}</div>
       </section>
     </article>`;
   }
@@ -234,7 +235,10 @@
     const now = Date.now(), l = (D.notices || []).map((n) => ({ n, v: n })).concat((D.series || []).map((n) => ({ n, v: P.view(n, now), days: true })));
     l.sort((a, b) => (P.state(a.v, now) === "done") - (P.state(b.v, now) === "done") || Date.parse(b.v.start) - Date.parse(a.v.start));
     last = states(now);
-    out.innerHTML = l.length ? l.map((x) => (x.days ? serie(x.n, x.v, now) : notice(x.n, now))).join("") : `<p class="hmnone">${T("अहिले कुनै बिजुली कटौतीको सूचना छैन।", "There is no power cut notice right now.")}</p>`;
+    /* when Gati last looked at the Authority's notice list, and what it found: said above the notices, so that a page
+       of ended notices is not read as a page nobody has looked at */
+    const seen = D.checked && D.checked_note ? `<p class="meta pwseen">${P.icon("clock", 16)}<span>${E(T(D.checked_note.ne, D.checked_note.en))} <a href="${E(D.checked_url || D.source_url)}" target="_blank" rel="noopener">${T("स्रोत", "Source")}</a> · ${T("जाँचेको", "checked")} ${G.npt(D.checked)}</span></p>` : "";
+    out.innerHTML = seen + (l.length ? l.map((x) => (x.days ? serie(x.n, x.v, now) : notice(x.n, now))).join("") : `<p class="hmnone">${T("अहिले कुनै बिजुली कटौतीको सूचना छैन।", "There is no power cut notice right now.")}</p>`);
   }
   const find = (id) => D && ((D.notices || []).find((x) => x.id === id) || (D.series || []).find((x) => x.id === id));
   const relist = (id) => { const n = find(id), box = n && document.getElementById("pwl-" + n.id); if (box) box.innerHTML = n.days ? slist(n, Date.now()) : list(n); return box; };

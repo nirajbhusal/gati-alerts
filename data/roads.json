@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-28T09:16:35+05:45",
-  "as_of_ne": "डिसेम्बर २८ (पुस १३), बिहान ९:१६ NPT मा जाँचेको",
-  "as_of_en": "checked 28 Dec (Poush 13), 9:16 AM NPT",
+  "as_of": "2026-12-28T16:31:32+05:45",
+  "as_of_ne": "डिसेम्बर २८ (पुस १३), दिउँसो ४:३१ NPT मा जाँचेको",
+  "as_of_en": "checked 28 Dec (Poush 13), 4:31 PM NPT",
   "rule_en": "Open = not on Nepal Police's nationwide road-blockage notice (official, dated Poush 13 / 28 Dec; title reads to 7:00 AM Poush 13) or its latest highway list (to 7 AM Kartik 15; the Kartik 16 to 24 lists had not been published when checked). Where sources conflict: grey dashed = not confirmed.",
   "rule_ne": "खुला = नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १३ को मिति; शीर्षकमा पुस १३ बिहान ७:०० बजेसम्म, आधिकारिक) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म; जाँच गर्दा कात्तिक १६ देखि २४ सम्मको सूची आएको थिएन) मा यो मार्ग छैन। स्रोत बाझिएमा खैरो टुटेको रेखा = स्थिति पुष्टि भएन।",
   "geometry_note_en": "Road lines follow the real roads, from OpenStreetMap road data (simplified).",
