@@ -1,6 +1,11 @@
 {
  "updates": [
   {
+   "date": "2026-12-23",
+   "ne": "मौसम सतर्कताको भाषा र कार्ड: ५ दिने बुलेटिनका शीर्षक, दिनका विवरण र क्षेत्रको पङ्क्तिबाट नक्साका रङका शब्द (\"हरियो\", \"पहेँलो (अद्यावधिक रहनुहोस्)\") हटाइए; अब \"मौसम सतर्कता छैन\" र \"मौसम खराब हुन सक्छ\" जस्ता सादा शब्द देखिन्छन्, र रङ डिजाइनले (चिप, कार्डको किनार, नक्सा) देखाउँछ। जिल्ला, मिति र कुहिरो वा हिमपात जस्ता शब्द उस्तै छन्। मौसम र हावा पृष्ठका पाँच दिनका कार्ड अब थिच्न मिल्छ: कुनै दिन थिच्दा त्यस दिनको विवरण कार्डमुनि खुल्छ।",
+   "en": "Weather alert wording and cards: the map colour words (\"green\", \"yellow (be updated)\") are gone from the 5-day bulletin's headlines, day lines and area line; pages now say it in plain words such as \"no weather alert\" and \"bad weather possible\", and the colour is shown by the design (chip, card edge, map). Districts, dates and words such as fog or snow are unchanged. The five day cards on the Weather and air page can now be tapped: a tap on a day opens that day's details under the cards."
+  },
+  {
    "date": "2026-12-21",
    "ne": "बिजुली कटौती (power/): नेपाल विद्युत प्राधिकरणको नयाँ सूचना थपियो। रत्नपार्क वितरण केन्द्रका क्षेत्रमा पुस ४ देखि १२ सम्म दिनअनुसार बिजुली बन्द हुने तालिका: कुन दिन, कति बजे, कुन फिडर र कुन ठाउँ। आफ्नो ठाउँ खोज्न मिल्छ, र सूचनाको पूरा पाठ र तालिका पनि छ।",
    "en": "Power cuts (power/): a new Nepal Electricity Authority notice was added. It is the day by day schedule of shutdowns in the Ratnapark Distribution Centre's area from Poush 4 to 12: which day, what hours, which feeder and which places. You can search for your place, and the notice's full text and table are there too."
