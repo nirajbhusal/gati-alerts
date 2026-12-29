@@ -28,6 +28,12 @@ test("an open road reads open; closed and blocked both read closed", async () =>
     assert.match((await first(e, "Which roads are closed right now?")).headline, /closed in 1 place\b/);
   }
 });
+test("one closed stretch written on several roads is one place, said once", async () => {
+  const c = { status: "blocked", note_en: "Closed on part of the route: Dhulikhel to Khawa, to all vehicles until Poush 25 (9 Jan 2027).", note_ne: "मार्गको केही भाग बन्द: धुलिखेल–खावा खण्ड, पुस २५ (९ जनवरी २०२७) सम्म।" };
+  const e = eng({ "data/roads.json": roads({ araniko: c, "hq-charikot": c, "hq-chautara": c }), "data/alerts.json": none });
+  const A = await first(e, "Which roads are closed right now?"); assert.match(A.headline, /closed in 1 place\b/); assert.match(A.points[0].text, /Kodari.*Charikot.*Chautara.*Dhulikhel to Khawa/);
+  for (const q of ["Is Dhulikhel to Charikot open?", "Kathmandu to Chautara road", "Is Kathmandu to Kodari open?"]) { const B = await first(e, q); assert.equal(B.status, "alert", q); assert.equal(B.points.filter((p) => /Dhulikhel to Khawa/.test(p.text)).length, 1, q); }
+});
 test("a summary note keeps the notice's second closed section and later limits", async () => {
   const note_en = "Closed on part of the route: Kagbeni to Muktinath, by snowfall. Nepal Police's notice says that the Kagbeni–Muktinath road section was fully blocked, and the Jomsom–Korala road section at Samar, ward 3 of the same rural municipality, was also fully blocked.";
   const note_ne = "मार्गको केही भाग बन्द: कागबेनी–मुक्तिनाथ खण्ड, हिमपातका कारण। नेपाल प्रहरीको सूचना अनुसार कागबेनी–मुक्तिनाथ सडक खण्ड पूर्ण रूपमा अवरुद्ध भएको छ, र ऐ. वडा नं. ३ समरस्थित जोमसोम–कोरला सडक खण्ड पनि पूर्ण रूपमा अवरुद्ध भएको छ।";

@@ -2,7 +2,7 @@
   "as_of": "2026-12-29T09:21:50+05:45",
   "as_of_ne": "डिसेम्बर २९ (पुस १४), बिहान ९:२१ NPT मा जाँचेको",
   "as_of_en": "checked 29 Dec (Poush 14), 9:21 AM NPT",
-  "status_values": "routes[].status is one of: open, oneway, blocked, none. Write a closed or part-closed road as \"blocked\", never \"closed\": the pages count and warn only on \"blocked\". For a part closure start note_en with \"Closed on part of the route: <section>.\" and note_ne with \"मार्गको केही भाग बन्द: <खण्ड>।\" as a short first sentence; the pages show it.",
+  "status_values": "routes[].status is one of: open, oneway, blocked, none. Write a closed or part-closed road as \"blocked\", never \"closed\": the pages count and warn only on \"blocked\". For a part closure start note_en with \"Closed on part of the route: <section>.\" and note_ne with \"मार्गको केही भाग बन्द: <खण्ड>।\" as a short first sentence; the pages show it. A closed stretch that other roads also use is listed in data/road-shared.json: keep the roads named there closed while that stretch is.",
   "rule_en": "Open = not on Nepal Police's nationwide road-blockage notice (official, dated Poush 14 / 29 Dec; title reads to 9:00 AM Poush 14) or its latest highway list (to 7 AM Kartik 15; the Kartik 16 to 24 lists had not been published when checked). Where sources conflict: grey dashed = not confirmed.",
   "rule_ne": "खुला = नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १४ को मिति; शीर्षकमा पुस १४ बिहान ९:०० बजेसम्म, आधिकारिक) र पछिल्लो राजमार्ग सूची (कात्तिक १५ बिहान ७ बजेसम्म; जाँच गर्दा कात्तिक १६ देखि २४ सम्मको सूची आएको थिएन) मा यो मार्ग छैन। स्रोत बाझिएमा खैरो टुटेको रेखा = स्थिति पुष्टि भएन।",
   "geometry_note_en": "Road lines follow the real roads, from OpenStreetMap road data (simplified).",
@@ -1147,8 +1147,8 @@
       ],
       "name_ne": "काठमाडौँ–कोदारी (अरनिको)",
       "name_en": "Kathmandu–Kodari (Araniko)",
-      "note_ne": "मार्गको केही भाग बन्द: धुलिखेल–खावा खण्ड (पकुचादेखि खावासम्म), पुस १८ (२ जनवरी २०२७) सम्म सबै सवारीलाई। नेपाल प्रहरीको सूचना (पुस १४ को मिति; शीर्षकमा पुस १४ बिहान ९:०० बजेसम्म) अनुसार धुलिखेल–खावा सडकखण्ड कालोपत्रे/CTB गर्ने कार्यका लागि अरनिको राजमार्गको धुलिखेल–खावा सडकखण्डको पकुचा देखि खावा सम्मको भाग पुस ६ देखि पुस १८ (२१ डिसेम्बर २०२६ देखि २ जनवरी २०२७) सम्म सबै प्रकारका सवारी साधनलाई र पुस १९ देखि पुस २५ (३ देखि ९ जनवरी २०२७) सम्म हलुका सवारी साधन तथा स्कुल बस बाहेकका सवारी साधनलाई बन्द गरिएको छ; वैकल्पिक सडकमार्ग प्रयोग गर्न अनुरोध गरिएको छ। स्रोत: https://www.nepalpolice.gov.np/notices/1141/। कोदारी–जिरोकिलो पहिरोबारे मिति नखुलेको एउटा समाचार पहिले देखिएको थियो; कुनै आधिकारिक स्रोतले पुष्टि गरेको छैन। यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-      "note_en": "Closed on part of the route: Dhulikhel to Khawa (from Pakucha to Khawa), to all vehicles until Poush 18 (2 January 2027). Nepal Police's notice (dated Poush 14 / 29 Dec; title reads to 9:00 AM Poush 14) says that, for blacktopping/CTB work on the Dhulikhel–Khawa road section, the part of the Araniko Highway's Dhulikhel–Khawa section from Pakucha to Khawa is closed to all vehicles from Poush 6 to Poush 18 (21 Dec 2026 to 2 Jan 2027), and from Poush 19 to Poush 25 (3 to 9 Jan 2027) to all vehicles except light vehicles and school buses; it asks drivers to use an alternative road. Source: https://www.nepalpolice.gov.np/notices/1141/. One earlier, undated news report mentioned landslides at Kodari and Jirokilo; no official source has confirmed it. Check with local police (100) before travelling.",
+      "note_ne": "मार्गको केही भाग बन्द: धुलिखेल–खावा खण्ड, पुस १८ (२ जनवरी २०२७) सम्म सबै सवारीलाई, त्यसपछि पुस २५ (९ जनवरी २०२७) सम्म हलुका सवारी र स्कुल बसबाहेक सबैलाई। नेपाल प्रहरीको सूचना (पुस १४ को मिति; शीर्षकमा पुस १४ बिहान ९:०० बजेसम्म) अनुसार धुलिखेल–खावा सडकखण्ड कालोपत्रे/CTB गर्ने कार्यका लागि अरनिको राजमार्गको धुलिखेल–खावा सडकखण्डको पकुचा देखि खावा सम्मको भाग पुस ६ देखि पुस १८ (२१ डिसेम्बर २०२६ देखि २ जनवरी २०२७) सम्म सबै प्रकारका सवारी साधनलाई र पुस १९ देखि पुस २५ (३ देखि ९ जनवरी २०२७) सम्म हलुका सवारी साधन तथा स्कुल बस बाहेकका सवारी साधनलाई बन्द गरिएको छ; वैकल्पिक सडकमार्ग प्रयोग गर्न अनुरोध गरिएको छ। स्रोत: https://www.nepalpolice.gov.np/notices/1141/। कोदारी–जिरोकिलो पहिरोबारे मिति नखुलेको एउटा समाचार पहिले देखिएको थियो; कुनै आधिकारिक स्रोतले पुष्टि गरेको छैन। यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+      "note_en": "Closed on part of the route: Dhulikhel to Khawa, to all vehicles until Poush 18 (2 Jan), then to all except light vehicles and school buses until Poush 25 (9 Jan 2027). Nepal Police's notice (dated Poush 14 / 29 Dec; title reads to 9:00 AM Poush 14) says that, for blacktopping/CTB work on the Dhulikhel–Khawa road section, the part of the Araniko Highway's Dhulikhel–Khawa section from Pakucha to Khawa is closed to all vehicles from Poush 6 to Poush 18 (21 Dec 2026 to 2 Jan 2027), and from Poush 19 to Poush 25 (3 to 9 Jan 2027) to all vehicles except light vehicles and school buses; it asks drivers to use an alternative road. Source: https://www.nepalpolice.gov.np/notices/1141/. One earlier, undated news report mentioned landslides at Kodari and Jirokilo; no official source has confirmed it. Check with local police (100) before travelling.",
       "sources": [
         "pol"
       ],
@@ -2195,7 +2195,7 @@
     },
     {
       "id": "hq-charikot",
-      "status": "open",
+      "status": "blocked",
       "segs": [
         [
           "dhulikhel",
@@ -2204,8 +2204,8 @@
       ],
       "name_ne": "धुलिखेल (काभ्रे)–चरिकोट (दोलखा) सडक",
       "name_en": "Dhulikhel (Kavre)–Charikot (Dolakha) road",
-      "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १४ को मिति; शीर्षकमा पुस १४ बिहान ९:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-      "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 14 / 29 Dec; title reads to 9:00 AM Poush 14). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+      "note_ne": "मार्गको केही भाग बन्द: धुलिखेल–खावा खण्ड, पुस १८ (२ जनवरी २०२७) सम्म सबै सवारीलाई, त्यसपछि पुस २५ (९ जनवरी २०२७) सम्म हलुका सवारी र स्कुल बसबाहेक सबैलाई। नेपाल प्रहरीको सूचनाले कालोपत्रे/CTB गर्ने कार्यका लागि अरनिको राजमार्गको पकुचादेखि खावासम्मको यो खण्ड बन्द गरेको हो। सूचनामा यो सडकको नाम छैन; गतिको नक्सामा यो सडक त्यही खण्ड भएर जान्छ। स्रोत: https://www.nepalpolice.gov.np/notices/1141/। बाँकी सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+      "note_en": "Closed on part of the route: Dhulikhel to Khawa, to all vehicles until Poush 18 (2 Jan), then to all except light vehicles and school buses until Poush 25 (9 Jan 2027). Nepal Police's notice closes this stretch of the Araniko Highway, from Pakucha to Khawa, for blacktopping/CTB work. The notice does not name this road; on Gati's map this road uses the same stretch. Source: https://www.nepalpolice.gov.np/notices/1141/. Gati has no separate official report for the rest of this road, so check with local police (100) before travelling.",
       "sources": [
         "pol",
         "dor"
@@ -2217,7 +2217,7 @@
     },
     {
       "id": "hq-chautara",
-      "status": "open",
+      "status": "blocked",
       "segs": [
         [
           "dhulikhel",
@@ -2226,8 +2226,8 @@
       ],
       "name_ne": "धुलिखेल (काभ्रे)–चौतारा (सिन्धुपाल्चोक) सडक",
       "name_en": "Dhulikhel (Kavre)–Chautara (Sindhupalchok) road",
-      "note_ne": "खुला: नेपाल प्रहरीको देशभरको सडक अवरोध सूचना (पुस १४ को मिति; शीर्षकमा पुस १४ बिहान ९:०० बजेसम्म) मा यो मार्ग छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
-      "note_en": "Open: not on Nepal Police's nationwide road-blockage notice (dated Poush 14 / 29 Dec; title reads to 9:00 AM Poush 14). Gati has no separate official report for this road, so check with local police (100) before travelling.",
+      "note_ne": "मार्गको केही भाग बन्द: धुलिखेल–खावा खण्ड, पुस १८ (२ जनवरी २०२७) सम्म सबै सवारीलाई, त्यसपछि पुस २५ (९ जनवरी २०२७) सम्म हलुका सवारी र स्कुल बसबाहेक सबैलाई। नेपाल प्रहरीको सूचनाले कालोपत्रे/CTB गर्ने कार्यका लागि अरनिको राजमार्गको पकुचादेखि खावासम्मको यो खण्ड बन्द गरेको हो। सूचनामा यो सडकको नाम छैन; गतिको नक्सामा यो सडक त्यही खण्ड भएर जान्छ। स्रोत: https://www.nepalpolice.gov.np/notices/1141/। बाँकी सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+      "note_en": "Closed on part of the route: Dhulikhel to Khawa, to all vehicles until Poush 18 (2 Jan), then to all except light vehicles and school buses until Poush 25 (9 Jan 2027). Nepal Police's notice closes this stretch of the Araniko Highway, from Pakucha to Khawa, for blacktopping/CTB work. The notice does not name this road; on Gati's map this road uses the same stretch. Source: https://www.nepalpolice.gov.np/notices/1141/. Gati has no separate official report for the rest of this road, so check with local police (100) before travelling.",
       "sources": [
         "pol",
         "dor"

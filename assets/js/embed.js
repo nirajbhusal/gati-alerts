@@ -111,9 +111,12 @@
   $("disc").textContent = T("आधिकारिक स्रोतबाट", "From official sources");
   const get = (p) => fetch("../data/" + p).then((r) => { if (!r.ok) throw new Error(p + " " + r.status); return r.json(); }), soft = (p) => get(p).catch(() => null);
   const cards = show !== "alerts";
-  Promise.all([get("alerts.json"), get("districts.json"), soft("weather.json"), cards ? soft("roads.json") : null, cards ? soft("traffic.json") : null]).then(([data, D, WX, RD, TF]) => {
+  Promise.all([get("alerts.json"), get("districts.json"), soft("weather.json"), cards ? soft("roads.json") : null, cards ? soft("traffic.json") : null, cards ? soft("road-shared.json") : null]).then(([data, D, WX, RD, TF, RS]) => {
     /* a road marked "closed" counts as blocked, as on the site (G.roadStatus in common.js) */
     if (RD && RD.routes) RD.routes.forEach((r) => { if (/^(closed|shut|block)$/i.test(r.status)) r.status = "blocked"; });
+    /* roads that share another road's closed stretch are closed while that one is (G.roadShare in common.js) */
+    if (RD && RD.routes && RS) (RS.closures || []).forEach((c) => { const by = (id) => RD.routes.find((r) => r.id === id), src = by(c.road), on = src && src.status === "blocked" && (src.note_en || "").includes(c.names) && Date.now() <= [...(src.note_en || "").matchAll(/\b(\d{1,2} [JFMASOND][a-z]{2})[a-z]* (\d{4})/g)].reduce((m, x) => Math.max(m, Date.parse(`${x[1]} ${x[2]} 23:59:59 GMT+0545`) || 0), Date.parse(c.until));
+      c.also.map(by).forEach((r) => { if (r && on && r.status === "open") r.status = "blocked"; else if (r && !on && r.status === "blocked" && [c.part_en, c.later_en].some((x) => (r.note_en || "").startsWith(x))) r.status = "open"; }); });
     const dq = q.get("district"), d = dq && D.find((x) => x.id === dq || x.code === dq), where = d ? esc(T(d.ne, d.en)) : "";
     $("dn").innerHTML = svg(IC.pin, 15) + `<b>${where || T("सबै नेपाल", "All Nepal")}</b>`;
     if (d) $("badge").href = site + "old/?district=" + d.id;

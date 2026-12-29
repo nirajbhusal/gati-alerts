@@ -154,7 +154,9 @@
       RD.routes.filter((c) => st(c) === "closed" && !ids.has(c.id)).forEach((c) => { const sh = (X.A.shared || {})[c.id] || {}, at = (X.A.at || {})[c.id] || {}, L = nl(lead(c, "en")), ends = Object.entries(at).filter(([n]) => X.nodes[n] && L.includes(nl(X.nodes[n].en.replace(/\s*\(.*/, "")))).map((x) => x[1]).filter((k) => k > 3);
         const first = c.segs[0][0], start0 = ends.length ? Math.min(...ends) : null; let how = null;
         routes.forEach((r) => { const s = sh[r.id]; if (!s) return; if (start0 === null) how = "ahead"; else if (s[1] > start0 + 3) how = "ahead"; else if (s[1] >= start0 - 3 && how !== "ahead") how = "edge"; }); void first; if (how) out.push({ c, how }); });
-      return out;
+      /* the same closed stretch can be written on several roads (data/road-shared.json): say it once */
+      const said = new Set(routes.filter((r) => st(r) === "closed").map((r) => lead(r, "en")));
+      return out.filter(({ c }) => { const k = lead(c, "en"); return !said.has(k) && said.add(k); });
     }
     /* Closures the police list that are on no route of the road map (a village road, a corridor section): the newest notice
        for the place, kept while the road file's own notes still name it. */
@@ -188,7 +190,7 @@
         if (b) { const s = end(a.p), t = end(b.p); if (s && t && s !== t) { const P = path(RD, X, s, t);
             if (P) { const nn = (k) => plain(X.nodes[k][l]).replace(/\s*\(.*/, ""), far = [a, b].filter((z) => !z.p.n), what = T(`${nn(s)}–${nn(t)} सडक`, `the ${nn(s)}–${nn(t)} road`), sh = sharedClosures(RD, X, P.routes); let w = tell(P.routes);
               sh.forEach(({ c, how }) => { const t0 = lead(c, l); if (how === "ahead") { w = Math.max(w, 3); A.add(T(`यो बाटो ${rname(c, l)} भएर जान्छ, जसको केही भाग बन्द छ: `, `This way runs along ${rname(c, l)}, which has a closed part: `) + t0, roadSrc(A, RD, c, t0)); } });
-              verdict(w, what, P.routes); const here = RD.routes.filter((c) => st(c) === "closed" && !P.routes.includes(c) && !sh.some((x) => x.c === c) && c.segs.some((g) => g.some((n) => b.p.d.includes((X.A.node || {})[n]))));
+              verdict(w, what, P.routes); const here = RD.routes.filter((c) => st(c) === "closed" && !P.routes.includes(c) && ![...P.routes.filter((x) => st(x) === "closed"), ...sh.map((x) => x.c)].some((x) => x === c || lead(x, "en") === lead(c, "en")) && c.segs.some((g) => g.some((n) => b.p.d.includes((X.A.node || {})[n]))));
               here.forEach((c) => { const t0 = lead(c, l); A.add(T("यही जिल्लामा बन्द: ", "Closed in the same district: ") + `${rname(c, l)}: ${t0}`, roadSrc(A, RD, c, t0)); A.points.unshift(A.points.pop()); if (A.status === "clear") A.status = "caution"; });
               sh.filter((x) => x.how === "edge" && (X.A.at[x.c.id] || {})[t] !== undefined).forEach(({ c }) => { const t0 = lead(c, l); A.add(T("यही बाटोमा अगाडि: ", "Further along the same road: ") + t0, roadSrc(A, RD, c, t0)); });
               if (P.routes.length > 1 || assumed) A.add((assumed ? T("काठमाडौँबाट जाने बाटो: ", "The way from Kathmandu: ") : T("बाटो: ", "The way: ")) + P.routes.map((r) => rname(r, l).replace(/\s*\(.*?\)/g, "").replace(/ (?:road|सडक)$/, "")).join(", ") + T(` (करिब ${num(l, P.km)} कि.मि.)।`, ` (about ${P.km} km).`));
@@ -202,9 +204,9 @@
       /* the whole country */
       const cl = RD.routes.filter((r) => st(r) === "closed"), ow = RD.routes.filter((r) => st(r) === "oneway"), tm = RD.routes.filter((r) => st(r) === "open" && timed(r, l, RD.as_of).length), ex = await offMap(RD, l, null, X), src = cl[0] || RD.routes[0];
       const miss = R.cue.length ? R.cue : R.left; if (miss.length) A.notCovered = unknown(l, miss);
-      const n = cl.length + ex.length; A.status = n ? "alert" : ow.length || tm.length ? "caution" : "clear";
+      const spots = [...cl.reduce((m, r) => m.set(lead(r, "en"), [...(m.get(lead(r, "en")) || []), r]), new Map()).values()], n = spots.length + ex.length; /* roads that share one closed stretch are one place */ A.status = n ? "alert" : ow.length || tm.length ? "caution" : "clear";
       A.headline = n ? T(`${num(l, n)} ठाउँमा सडक बन्द छ।`, `Roads are closed in ${n} place${n === 1 ? "" : "s"}.`) : ow.length || tm.length ? T("पूरै बन्द मुख्य सडक छैन, तर केही खण्डमा रोक छ।", "No main road is fully closed, but some sections have limits.") : T("गतिको विवरणमा कुनै मुख्य सडक बन्द छैन।", "No main road is closed in Gati's data.");
-      cl.forEach((r) => { const t = lead(r, l); A.add(`${rname(r, l)}: ${t}`, roadSrc(A, RD, r, t)); A.points[A.points.length - 1].head = rname(r, l); }); /* head: what a short list shows, the rest one tap away */ ex.forEach((e) => A.add(e.text, A.src(T("नेपाल प्रहरी", "Nepal Police"), e.url, RD.as_of)));
+      spots.forEach((rs) => { const r = rs[0], t = lead(r, l), who = list(l, rs.map((x) => rname(x, l))); A.add(`${who}: ${t}`, roadSrc(A, RD, r, t)); A.points[A.points.length - 1].head = who; }); /* head: what a short list shows, the rest one tap away */ ex.forEach((e) => A.add(e.text, A.src(T("नेपाल प्रहरी", "Nepal Police"), e.url, RD.as_of)));
       if (tm.length) A.add(T("दिनको केही समय बन्द हुने: ", "Closed at set hours each day: ") + list(l, tm.map((r) => rname(r, l))) + T("।", "."), roadSrc(A, RD, src)); if (ow.length) A.add(T("आंशिक खुला: ", "Partly open: ") + list(l, ow.map((r) => rname(r, l))) + T("।", "."), roadSrc(A, RD, ow[0]));
       A.follow = [["काठमाडौँ–पोखरा सडक खुला छ?", "Is Kathmandu–Pokhara open?"], ["काठमाडौँ–नारायणघाट सडक खुला छ?", "Is Kathmandu–Narayanghat open?"]]; aged(A, RD.as_of); return A;
     }

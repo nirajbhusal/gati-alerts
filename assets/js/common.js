@@ -667,7 +667,19 @@
   const ROADSAME = { open: "open", oneway: "oneway", blocked: "blocked", none: "none", night: "night", closed: "blocked", block: "blocked", shut: "blocked", "one-way": "oneway", partial: "oneway" };
   G.roadStatus = (s) => { const k = String(s == null ? "" : s).trim().toLowerCase(); return Object.prototype.hasOwnProperty.call(ROADSAME, k) ? ROADSAME[k] : "none"; };
   const rdFile = (p, d) => { if (p === "data/roads.json" && d && Array.isArray(d.routes)) d.routes.forEach((r) => { r.status = G.roadStatus(r.status); }); return d; };
-  const rawJson = (p) => rawText(p).then((s) => rdFile(p, wxFile(p, JSON.parse(s))));
+  /* data/road-shared.json: a closed stretch that several roads use, when the police notice names only one of them. The roads
+     under "also" follow the named road: closed while it is closed there, open again when that ends. The daily update writes
+     them as open, since the notice does not name them, so this runs on every read. scripts/road_status.py does the same. */
+  G.roadShare = (d, S, now) => { const t = now || Date.now(), by = {}; if (!d || !Array.isArray(d.routes) || !S || !Array.isArray(S.closures)) return d; d.routes.forEach((r) => { by[r.id] = r; });
+    S.closures.forEach((c) => { const src = by[c.road] || {}, note = src.note_en || "", named = note.includes(c.names), until = Date.parse(c.until); let end = until;
+      if (named) for (const m of note.matchAll(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (\d{4})/g)) end = Math.max(end, Date.UTC(+m[3], "JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(m[2]) / 3, +m[1] + 1) - 20700e3 - 1e3);
+      const st = G.roadStatus(src.status), on = (st === "blocked" || st === "oneway") && named && t <= end, k = end > until ? "later_" : "part_";
+      c.also.forEach((id) => { const r = by[id]; if (!r) return; const mine = [c.part_en, c.later_en].some((x) => (r.note_en || "").startsWith(x)), s = G.roadStatus(r.status);
+        if (on && (s === "open" || s === "none" || mine)) { r.status = st; r.note_ne = c[k + "ne"] + " " + c.rest_ne; r.note_en = c[k + "en"] + " " + c.rest_en; }
+        else if (!on && mine) { r.status = "open"; r.note_ne = c.open_ne; r.note_en = c.open_en; } }); });
+    return d; };
+  const rawJson = (p) => p !== "data/roads.json" ? rawText(p).then((s) => wxFile(p, JSON.parse(s)))
+    : Promise.all([rawText(p), rawText("data/road-shared.json").then(JSON.parse).catch(() => null)]).then(([s, S]) => G.roadShare(rdFile(p, JSON.parse(s)), S));
   G.rawJson = rawJson;   /* the file as published, without the road overlay G.json adds to roads.json */
   /* DoR NAVIGATE overlay: data/navigate.json "routes" (resolved by scripts/fetch_navigate.py: newer report wins,
      disagreement in the same window = not confirmed with both sources) is applied on top of data/roads.json. */

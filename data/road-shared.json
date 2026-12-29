@@ -1,0 +1,22 @@
+{
+ "note": "A closed stretch that more than one road in roads.json uses. The police notice names one road; while that road stays closed there, the roads under \"also\" show the same closure, and they go back to open when it ends (the date in \"until\", a later date in that road's own note, or that road no longer closed). Read by assets/js/common.js, assets/js/embed.js and scripts/road_status.py. Take an entry out once it has ended.",
+ "closures": [
+  {
+   "road": "araniko",
+   "names": "Khawa",
+   "until": "2027-01-09T23:59:59+05:45",
+   "also": [
+    "hq-charikot",
+    "hq-chautara"
+   ],
+   "part_en": "Closed on part of the route: Dhulikhel to Khawa, to all vehicles until Poush 18 (2 Jan), then to all except light vehicles and school buses until Poush 25 (9 Jan 2027).",
+   "part_ne": "मार्गको केही भाग बन्द: धुलिखेल–खावा खण्ड, पुस १८ (२ जनवरी २०२७) सम्म सबै सवारीलाई, त्यसपछि पुस २५ (९ जनवरी २०२७) सम्म हलुका सवारी र स्कुल बसबाहेक सबैलाई।",
+   "later_en": "Closed on part of the route: Dhulikhel to Khawa, as on the Kathmandu–Kodari road.",
+   "later_ne": "मार्गको केही भाग बन्द: धुलिखेल–खावा खण्ड, काठमाडौँ–कोदारी सडकमा जस्तै।",
+   "rest_en": "Nepal Police's notice closes this stretch of the Araniko Highway, from Pakucha to Khawa, for blacktopping/CTB work. The notice does not name this road; on Gati's map this road uses the same stretch. Source: https://www.nepalpolice.gov.np/notices/1141/. Gati has no separate official report for the rest of this road, so check with local police (100) before travelling.",
+   "rest_ne": "नेपाल प्रहरीको सूचनाले कालोपत्रे/CTB गर्ने कार्यका लागि अरनिको राजमार्गको पकुचादेखि खावासम्मको यो खण्ड बन्द गरेको हो। सूचनामा यो सडकको नाम छैन; गतिको नक्सामा यो सडक त्यही खण्ड भएर जान्छ। स्रोत: https://www.nepalpolice.gov.np/notices/1141/। बाँकी सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।",
+   "open_en": "Open: the closed stretch from Dhulikhel to Khawa is no longer in force. Gati has no separate official report for this road, so check with local police (100) before travelling.",
+   "open_ne": "खुला: धुलिखेल–खावा खण्डको बन्द अब लागू छैन। यस सडकबारे गतिसँग छुट्टै आधिकारिक विवरण छैन, त्यसैले यात्राअघि स्थानीय प्रहरी (१००) मा बुझ्नुहोस्।"
+  }
+ ]
+}
