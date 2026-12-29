@@ -69,6 +69,7 @@ main .sec{margin-bottom:-1px}
 .tl{display:block;font-size:11px;font-weight:600;color:var(--slate);line-height:1.3}
 .tile b{display:block;font-size:14px;line-height:1.3;margin-top:1px}
 .ts{display:block;font-size:12px;line-height:1.35;color:var(--slate);margin-top:1px}
+.rw{display:block;margin-top:2px}
 .tf{display:block;font-size:10.5px;color:var(--slate);opacity:.85;margin-top:3px}
 /* five days */
 .calm{display:flex;gap:9px;align-items:flex-start;margin-top:6px;padding:9px 11px;border-radius:16px;background:var(--g3);border:1px solid var(--gb);box-shadow:var(--hi)}

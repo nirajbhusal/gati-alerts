@@ -73,15 +73,19 @@
         + (local.length > 4 || nation.length > 2 ? `<p class="more"><a ${out("alerts/")}>${T("सबै सूचना हेर्नुहोस्", "See all alerts")} →</a></p>` : ""); }
     /* today's cards */
     const tiles = [];
-    if (RD && RD.as_of && RD.routes) { const old = stale(RD.as_of), blocked = RD.routes.filter((r) => r.status === "blocked").length, oneway = RD.routes.filter((r) => r.status === "oneway").length;
-      const nm = (r) => esc(String(T(r.name_ne, r.name_en) || "").split(":")[0]), hit = RD.routes.filter((r) => r.status === (blocked ? "blocked" : "oneway"));
-      tiles.push(["roads", blocked ? "bad" : oneway ? "warn" : old ? "mute" : "ok", "roads/", T("राजमार्ग", "Highways"),
-        blocked ? T(`${N(blocked)} सडक बन्द`, `${blocked} road${blocked === 1 ? "" : "s"} closed`) : oneway ? T(`${N(oneway)} खण्ड एकतर्फी`, `${oneway} section${oneway === 1 ? "" : "s"} one-way`) : old ? T("जाँच्दा मुख्य सडक बन्द थिएन", "No main road was closed when checked") : T("मुख्य सडक बन्द छैन", "No main road closed"),
-        hit.slice(0, 2).map(nm).join(", ") + (hit.length > 2 ? T(` र अरू ${N(hit.length - 2)}`, ` and ${hit.length - 2} more`) : ""), T(`नेपाल प्रहरीको सूची · ${sday(RD.as_of)}`, `Nepal Police lists · ${sday(RD.as_of)}`)]); }
+    if (RD && RD.as_of && RD.routes) { const old = stale(RD.as_of), shut = RD.routes.filter((r) => r.status === "blocked"), oneway = RD.routes.filter((r) => r.status === "oneway"), part = shut.filter(roadIsPart), full = shut.length - part.length, n = shut.length, s = n === 1 ? "" : "s";
+      const nm = (r) => esc(String(T(r.name_ne, r.name_en) || "").split(":")[0]);
+      /* fully closed roads first, then the ones the notice names, then the ones that share a closed stretch */
+      const rank = (r) => (!roadIsPart(r) ? 0 : r.shared ? 2 : 1), hit = shut.length ? shut.slice().sort((x, y) => rank(x) - rank(y)) : oneway, show = shut.length ? 3 : 2;
+      const row = (r) => { const sec = esc(roadPart(r, lang)); return `<span class="rw">${nm(r)}${sec ? `: ${sec}` : ""}</span>`; };
+      const head = !n ? "" : !part.length ? T(`${N(n)} सडक बन्द`, `${n} road${s} closed`) : !full ? T(`${N(n)} सडकको केही भाग बन्द`, `${n} road${s} partly closed`) : T(`${N(full)} सडक बन्द, ${N(part.length)} को केही भाग बन्द`, `${full} road${full === 1 ? "" : "s"} closed, ${part.length} partly closed`);
+      tiles.push(["roads", n ? "bad" : oneway.length ? "warn" : old ? "mute" : "ok", "roads/", T("राजमार्ग", "Highways"),
+        head || (oneway.length ? T(`${N(oneway.length)} खण्ड एकतर्फी`, `${oneway.length} section${oneway.length === 1 ? "" : "s"} one-way`) : old ? T("जाँच्दा मुख्य सडक बन्द थिएन", "No main road was closed when checked") : T("मुख्य सडक बन्द छैन", "No main road closed")),
+        (n ? hit.slice(0, show).map(row).join("") : hit.slice(0, show).map(nm).join(", ")) + (hit.length > show ? T(` र अरू ${N(hit.length - show)}`, ` and ${hit.length - show} more`) : ""), T(`नेपाल प्रहरीको सूची · ${sday(RD.as_of)}`, `Nepal Police lists · ${sday(RD.as_of)}`)]); }
     if (b5 && b5.days) { const lab = T("मौसम सतर्कता", "Weather alert"), src = T(`आधिकारिक · ${when(b5.issued)}`, `Official · ${when(b5.issued)}`);
-      /* my district's own line from the day's bulletin, when a district is chosen */
-      const a = (td && td.areas) || {}, lv = ["red", "orange", "yellow"].find((l) => (a[l] || []).includes(district)) || "green";
-      const mine = !td || !where ? "" : lv === "green" ? (td.level === "green" ? T(`${esc(where)} सहित सबै ७७ जिल्लामा सतर्कता छैन`, `None in ${esc(where)} or any other district`) : T(`${esc(where)}मा आज सतर्कता छैन`, `No alert for ${esc(where)} today`)) : `${esc(where)}: ${T(...wxSay(lv, td))}`;
+      /* my district's own line from the day's bulletin, when a district is chosen; never "no alert" when the file does not say which districts */
+      const known = wxAreas(td), a = known || {}, lv = ["red", "orange", "yellow"].find((l) => (a[l] || []).includes(district)) || "green";
+      const mine = !td || !where ? "" : !known ? T(`${esc(where)}को अवस्था मौसम पृष्ठमा हेर्नुहोस्`, `See the Weather page for ${esc(where)}`) : lv === "green" ? (td.level === "green" ? T(`${esc(where)} सहित सबै ७७ जिल्लामा सतर्कता छैन`, `None in ${esc(where)} or any other district`) : T(`${esc(where)}मा आज सतर्कता छैन`, `No alert for ${esc(where)} today`)) : `${esc(where)}: ${T(...wxSay(lv, td))}`;
       if (wxwarn) { const parts = ["red", "orange", "yellow"].map((l) => [l, a[l] ? a[l].length : 0]).filter((x) => x[1]).map(([l, n]) => T(`${N(n)} जिल्लामा ${wxSay(l, td)[0]}`, `${wxSay(l, td)[1]} in ${n} district${n === 1 ? "" : "s"}`));
         tiles.push(["weather", LVT[td.level], "weather/", lab, parts.length ? parts.join(" · ") : T(...wxSay(td.level, td)), mine, src]); }
       else if (td) tiles.push(["weather", "ok", "weather/", lab, T("आज सतर्कता छैन", "No alert today"), mine || T("सबै ७७ जिल्लामा सतर्कता छैन", "No alert in any of the 77 districts"), src]);
@@ -113,9 +117,8 @@
   $("refresh").onclick = () => load(true);
   const soft = (p) => loadJson(p).catch(() => null);
   async function load(ping) { err = "";
-    try { [DATA, WX, RD, TF] = await Promise.all([loadJson("data/alerts.json"), soft("data/weather.json"), soft("data/roads.json"), soft("data/traffic.json")]);
-      /* a road marked "closed" counts as blocked, as on the site (G.roadStatus in common.js) */
-      if (RD && RD.routes) RD.routes.forEach((r) => { if (/^(closed|shut|block)$/i.test(r.status)) r.status = "blocked"; }); } catch (e) { err = String(e); }
+    try { let RS = null; [DATA, WX, RD, TF, RS] = await Promise.all([loadJson("data/alerts.json"), soft("data/weather.json"), soft("data/roads.json"), soft("data/traffic.json"), soft("data/road-shared.json")]);
+      RD = roadFile(RD, RS); } catch (e) { err = String(e); }
     draw(); if (ping) askCheck(); }
   /* the clock moves with the minute while the popup is open */
   setInterval(() => { const c = $("clock"); if (c) c.textContent = tm(nowNP()); }, 20000);

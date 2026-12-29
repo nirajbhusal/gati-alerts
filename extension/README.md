@@ -2,7 +2,7 @@
 
 A toolbar button for [Gati](https://gatialerts.com/): official disaster and weather alerts for Nepal, relayed with source and time.
 
-- **Popup:** the same answer as Gati's home screen. Your district, today's date (Bikram Sambat and Gregorian) and Nepal time; one status line; any alert in force; today's cards for highways, weather and Kathmandu Valley traffic; the weather department's five days ahead in plain words; quick actions (Route check, Nepal Now, Report, Call for help) and the emergency numbers. Nepali or English. Colours: automatic (follows the computer), light or dark, changed with the button at the top.
+- **Popup:** the same answer as Gati's home screen. Your district, today's date (Bikram Sambat and Gregorian) and Nepal time; one status line; any alert in force; today's cards for highways (closed and partly closed roads, with the closed section), weather and Kathmandu Valley traffic; the weather department's five days ahead in plain words; quick actions (Route check, Nepal Now, Report, Call for help) and the emergency numbers. Nepali or English. Colours: automatic (follows the computer), light or dark, changed with the button at the top.
 - **Badge:** the number of active alerts that name your district, coloured by the most severe one. Checked every 15 minutes. A five-day weather bulletin that shows no alert anywhere is not counted and not notified, as on the site.
 - **Notifications:** off by default. When turned on, a new alert is shown once. Nothing is shown for alerts that were already active when you installed it.
 
@@ -19,7 +19,7 @@ Only alerts labelled Official or Verified are shown. Gati relays agencies' notic
 Works in Chrome, Edge, Brave and other Chromium browsers.
 
 ## Privacy
-The extension reads four public files from `gatialerts.com/` (`data/alerts.json`, `data/weather.json`, `data/roads.json`, `data/traffic.json`) and nothing else. Your district, language and the list of alerts already shown stay in the browser (`chrome.storage.local`). There is no account, no analytics and no tracking.
+The extension reads five public files from `gatialerts.com/` (`data/alerts.json`, `data/weather.json`, `data/roads.json`, `data/road-shared.json`, `data/traffic.json`) and nothing else. Your district, language and the list of alerts already shown stay in the browser (`chrome.storage.local`). There is no account, no analytics and no tracking.
 
 Permissions: `alarms` (the 15-minute check), `storage` (your settings), `notifications` (only used if you turn them on), and access to the Gati site to read its data.
 
