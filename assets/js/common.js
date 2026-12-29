@@ -202,6 +202,8 @@
   const mgroups = `<div class="mgroups"><a class="mghome" href="${ROOT}./"${PAGE === "welcome" ? ' aria-current="page"' : ""}>${b("गृहपृष्ठ", "Home")}</a>${GRP.map(([ne, en, it]) => `<div class="mg"><p class="mgh">${b(ne, en)}</p><div class="mgl">${it.map(([id, href, n, e]) => `<a href="${ROOT}${href}"${id === PAGE ? ' aria-current="page"' : ""}>${b(n, e)}</a>`).join("")}</div></div>`).join("")}</div>`;
   const header = document.createElement("header");
   header.className = "top";
+  /* सोध्नुहोस् with a joiner after ध्, so every font draws the half ध beside न and not one stacked letter, which is hard to read in a small label */
+  const ASKNE = "सोध्\u200dनुहोस्";
   header.innerHTML = `<a class="skip" href="#main">${b("मुख्य भागमा जानुहोस्", "Skip to content")}</a>
   <div class="bar">
     <div class="hl">
@@ -210,7 +212,7 @@
     </div>
     <a class="brand" href="${ROOT}" aria-label="गति Gati"><span class="logo logo-l lgw" aria-hidden="true"><img class="lgb" src="${ROOT}assets/img/brand/logo-h-base.png" alt="" width="88" height="40"><img class="lga a1" src="${ROOT}assets/img/brand/logo-h-arc1.png" alt="" width="88" height="40"><img class="lga a2" src="${ROOT}assets/img/brand/logo-h-arc2.png" alt="" width="88" height="40"><img class="lga a3" src="${ROOT}assets/img/brand/logo-h-arc3.png" alt="" width="88" height="40"></span><span class="logo logo-d lgw" aria-hidden="true"><img class="lgb" src="${ROOT}assets/img/brand/logo-h-white-base.png" alt="" width="88" height="40"><img class="lga a1" src="${ROOT}assets/img/brand/logo-h-white-arc1.png" alt="" width="88" height="40"><img class="lga a2" src="${ROOT}assets/img/brand/logo-h-white-arc2.png" alt="" width="88" height="40"><img class="lga a3" src="${ROOT}assets/img/brand/logo-h-white-arc3.png" alt="" width="88" height="40"></span><small class="tagline">${b("सही सूचना, सही समयमा ।", "The right alert, right on time.")}</small></a>
     <div class="hr">
-    <a class="askbtn" href="${ROOT}ask/" data-ask${PAGE === "ask" ? ' aria-current="page"' : ""}>${MIC("ask", 20)}${b("सोध्नुहोस्", "Ask")}</a>
+    <a class="askbtn" href="${ROOT}ask/" data-ask${PAGE === "ask" ? ' aria-current="page"' : ""}>${MIC("ask", 20)}${b(ASKNE, "Ask")}</a>
     <button class="mebtn srchbtn" type="button" id="srchbtn" aria-haspopup="dialog" aria-label="खोज्नुहोस् / Search (/)" title="खोज्नुहोस् / Search (/)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
     <a class="mebtn bellbtn" id="bellbtn" href="${ROOT}notifications/" aria-label="सूचना र नोटिफिकेसन / Alerts & notifications" title="सूचना र नोटिफिकेसन / Alerts & notifications"${PAGE === "notifications" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><i class="bdot" hidden></i></a>
     <a class="mebtn profbtn" id="profbtn" href="${ROOT}me/" aria-label="प्रोफाइल र सेटिङ / Profile & Settings" title="प्रोफाइल र सेटिङ / Profile & Settings"${PAGE === "me" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></a>
@@ -271,7 +273,7 @@
      opens the chat over the page instead when it is loaded. */
   const askb = document.createElement("a");
   askb.className = "gaask"; askb.href = ROOT + "ask/"; askb.dataset.ask = ""; if (PAGE === "ask") askb.setAttribute("aria-current", "page");
-  askb.innerHTML = `<span class="gatabi">${MIC("ask", 24)}</span><span class="gatabl">${b("सोध्नुहोस्", "Ask")}</span>`;
+  askb.innerHTML = `<span class="gatabi">${MIC("ask", 24)}</span><span class="gatabl">${b(ASKNE, "Ask")}</span>`;
   document.body.append(askb);
   document.body.prepend(header); document.body.classList.add("ghdr");
   /* Date block: below the pinned bar, scrolls away with the page so it never covers content */
