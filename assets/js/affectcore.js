@@ -56,9 +56,10 @@
   const provsIn = (txt) => { const t = String(txt || ""); const hit = PROVRX.filter(([, rx]) => rx.test(t)).map(([k]) => k); return hit.length ? hit : null; };
   const alertProvs = (a) => { const i = a.info.en || {}; return provsIn([i.headline, i.description, ...(a.areas || []).map((x) => x.en)].join(" ")); };
   const dayProvs = (x) => x.provinces || provsIn(x.en);
-  /* a day that lists districts by level (areas, read from DHM's map) is matched district by district, at that district's level */
-  const dayLv = (x, prov, codes) => (x.areas ? ["red", "orange", "yellow"].find((l) => (codes || []).some((c) => (x.areas[l] || []).includes(c))) || "green" : x.level !== "green" && (!dayProvs(x) || dayProvs(x).some((p) => prov.includes(p))) ? x.level : "green");
-  const dayHit = (x, prov, codes) => dayLv(x, prov, codes) !== "green";
+  /* a day that lists districts by level (areas, see G.wxAreas) is matched district by district, at that district's level; a day whose
+     districts can't be read is "unknown" for every place: never "no alert", and never the day's top level for all */
+  const dayLv = (x, prov, codes) => (x.areas ? ["red", "orange", "yellow"].find((l) => (codes || []).some((c) => (x.areas[l] || []).includes(c))) || "green" : x.level === "green" ? "green" : x.areasNA || !dayProvs(x) ? "unknown" : dayProvs(x).some((p) => prov.includes(p)) ? x.level : "green");
+  const dayHit = (x, prov, codes) => WL[dayLv(x, prov, codes)] > 0;
   /* codes: district codes (NP0330); returns the verdict and the official alerts behind it */
   function verdict(codes0, d, r) {
     if (r === undefined) r = getR();
@@ -74,23 +75,29 @@
     const b5 = d.WX && d.WX.bulletin5;
     /* DHM's 5-day bulletin is listed, but its level comes from the day colours below: an all-green bulletin raises nothing */
     alerts.forEach((a) => { why.push(a); if (b5 && a.identifier === b5.id) return; const l = SV[a.severity] || 1; if (l > lv) lv = l; });
-    const wxd = b5 ? b5.days.filter((x) => dayHit(x, prov, codes)) : [];
+    const wxd = b5 ? b5.days.filter((x) => dayHit(x, prov, codes)) : [], wxNA = b5 ? b5.days.filter((x) => dayLv(x, prov, codes) === "unknown") : [];
+    /* the highest level for this place, with its day (the day's own top level may be for other districts) */
+    const wxTop = wxd.map((x) => ({ lv: dayLv(x, prov, codes), day: x })).sort((p, q) => WL[q.lv] - WL[p.lv])[0] || (wxNA.length ? { lv: "unknown", day: wxNA[0] } : null);
     /* the bulletin itself is still shown when it was set aside as being about other provinces: it then reads as "no warning here" */
     if (b5 && !why.some((a) => a.identifier === b5.id)) { const k = elsewhere.findIndex((a) => a.identifier === b5.id); if (k >= 0) { why.push(elsewhere[k]); elsewhere.splice(k, 1); } }
     wxd.forEach((x) => { const l = WL[dayLv(x, prov, codes)] || 1; if (l > lv) lv = l; });
+    const wxAsk = !lv && wxNA.length > 0; if (wxAsk) lv = 1;
     /* an official notice that ended in the last 24 hours and has no newer one after it: shown as ended, never as active */
     const now = Date.now(), ended = (d.AL ? d.AL.alerts : []).filter((a) => a.trust === "Official" && !a.supersededBy && a.hazard !== "earthquake" && a.districts.some((x) => codes.includes(x)) && Date.parse(a.expires) <= now && now - Date.parse(a.expires) < 864e5);
-    return { lv, ...LV[lv], label: T(LV[lv].ne, LV[lv].en), alerts: why, ended, wx: wxd, b5, r, mode: A.mode, area: codes, base: codes0, elsewhere, partial, prov };
+    return { lv, ...LV[lv], label: T(LV[lv].ne, LV[lv].en), alerts: why, ended, wx: wxd, wxNA, wxTop, wxAsk, b5, r, mode: A.mode, area: codes, base: codes0, elsewhere, partial, prov };
   }
+  const wxAskText = (place) => T(`पाँच दिने मौसम बुलेटिनमा सतर्कता छ। ${place} पर्छ कि पर्दैन, मौसम पृष्ठमा हेर्नुहोस्।`, `The five-day weather bulletin has an alert. See the Weather page for whether ${place} is included.`);
   const phrase = (v) => T("आधिकारिक स्रोतअनुसार: ", "Per official sources: ") + v.label;
   /* Feature 1: one sentence per active official alert ("Yes, ... affects your district") or a single "No active alerts for ..." */
   function sentences(v, place) {
     const past = (v.ended || []).map((a) => { const i = a.info[G.lang] || a.info.ne, when = G.npt(a.expires);
       return { a, ended: true, text: T(`"${i.headline}" को म्याद ${when} मा सकियो; त्यसपछि नयाँ सूचना आएको छैन। अवस्था उस्तै हुन सक्छ: सम्बन्धित निकायसँग बुझ्नुहोस्।`, `"${i.headline}" ended at ${when} and no newer notice has arrived. The situation may be unchanged: check with the agency.`), agency: G.agencyOf(a), sent: a.sent, web: i.web, perma: G.root + "alerts/" + a.identifier + "/" }; });
+    if (!v.alerts.length && v.wxAsk) return [...past, { text: wxAskText(place), partial: true }];
     if (!v.alerts.length) return [...past, { text: T(`${place}का लागि चालु आधिकारिक सूचना छैन।`, `No active official alerts for ${place}.`), none: true }];
-    const calm = (a) => v.b5 && a.identifier === v.b5.id && !v.wx.length;
+    const isB5 = (a) => v.b5 && a.identifier === v.b5.id, calm = (a) => isB5(a) && !v.wxTop;
     return v.alerts.slice().sort((a, b) => calm(a) - calm(b)).map((a) => { const i = a.info[G.lang] || a.info.ne;
       if (calm(a)) return { a, calm: true, text: T(`${place}: पाँचै दिन मौसम सतर्कता छैन।`, `No weather alert for ${place} on any of the next five days.`), agency: G.agencyOf(a), sent: a.sent, web: i.web, perma: G.root + "alerts/" + a.identifier + "/" };
+      if (isB5(a) && !v.wx.length) return { a, partial: true, text: wxAskText(place), agency: G.agencyOf(a), sent: a.sent, web: i.web, perma: G.root + "alerts/" + a.identifier + "/" };
       if (v.partial && v.partial.has(a.identifier)) { const pn = (alertProvs(a) || []).filter((x) => v.prov.includes(x)).map((x) => T(...PROVN[x])).join(", ");
         return { a, partial: true, text: T(`"${i.headline}" ले ${pn} प्रदेशका केही भाग भनेको छ, जिल्लाको नाम दिएको छैन। ${place} पर्छ कि पर्दैन, मूल सूचना हेर्नुहोस्।`, `"${i.headline}" names parts of ${pn} Province but lists no districts. See the original notice for whether ${place} is included.`), agency: G.agencyOf(a), sent: a.sent, web: i.web, perma: G.root + "alerts/" + a.identifier + "/" }; }
       if (v.r && v.base && !a.districts.some((x) => v.base.includes(x))) return { a, text: T(`"${i.headline}" हजुरको जिल्ला ${place}बाट ${G.num(String(v.r))} किमीभित्र छ।`, `"${i.headline}" is within ${v.r} km of your district, ${place}.`), agency: G.agencyOf(a), sent: a.sent, web: i.web, perma: G.root + "alerts/" + a.identifier + "/" };
@@ -106,5 +113,5 @@
     document.body.append(t); const tm = setTimeout(() => t.remove(), 8000);
     t.querySelector("button").onclick = () => { clearTimeout(tm); K.forEach((k) => { try { if (old[k] != null) localStorage.setItem(k, old[k]); } catch (e) {} }); t.remove(); after && after(true); };
   }
-  G.affect = { reset, load, verdict, phrase, LV, isAct, sentences, getR, setR, RADII, area, label, note, radiusUI, bindRadius, dayHit, dayLv, dayProvs, PROVN };
+  G.affect = { reset, load, verdict, phrase, LV, isAct, sentences, getR, setR, RADII, area, label, note, radiusUI, bindRadius, dayHit, dayLv, dayProvs, wxAskText, PROVN };
 })();

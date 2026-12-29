@@ -112,6 +112,17 @@
   const get = (p) => fetch("../data/" + p).then((r) => { if (!r.ok) throw new Error(p + " " + r.status); return r.json(); }), soft = (p) => get(p).catch(() => null);
   const cards = show !== "alerts";
   Promise.all([get("alerts.json"), get("districts.json"), soft("weather.json"), cards ? soft("roads.json") : null, cards ? soft("traffic.json") : null, cards ? soft("road-shared.json") : null]).then(([data, D, WX, RD, TF, RS]) => {
+    /* wxareas:start */
+    const wxAreas = (d, DN) => { if (!d) return null; if (d.level === "green") return {};
+    if (d.areas && ["red", "orange", "yellow"].some((l) => (d.areas[l] || []).length)) return d.areas;
+    const raw = String(d.en || ""), t = raw.replace(/;[^;]*\b(?:(?:is|are) green|have no alert)\b/gi, ""), LVW = { possible: "yellow", likely: "orange", expected: "red" };
+    if (/\b(?:all|every)(?: 77)? districts?\b|\bnationwide\b/i.test(raw) && !/\bgreen\b|\bno alert\b|\d+ (?:[a-z]+ )?districts?\b/i.test(raw)) return { [d.level]: DN.map((x) => x[0]) };
+    const hits = [...t.matchAll(/(\d+) (?:[a-z]+ )?districts? (yellow|orange|red)(?: \([^)]*\))?:|\b(possible|likely|expected)(?: \([^)]*\))? in (\d+) (?:[a-z]+ )?districts?(?: \([^)]*\))*:/gi)].map((m) => ({ lv: m[2] ? m[2].toLowerCase() : LVW[m[3].toLowerCase()], n: Number(m[1] || m[4]), at: m.index, from: m.index + m[0].length }));
+    if (!hits.some((h) => h.lv === d.level)) return null;
+    const out = {}; for (let i = 0; i < hits.length; i++) { const h = hits[i], body = t.slice(h.from, i + 1 < hits.length ? hits[i + 1].at : t.length).split(/;\s*(?:green|no alert) elsewhere/i)[0], codes = DN.filter((x) => new RegExp("\\b" + x[1] + "\\b", "i").test(body)).map((x) => x[0]);
+      if (codes.length !== h.n || /\b(?:yellow|orange|red|possible|likely|expected)\b/i.test(body)) return null; out[h.lv] = (out[h.lv] || []).concat(codes); }
+    return out; };
+    /* wxareas:end */
     /* a road marked "closed" counts as blocked, as on the site (G.roadStatus in common.js) */
     if (RD && RD.routes) RD.routes.forEach((r) => { if (/^(closed|shut|block)$/i.test(r.status)) r.status = "blocked"; });
     /* roads that share another road's closed stretch are closed while that one is (G.roadShare in common.js) */
@@ -152,9 +163,9 @@
         blocked ? T(`${num(blocked)} सडक बन्द`, `${blocked} road${blocked === 1 ? "" : "s"} closed`) : oneway ? T(`${num(oneway)} खण्ड एकतर्फी`, `${oneway} section${oneway === 1 ? "" : "s"} one-way`) : old ? T("जाँच्दा मुख्य सडक बन्द थिएन", "No main road was closed when checked") : T("मुख्य सडक बन्द छैन", "No main road closed"),
         hit.slice(0, 2).map(nm).join(", ") + (hit.length > 2 ? T(` र अरू ${num(hit.length - 2)}`, ` and ${hit.length - 2} more`) : ""), T(`नेपाल प्रहरीको सूची · ${sday(RD.as_of)}`, `Nepal Police lists · ${sday(RD.as_of)}`))); }
     if (b5 && b5.days) { const lab = T("मौसम सतर्कता", "Weather alert"), src = T(`आधिकारिक · ${when(b5.issued)}`, `Official · ${when(b5.issued)}`);
-      /* the chosen district's own line from the day's bulletin */
-      const ar = (td && td.areas) || {}, lv = d ? ["red", "orange", "yellow"].find((l) => (ar[l] || []).includes(d.code)) || "green" : "green";
-      const mine = !td || !d ? "" : lv === "green" ? (td.level === "green" ? T(`${where} सहित सबै ७७ जिल्लामा सतर्कता छैन`, `None in ${where} or any other district`) : T(`${where}मा आज सतर्कता छैन`, `No alert for ${where} today`)) : `${where}: ${T(...wxSay(lv, td))}`;
+      /* the chosen district's own line from the day's bulletin (wxAreas above, as on the site) */
+      const own = td ? wxAreas(td, D.map((x) => [x.code, x.en])) : null, ar = own || {}, lv = !d || !td ? "green" : own ? ["red", "orange", "yellow"].find((l) => (ar[l] || []).includes(d.code)) || "green" : (td.provinces || []).length ? (td.provinces.includes(d.code.slice(0, 4)) ? td.level : "green") : "unknown";
+      const mine = !td || !d ? "" : lv === "unknown" ? T(`${where}को अवस्था मौसम पृष्ठमा हेर्नुहोस्`, `See the Weather page for ${where}`) : lv === "green" ? (td.level === "green" ? T(`${where} सहित सबै ७७ जिल्लामा सतर्कता छैन`, `None in ${where} or any other district`) : T(`${where}मा आज सतर्कता छैन`, `No alert for ${where} today`)) : `${where}: ${T(...wxSay(lv, td))}`;
       if (wxwarn) { const parts = ["red", "orange", "yellow"].map((l) => [l, ar[l] ? ar[l].length : 0]).filter((x) => x[1]).map(([l, n]) => T(`${num(n)} जिल्लामा ${wxSay(l, td)[0]}`, `${wxSay(l, td)[1]} in ${n} district${n === 1 ? "" : "s"}`));
         tiles.push(tile(LVT[td.level], "weather", "weather/", lab, parts.length ? parts.join(" · ") : T(...wxSay(td.level, td)), mine, src)); }
       else if (td) tiles.push(tile("ok", "weather", "weather/", lab, T("आज सतर्कता छैन", "No alert today"), mine || T("सबै ७७ जिल्लामा सतर्कता छैन", "No alert in any of the 77 districts"), src));

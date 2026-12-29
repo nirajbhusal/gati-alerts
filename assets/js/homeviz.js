@@ -23,13 +23,13 @@
       else { let sx = 0, sy = 0, n = 0; (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates).forEach((poly) => poly[0].forEach(([x, y]) => { sx += x; sy += y; n++; })); const c = [sy / n, sx / n];
         const mine = al ? al.alerts.filter((a) => a.trust === "Official" && active(a) && (a.districts || []).includes(f.properties.code)) : [], by = {}; let top = null;
         mine.forEach((a) => { const k = G.agencyOf(a); by[k] = (by[k] || 0) + 1; if ((RK[a.severity] || 0) > (RK[top] || 0)) top = a.severity; });
-        const dd = wx && wx.bulletin5 && wx.bulletin5.days.find((d) => d.ad === today), lvl = dd && dd.areas ? G.wxLevel(dd, f.properties.code) : dd && dd.level !== "green" && (dd.provinces || []).includes(f.properties.province) ? dd.level : "green", L = V.LEVEL[lvl];
+        const dd = wx && wx.bulletin5 && wx.bulletin5.days.find((d) => d.ad === today), lvl = dd ? G.wxLevel(dd, f.properties.code) : "unknown", L = V.LEVEL[lvl] || ["", ...G.wxDo("unknown")];
         const st = wx && wx.station_obs && wx.station_obs.stations.map((s2) => [km(c, s2.ll), s2]).sort((a, b) => a[0] - b[0])[0];
         const gg = rv && rv.gauges.map((g) => [km(c, g.ll), g]).sort((a, b) => a[0] - b[0])[0];
         cards.push(V.card({ cls: "vzwide vzme", title: T("मेरो जिल्ला: ", "My district: ") + E(T(f.properties.ne, f.properties.en)), href: R + "affected/#d=" + E(f.properties.code), more: T("पूरा विवरण", "Full view"),
           say: mine.length ? T("यो जिल्लालाई नाम लिएर सक्रिय आधिकारिक सूचना: ", "Active official notices naming this district: ") + Object.entries(by).map(([k, v]) => E(k) + " " + N(v)).join(" · ") : T("यो जिल्लालाई नाम लिएर कुनै सक्रिय आधिकारिक सूचना छैन।", "No active official notice names this district."),
           body: `<div class="vzmini">${tile(T("सबैभन्दा गम्भीर सूचना", "Most severe notice"), top ? T(G.SEV[top][0], G.SEV[top][1]) : T("छैन", "None"), RK[top] >= 3 ? "bad" : RK[top] === 2 ? "warn" : top ? "" : "ok", "alert")}
-            ${tile(T("मौसम सतर्कता, आज", "Weather alert, today"), T(L[1], L[2]), lvl === "red" ? "bad" : lvl !== "green" ? "warn" : "ok", "cloud")}
+            ${tile(T("मौसम सतर्कता, आज", "Weather alert, today"), T(L[1], L[2]), lvl === "red" ? "bad" : lvl === "unknown" ? "" : lvl !== "green" ? "warn" : "ok", "cloud")}
             ${st ? tile(T("नापिएको वर्षा", "Measured rain") + " · " + E(T(st[1].ne, st[1].en)) + " (" + N(Math.round(st[0])) + " km)", N(st[1].rain_mm) + T(" मि.मि.", " mm"), "", "drop") : ""}</div>
             ${gg ? `<div class="vzmg"><p class="vzf" style="padding:0">${T("सबैभन्दा नजिकको नदी केन्द्र", "Nearest river gauge")} (${N(Math.round(gg[0]))} km)</p>${V.gauge({ name: T(gg[1].ne, gg[1].en), level: gg[1].level, warning: gg[1].warning, danger: gg[1].danger })}</div>` : ""}
             <p><button type="button" class="vzmebtn alt vzpick">${T("जिल्ला फेर्नुहोस्", "Change district")}</button></p>`,

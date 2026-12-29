@@ -63,11 +63,31 @@
   G.wxWords = (t) => { const s0 = String(t == null ? "" : t); let s = s0; if (!s) return s; const ne = /[ऀ-ॿ]/.test(s);
     for (const [re, to] of WXW[ne ? "ne" : "en"]) s = s.replace(re, to);
     return s === s0 ? s0 : s.replace(/\s{2,}/g, " ").replace(/\s+([,;:.।])/g, "$1").replace(/(^|[.।]\s+)([a-z])/g, (m, a, c) => a + c.toUpperCase()); };
+  /* Which districts a day of the five-day bulletin names, by level: { orange: ["NP0701", …], yellow: […] }. {} on a day with
+     no alert. The daily file lists them only in its English line ("10 districts orange (be prepared): Bajhang, …"), so they
+     are read from there, and counted against the number the line itself gives. null when the line does not say, or does not
+     add up: a page then points to the bulletin and never says "no alert". This is the one rule for every page: weather.json
+     gets each day's "areas" here as it loads, or "areasNA" when they can't be read. The widget (embed.js) holds the same
+     lines, since it loads no other script; scripts/tests/wxareas.test.mjs keeps the two alike and reads the real file. */
+  /* wxareas:start */
+  const wxAreas = (d, DN) => { if (!d) return null; if (d.level === "green") return {};
+    if (d.areas && ["red", "orange", "yellow"].some((l) => (d.areas[l] || []).length)) return d.areas;
+    const raw = String(d.en || ""), t = raw.replace(/;[^;]*\b(?:(?:is|are) green|have no alert)\b/gi, ""), LVW = { possible: "yellow", likely: "orange", expected: "red" };
+    if (/\b(?:all|every)(?: 77)? districts?\b|\bnationwide\b/i.test(raw) && !/\bgreen\b|\bno alert\b|\d+ (?:[a-z]+ )?districts?\b/i.test(raw)) return { [d.level]: DN.map((x) => x[0]) };
+    const hits = [...t.matchAll(/(\d+) (?:[a-z]+ )?districts? (yellow|orange|red)(?: \([^)]*\))?:|\b(possible|likely|expected)(?: \([^)]*\))? in (\d+) (?:[a-z]+ )?districts?(?: \([^)]*\))*:/gi)].map((m) => ({ lv: m[2] ? m[2].toLowerCase() : LVW[m[3].toLowerCase()], n: Number(m[1] || m[4]), at: m.index, from: m.index + m[0].length }));
+    if (!hits.some((h) => h.lv === d.level)) return null;
+    const out = {}; for (let i = 0; i < hits.length; i++) { const h = hits[i], body = t.slice(h.from, i + 1 < hits.length ? hits[i + 1].at : t.length).split(/;\s*(?:green|no alert) elsewhere/i)[0], codes = DN.filter((x) => new RegExp("\\b" + x[1] + "\\b", "i").test(body)).map((x) => x[0]);
+      if (codes.length !== h.n || /\b(?:yellow|orange|red|possible|likely|expected)\b/i.test(body)) return null; out[h.lv] = (out[h.lv] || []).concat(codes); }
+    return out; };
+  /* wxareas:end */
+  G.WXDN = "0101 Taplejung,0102 Panchthar,0103 Ilam,0104 Jhapa,0105 Morang,0106 Sunsari,0107 Dhankuta,0108 Terhathum,0109 Sankhuwasabha,0110 Bhojpur,0111 Solukhumbu,0112 Khotang,0113 Okhaldhunga,0114 Udayapur; 0215 Saptari,0216 Siraha,0217 Dhanusha,0218 Mahottari,0219 Sarlahi,0232 Rautahat,0233 Bara,0234 Parsa; 0320 Sindhuli,0321 Ramechhap,0322 Dolakha,0323 Sindhupalchok,0324 Kavrepalanchok,0325 Lalitpur,0326 Bhaktapur,0327 Kathmandu,0328 Nuwakot,0329 Rasuwa,0330 Dhading,0331 Makwanpur,0335 Chitwan; 0436 Gorkha,0437 Lamjung,0438 Manang,0439 Kaski,0440 Tanahu,0441 Syangja,0442 Parbat,0443 Baglung,0444 Myagdi,0445 Mustang,0447 Nawalparasi East; 0546 Palpa,0547 Nawalparasi West,0548 Rupandehi,0549 Kapilbastu,0550 Arghakhanchi,0551 Gulmi,0552 Rukum East,0554 Rolpa,0555 Pyuthan,0556 Dang,0557 Banke,0558 Bardiya; 0652 Rukum West,0653 Salyan,0659 Surkhet,0660 Jajarkot,0661 Dailekh,0662 Dolpa,0663 Jumla,0664 Kalikot,0665 Mugu,0666 Humla; 0767 Bajhang,0768 Bajura,0769 Achham,0770 Doti,0771 Kailali,0772 Kanchanpur,0773 Dadeldhura,0774 Baitadi,0775 Darchula".split(/[,;] ?/).map((x) => ["NP" + x.slice(0, 4), x.slice(5)]);
+  G.wxAreas = (d) => wxAreas(d, G.WXDN);
+  const wxDays = (b) => { for (const d of (b && b.days) || []) { if (!d || d.level === "green" || (d.provinces || []).length) continue; const a = G.wxAreas(d); if (a) d.areas = a; else { delete d.areas; d.areasNA = true; } } };
   /* the same, for the two files as pages load them: every line of the five-day bulletin in weather.json, and the headline,
      long text, area line and short summary of its notice in alerts.json. The headline as published stays in headline0. */
   const wxDeep = (o) => { if (!o || typeof o !== "object") return; for (const k of Object.keys(o)) { const v = o[k]; if (typeof v === "string") { if (!/^(?:id|url|url_map|level|issued|posted|trust|ad|bs|hazard)$/.test(k) && !/^https?:/.test(v)) o[k] = G.wxWords(v); } else wxDeep(v); } };
   const wxFile = (p, d) => { try {
-    if (p === "data/weather.json" && d) { wxDeep(d.bulletin5); for (const k of ["advisory_ne", "advisory_en", "note_ne", "note_en"]) if (typeof d[k] === "string") d[k] = G.wxWords(d[k]); }
+    if (p === "data/weather.json" && d) { wxDays(d.bulletin5); wxDeep(d.bulletin5); for (const k of ["advisory_ne", "advisory_en", "note_ne", "note_en"]) if (typeof d[k] === "string") d[k] = G.wxWords(d[k]); }
     if (p === "data/alerts.json" && d && d.alerts) for (const a of d.alerts) { if (!/dhm-5day-bulletin|dhm-weather-\d/.test(a.identifier || "")) continue;
       for (const l of ["ne", "en"]) { const i = (a.info || {})[l]; if (!i) continue;
         if (i.headline && !i.headline0) { const h = String(i.headline), m = h.match(/^[A-Z]{2,8}:\s*/), bare = m ? h.slice(m[0].length) : h, px = wxPlain(a, i, bare) || G.wxWords(bare); i.headline0 = h; i.headline = (m ? m[0] : "") + px; }
@@ -312,15 +332,15 @@
   /* BS day label for bulletin days: Nepali as given, English as 'Kartik 12 (29 Oct)' */
   G.bsDay = (d) => { if (G.lang === "ne") return d.bs; const [y, m, dd] = d.ad.split("-").map(Number), MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], b = window.BS && BS.toBS(y, m, dd);
     return (b ? `${BS.ME[b.m - 1]} ${b.d}` : "") + ` (${dd} ${MO[m - 1]})`; };
-  /* DHM warning level for one district on one day of the 5-day bulletin. A day may list districts by level (areas,
-     read from DHM's map), or provinces, or neither (the whole country at the day's level). */
-  G.wxLevel = (d, code) => { if (!d || d.level === "green") return "green"; if (d.areas) return ["red", "orange", "yellow"].find((l) => (d.areas[l] || []).includes(code)) || "green"; return !d.provinces || d.provinces.includes(String(code).slice(0, 4)) ? d.level : "green"; };
+  /* DHM warning level for one district on one day of the 5-day bulletin. A day lists districts by level (areas,
+     see G.wxAreas) or provinces. With neither the level is "unknown": say so and point to the bulletin, never "no alert". */
+  G.wxLevel = (d, code) => { if (!d || d.level === "green") return "green"; if (d.areas) return ["red", "orange", "yellow"].find((l) => (d.areas[l] || []).includes(code)) || "green"; return !(d.provinces || []).length ? "unknown" : d.provinces.includes(String(code).slice(0, 4)) ? d.level : "green"; };
   /* A warning level said in plain words. The colour (yellow, orange, red) is the issuing department's indicator: it stays
      in the data and as a colour cue on the page, and is never used as wording. With a hazard on the day ("snow") the
      words say what may happen; without one they say what to do. Each returns [Nepali, English]. */
   G.WXHZ = { snow: ["हिमपात", "Snow"], rain: ["भारी वर्षा", "Heavy rain"], wind: ["हावाहुरी", "Strong wind"], fog: ["बाक्लो कुहिरो", "Dense fog"], cold: ["शीतलहर", "Cold wave"] };
-  G.wxDo = (lv) => ({ green: ["सतर्कता छैन", "No alert"], yellow: ["मौसम खराब हुन सक्छ", "Bad weather possible"], orange: ["तयार रहनुहोस्", "Be prepared"], red: ["तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe"] }[lv] || ["", ""]);
-  G.wxSay = (lv, d) => { const h = G.WXHZ[d && d.hazard]; if (!h || lv === "green" || !G.wxDo(lv)[0]) return G.wxDo(lv);
+  G.wxDo = (lv) => ({ green: ["सतर्कता छैन", "No alert"], yellow: ["मौसम खराब हुन सक्छ", "Bad weather possible"], orange: ["तयार रहनुहोस्", "Be prepared"], red: ["तुरुन्त सुरक्षित हुनुहोस्", "Act now to stay safe"], unknown: ["मौसम पृष्ठ हेर्नुहोस्", "See the Weather page"] }[lv] || ["", ""]);
+  G.wxSay = (lv, d) => { const h = G.WXHZ[d && d.hazard]; if (!h || lv === "green" || lv === "unknown" || !G.wxDo(lv)[0]) return G.wxDo(lv);
     return { yellow: [h[0] + " हुन सक्छ", h[1] + " possible"], orange: [h[0] + "को सम्भावना बढी", h[1] + " likely"], red: [h[0] + " हुँदै छ", h[1] + " expected"] }[lv]; };
   /* Stale chip: data whose source time is older than 24 h, in the Reported colour */
   G.isStale = (iso, h = 24) => !iso || Date.now() - Date.parse(iso) > h * 36e5;

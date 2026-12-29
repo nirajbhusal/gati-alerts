@@ -70,8 +70,8 @@
       return { tone: s.k === "rush" ? "warn" : s.k === "calm" ? "ok" : "mute", icon: ic("traffic", 22), href: "traffic/", label: T("उपत्यकाको ट्राफिक · घडीअनुसार", "Valley traffic · by the clock"), value: E(s.head), sub: E(s.sub), foot: src ? `${E(T(src.ne, src.en))}${src.date && X.date ? " · " + X.date(src.date) : ""}` : "" }; } catch (e) { return null; } };
   /* my district on today's weather tile: its own line from the day's bulletin, when a district is chosen */
   const mine = (t, x) => { const td = t.wxday; if (!td || !dcode || !dname) return x;
-    const a = td.areas || {}, lv = ["red", "orange", "yellow"].find((l) => (a[l] || []).includes(dcode)) || "green", nm = E(dname);
-    const say = lv === "green" ? (td.level === "green" ? T(`${nm} सहित सबै ७७ जिल्लामा सतर्कता छैन`, `None in ${nm} or any other district`) : T(`${nm}मा आज सतर्कता छैन`, `No alert for ${nm} today`)) : `${nm}: ${T(...G.wxSay(lv, td))}`;
+    const lv = G.wxLevel(td, dcode), nm = E(dname);
+    const say = lv === "unknown" ? T(`${nm}को अवस्था मौसम पृष्ठमा हेर्नुहोस्`, `See the Weather page for ${nm}`) : lv === "green" ? (td.level === "green" ? T(`${nm} सहित सबै ७७ जिल्लामा सतर्कता छैन`, `None in ${nm} or any other district`) : T(`${nm}मा आज सतर्कता छैन`, `No alert for ${nm} today`)) : `${nm}: ${T(...G.wxSay(lv, td))}`;
     return Object.assign({}, x, { sub: say }); };
   /* today's parts, sorted: highways, traffic and weather are always tiles; power, rivers and alerts are tiles only while something
      is in force and short rows otherwise; "no alert" is not repeated under a status line that already says it */
