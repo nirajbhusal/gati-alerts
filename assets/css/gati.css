@@ -5059,7 +5059,8 @@ html:root body #vpatro.pv2 .pvda small{order:3;margin-left:0!important}
 .gaask,.askbtn{display:none}
 body:has(.gaask) .aqfab{display:none!important}
 .aqquick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.aqpanel .aqquick :is(a,button){all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:3px;min-height:58px;padding:6px 2px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)!important;text-decoration:none!important;text-align:center;font-size:.72rem;font-weight:600;line-height:1.2;-webkit-tap-highlight-color:transparent}
+/* position:relative keeps each button's own tap area (:where(a,button)::after) inside the button */
+.aqpanel .aqquick :is(a,button){all:unset;position:relative;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:3px;min-height:58px;padding:6px 2px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)!important;text-decoration:none!important;text-align:center;font-size:.72rem;font-weight:600;line-height:1.2;-webkit-tap-highlight-color:transparent}
 .aqquick svg{color:var(--gaac)}
 .aqquick :is(a,button):hover{background:var(--surface2)}
 .aqpanel .aqquick :is(a,button):focus-visible{outline:2px solid var(--gaac);outline-offset:1px}
