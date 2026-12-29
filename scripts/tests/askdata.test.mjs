@@ -28,6 +28,12 @@ test("an open road reads open; closed and blocked both read closed", async () =>
     assert.match((await first(e, "Which roads are closed right now?")).headline, /closed in 1 place\b/);
   }
 });
+test("a summary note keeps the notice's second closed section and later limits", async () => {
+  const note_en = "Closed on part of the route: Kagbeni to Muktinath, by snowfall. Nepal Police's notice says that the Kagbeni–Muktinath road section was fully blocked, and the Jomsom–Korala road section at Samar, ward 3 of the same rural municipality, was also fully blocked.";
+  const note_ne = "मार्गको केही भाग बन्द: कागबेनी–मुक्तिनाथ खण्ड, हिमपातका कारण। नेपाल प्रहरीको सूचना अनुसार कागबेनी–मुक्तिनाथ सडक खण्ड पूर्ण रूपमा अवरुद्ध भएको छ, र ऐ. वडा नं. ३ समरस्थित जोमसोम–कोरला सडक खण्ड पनि पूर्ण रूपमा अवरुद्ध भएको छ।";
+  const e = eng({ "data/roads.json": roads({ "jomsom-muktinath": { status: "blocked", note_en, note_ne } }), "data/alerts.json": none });
+  for (const q of ["Korala road open?", "कोरला जाने बाटो खुला छ?"]) { const A = await first(e, q); assert.notEqual(A.status, "clear"); assert.ok(A.points.some((p) => /Korala road section at Samar is also fully closed|जोमसोम–कोरला सडक खण्ड पनि पूरै बन्द/.test(p.text)), q); }
+});
 test("a place Gati does not know is said first, never guessed", async () => {
   const A = await first(eng({ "data/roads.json": roads(), "data/alerts.json": none }), "road to Xanadu open?"); assert.equal(A.status, "no_info"); assert.match(A.headline, /no place called "Xanadu"/);
 });
