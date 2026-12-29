@@ -1,4 +1,4 @@
-/* Ask pop-up: floating chat button + panel. Answers come only from Gati's own published data (no LLM).
+/* Ask pop-up: the chat panel behind the Ask button (header on a wide screen, beside the tabs on a phone; see common.js). Answers come only from Gati's own published data (no LLM).
    Every answer cites identifier, agency, source link and trust label. Hidden on /stories/; /ask/ shows the panel full-page. */
 (function () {
   const G = window.Gati; if (!G) return;
@@ -116,6 +116,9 @@
     panel.setAttribute("aria-labelledby", "aqtitle");
     host.appendChild(panel); render();
   }
+  /* The other quick actions, one tap away inside the chat */
+  const QI = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const quick = () => `<nav class="aqquick" aria-label="${T("छिटो कार्य", "Quick actions")}"><button type="button" data-q="search">${QI('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>')}<span>${T("खोज्नुहोस्", "Search")}</span></button><a href="${R}report/">${QI('<path d="M12 4 3 20h18z"/><path d="M12 10v4.5M12 17.2v.1"/>')}<span>${T("खबर गर्नुहोस्", "Report")}</span></a><a href="${R}contacts/">${QI('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>')}<span>${T("सबै नम्बर", "All numbers")}</span></a><a href="${R}affected/">${QI('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}<span>${T("म प्रभावित छु?", "Am I affected?")}</span></a></nav>`;
   function render() {
     const keep = log && log.querySelector(".aqmsg:not(.aqhello)") ? log.innerHTML : "";
     panel.innerHTML = `<div class="aqhead"><img src="${R}assets/img/brand/mark-192.png" alt="" width="36" height="36"><div><h2 id="aqtitle">${T("गतिलाई सोध्नुहोस्", "Ask Gati")}</h2><small>${T("गतिकै तथ्याङ्कबाट उत्तर, स्रोतसहित", "Answers from Gati's own data, with sources")}</small></div>${FULL ? "" : `<button type="button" class="aqx" aria-label="${T("बन्द गर्नुहोस्", "Close")}">✕</button>`}</div>
@@ -123,6 +126,7 @@
       <div class="aqpane" id="aqp-x" role="tabpanel" ${tab === "ask" ? "hidden" : ""}></div>
       <div class="aqbody" id="aqp-ask" role="tabpanel" ${tab === "ask" ? "" : "hidden"}><p class="aqdisc"><a class="relaylink" href="${R}about/">${T("गतिले आधिकारिक स्रोत मात्र प्रसारण गर्छ", "Gati relays official sources")}</a></p>
       <div class="aqhelp"><a href="tel:100" class="aqcall sm"><b>${G.num("100")}</b><span>${T("प्रहरी", "Police")}</span></a><a href="tel:1234" class="aqcall sm red"><b>${G.num("1234")}</b><span>${T("विपद् (NDRRMA)", "Disaster (NDRRMA)")}</span></a></div>
+      ${FULL ? "" : quick()}
       <div class="aqlog" aria-live="polite">${keep || `<div class="aqmsg bot aqhello">${T("हजुर के जान्न चाहनुहुन्छ?", "What would you like to know?")}<div class="aqchips aqsug" role="group"></div></div>`}</div>
 </div>
       <div class="aqdock"><div class="aqchips" role="group" aria-label="${T("छिटो प्रश्न", "Quick questions")}">${chips()}</div>
@@ -131,6 +135,7 @@
     panel.querySelectorAll(".aqchip").forEach((c) => (c.onclick = () => ask(c.dataset.k, c.textContent, true)));
     panel.querySelector(".aqform").onsubmit = (e) => { e.preventDefault(); const i = panel.querySelector("#aqin"), q = i.value.trim(); if (!q) return; i.value = ""; const m = INT.find((x) => x[3].test(q)); ask(m ? m[0] : null, q); };
     const x = panel.querySelector(".aqx"); if (x) x.onclick = close;
+    const qs = panel.querySelector("[data-q=search]"); if (qs) qs.onclick = () => { close(); if (G.search) G.search.open(); else { const sb = document.getElementById("srchbtn"); if (sb) sb.click(); } };
     panel.querySelectorAll(".aqtabs [role=tab]").forEach((b, n, all) => { b.onclick = () => setTab(b.dataset.t);
       b.onkeydown = (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const j = (n + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length; setTab(all[j].dataset.t); panel.querySelector(`#aqt-${all[j].dataset.t}`).focus(); } }; });
     if (tab !== "ask") pane();
@@ -208,47 +213,33 @@
   }
   /* Phone keyboard: keep the input dock just above the on-screen keyboard (visualViewport), hide the tab bar while typing */
   if (window.visualViewport) { const vv = visualViewport, fit = () => { const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop); document.documentElement.style.setProperty("--kb", kb + "px"); document.documentElement.classList.toggle("kb-open", kb > 120); }; vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
-  function open() { lastFocus = document.activeElement; panel.hidden = false; btn.setAttribute("aria-expanded", "true"); btn.hidden = true; document.body.classList.add("aq-open"); setTimeout(() => panel.querySelector("#aqin").focus(), 30); }
-  function close() { panel.hidden = true; btn.hidden = false; btn.setAttribute("aria-expanded", "false"); document.body.classList.remove("aq-open"); (lastFocus && lastFocus.focus ? lastFocus : btn).focus(); }
+  const askers = () => document.querySelectorAll("a[data-ask]");
+  const mark = (on) => { askers().forEach((a) => a.setAttribute("aria-expanded", String(on))); if (btn) btn.setAttribute("aria-expanded", String(on)); };
+  /* On a wide screen the panel opens under the pinned header, at the right edge of the page; on a phone it is a sheet
+     from the bottom (CSS). A low window starts it just under the button, so there is room to read. */
+  function place() {
+    const a = document.querySelector("a.askbtn[data-ask]"), r = a && a.getBoundingClientRect();
+    if (!r || !r.width) { panel.classList.remove("drop"); panel.style.top = panel.style.right = panel.style.maxHeight = ""; return; }
+    const W = document.documentElement.clientWidth, head = a.closest("header"), hb = head ? head.getBoundingClientRect().bottom : r.bottom;
+    const top = Math.max(8, Math.round((innerHeight - hb > 520 ? hb : r.bottom) + 10)), right = Math.max(12, Math.round(W - a.parentElement.getBoundingClientRect().right));
+    panel.classList.add("drop"); panel.style.top = top + "px"; panel.style.right = right + "px"; panel.style.maxHeight = `min(680px, calc(100vh - ${top + 16}px))`;
+  }
+  /* With a mouse the cursor goes to the question box. On a touch screen that would bring the keyboard up over the
+     emergency numbers and the suggestions, so the close button takes the focus and the box waits for a tap. */
+  const touch = () => window.matchMedia && matchMedia("(pointer: coarse)").matches;
+  function open(from) { lastFocus = from || document.activeElement; panel.hidden = false; place(); mark(true); if (btn) btn.hidden = true; document.body.classList.add("aq-open"); setTimeout(() => panel.querySelector(touch() ? ".aqx" : "#aqin").focus({ preventScroll: true }), 30); }
+  function close() { panel.hidden = true; if (btn) btn.hidden = false; mark(false); document.body.classList.remove("aq-open"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  const plain = (e) => !(e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);   /* a new-tab click still opens the ask/ page */
   function init() {
-    if (FULL) { const host = document.getElementById("askfull") || document.getElementById("main"); build(host); G.onLang(render); return; }
-    btn = document.createElement("button"); btn.type = "button"; btn.className = "aqfab"; btn.setAttribute("aria-haspopup", "dialog"); btn.setAttribute("aria-controls", "askpanel"); btn.setAttribute("aria-expanded", "false");
-    /* Quick actions: the floating button fans out into Ask, Report, Call for help and Am I affected?.
-       Call shows the helplines from data/country.json as one-tap dial links. Gati is not an emergency service; the
-       links dial the official numbers directly. */
-    btn.setAttribute("aria-haspopup", "menu"); btn.setAttribute("aria-controls", "aqdial");
-    const XICON = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
-    const DI = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-    const dial = document.createElement("div"); dial.className = "aqdial"; dial.id = "aqdial"; dial.setAttribute("role", "menu"); dial.hidden = true;
-    let calls = false;
-    const drawDial = () => { dial.setAttribute("aria-label", T("छिटो कार्य", "Quick actions"));
-      dial.innerHTML = calls
-        ? `<p class="aqdn">${T("आधिकारिक हेल्पलाइनमा सिधै फोन जान्छ", "Dials the official helpline directly")}</p>` + G.country.helplines.map((h) => `<a role="menuitem" class="aqdi call" href="tel:${esc(h.number)}">${DI('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>')}<span>${esc(T(h.ne, h.en))} <b>${esc(G.lang === "ne" && G.num ? G.num(h.number) : h.number)}</b></span></a>`).join("") + `<button type="button" role="menuitem" class="aqdi back" data-d="back">‹ ${T("पछाडि", "Back")}</button>`
-        : [["ask", T("गतिलाई सोध्नुहोस्", "Ask Gati"), DI('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>'), ""],
-           ["search", T("खोज्नुहोस्", "Search"), DI('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'), ""],
-           PAGE === "report" ? null : ["report", T("खतराबारे खबर गर्नुहोस्", "Report a hazard"), DI('<path d="M12 4 3 20h18z"/><path d="M12 10v4.5M12 17.2v.1"/>'), R + "report/"],
-           ["call", T("सहायताका लागि फोन", "Call for help"), DI('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'), ""],
-           PAGE === "affected" ? null : ["affected", T("के म प्रभावित छु?", "Am I affected?"), DI('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'), R + "affected/"]]
-          .filter(Boolean).map(([k, l, ic, href]) => href ? `<a role="menuitem" class="aqdi" href="${href}">${ic}<span>${l}</span></a>` : `<button type="button" role="menuitem" class="aqdi" data-d="${k}">${ic}<span>${l}</span></button>`).join(""); };
-    const dialOpen = () => !dial.hidden;
-    const closeDial = (focus) => { if (!dialOpen()) return; dial.hidden = true; calls = false; btn.innerHTML = ICON; btn.setAttribute("aria-expanded", "false"); btn.classList.remove("on"); if (focus) btn.focus(); };
-    const openDial = () => { calls = false; drawDial(); const r = btn.getBoundingClientRect(); dial.style.bottom = Math.round(innerHeight - r.top + 10) + "px"; dial.style.right = Math.round(Math.max(8, innerWidth - r.right)) + "px";
-      dial.hidden = false; btn.innerHTML = XICON; btn.setAttribute("aria-expanded", "true"); btn.classList.add("on"); const f = dial.querySelector(".aqdi"); if (f) f.focus(); };
-    dial.addEventListener("click", (e) => { e.stopPropagation(); /* the menu redraws under the tap; do not let the outside-click handler see a detached target */ const d = e.target.closest("[data-d]"); if (!d) { if (e.target.closest("a")) closeDial(); return; }
-      if (d.dataset.d === "ask") { closeDial(); open(); } else if (d.dataset.d === "search") { closeDial(); if (G.search) G.search.open(); else { const sb = document.getElementById("srchbtn"); if (sb) sb.click(); } } else if (d.dataset.d === "call") { calls = true; drawDial(); dial.querySelector(".aqdi").focus(); } else if (d.dataset.d === "back") { calls = false; drawDial(); dial.querySelector(".aqdi").focus(); } });
-    dial.addEventListener("keydown", (e) => { const it = [...dial.querySelectorAll(".aqdi")], n = it.indexOf(document.activeElement);
-      if (e.key === "Escape") { e.preventDefault(); closeDial(true); } else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); it[(n + (e.key === "ArrowDown" ? 1 : it.length - 1)) % it.length].focus(); } });
-    document.addEventListener("click", (e) => { if (dialOpen() && !dial.contains(e.target) && !btn.contains(e.target)) closeDial(); });
-    addEventListener("pagehide", () => closeDial());
-    const lab = () => { btn.setAttribute("aria-label", T("छिटो कार्य: सोध्नुहोस्, खबर गर्नुहोस्, फोन", "Quick actions: ask, report, call")); if (dialOpen()) drawDial(); }; btn.innerHTML = ICON; lab(); G.onLang(lab);
-    document.body.appendChild(btn); document.body.appendChild(dial); build(document.body);
-    btn.onclick = () => (dialOpen() ? closeDial() : openDial());
-    /* On a phone the button sits over the content. It slides away while the page is being scrolled down and comes
-       back on scrolling up, at the top, or a moment after scrolling stops. */
-    let lastY = scrollY, idle = 0;
-    addEventListener("scroll", () => { const y = scrollY, down = y > lastY + 6, up = y < lastY - 6; if (!down && !up) return; lastY = y;
-      if (dialOpen() || !panel.hidden) return; btn.classList.toggle("away", down && y > 120);
-      clearTimeout(idle); idle = setTimeout(() => btn.classList.remove("away"), 1400); }, { passive: true });
+    if (FULL) { const host = document.getElementById("askfull") || document.getElementById("main"); build(host); G.onLang(render);
+      askers().forEach((a) => a.addEventListener("click", (e) => { if (plain(e)) { e.preventDefault(); panel.querySelector("#aqin").focus(); } })); return; }
+    build(document.body);
+    askers().forEach((a) => { a.setAttribute("aria-haspopup", "dialog"); a.setAttribute("aria-controls", "askpanel"); a.addEventListener("click", (e) => { if (!plain(e)) return; e.preventDefault(); if (panel.hidden) open(a); else close(); }); });
+    /* An older saved common.js has no Ask button of its own: keep a floating one, which opens the chat straight away. */
+    if (!askers().length) { btn = document.createElement("button"); btn.type = "button"; btn.className = "aqfab"; btn.setAttribute("aria-haspopup", "dialog"); btn.setAttribute("aria-controls", "askpanel"); btn.innerHTML = ICON;
+      const lab = () => btn.setAttribute("aria-label", T("गतिलाई सोध्नुहोस्", "Ask Gati")); lab(); G.onLang(lab); btn.onclick = () => open(btn); document.body.appendChild(btn); }
+    mark(false);
+    addEventListener("resize", () => { if (!panel.hidden) place(); });
     panel.addEventListener("keydown", (e) => {
       if (e.key === "Escape") { e.preventDefault(); close(); return; }
       if (e.key !== "Tab") return;
@@ -256,7 +247,7 @@
       if (!f.length) return; const a = f[0], z = f[f.length - 1];
       if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     });
-    G.onLang(() => { lab(); render(); });
+    G.onLang(render);
   }
   if (!G.district) { const d = document.createElement("script"); d.src = R + "assets/js/district.js"; document.body.appendChild(d); }
   init();

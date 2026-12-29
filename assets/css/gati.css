@@ -1450,8 +1450,6 @@ html[data-theme=dark] .hmd{stroke:#0d1117}html[data-theme=dark] .hmd:not(.s-Mino
 /* Menu icons (desktop row + More) */
 nav.main a .mic,.moremenu a .mic{flex:none;margin-right:6px;opacity:.85;vertical-align:-4px}
 nav.main>a{display:inline-flex;align-items:center}
-nav.main a.navask{font-weight:700}
-@media(min-width:721px){nav.main a.navask .mic{color:var(--saffron);opacity:1}}
 .moremenu a{display:flex;align-items:center;gap:2px}
 @media(max-width:720px){nav.main,nav.main.open{display:none!important}}
 /* Phone drawer */
@@ -1811,21 +1809,6 @@ main#main .ntlist li a:hover b,main#main .ntlist li a:focus-visible b{text-decor
 .fcard .fend .btn{margin-top:4px}
 /* Top bar: district, filter and list. Home is already in the bottom bar. */
 .storypage #stdash{display:none}
-
-/* ===== Quick actions: the floating button fans out into Ask, Report, Call for help, Am I affected? ===== */
-.aqdial{position:fixed;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:calc(100vw - 16px)}
-.aqdial[hidden]{display:none}
-.aqdi{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px 8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)!important;font:inherit;font-size:var(--fs-4);font-weight:600;text-decoration:none!important;cursor:pointer;box-shadow:0 6px 18px rgba(14,42,71,.22);white-space:nowrap;animation:aqdin .16s ease both}
-.aqdi svg{flex:none;color:var(--crimson)}
-.aqdi.call b{font-variant-numeric:tabular-nums}
-.aqdi.back{min-height:40px;font-size:var(--fs-5);font-weight:500;box-shadow:none;background:var(--surface2)}
-.aqdi:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.aqdn{margin:0;padding:4px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-size:var(--fs-6);color:var(--slate)}
-.aqfab.on{background:var(--ink)!important;color:var(--surface)!important}
-html[data-theme=dark] .aqdi{box-shadow:0 6px 18px rgba(0,0,0,.55)}
-@keyframes aqdin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.aqdi{animation:none}}
-@media print{.aqdial{display:none}}
 
 /* ===== Feed lanes: Official and Community are separate streams ===== */
 .flane{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden;margin-right:auto;pointer-events:auto}
@@ -4371,7 +4354,7 @@ html:root body[data-page=map] main.mxpage:not(.vp) .mxside:not(.open)>.mxshow~*{
 /* the map itself ends where the closed sheet begins (it runs on under the sheet's round corners), so the country sits in the middle of the part that shows */
 html:root body[data-page=map] main.mxpage:not(.vp) #mxmap{inset:0 0 calc(var(--gams) - 26px) 0}
 html:root body[data-page=map] main.mxpage:not(.vp) #mxmap .leaflet-bottom{bottom:28px}
-html:root body[data-page=map] main.mxpage:not(.vp) .mxreport{bottom:calc(var(--gams) + 32px)!important;left:calc(50% - 28px);white-space:nowrap}
+html:root body[data-page=map] main.mxpage:not(.vp) .mxreport{bottom:calc(var(--gams) + 32px)!important;white-space:nowrap}
 html:root body[data-page=map] main.mxpage:not(.vp) .mxrb{bottom:calc(var(--gams) + 92px)}
 html:root body[data-page=map]:has(main.mxpage:not(.vp)) .aqfab{bottom:calc(var(--gams) + 32px)!important;right:10px!important}
 }
@@ -5069,3 +5052,42 @@ html:root body #vpatro.pv2 .pvda small{order:3;margin-left:0!important}
 .acctoffer .btn,.accttip a{min-height:44px}
 .acctoffer .check,.acctpage .check{display:flex;flex-direction:row;align-items:flex-start;gap:8px;min-height:44px;font-weight:400}
 .acctoffer .check input,.acctpage .check input{width:22px;height:22px;margin-top:4px;flex:none}
+
+/* ===== The Ask button (common.js, askpop.js) =====
+   One labelled button, in one place on every page. Phone: beside the five tabs, in the same glass row, so the thumb
+   reaches it and it covers nothing. Wide screen: first in the pinned header's right group. The chat drops down from it. */
+.gaask,.askbtn{display:none}
+body:has(.gaask) .aqfab{display:none!important}
+.aqquick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.aqpanel .aqquick :is(a,button){all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:3px;min-height:58px;padding:6px 2px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)!important;text-decoration:none!important;text-align:center;font-size:.72rem;font-weight:600;line-height:1.2;-webkit-tap-highlight-color:transparent}
+.aqquick svg{color:var(--gaac)}
+.aqquick :is(a,button):hover{background:var(--surface2)}
+.aqpanel .aqquick :is(a,button):focus-visible{outline:2px solid var(--gaac);outline-offset:1px}
+@media(min-width:721px){
+html:root body header.top .bar a.askbtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;background:linear-gradient(145deg,#13867F,#0B6E69);color:#fff!important;font-weight:700;font-size:var(--fs-5);line-height:1;white-space:nowrap;text-decoration:none!important;box-shadow:0 4px 12px rgba(11,110,105,.28);transition:box-shadow .15s ease,filter .15s ease}
+html:root body header.top .bar a.askbtn :is(svg,span){color:inherit!important}
+html:root body header.top .bar a.askbtn:hover,html:root body header.top .bar a.askbtn[aria-expanded=true]{filter:brightness(1.08);box-shadow:0 6px 18px rgba(11,110,105,.38)}
+html:root body header.top .bar a.askbtn:focus-visible{outline:3px solid var(--gaac);outline-offset:3px}
+html[data-theme=dark]:root body header.top .bar a.askbtn{background:#6FD8CF;color:#0B1626!important}
+.aqpanel.drop{bottom:auto}
+}
+/* a narrow tablet keeps the language button to its globe, so the logo has room */
+@media(min-width:721px) and (max-width:900px){html:root body header.top .bar .langbtn .lfull{display:none}}
+@media(max-width:720px){
+html:root body .gatabs{right:84px}
+html:root body .gaask{display:grid;justify-items:center;align-content:center;gap:1px;position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:940;width:66px;height:64px;box-sizing:border-box;border-radius:26px;background:linear-gradient(145deg,#13867F,#0B6E69);color:#fff!important;text-decoration:none!important;font-size:.68rem;font-weight:800;line-height:1.2;box-shadow:0 8px 20px rgba(11,110,105,.32),inset 0 1px 0 rgba(255,255,255,.28);-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
+html:root body .gaask :is(svg,span){color:inherit!important}
+html:root body .gaask:active{transform:scale(.94)}
+html:root body .gaask:focus-visible{outline:3px solid var(--gaac);outline-offset:2px}
+html[data-theme=dark]:root body .gaask{background:#6FD8CF;color:#0B1626!important;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+html.kb-open body .gaask,.srlock .gaask{display:none!important}
+/* on the feed the bar is flush, and the button sits inside its right end */
+html:root body.storypage .gatabs{right:0;padding-right:82px}
+html:root body.storypage .gaask{bottom:calc(6px + env(safe-area-inset-bottom));right:8px;height:56px;border-radius:20px;box-shadow:none}
+}
+@media(max-width:400px){html:root body .gatabs{gap:0;padding:6px 4px}html:root body.storypage .gatabs{padding:6px 80px calc(6px + env(safe-area-inset-bottom)) 4px}html:root body .gatab{font-size:.62rem}}
+@media(max-width:359px){html:root body .gatabs{right:74px;left:6px;padding:6px 3px}html:root body .gaask{right:6px;width:62px}html:root body :is(.gatab,.gaask){font-size:.6rem}}
+@media(prefers-reduced-motion:reduce){html:root body :is(.gaask,.askbtn){transition:none!important}}
+@media print{.gaask,header.top .bar a.askbtn{display:none!important}}
+/* the question box gives way, so the send button is never cut at the panel's edge */
+.aqform input{min-width:0!important}.aqform button[type=submit]{flex:none}
