@@ -16,6 +16,6 @@
   <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSPrincipalClass</key><string>NSApplication</string>
-  <key>NSHumanReadableCopyright</key><string>Gati relays official notices. It does not issue warnings. An independent project by Niraj Bhusal. Code: MIT.</string>
+  <key>NSHumanReadableCopyright</key><string>Gati relays official notices. An independent project by Niraj Bhusal. Code: MIT.</string>
 </dict>
 </plist>

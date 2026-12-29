@@ -5,7 +5,7 @@ A small Mac app for [Gati](https://gatialerts.com/): Nepal's official disaster a
 - **Menu bar:** a "ग" item with the number of active official alerts. Its menu lists them, most severe first, with links to Am I affected?, Route check, the Map and Emergency numbers. Checked every 15 minutes. Nepali or English.
 - **Window:** the Gati site itself. Links to other sites open in your own browser, where the address is visible.
 
-Only alerts labelled Official or Verified are listed. Gati relays agencies' notices; it does not issue warnings. This is an independent project by Niraj Bhusal, not a government app.
+Only alerts labelled Official or Verified are listed. Gati relays agencies' notices. This is an independent project by Niraj Bhusal, not a government app.
 
 ## Get the app
 

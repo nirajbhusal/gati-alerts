@@ -6,8 +6,9 @@ Telegram channel, Viber channel, WhatsApp (Cloud API template to an opt-in list)
 
 Rules (do not weaken):
   * Only items whose gati:trustLevel is "Official" are sent. Reported, Verified and Model items never are.
-  * The agency's own headline is sent with its source, source time and original link. Nothing is rewritten.
-  * Every message says Gati is a relay and does not issue warnings.
+  * The agency's own headline is sent with its source, source time and original link. Nothing is rewritten, except that
+    chat messages say "alert" / "सतर्कता" for the five-day weather bulletin, whose headline is Gati's own summary.
+  * Every chat message says Gati only relays official notices.
   * A channel's first run only records what already exists; it sends nothing (no flood of old alerts).
   * Tokens and recipient numbers come from environment variables and are never printed.
 
@@ -20,7 +21,7 @@ Usage:
 
 Standard library only. See docs/BROADCAST.md.
 """
-import argparse, json, os, sys, urllib.error, urllib.parse, urllib.request
+import argparse, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -89,6 +90,14 @@ def clip(text, n):
     return text if len(text) <= n else text[: n - 1].rstrip() + "…"
 
 
+def plain(alert, text):
+    """The site's word for the five-day weather bulletin: "alert", not "warning". Other agencies' text is left as it is."""
+    if "dhm-5day-bulletin" not in str(alert.get("identifier")):
+        return text
+    text = re.sub(r"(?<!early )(?<!-)\b([Ww])arning(s?)\b", lambda m: ("A" if m[1] == "W" else "a") + "lert" + m[2], str(text or ""))
+    return re.sub(r"(?<!पूर्व)चेतावनी", "सतर्कता", text)
+
+
 def permalink(alert):
     return f"{site_base()}alerts/{alert['identifier']}/"
 
@@ -100,20 +109,20 @@ def format_long(alert):
     tag = MSGTYPE.get(alert.get("msgType"))
     head = f"{icon} {sne} · {sen}" + (f" · {tag[0]} / {tag[1]}" if tag else "")
     src_time = (ne.get("params") or {}).get("gati:sourceTime") or alert.get("sent") or ""
-    lines = [head, "", clip(ne.get("headline"), 400)]
+    lines = [head, "", clip(plain(alert, ne.get("headline")), 400)]
     if ne.get("instruction"):
-        lines.append(clip(ne["instruction"], 400))
+        lines.append(clip(plain(alert, ne["instruction"]), 400))
     if en.get("headline"):
-        lines += ["", clip(en["headline"], 400)]
+        lines += ["", clip(plain(alert, en["headline"]), 400)]
         if en.get("instruction"):
-            lines.append(clip(en["instruction"], 400))
+            lines.append(clip(plain(alert, en["instruction"]), 400))
     lines += ["", f"स्रोत / Source: {agency(ne)}" + (f" ({agency(en)})" if en and agency(en) != agency(ne) else ""),
               f"स्रोत समय / Source time: {src_time}"]
     if ne.get("web"):
         lines.append(f"आधिकारिक सूचना / Official notice: {ne['web']}")
     lines.append(f"गति / Gati: {permalink(alert)}")
     hl = helpline_text()
-    lines += ["", "गतिले आधिकारिक सूचना मात्र प्रसारण गर्छ; आफैं सतर्कता जारी गर्दैन। / Gati only relays official notices; it does not issue warnings."
+    lines += ["", "गतिले आधिकारिक सूचना मात्र प्रसारण गर्छ। / Gati only relays official notices."
               + (f" आपत्काल / Emergency: {hl}" if hl else "")]
     return "\n".join(lines)
 

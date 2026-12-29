@@ -23,11 +23,11 @@ Icon: `android/play/icon-512.png`, copied from the existing maskable mark. No ne
 
 Nepali:
 
-आधिकारिक सूचनाको रिले। गति आफैँ चेतावनी जारी गर्दैन।
+नेपालका आधिकारिक सूचनाको रिले, स्रोत र समयसहित।
 
 English:
 
-Relay of official Nepal alerts. Gati does not issue warnings.
+Relay of official Nepal alerts, with source and time.
 
 ## Full description
 
@@ -35,7 +35,7 @@ Nepali:
 
 गतिले नेपालका आधिकारिक सूचना रिले गर्छ। स्रोत र स्रोतको समय हरेक सूचनामा हुन्छ।
 
-गति आफैँ चेतावनी जारी गर्दैन। यो नेपाल सरकारको आधिकारिक एप होइन। यो निरज भुसालको स्वतन्त्र परियोजना हो।
+यो नेपाल सरकारको आधिकारिक एप होइन। यो निरज भुसालको स्वतन्त्र परियोजना हो।
 
 इन्टरनेट नभएको बेला अन्तिम बचत देखिन सक्छ। त्यो अहिलेको नहुन सक्छ।
 
@@ -45,7 +45,7 @@ English:
 
 Gati relays official notices for Nepal. Every item shows its source and its source time.
 
-Gati does not issue warnings. This is not an official app of the Government of Nepal. It is an independent project by Niraj Bhusal.
+This is not an official app of the Government of Nepal. It is an independent project by Niraj Bhusal.
 
 Without internet you may see the last saved copy. That copy may be out of date.
 

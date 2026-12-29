@@ -16,7 +16,7 @@ Play's target API rule, read from https://developer.android.com/google/play/requ
 - [x] Exported components set `android:exported`. The launcher accepts only https URLs on `nirajbhusal.github.io` under `/gati-alerts`.
 - [x] Permissions: `INTERNET`, `ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION`, `POST_NOTIFICATIONS`, `VIBRATE`. No background location, camera, contacts, storage, SMS, or `CALL_PHONE`. AndroidX also adds a signature permission `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` for its own internal receiver. The user is not prompted for it.
 - [x] Location and notifications are not requested at startup. The opening notice says what they do.
-- [x] Opening notice states that Gati relays, does not issue warnings, and is not a government app.
+- [x] Opening notice states that Gati relays official notices and is not a government app.
 - [x] Debug launcher label is `गति Gati PREVIEW`. versionName is `1.0.0-preview`.
 - [x] Release APK and AAB built here are unsigned. They are not installable as a Play release.
 - [x] CI workflow builds the same artifacts and can sign only from repository secrets. It does not publish to Play.

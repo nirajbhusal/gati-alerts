@@ -6,8 +6,7 @@ Gati is a Nepali-first public alert **relay and verification** site. It republis
 mandated agencies (DHM, NDRRMA, NEOC, Nepal Police) as standard **CAP 1.2** messages with the original source,
 time and a trust label, and lets citizens send hazard reports that are shown as *unconfirmed* until moderated.
 
-> **Gati never issues official warnings.** Under the Disaster Risk Reduction and Management Act 2074 that is the
-> job of the mandated agencies. In every CAP message the `<sender>` is the original agency; Gati is named only as
+> **Gati relays official notices.** In every CAP message the `<sender>` is the original agency; Gati is named only as
 > the relay in `<note>` and `<senderName>` ("relayed by Gati"). Gati is an independent citizen project, not a
 > government system.
 

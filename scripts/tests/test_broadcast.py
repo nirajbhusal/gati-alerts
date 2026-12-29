@@ -41,9 +41,22 @@ class Format(unittest.TestCase):
     def test_long_has_source_links_and_relay_line(self):
         t = B.format_long(alert())
         for s in ("नारायणी नदीमा बाढीको चेतावनी", "Flood warning on the Narayani", "जल तथा मौसम विज्ञान विभाग", "https://www.dhm.gov.np/x",
-                  "alerts/np.gati.t-1/", "does not issue warnings", "2026-11-11T09:45:00+05:45"):
+                  "alerts/np.gati.t-1/", "गतिले आधिकारिक सूचना मात्र प्रसारण गर्छ। / Gati only relays official notices.", "2026-11-11T09:45:00+05:45"):
             self.assertIn(s, t)
         self.assertNotIn("गति मार्फत प्रसारित", t.split("स्रोत / Source:")[1].split("\n")[0])
+
+    def test_no_line_on_issuing_warnings(self):
+        t = B.format_long(alert())
+        self.assertNotIn("does not issue", t); self.assertNotIn("जारी गर्दैन", t)
+
+    def test_weather_bulletin_says_alert_and_other_notices_keep_the_agency_words(self):
+        a = alert("np.gati.dhm-5day-bulletin-2026-11-11-0800")
+        a["info"]["ne"]["headline"] = "DHM: पुस १४ मा १० हिमाली जिल्लामा सुन्तला (सतर्क रहनुहोस्) चेतावनी"
+        a["info"]["en"]["headline"] = "DHM: orange (be prepared) warning for 10 mountain districts"
+        t = B.format_long(a)
+        self.assertIn("orange (be prepared) alert for 10 mountain districts", t); self.assertIn("(सतर्क रहनुहोस्) सतर्कता", t)
+        self.assertNotIn("चेतावनी", t); self.assertNotRegex(t.replace("weather-warning", ""), "(?i)warning")
+        self.assertIn("Flood warning on the Narayani", B.format_long(alert()))
 
     def test_update_is_marked(self):
         self.assertIn("अद्यावधिक / Update", B.format_long(alert(msgType="Update")))

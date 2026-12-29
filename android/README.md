@@ -12,7 +12,7 @@ The package id is provisional. Confirm it before any store listing. No productio
 
 ## What the app does
 
-- Shows a one-time notice: Gati relays official notices, does not issue warnings, and is an independent project by Niraj Bhusal, not a government app.
+- Shows a one-time notice: Gati relays official notices and is an independent project by Niraj Bhusal, not a government app.
 - Then opens `https://nirajbhusal.github.io/gati-alerts/?source=android` in Chrome.
 - Keeps https links on `/gati-alerts` inside that session. Other links stay in the browser, where the address is visible. `tel:` is handled by the dialer. The app does not place calls.
 - Android back is the browser history, then the app closes.

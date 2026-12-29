@@ -1,7 +1,7 @@
 // Gati for macOS.
 // A menu-bar item that lists the active official alerts Gati relays, and a window that shows the Gati site.
 // It reads one public file, data/alerts.json, from the Gati site every 15 minutes. Nothing about the reader is sent.
-// Gati relays agencies' notices. It does not issue warnings.
+// Gati relays agencies' notices.
 
 import AppKit
 import WebKit
@@ -117,8 +117,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         let a = NSAlert()
         a.messageText = t("गति आधिकारिक सूचना फैलाउँछ", "Gati relays official notices")
         a.informativeText = t(
-            "गतिले आफैँ चेतावनी जारी गर्दैन। यो निराज भुसालको स्वतन्त्र परियोजना हो, सरकारी एप होइन। आपत्कालमा १००, १०१, १०२ वा १२३४ मा फोन गर्नुहोस्।",
-            "Gati does not issue warnings of its own. It is an independent project by Niraj Bhusal, not a government app. In an emergency call 100, 101, 102 or 1234.")
+            "गति निराज भुसालको स्वतन्त्र परियोजना हो, सरकारी एप होइन। आपत्कालमा १००, १०१, १०२ वा १२३४ मा फोन गर्नुहोस्।",
+            "Gati is an independent project by Niraj Bhusal, not a government app. In an emergency call 100, 101, 102 or 1234.")
         a.addButton(withTitle: t("ठिक छ", "OK"))
         a.runModal()
     }
@@ -242,7 +242,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
             item.isEnabled = false
             menu.addItem(item)
         }
-        let relay = NSMenuItem(title: t("गतिले आधिकारिक सूचना फैलाउँछ; चेतावनी जारी गर्दैन।", "Gati relays official notices. It does not issue warnings."), action: nil, keyEquivalent: "")
+        let relay = NSMenuItem(title: t("गतिले आधिकारिक सूचना फैलाउँछ।", "Gati relays official notices."), action: nil, keyEquivalent: "")
         relay.isEnabled = false
         menu.addItem(relay)
         menu.addItem(NSMenuItem.separator())
@@ -345,8 +345,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         let a = NSAlert()
         a.messageText = "गति Gati"
         a.informativeText = t(
-            "नेपालका आधिकारिक विपद् र मौसम सूचना, स्रोत र समयसहित। गतिले आफैँ चेतावनी जारी गर्दैन। निराज भुसालको स्वतन्त्र, खुला स्रोत परियोजना। gatialerts.com",
-            "Nepal's official disaster and weather alerts, with source and time. Gati does not issue warnings of its own. An independent, open-source project by Niraj Bhusal. gatialerts.com")
+            "नेपालका आधिकारिक विपद् र मौसम सूचना, स्रोत र समयसहित। निराज भुसालको स्वतन्त्र, खुला स्रोत परियोजना। gatialerts.com",
+            "Nepal's official disaster and weather alerts, with source and time. An independent, open-source project by Niraj Bhusal. gatialerts.com")
         a.addButton(withTitle: "OK")
         a.runModal()
     }
