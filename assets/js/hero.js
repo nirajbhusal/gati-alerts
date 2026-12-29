@@ -63,7 +63,7 @@
     /* highways: the road list, with the day it was checked */
     if (rd && rd.as_of) { const st = old(rd.as_of), nm = (r) => E(String(T(r.name_ne, r.name_en) || "").split(":")[0]), hit = routes.filter((r) => r.status === (blocked ? "blocked" : "oneway"));
       tiles.push(tile(blocked ? "bad" : oneway ? "warn" : st ? "mute" : "ok", ic("roads"), "roads/", T("राजमार्ग", "Highways"),
-        blocked ? T(`${N(blocked)} सडक बन्द`, `${blocked} road${blocked === 1 ? "" : "s"} blocked`) : oneway ? T(`${N(oneway)} खण्ड एकतर्फी`, `${oneway} section${oneway === 1 ? "" : "s"} one-way`) : st ? T("जाँच्दा मुख्य सडक बन्द थिएन", "No main road was blocked when checked") : T("मुख्य सडक बन्द छैन", "No main road blocked"),
+        blocked ? T(`${N(blocked)} सडक बन्द`, `${blocked} road${blocked === 1 ? "" : "s"} closed`) : oneway ? T(`${N(oneway)} खण्ड एकतर्फी`, `${oneway} section${oneway === 1 ? "" : "s"} one-way`) : st ? T("जाँच्दा मुख्य सडक बन्द थिएन", "No main road was closed when checked") : T("मुख्य सडक बन्द छैन", "No main road closed"),
         hit.slice(0, 2).map(nm).join(", ") + (hit.length > 2 ? T(` र अरू ${N(hit.length - 2)}`, ` and ${hit.length - 2} more`) : ""), T(`नेपाल प्रहरीको सूची · ${sday(rd.as_of)}`, `Nepal Police lists · ${sday(rd.as_of)}`), st)); }
     /* Valley traffic: where the clock stands against the rush hours the traffic police gave (traffic.js). Gati measures nothing here,
        so the label says it goes by the clock. Drawn on the wide hero; the phone home screen and the feed read "traffic" from LAST */

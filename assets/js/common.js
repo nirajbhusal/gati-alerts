@@ -602,8 +602,13 @@
   G.SEVORDER = ["Extreme", "Severe", "Moderate", "Minor", "Unknown"];
   /* Road status look, shared by dashboard cards, Roads page, map and Route check.
      "none" is kept only for a road whose sources disagree; legends list it only when a road carries it. */
-  G.ROADST = { open: ["खुला", "Open"], oneway: ["आंशिक खुला", "Partly open"], blocked: ["अवरुद्ध", "Blocked"], none: ["पुष्टि नभएको", "Not confirmed"] };
+  G.ROADST = { open: ["खुला", "Open"], oneway: ["आंशिक खुला", "Partly open"], blocked: ["बन्द", "Closed"], none: ["पुष्टि नभएको", "Not confirmed"] };
   G.roadStrip = (segs, label, i) => `<span class="rdstrip" role="img" aria-label="${G.esc(label)}" style="--i:${i || 0}"><span class="rdlane">${segs.map((s) => `<i class="rdseg rd-${s.st}" style="flex:${s.w || 1}" title="${G.esc(s.t)}"></i>`).join("")}</span></span>`;
+  /* A road closed on one part only: its note opens with "Closed on part of the route: <section>." G.roadWord gives the
+     label for one road ("Partly closed"), G.roadPart the section itself when the note names it in a short first sentence. */
+  G.roadIsPart = (r) => !!r && r.status === "blocked" && (/^Closed on part of the route/i.test(r.note_en || "") || /^मार्गको केही भाग बन्द/.test(r.note_ne || ""));
+  G.roadWord = (r) => { const w = G.roadIsPart(r) ? ["केही भाग बन्द", "Partly closed"] : G.ROADST[r && r.status] || G.ROADST.none; return G.lang === "ne" ? w[0] : w[1]; };
+  G.roadPart = (r) => { if (!G.roadIsPart(r)) return ""; const m = /^[^:]{5,60}:\s*([^.।]{5,140})[.।]/.exec(String((G.lang === "ne" ? r.note_ne : r.note_en) || "")); return m ? m[1].trim() : ""; };
   G.roadLegend = (counts) => `<p class="rdleg">${["open", "oneway", "blocked", "none"].filter((k) => k !== "none" || (counts && counts.none)).map((k) => `<span><i class="rdsw rd-${k}"></i>${G.lang === "ne" ? G.ROADST[k][0] : G.ROADST[k][1]}${counts ? ` <b>${G.num(String(counts[k] || 0))}</b>` : ""}</span>`).join("")}</p>`;
   G.SEVCOLOR = { Extreme: "#8E1B14", Severe: "#D93025", Moderate: "#F28C1E", Minor: "#F2C94C", Unknown: "#8F9BB3" };
   G.TRUST = { Official: ["आधिकारिक", "Official", "🛡"], Verified: ["प्रमाणित", "Verified", "✓"], Reported: ["रिपोर्ट गरिएको", "Reported", "❝"],
@@ -623,7 +628,7 @@
     return `<p class="wxflag">${svg}<span>${label}. ${ne ? "यो सतर्कता सूचना होइन।" : "This is not an alert."}</span></p>`;
   };
   /* Shared verdict scale for Ask Gati answers and Route check: alert (blocked or warning) / caution / clear (open) / info / no_info */
-  G.VERDICT = { alert: ["Severe", "सतर्क: अवरोध वा सतर्कता सूचना", "Alert: blocked or a notice in force", '<path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h0"/>'], caution: ["Moderate", "सावधानी", "Caution", '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.5h0"/>'], clear: ["Clear", "खुला वा सामान्य", "Open or normal", '<circle cx="12" cy="12" r="8.5"/><path d="m8 12.5 2.8 2.8L16 10"/>'], info: ["Info", "जानकारी", "Information", '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h0"/>'], no_info: ["Unknown", "आधिकारिक जानकारी छैन", "No official information", '<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.5a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.4v.5M12 16.8h0"/>'] };
+  G.VERDICT = { alert: ["Severe", "सतर्क: अवरोध वा सतर्कता सूचना", "Alert: closed or a notice in force", '<path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h0"/>'], caution: ["Moderate", "सावधानी", "Caution", '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.5h0"/>'], clear: ["Clear", "खुला वा सामान्य", "Open or normal", '<circle cx="12" cy="12" r="8.5"/><path d="m8 12.5 2.8 2.8L16 10"/>'], info: ["Info", "जानकारी", "Information", '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h0"/>'], no_info: ["Unknown", "आधिकारिक जानकारी छैन", "No official information", '<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.5a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.4v.5M12 16.8h0"/>'] };
   G.verdictColor = (k) => (k === "Clear" ? "#2E8B57" : k === "Info" ? "#2F6FED" : G.SEVCOLOR[k]);
   G.verdictBadge = (k) => { const v = G.VERDICT[k] || G.VERDICT.no_info; return `<span class="vbadge v-${G.VERDICT[k] ? k : "no_info"}" style="--sc:${G.verdictColor(v[0])}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${v[3]}</svg>${G.lang === "ne" ? v[1] : v[2]}</span>`; };
   /* Source health: planned | ok | stale | down. Stale = last success older than 3x pollMinutes. */
@@ -656,15 +661,22 @@
   const shipped = (p) => fetch(ROOT + p, { cache: "no-cache" }).then((r) => {
       if (p === "data/alerts.json" && navigator.onLine) try { localStorage.setItem("gati-last-sync", new Date().toISOString()); } catch (e) {}
       return r.text(); });
-  const rawJson = (p) => rawText(p).then((s) => wxFile(p, JSON.parse(s)));
+  /* Road status words. The pages count, colour and warn on "blocked" alone, so a file that says "closed" (or the like)
+     must never read as an open road: it is turned into "blocked" as it is loaded, and a missing or unknown word reads
+     "not confirmed". scripts/road_status.py keeps the same list for the data files. */
+  const ROADSAME = { open: "open", oneway: "oneway", blocked: "blocked", none: "none", night: "night", closed: "blocked", block: "blocked", shut: "blocked", "one-way": "oneway", partial: "oneway" };
+  G.roadStatus = (s) => { const k = String(s == null ? "" : s).trim().toLowerCase(); return Object.prototype.hasOwnProperty.call(ROADSAME, k) ? ROADSAME[k] : "none"; };
+  const rdFile = (p, d) => { if (p === "data/roads.json" && d && Array.isArray(d.routes)) d.routes.forEach((r) => { r.status = G.roadStatus(r.status); }); return d; };
+  const rawJson = (p) => rawText(p).then((s) => rdFile(p, wxFile(p, JSON.parse(s))));
   G.rawJson = rawJson;   /* the file as published, without the road overlay G.json adds to roads.json */
   /* DoR NAVIGATE overlay: data/navigate.json "routes" (resolved by scripts/fetch_navigate.py: newer report wins,
      disagreement in the same window = not confirmed with both sources) is applied on top of data/roads.json. */
   G.json = (p) => p !== "data/roads.json" ? rawJson(p) : Promise.all([rawJson(p), rawJson("data/navigate.json").catch(() => null)]).then(([RD, NV]) => {
     if (!RD || !NV) return RD;
     RD.navigate = NV;
-    const LB = { open: ["खुला", "open"], oneway: ["आंशिक", "partial"], blocked: ["अवरुद्ध", "blocked"], none: ["पुष्टि नभएको", "not confirmed"] };
+    const LB = { open: ["खुला", "open"], oneway: ["आंशिक", "partial"], blocked: ["बन्द", "closed"], none: ["पुष्टि नभएको", "not confirmed"] };
     (RD.routes || []).forEach((r) => { const x = NV.routes && NV.routes[r.id]; if (!x || x.winner === "agree" || x.winner === "police") return;
+      x.police = G.roadStatus(x.police); x.status = G.roadStatus(x.status); if (x.navigate !== "partial") x.navigate = G.roadStatus(x.navigate);
       r.nav = x; r.status = x.status; r.sources = [...new Set([...(r.sources || []), "dor"])];
       const it = (NV.items || []).find((i) => i.id === x.item) || {};
       const ne = x.winner === "conflict" ? `पुष्टि नभएको: नेपाल प्रहरी (${LB[x.police][0]}) र सडक विभाग NAVIGATE (${LB[x.navigate === "partial" ? "oneway" : x.navigate][0]}) उही समयमा फरक भन्छन्; दुवै स्रोत हेर्नुहोस्।` : `सडक विभाग NAVIGATE (${LB[x.status][0]}, ${it.location || ""}) नेपाल प्रहरीको सूचनाभन्दा नयाँ छ।`;

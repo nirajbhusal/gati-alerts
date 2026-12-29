@@ -39,7 +39,7 @@
     }
     if (D.rd && D.rd.routes) { const rs = D.rd.routes, b = rs.filter((r) => r.status === "blocked").length, o = rs.filter((r) => r.status === "oneway").length, timed = (D.marks || []).filter((m) => m.win).length;
       const src = `${T("नेपाल प्रहरी र सडक विभागका सूचना", "Nepal Police and Department of Roads notices")} · ${G.npt(D.rd.as_of)}`;
-      out.push(tile({ href: "roads/", c: RED, zero: !b, label: T("अवरुद्ध सडक खण्ड", "Road sections blocked"), value: N(b), sub: T(`${N(rs.length)} खण्डमध्ये`, `of ${rs.length} sections`), src }));
+      out.push(tile({ href: "roads/", c: RED, zero: !b, label: T("बन्द सडक खण्ड", "Road sections closed"), value: N(b), sub: T(`${N(rs.length)} खण्डमध्ये`, `of ${rs.length} sections`), src }));
       out.push(tile({ href: "roads/", c: AMB, zero: !o && !timed, label: T("एकतर्फी सडक खण्ड", "Road sections one-way"), value: N(o), sub: timed ? T(`दैनिक समय तोकिएको बन्द: ${N(timed)}`, `Daily timed closures: ${timed}`) : "", src })); }
     if (D.rv && D.rv.gauges) { const g = D.rv.gauges, w = g.filter((x) => x.level != null && x.warning != null && x.level >= x.warning).length, dn = g.filter((x) => x.level != null && x.danger != null && x.level >= x.danger).length;
       out.push(tile({ href: "rivers/", c: BLU, zero: !w, label: T("सतर्कता तहभन्दा माथिका नदी मापन केन्द्र", "River gauges above the alert level"), value: `${N(w)}<small> / ${N(g.length)}</small>`, sub: T(`खतरा तहभन्दा माथि: ${N(dn)}`, `Above the danger level: ${dn}`), src: `${T("जल तथा मौसम विज्ञान विभाग, नदी निगरानी", "Department of Hydrology and Meteorology, river watch")} · ${G.npt(D.rv.as_of_iso || D.rv.as_of)}` })); }

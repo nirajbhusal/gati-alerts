@@ -112,6 +112,8 @@
   const get = (p) => fetch("../data/" + p).then((r) => { if (!r.ok) throw new Error(p + " " + r.status); return r.json(); }), soft = (p) => get(p).catch(() => null);
   const cards = show !== "alerts";
   Promise.all([get("alerts.json"), get("districts.json"), soft("weather.json"), cards ? soft("roads.json") : null, cards ? soft("traffic.json") : null]).then(([data, D, WX, RD, TF]) => {
+    /* a road marked "closed" counts as blocked, as on the site (G.roadStatus in common.js) */
+    if (RD && RD.routes) RD.routes.forEach((r) => { if (/^(closed|shut|block)$/i.test(r.status)) r.status = "blocked"; });
     const dq = q.get("district"), d = dq && D.find((x) => x.id === dq || x.code === dq), where = d ? esc(T(d.ne, d.en)) : "";
     $("dn").innerHTML = svg(IC.pin, 15) + `<b>${where || T("सबै नेपाल", "All Nepal")}</b>`;
     if (d) $("badge").href = site + "old/?district=" + d.id;
@@ -144,7 +146,7 @@
     if (RD && RD.as_of && RD.routes) { const old = now - Date.parse(RD.as_of) > 24 * 3600000, blocked = RD.routes.filter((r) => r.status === "blocked").length, oneway = RD.routes.filter((r) => r.status === "oneway").length;
       const nm = (r) => esc(String(T(r.name_ne, r.name_en) || "").split(":")[0]), hit = RD.routes.filter((r) => r.status === (blocked ? "blocked" : "oneway"));
       tiles.push(tile(blocked ? "bad" : oneway ? "warn" : old ? "mute" : "ok", "roads", "roads/", T("राजमार्ग", "Highways"),
-        blocked ? T(`${num(blocked)} सडक बन्द`, `${blocked} road${blocked === 1 ? "" : "s"} blocked`) : oneway ? T(`${num(oneway)} खण्ड एकतर्फी`, `${oneway} section${oneway === 1 ? "" : "s"} one-way`) : old ? T("जाँच्दा मुख्य सडक बन्द थिएन", "No main road was blocked when checked") : T("मुख्य सडक बन्द छैन", "No main road blocked"),
+        blocked ? T(`${num(blocked)} सडक बन्द`, `${blocked} road${blocked === 1 ? "" : "s"} closed`) : oneway ? T(`${num(oneway)} खण्ड एकतर्फी`, `${oneway} section${oneway === 1 ? "" : "s"} one-way`) : old ? T("जाँच्दा मुख्य सडक बन्द थिएन", "No main road was closed when checked") : T("मुख्य सडक बन्द छैन", "No main road closed"),
         hit.slice(0, 2).map(nm).join(", ") + (hit.length > 2 ? T(` र अरू ${num(hit.length - 2)}`, ` and ${hit.length - 2} more`) : ""), T(`नेपाल प्रहरीको सूची · ${sday(RD.as_of)}`, `Nepal Police lists · ${sday(RD.as_of)}`))); }
     if (b5 && b5.days) { const lab = T("मौसम सतर्कता", "Weather alert"), src = T(`आधिकारिक · ${when(b5.issued)}`, `Official · ${when(b5.issued)}`);
       /* the chosen district's own line from the day's bulletin */

@@ -8,12 +8,13 @@
   const T = (ne, en) => (G.lang === "ne" ? ne : en), N = (v) => G.num(String(v)), E = G.esc, R = G.root;
   const box = document.createElement("section"); box.id = "rdhero"; box.className = "rdhero"; box.setAttribute("aria-live", "polite");
   (main.querySelector(".phd") || main.firstElementChild).after(box);
-  const ST = [["blocked", "अवरुद्ध", "Blocked", "#DC2626"], ["oneway", "एकतर्फी", "One-way", "#EA7A0C"], ["open", "खुला", "Open", "#16a34a"], ["none", "पुष्टि नभएको", "Not confirmed", "#7FA98C"]];
+  const ST = [["blocked", "बन्द", "Closed", "#DC2626"], ["oneway", "एकतर्फी", "One-way", "#EA7A0C"], ["open", "खुला", "Open", "#16a34a"], ["none", "पुष्टि नभएको", "Not confirmed", "#7FA98C"]];
   let RD = null, pick = "";
   const apply = () => { const by = {}; (RD.routes || []).forEach((r) => (by[r.id] = r.status || "none")); document.querySelectorAll("#roadList li").forEach((li) => { const b = li.querySelector("button[data-r]"), st = b ? by[b.dataset.r] || "none" : ""; li.hidden = !!pick && st !== pick; li.dataset.st = st; }); };
   function draw() { if (!RD) return; const rs = RD.routes || [], c = {}; rs.forEach((r) => { const k = r.status || "none"; c[k] = (c[k] || 0) + 1; });
     const bl = rs.filter((r) => r.status === "blocked"), ow = rs.filter((r) => r.status === "oneway"), names = (L) => L.slice(0, 3).map((r) => T(r.name_ne, r.name_en)).join("; ") + (L.length > 3 ? " +" + N(L.length - 3) : "");
-    const line = bl.length ? T(`${N(bl.length)} खण्ड अवरुद्ध: ${names(bl)}`, `${bl.length} section${bl.length === 1 ? " is" : "s are"} blocked: ${names(bl)}`) : ow.length ? T(`कुनै खण्ड पूर्ण अवरुद्ध छैन। एकतर्फी: ${names(ow)}`, `No section is fully blocked. One-way: ${names(ow)}`) : T("गतिले हेरेका कुनै पनि मुख्य सडक अवरुद्ध छैनन्।", "None of the main roads Gati follows is blocked.");
+    const part = bl.length && G.roadIsPart && bl.every(G.roadIsPart);
+    const line = part ? T(`${N(bl.length)} सडकको केही भाग बन्द: ${names(bl)}`, `${bl.length} road${bl.length === 1 ? " is" : "s are"} partly closed: ${names(bl)}`) : bl.length ? T(`${N(bl.length)} खण्ड बन्द: ${names(bl)}`, `${bl.length} section${bl.length === 1 ? " is" : "s are"} closed: ${names(bl)}`) : ow.length ? T(`कुनै खण्ड बन्द छैन। एकतर्फी: ${names(ow)}`, `No section is closed. One-way: ${names(ow)}`) : T("गतिले हेरेका कुनै पनि मुख्य सडक बन्द छैनन्।", "None of the main roads Gati follows is closed.");
     const v = bl.length ? "#DC2626" : ow.length ? "#EA7A0C" : "#16a34a";
     box.innerHTML = `<div class="rdtop" style="--v:${v}"><p class="rdk">${T("अहिले, प्रहरी र सडक विभागअनुसार", "Right now, per Police and Department of Roads")}</p><h2>${E(line)}</h2><p class="rdas">${E(T(RD.as_of_ne, RD.as_of_en))}</p>
         <p class="rdgo"><a class="rdbtn" href="${R}route/">${T("मेरो बाटो जाँच्नुहोस्", "Check my route")} →</a><a class="rdbtn alt" href="#fuel">${T("इन्धन मूल्य", "Fuel prices")}</a></p></div>

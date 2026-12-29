@@ -39,8 +39,9 @@
   const AGENCY = { "hydrology.gov.np": "DHM", "ndrrma.gov.np": "NDRRMA", "neoc.moha.gov.np": "NEOC", "nepalpolice.gov.np": ["नेपाल प्रहरी", "Nepal Police"], "bipadportal.gov.np": "BIPAD", "seismonepal.gov.np": "NSC", "earthquake.usgs.gov": "USGS", "gatialerts.com": ["गति", "Gati"] };
   const agency = (a) => { const v = AGENCY[a.sender] || a.sender; return Array.isArray(v) ? T(v[0], v[1]) : v; };
   const RC = { open: "#15803d", oneway: "#1d4ed8", night: "#b45309", closed: "#b91c1c", blocked: "#b91c1c", none: "#86D8A0" };
-  const RW = { open: ["खुला", "Open"], oneway: ["एकतर्फी", "One-way"], night: ["राति बन्द", "Closed at night"], closed: ["बन्द", "Blocked"], blocked: ["बन्द", "Blocked"], none: ["स्थिति पुष्टि भएन", "Not confirmed"] };
-  const rw = (s) => T(...RW[s]);
+  const RW = { open: ["खुला", "Open"], oneway: ["एकतर्फी", "One-way"], night: ["राति बन्द", "Closed at night"], closed: ["बन्द", "Closed"], blocked: ["बन्द", "Closed"], none: ["स्थिति पुष्टि भएन", "Not confirmed"] };
+  const rw = (s) => T(...(RW[s] || RW.none));
+  const rword = (r) => (G.roadIsPart && G.roadIsPart(r) ? G.roadWord(r) : rw(r.status));   /* "Partly closed" where only one part is shut */
 
   /* ---------- scope ---------- */
   const anyActive = data.alerts.some((a) => !a.expired);
@@ -205,7 +206,7 @@
     if (p.type === "district") h = `<p class="kick">${G.esc(ne() ? DN[p.d].ne : DN[p.d].en)} · ${G.num(p.al.length)} ${T("सूचना", p.al.length > 1 ? "alerts" : "alert")}</p>` + p.al.slice(0, 4).map(alertBlock).join("<hr>");
     if (p.type === "road") { const r = p.r;
       h = `<p class="kick">${T("मुख्य सडक", "Main road")}</p><p class="sumh">${G.esc(ne() ? r.name_ne : r.name_en)}</p>
-        <span class="rpill" style="background:${RC[r.status]}">${G.esc(rw(r.status))}</span><p>${G.esc(ne() ? r.note_ne : r.note_en)}</p>
+        <span class="rpill" style="background:${RC[r.status]}">${G.esc(rword(r))}</span><p>${G.esc(ne() ? r.note_ne : r.note_en)}</p>
         ${r.sources.length ? `<p class="meta">${T("स्रोत", "Sources")}: ${srcLinks(r.sources)}</p>` : ""}<p class="meta">${G.esc(ne() ? roads.as_of_ne : roads.as_of_en)}</p>`; }
     if (p.type === "gauge") { const g = p.g, st = gaugeState(g);
       h = `<p class="kick">${T("नदी मापन केन्द्र", "River gauge")}</p><p class="sumh">${G.esc(T(g.ne, g.en))}</p>
@@ -217,7 +218,7 @@
   function roadList() {
     const order = { closed: 0, blocked: 0, night: 1, oneway: 2, none: 3, open: 4 };
     $("roadList").innerHTML = [...roads.routes].sort((a, b) => order[a.status] - order[b.status]).map((r) =>
-      `<li><button type="button" data-r="${r.id}"><span class="rl-bar" style="background:${RC[r.status]}"></span><span class="rl-n">${G.esc(ne() ? r.name_ne : r.name_en)}</span><span class="rl-s" style="color:${RC[r.status]}">${G.esc(rw(r.status))}</span></button></li>`).join("");
+      `<li><button type="button" data-r="${r.id}"><span class="rl-bar" style="background:${RC[r.status]}"></span><span class="rl-n">${G.esc(ne() ? r.name_ne : r.name_en)}${G.roadPart && G.roadPart(r) ? `<small class="rl-p">${G.esc(G.roadPart(r))}</small>` : ""}</span><span class="rl-s" style="color:${RC[r.status]}">${G.esc(rword(r))}</span></button></li>`).join("");
     if ($("roadList") === NIL) return;
     $("roadList").querySelectorAll("button").forEach((b) => (b.onclick = () => { picked = { type: "road", r: roads.routes.find((x) => x.id === b.dataset.r) }; summary();
       const f = ROADGEO[b.dataset.r]; if (map && f) map.fitBounds(L.geoJSON(f).getBounds(), { padding: [30, 30], maxZoom: 9 }); }));
@@ -256,7 +257,7 @@
       tile("⚠", T("चालु सूचना", "Active alerts"), G.num(act.length), act.length ? act.map((a) => G.esc(T(hz(a.hazard)[0], hz(a.hazard)[1]))).filter((v, i, s) => s.indexOf(v) === i).join(" · ") : T("अहिले केही छैन", "None right now"), act.some((a) => ["Extreme", "Severe"].includes(a.severity)) ? "hot" : "") +
       tile("🌦", T("मौसम", "Weather"), wx && !wx.expired ? T("अधिकांश ठाउँमा सफा", "Mostly fair") : T("पुष्टि भएको छैन", "Not confirmed"), wx && !wx.expired ? G.esc(T("कोशी र गण्डकीका हिमालमा एक–दुई ठाउँमा हल्का वर्षा/हिमपात", "Light rain/snow at a few spots in the Koshi and Gandaki mountains")) + ` · ${G.trustChip(wx.trust)}` : "") +
       tile("💧", T("नदी", "Rivers"), T(`${G.num(below)}/${G.num(gauges.gauges.length)} सतर्कता तहमुनि`, `${below}/${gauges.gauges.length} below alert`), G.esc(T(gauges.as_of_ne, gauges.as_of_en)), below === gauges.gauges.length ? "ok" : "hot") +
-      tile("🛣", T("मुख्य सडक", "Main roads"), T(`${G.num(rc.open || 0)} खुला`, `${rc.open || 0} open`), T(`${G.num(rc.closed || 0)} बन्द · ${G.num(rc.oneway || 0)} एकतर्फी${rc.none ? ` · ${G.num(rc.none)} पुष्टि भएन` : ""}`, `${rc.closed || 0} blocked · ${rc.oneway || 0} one-way${rc.none ? ` · ${rc.none} not confirmed` : ""}`)) +
+      tile("🛣", T("मुख्य सडक", "Main roads"), T(`${G.num(rc.open || 0)} खुला`, `${rc.open || 0} open`), T(`${G.num(rc.closed || 0)} बन्द · ${G.num(rc.oneway || 0)} एकतर्फी${rc.none ? ` · ${G.num(rc.none)} पुष्टि भएन` : ""}`, `${rc.closed || 0} closed · ${rc.oneway || 0} one-way${rc.none ? ` · ${rc.none} not confirmed` : ""}`)) +
       tile("🚧", T("अन्य सडक अवरोध", "Other road blockages"), G.num(roadAlerts.length), roadAlerts.map((a) => G.esc(a.info[G.lang].headline.split(":")[0])).join(" · ") || T("प्रहरीको सूचीमा छैन", "None on the Police list")) +
       `</div>`;
   }
@@ -450,7 +451,7 @@
     const rs = [...roads.routes].sort((a, b) => order[a.status] - order[b.status]).slice(0, 4);
     const rc = roads.routes.reduce((m, r) => ((m[r.status] = (m[r.status] || 0) + 1), m), {});
     box.innerHTML = `<p class="hisum">${T(`${G.num(rc.open || 0)}/${G.num(roads.routes.length)} मुख्य सडक खुला`, `${rc.open || 0} of ${roads.routes.length} main roads open`)}</p>
-      <ul class="hilist">${rs.map((r) => `<li><span class="hin">${G.esc(ne() ? r.name_ne : r.name_en)}</span> <span class="hiv" style="color:${RC[r.status]}">${G.esc(rw(r.status))}</span></li>`).join("")}</ul>
+      <ul class="hilist">${rs.map((r) => `<li><span class="hin">${G.esc(ne() ? r.name_ne : r.name_en)}</span> <span class="hiv" style="color:${RC[r.status]}">${G.esc(rword(r))}</span></li>`).join("")}</ul>
       <p class="meta">${G.esc(ne() ? roads.as_of_ne : roads.as_of_en)}</p>`;
   }
   let wxDoc = null, wxAsked = false;

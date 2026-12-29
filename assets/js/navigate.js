@@ -5,7 +5,7 @@
   const NV = await G.json("data/navigate.json").catch(() => null), RD = await G.json("data/roads.json").catch(() => null);
   const C = { open: "#16a34a", partial: "#f59e0b", blocked: "#dc2626", none: "#86D8A0" };
   const draw = () => { const T = (ne, en) => (G.lang === "ne" ? ne : en), E = G.esc;
-    const L = { open: T("खुला", "Open"), partial: T("आंशिक", "Partial"), blocked: T("अवरुद्ध", "Blocked"), none: T("पुष्टि नभएको", "Not confirmed") };
+    const L = { open: T("खुला", "Open"), partial: T("आंशिक", "Partial"), blocked: T("बन्द", "Closed"), none: T("पुष्टि नभएको", "Not confirmed") };
     if (!NV) { el.innerHTML = ""; return; }
     const rn = (id) => { const r = RD && RD.routes.find((x) => x.id === id); return r ? T(r.name_ne, r.name_en) : ""; };
     el.innerHTML = `<h2>${T("सडक विभाग NAVIGATE", "DoR NAVIGATE")} ${G.trustChip("Official")}</h2>

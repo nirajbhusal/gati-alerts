@@ -39,6 +39,7 @@ Everything here uses the Python standard library unless a row says otherwise. Ru
 | `make_geo.py` | Simplified district and local-unit boundaries from the official COD-AB data. Needs `shapely`. |
 | `add_official_chuchhe.py` | Adds the Limpiyadhura–Lipulekh–Kalapani area to the display boundaries, following Nepal's official map of 2020. |
 | `make_layers.py` | Province, river and other map layers for the Map page. |
+| `road_status.py` | Puts road status words right in `data/roads.json`: a closed or part-closed road is `blocked`, never `closed`. `render.py` runs it, and the site checks fail on a wrong word. |
 | `route_network.py`, `route_hq.py` | Places and highway segments in `data/roads.json` and their geometry. |
 | `make_treks.py`, `make_trekinfo.py` | Trekking routes and their stage, altitude and help data. |
 | `make_ask_places.py` | Place names, road places and shared road stretches the Ask chat uses (`data/ask-places.json`). Run it again after a route or a place is added. |

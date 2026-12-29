@@ -13,7 +13,7 @@
   const RAD = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
   const STC = { open: [0.09, 0.64, 0.29], oneway: [0.96, 0.62, 0.04], blocked: [0.86, 0.15, 0.15], none: [0.53, 0.85, 0.63], trail: [0.95, 0.55, 0.12] };
   const STHEX = { open: "#16a34a", oneway: "#f59e0b", blocked: "#dc2626", none: "#86D8A0", trail: "#F28C1E" };
-  const STN = { open: ["खुला", "Open"], oneway: ["एकतर्फी / आंशिक", "One-way / partly open"], blocked: ["बन्द", "Blocked"], none: ["आधिकारिक स्थिति छैन", "No official status"], trail: ["पदमार्ग", "Trail"] };
+  const STN = { open: ["खुला", "Open"], oneway: ["एकतर्फी / आंशिक", "One-way / partly open"], blocked: ["बन्द", "Closed"], none: ["आधिकारिक स्थिति छैन", "No official status"], trail: ["पदमार्ग", "Trail"] };
   const coarse = matchMedia("(pointer:coarse)").matches || innerWidth < 700;
 
   /* ---------- packs ---------- */
@@ -462,7 +462,7 @@
             if (runs.some((r) => r.deep && sim.s > r.s0 - 60 && sim.s < r.s1)) target = Math.min(target, 40 / 3.6);   /* tunnels are driven slowly; Nagdhunga is signed 40 km/h in OpenStreetMap */
             { const m = marks.find((q) => q.stop && !q.done && sim.s < q.s0 && sim.s + 22 >= q.s0); if (m) { m.done = true; sim.stop = T("अहिले बाटो बन्द छ: प्रहरीको सूचना अनुसार यहाँ सवारी रोकिन्छ।", "The road is closed now: by police notice, vehicles are stopped here."); sim.paused = true; sim.v = 0; } }
             if (feats.some((ft) => ft.s > sim.s && ft.s < sim.s + 30 && "xsbl".indexOf(ft.k) >= 0)) target = Math.min(target, 18 / 3.6);
-            if (z && z.status === "blocked" && !sim.hard) { sim.hard = true; sim.stop = T("यो खण्ड आधिकारिक सूचना अनुसार बन्द छ। यात्रा अघि प्रहरी (१००) मा बुझ्नुहोस्।", "This section is blocked by official notice. Check with police (100) before you travel."); sim.paused = true; sim.v = 0; }
+            if (z && z.status === "blocked" && !sim.hard) { sim.hard = true; sim.stop = T("यो खण्ड आधिकारिक सूचना अनुसार बन्द छ। यात्रा अघि प्रहरी (१००) मा बुझ्नुहोस्।", "This section is closed by official notice. Check with police (100) before you travel."); sim.paused = true; sim.v = 0; }
             if (props.some((p) => p.k === "toll" && p.s > sim.s - 6 && p.s < sim.s + 45)) target = Math.min(target, 15 / 3.6);   /* slowly through the toll booths */
             { const ld = lead(); if (ld) target = Math.min(target, CSPD * ld.k * (ld.s - sim.s < gapOf(ld, { kind: trail ? "walk" : "car" }) + 3 ? 0.98 : 1.15)); }   /* behind another vehicle: its speed, not through it */
             sim.v += clamp(target - sim.v, -5.5 * dt, 2.4 * dt); sim.s += sim.v * dt * sim.warp; flow(dt * Math.min(sim.warp, 4)); }

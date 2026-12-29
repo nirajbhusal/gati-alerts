@@ -13,6 +13,7 @@ Nothing is invented. Usage: python scripts/render.py
 import json, pathlib, datetime as dt, html, urllib.parse, textwrap, re
 from PIL import Image, ImageDraw, ImageFont
 import io, segno
+import road_status
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 from country import SITE
@@ -284,7 +285,7 @@ def today_card(alerts, now):
         if rd and rd.get("routes"):
             c = lambda st: sum(1 for r in rd["routes"] if r["status"] == st)
             tiles.append(("प्रहरी, सडक विभाग · Roads", f"{c('blocked')} बन्द · {c('oneway')} एकतर्फी".translate(DEV),
-                          f"{c('blocked')} blocked, {c('oneway')} one-way · " + short(rd.get("as_of_en", "")), "#D93025" if c("blocked") else "#F28C1E" if c("oneway") else "#2E8B57"))
+                          f"{c('blocked')} closed, {c('oneway')} one-way · " + short(rd.get("as_of_en", "")), "#D93025" if c("blocked") else "#F28C1E" if c("oneway") else "#2E8B57"))
         o = (wx or {}).get("station_obs")
         if o and o.get("stations"):
             wet = sorted([s for s in o["stations"] if (s.get("rain_mm") or 0) > 0], key=lambda s: -s["rain_mm"])
@@ -545,6 +546,7 @@ def ics(now):
 
 def main():
     now = dt.datetime.now(dt.timezone.utc)
+    for line in road_status.normalise(): print("roads.json", line)   # a closed road is "blocked"; the pages count nothing else
     alerts = json.loads((ROOT / "data/alerts.json").read_text(encoding="utf-8"))["alerts"]
     by = {a["identifier"]: a for a in alerts}
     for a in alerts:

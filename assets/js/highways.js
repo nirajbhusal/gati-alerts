@@ -41,7 +41,7 @@
   function card(t) {
     const segs = t.routes.map((id) => byId[id]).filter(Boolean).map((r) => {
       const st = ST[r.status] || ST.none || ["", ""];
-      return `<li><i class="hwdot" style="background:${RC[r.status] || RC.none}"></i><span><b>${G.esc(ne() ? r.name_ne : r.name_en)}</b>: ${G.esc(T(st[0], st[1]))}<br><span class="meta">${G.esc(ne() ? r.note_ne : r.note_en)}</span><br><span class="meta">${T("स्रोत", "Source")}: ${r.sources.map(src).join(" · ")} · ${G.esc(ne() ? roads.as_of_ne : roads.as_of_en)}</span></span></li>`;
+      return `<li><i class="hwdot" style="background:${RC[r.status] || RC.none}"></i><span><b>${G.esc(ne() ? r.name_ne : r.name_en)}</b>: ${G.esc(G.roadIsPart && G.roadIsPart(r) ? G.roadWord(r) : T(st[0], st[1]))}<br><span class="meta">${G.esc(ne() ? r.note_ne : r.note_en)}</span><br><span class="meta">${T("स्रोत", "Source")}: ${r.sources.map(src).join(" · ")} · ${G.esc(ne() ? roads.as_of_ne : roads.as_of_en)}</span></span></li>`;
     }).join("");
     const its = items(t);
     const off = its.length ? `<ul class="hwal">${its.map((a) => { const i = a.info[G.lang === "ne" ? "ne" : "en"] || a.info.en; return `<li>${G.sevChip(a.severity)} <a href="${G.root}alerts/${G.esc(a.identifier)}/">${G.esc(i.headline)}</a><br><span class="meta">${G.esc(G.agencyOf(a))} · ${G.npt(a.sent)}${i.web ? ` · <a href="${G.esc(i.web)}" target="_blank" rel="noopener">${T("मूल स्रोत", "Original source")}</a>` : ""}</span></li>`; }).join("")}</ul>`

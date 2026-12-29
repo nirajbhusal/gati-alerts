@@ -76,7 +76,7 @@
     if (RD && RD.as_of && RD.routes) { const old = stale(RD.as_of), blocked = RD.routes.filter((r) => r.status === "blocked").length, oneway = RD.routes.filter((r) => r.status === "oneway").length;
       const nm = (r) => esc(String(T(r.name_ne, r.name_en) || "").split(":")[0]), hit = RD.routes.filter((r) => r.status === (blocked ? "blocked" : "oneway"));
       tiles.push(["roads", blocked ? "bad" : oneway ? "warn" : old ? "mute" : "ok", "roads/", T("राजमार्ग", "Highways"),
-        blocked ? T(`${N(blocked)} सडक बन्द`, `${blocked} road${blocked === 1 ? "" : "s"} blocked`) : oneway ? T(`${N(oneway)} खण्ड एकतर्फी`, `${oneway} section${oneway === 1 ? "" : "s"} one-way`) : old ? T("जाँच्दा मुख्य सडक बन्द थिएन", "No main road was blocked when checked") : T("मुख्य सडक बन्द छैन", "No main road blocked"),
+        blocked ? T(`${N(blocked)} सडक बन्द`, `${blocked} road${blocked === 1 ? "" : "s"} closed`) : oneway ? T(`${N(oneway)} खण्ड एकतर्फी`, `${oneway} section${oneway === 1 ? "" : "s"} one-way`) : old ? T("जाँच्दा मुख्य सडक बन्द थिएन", "No main road was closed when checked") : T("मुख्य सडक बन्द छैन", "No main road closed"),
         hit.slice(0, 2).map(nm).join(", ") + (hit.length > 2 ? T(` र अरू ${N(hit.length - 2)}`, ` and ${hit.length - 2} more`) : ""), T(`नेपाल प्रहरीको सूची · ${sday(RD.as_of)}`, `Nepal Police lists · ${sday(RD.as_of)}`)]); }
     if (b5 && b5.days) { const lab = T("मौसम सतर्कता", "Weather alert"), src = T(`आधिकारिक · ${when(b5.issued)}`, `Official · ${when(b5.issued)}`);
       /* my district's own line from the day's bulletin, when a district is chosen */
@@ -113,7 +113,9 @@
   $("refresh").onclick = () => load(true);
   const soft = (p) => loadJson(p).catch(() => null);
   async function load(ping) { err = "";
-    try { [DATA, WX, RD, TF] = await Promise.all([loadJson("data/alerts.json"), soft("data/weather.json"), soft("data/roads.json"), soft("data/traffic.json")]); } catch (e) { err = String(e); }
+    try { [DATA, WX, RD, TF] = await Promise.all([loadJson("data/alerts.json"), soft("data/weather.json"), soft("data/roads.json"), soft("data/traffic.json")]);
+      /* a road marked "closed" counts as blocked, as on the site (G.roadStatus in common.js) */
+      if (RD && RD.routes) RD.routes.forEach((r) => { if (/^(closed|shut|block)$/i.test(r.status)) r.status = "blocked"; }); } catch (e) { err = String(e); }
     draw(); if (ping) askCheck(); }
   /* the clock moves with the minute while the popup is open */
   setInterval(() => { const c = $("clock"); if (c) c.textContent = tm(nowNP()); }, 20000);

@@ -18,7 +18,7 @@
     dark: { sky0: "#0B1424", sky1: "#1C2A3A", g0: "#1E2A36", g1: "#172029", road: "#565C6B", edge: "#0C1118", mark: "#E8E6DC", major: "#465062", minor: "#33404E", river: "#1F6F79", riverE: "#17555D", text: "#EAF0F6", halo: "rgba(11,20,36,.88)", post: "#C7CED6" }
   };
   const STC = { open: "#16a34a", oneway: "#f59e0b", blocked: "#dc2626", none: "#86D8A0" };
-  const STN = { open: ["खुला", "Open"], oneway: ["एकतर्फी / आंशिक", "One-way / partly open"], blocked: ["बन्द", "Blocked"], none: ["आधिकारिक स्थिति छैन", "No official status"] };
+  const STN = { open: ["खुला", "Open"], oneway: ["एकतर्फी / आंशिक", "One-way / partly open"], blocked: ["बन्द", "Closed"], none: ["आधिकारिक स्थिति छैन", "No official status"] };
   /* Catmull-Rom through the points, so a coarse line reads as a road, about one point every `step` metres */
   function smooth(p, step) {
     if (p.length < 3) return p; const o = [];
@@ -156,7 +156,7 @@
           const z = zoneAt(sim.s + 12), b = Math.abs(bend(sim.s + 10, 120));
           let target = sim.want / 3.6; if (b > 20) target = Math.min(target, Math.max(4.2, target * (1 - (b - 20) / 90)));       /* slow for the bend */
           if (z && z.status === "oneway") target = Math.min(target, 20 / 3.6);
-          if (z && z.status === "blocked" && !sim.hard) { sim.hard = true; sim.stop = T("यहाँ आधिकारिक सूचना अनुसार बन्द छ। यात्रा अघि प्रहरी (१००) मा बुझ्नुहोस्।", "Blocked here by official notice. Check with police (100) before you travel."); sim.paused = true; sim.v = 0; }
+          if (z && z.status === "blocked" && !sim.hard) { sim.hard = true; sim.stop = T("यहाँ आधिकारिक सूचना अनुसार बन्द छ। यात्रा अघि प्रहरी (१००) मा बुझ्नुहोस्।", "Closed here by official notice. Check with police (100) before you travel."); sim.paused = true; sim.v = 0; }
           if (M.closedNow && !sim.hard && sim.s < hs.s0 && sim.s + 25 >= hs.s0) { sim.hard = true; sim.stop = T("अहिले बाटो बन्द छ: यहाँ सवारी रोकिन्छ।", "The road is closed now: vehicles are stopped here."); sim.paused = true; sim.v = 0; }
           sim.v += clamp(target - sim.v, -5.5 * dt, 2.4 * dt); sim.s += sim.v * dt * sim.warp;
           if (sim.s >= (sim.end || LEN) - 5) { sim.s = (sim.end || LEN) - 5; sim.paused = true; sim.v = 0; sim.stop = T("पुगियो।", "You have arrived."); }

@@ -16,7 +16,7 @@
   const d2 = (c, ll) => (c[0] - ll[1]) ** 2 + (c[1] - ll[0]) ** 2;
   const nearest = (c, ll) => { let b = 0, bd = 1e9; c.forEach((q, i) => { const d = d2(q, ll); if (d < bd) { bd = d; b = i; } }); return b; };
   const between = (id, from, to) => { const c = line(id), A = RD.nodes[from], B = RD.nodes[to]; if (!c || !A || !B) return c; const i = nearest(c, A.ll), j = nearest(c, B.ll); if (i === j) return c; return i < j ? c.slice(i, j + 1) : c.slice(j, i + 1).reverse(); };
-  const ST = { open: ["खुला", "Open"], oneway: ["एकतर्फी / आंशिक", "Partly open"], blocked: ["बन्द", "Blocked"], none: ["पुष्टि छैन", "Not confirmed"], trail: ["पदमार्ग", "Trail"] };
+  const ST = { open: ["खुला", "Open"], oneway: ["एकतर्फी / आंशिक", "Partly open"], blocked: ["बन्द", "Closed"], none: ["पुष्टि छैन", "Not confirmed"], trail: ["पदमार्ग", "Trail"] };
   const ORD = { blocked: 0, oneway: 1, open: 2, none: 3 }, HEX = { open: "#16a34a", oneway: "#f59e0b", blocked: "#dc2626", none: "#86D8A0", trail: "#F28C1E" };
   const km = (m) => N((m / 1000).toFixed(m < 20000 ? 1 : 0)), mt = (v) => N(Math.round(v).toLocaleString("en-US"));
 
@@ -76,8 +76,8 @@
       let cur = (rs.find((r) => r.id === (location.hash.match(/drive=([\w-]+)/) || [])[1]) || rs.find((r) => r.id === "prithvi") || rs[0]).id;
       const draw = () => {
         const r = rs.find((x) => x.id === cur), note = T(r.note_ne, r.note_en) || "";
-        host.innerHTML = `<label class="hwpick"><span>${T("राजमार्ग छान्नुहोस्", "Choose a highway")}</span><select aria-label="${T("राजमार्ग", "Highway")}">${rs.map((x) => `<option value="${x.id}"${x.id === cur ? " selected" : ""}>${E(T(x.name_ne, x.name_en))} · ${T(...(ST[x.status] || ST.none))}</option>`).join("")}</select></label>
-          <p class="hwstat"><i style="background:${HEX[r.status] || HEX.none}"></i><b>${T(...(ST[r.status] || ST.none))}</b> ${E(note.slice(0, 200))}${note.length > 200 ? "…" : ""}</p><div class="hwview"></div>`;
+        host.innerHTML = `<label class="hwpick"><span>${T("राजमार्ग छान्नुहोस्", "Choose a highway")}</span><select aria-label="${T("राजमार्ग", "Highway")}">${rs.map((x) => `<option value="${x.id}"${x.id === cur ? " selected" : ""}>${E(T(x.name_ne, x.name_en))} · ${G.roadIsPart && G.roadIsPart(x) ? G.roadWord(x) : T(...(ST[x.status] || ST.none))}</option>`).join("")}</select></label>
+          <p class="hwstat"><i style="background:${HEX[r.status] || HEX.none}"></i><b>${G.roadIsPart && G.roadIsPart(r) ? G.roadWord(r) : T(...(ST[r.status] || ST.none))}</b> ${E(note.slice(0, 200))}${note.length > 200 ? "…" : ""}</p><div class="hwview"></div>`;
         host.querySelector("select").onchange = (e) => { cur = e.target.value; draw(); };
         const names = []; r.segs.forEach((s) => s.forEach((k) => { if (!names.includes(k)) names.push(k); }));
         view(host.querySelector(".hwview"), [{ id: r.id, a: r.segs[0][0], b: r.segs[r.segs.length - 1][1], status: r.status, name: T(r.name_ne, r.name_en) }], names.map((k) => RD.nodes[k]).filter(Boolean), T(r.name_ne, r.name_en));

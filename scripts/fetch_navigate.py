@@ -15,6 +15,8 @@ GET https://navigate.dor.gov.np/api/Map_data_api/getRoadClosureMapData (timeout,
 """
 import json, sys, time, pathlib, datetime as dt, urllib.request, ssl
 
+import road_status
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 URL = "https://navigate.dor.gov.np/api/Map_data_api/getRoadClosureMapData"
 DASH = "https://navigate.dor.gov.np/dashboard"
@@ -89,7 +91,7 @@ def resolve(routes, items, police_at):
             continue
         n = max(mine, key=lambda i: i["reported_at"] or "")
         nat = dt.datetime.fromisoformat(n["reported_at"]) if n["reported_at"] else None
-        pol = r.get("status", "none")
+        pol = road_status.fix(r.get("status")) or "none"   # "closed" in the file means blocked
         navst = "oneway" if n["status"] == "partial" else n["status"]
         out = {"police": pol, "navigate": n["status"], "item": n["id"], "police_at": iso(police_at), "navigate_at": n["reported_at"]}
         if n["status"] == "none" or navst == pol:
