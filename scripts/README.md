@@ -41,12 +41,13 @@ Everything here uses the Python standard library unless a row says otherwise. Ru
 | `make_layers.py` | Province, river and other map layers for the Map page. |
 | `route_network.py`, `route_hq.py` | Places and highway segments in `data/roads.json` and their geometry. |
 | `make_treks.py`, `make_trekinfo.py` | Trekking routes and their stage, altitude and help data. |
+| `make_ask_places.py` | Place names, road places and shared road stretches the Ask chat uses (`data/ask-places.json`). Run it again after a route or a place is added. |
 | `make_offline_map.py` | Cuts the offline street map in `data/offline/` from a Protomaps build. Large download; rebuild rarely. |
 | `seed_from_bulletin.py` | One-off: created the first CAP files from the Rasuwa bulletin. Kept for the record. |
 
 ## Tests
 
-`python -m unittest discover scripts/tests` covers `broadcast.py`. The Worker has its own tests in `worker/`.
+`python -m unittest discover scripts/tests` covers `broadcast.py`. `node --test scripts/tests/askdata.test.mjs` covers the answers of the Ask chat. The Worker has its own tests in `worker/`.
 
 ## Brand kit
 

@@ -1,4 +1,4 @@
-/* Ask pop-up: the chat panel behind the Ask button (header on a wide screen, beside the tabs on a phone; see common.js). Answers come only from Gati's own published data (no LLM).
+/* Ask pop-up: the chat panel behind the Ask button (header on a wide screen, beside the tabs on a phone; see common.js). Answers are built from Gati's own published data by askdata.js (no LLM).
    Every answer cites identifier, agency, source link and trust label. Hidden on /stories/; /ask/ shows the panel full-page. */
 (function () {
   const G = window.Gati; if (!G) return;
@@ -30,7 +30,7 @@
     }
     if (k === "road") {
       const r = await J("data/roads.json"); if (!r) return na();
-      const S = { open: ["खुला", "Open"], blocked: ["अवरुद्ध", "Blocked"], oneway: ["एकतर्फी", "One-way"], none: ["पुष्टि छैन", "Not confirmed"] };
+      const S = { open: ["खुला", "Open"], blocked: ["अवरुद्ध", "Blocked"], closed: ["बन्द", "Closed"], oneway: ["एकतर्फी", "One-way"], none: ["पुष्टि छैन", "Not confirmed"] };
       const c = {}; r.routes.forEach((x) => (c[x.status] = (c[x.status] || 0) + 1));
       const bad = r.routes.filter((x) => x.status !== "open");
       return `<p>${Object.entries(c).map(([s, n]) => `<b>${G.num(n)}</b> ${T(...(S[s] || S.none))}`).join(" · ")} <span class="meta">(${T("मुख्य करिडोर", "main corridors")})</span></p>` +
@@ -94,8 +94,8 @@
   async function suggest() {
     const out = [], add = (ne, en) => { if (out.length < 4 && !out.some((x) => x[1] === en)) out.push([ne, en]); };
     const rd = await J("data/roads.json"), al = await J("data/alerts.json"), A = al ? al.alerts.filter(live) : [];
-    const bad = rd ? rd.routes.filter((x) => x.status === "blocked" || x.status === "oneway") : [];
-    const roadQ = () => { bad.slice(0, 1).forEach((x) => add(`${x.name_ne} अहिले खुला छ?`, `Is ${x.name_en} open now?`)); add("काठमाडौँ–पोखरा सडक खुला छ?", "Is Kathmandu–Pokhara open?"); if (A.some((a) => a.hazard === "road")) add("अहिले कुन सडक अवरुद्ध छन्?", "Which roads are blocked right now?"); };
+    const bad = rd ? rd.routes.filter((x) => x.status === "closed" || x.status === "blocked" || x.status === "oneway") : [];
+    const roadQ = () => { bad.slice(0, 1).forEach((x) => add(`${x.name_ne} अहिले खुला छ?`, `Is ${x.name_en} open now?`)); add("काठमाडौँ–पोखरा सडक खुला छ?", "Is Kathmandu–Pokhara open?"); if (A.some((a) => a.hazard === "road")) add("अहिले कुन सडक बन्द छन्?", "Which roads are closed right now?"); };
     const wxQ = () => add("आउँदा ५ दिनमा मौसम सतर्कता छ?", "Any weather alert in the next 5 days?");
     if (PAGE === "route" || PAGE === "roads") roadQ();
     if (PAGE === "weather" || PAGE === "air") wxQ();
@@ -178,8 +178,39 @@
       <div class="aqchips aqfollow" role="group" aria-label="${T("सम्बन्धित प्रश्न", "Related questions")}">${follow(cites)}</div>
     </article>`;
   }
-  const shareText = (el) => { const h = el.querySelector(".aqhl"), pts = [...el.querySelectorAll(".aqpts li")].map((l) => "• " + l.childNodes[0].textContent.trim()), srcs = [...el.querySelectorAll(".aqsrcs a[href^=http]")].map((a) => a.href);
-    return [h ? h.textContent : "", ...pts, srcs.length ? T("स्रोत: ", "Sources: ") + [...new Set(srcs)].join(" ") : "", T("गति: AI ले आधिकारिक स्रोतबाट लेखेको उत्तर", "Gati: AI answer from official sources") + " " + G.country.site + "ask/"].filter(Boolean).join("\n"); };
+  /* The answer card for Gati's own data (askdata.js). It is written in the language of the question, so its labels are too. */
+  const CALLS = [["100", "प्रहरी", "Police"], ["1234", "विपद्", "Disaster"], ["102", "एम्बुलेन्स", "Ambulance"]];
+  function ownHtml(r) {
+    const l = r.lang, t = (ne, en) => (l === "ne" ? ne : en), n = (x) => (l === "ne" ? String(x).replace(/\d/g, (d) => "०१२३४५६७८९"[d]) : String(x));
+    const tel = (s, on) => (on ? esc(s).replace(/([\d०-९][\d०-९-]{2,})$/, (m) => `<a href="tel:${m.replace(/[०-९]/g, (d) => "०१२३४५६७८९".indexOf(d)).replace(/-/g, "")}">${m}</a>`) : esc(s));
+    return r.answers.map((A, i) => { const st = ST[A.status] || ST.no_info, num = A.topic === "number", one = A.cites.length === 1; /* a single source is named once, under the answer */
+      const chip = (k) => { const x = A.cites[k]; return x ? `<a class="aqsc${x.trust === "Reported" ? " rep" : ""}" ${x.url ? `href="${esc(x.url)}" target="_blank" rel="noopener"` : ""} title="${esc(x.name || "")}">${n(k + 1)} ${esc((x.name || "").replace(/\s*\(.*$/, "").split(":")[0].slice(0, 40))}</a>` : ""; };
+      const src = A.cites.map((x, k) => `<li class="aqcard">${G.trustChip(x.trust || "Official")}<b>${n(k + 1)}. ${esc(x.name || "")}</b>${x.time ? `<span class="meta">${esc(eng.when(l, x.time))}</span>` : ""}${x.url ? link(x.url, t("स्रोत खोल्नुहोस्", "Open source")) : ""}</li>`).join("");
+      const place = /^(road|weather|river|alert|quake)$/.test(A.topic) && A.status === "no_info", call = A.status === "alert" || A.call || place, at = A.as_of || (A.cites[0] || {}).time;
+      const last = i === r.answers.length - 1, fol = last ? (A.follow || []).slice(0, 3) : [];
+      return `<article class="aqans s-${A.status}" lang="${l}" style="--sc:${SC(st[0])}" aria-label="${t("उत्तर", "Answer")}">
+      ${A.topic === "hello" || A.topic === "none" ? "" : `<p class="aqst"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${st[3]}</svg>${A.status === "no_info" ? t("गतिमा विवरण छैन", "Not in Gati's data") : A.topic === "help" ? t("आपतकाल", "Emergency") : t(st[1], st[2])}</p>`}
+      <h3 class="aqhl">${tel(A.headline, num)}</h3>
+      ${A.topic === "help" ? calls(l) : ""}
+      ${A.points.length ? `<ul class="aqpts">${A.points.map((p) => `<li>${p.head && p.text.startsWith(p.head + ": ") ? `<details class="aqmore"><summary>${esc(p.head)} <span>${t("कुन भाग, कहिलेसम्म", "Which part, until when")}</span></summary>${esc(p.text.slice(p.head.length + 2))}</details>` : tel(p.text, num)} ${one ? "" : `<span class="aqscs">${p.cite.map(chip).join("")}</span>`}</li>`).join("")}</ul>` : ""}
+      ${place ? `<p class="aqnoinfo">${t("यसको अर्थ सुरक्षित वा असुरक्षित भन्ने होइन। जोखिम देख्नुभयो भने १०० वा १२३४ मा फोन गर्नुहोस्।", "That does not mean it is safe or unsafe. If you see a danger, call 100 or 1234.")}</p>` : ""}
+      ${A.notCovered ? `<p class="aqnc">${esc(A.notCovered)}</p>` : ""}
+      ${call && A.topic !== "help" ? calls(l) : ""}
+      ${A.cites.length ? `<details class="aqsrcs"><summary>${one ? `${t("स्रोत", "Source")}: ${esc(A.cites[0].name || "")}` : `${t("स्रोत", "Sources")} (${n(A.cites.length)})`}${at ? ` · ${esc(eng.when(l, at))}` : ""}</summary><ol>${src}</ol></details>` : ""}
+      <div class="aqfoot">${A.needDistrict ? `<button type="button" class="aqbtn" data-do="pick">${t("जिल्ला छान्नुहोस्", "Choose district")}</button>` : ""}${(A.links || []).map(([h, ne, en]) => `<a class="aqbtn" href="${R}${esc(h)}">${esc(t(ne, en))}</a>`).join("")}${A.topic === "hello" || A.topic === "none" || A.needDistrict ? "" : `<button type="button" class="aqbtn aqcopy" data-copy>${t("उत्तर सेयर गर्नुहोस्", "Share answer")}</button>`}</div>
+      ${fol.length ? `<div class="aqchips aqfollow" role="group" aria-label="${t("सम्बन्धित प्रश्न", "Related questions")}">${fol.map(([ne, en]) => `<button type="button" class="aqchip aqfq" data-fq="${esc(t(ne, en))}">${esc(t(ne, en))}</button>`).join("")}</div>` : ""}
+    </article>`; }).join("");
+  }
+  const calls = (l) => `<div class="aqhelp aqsos">${CALLS.map(([x, ne, en]) => `<a href="tel:${x}" class="aqcall sm${x === "1234" ? " red" : ""}"><b>${l === "ne" ? x.replace(/\d/g, (d) => "०१२३४५६७८९"[d]) : x}</b><span>${l === "ne" ? ne : en}</span></a>`).join("")}</div>`;
+  /* askdata.js and the calendar script load with the first question; null when they cannot, and the short answers above are used */
+  let eng = null, engP = null; const fresh = {};
+  const script = (src, ok) => new Promise((res) => { if (ok()) return res(true); const s = document.createElement("script"); s.src = R + src; s.onload = () => res(!!ok()); s.onerror = () => res(false); document.head.appendChild(s); });
+  const load = () => (engP = engP || Promise.all([script("assets/js/askdata.js", () => window.GatiAsk), script("assets/js/bs.js", () => window.BS)]).then(([ok]) => { if (!ok) { engP = null; return null; }
+    return (eng = window.GatiAsk.engine({ BS: window.BS, uiLang: () => G.lang, my: () => (G.district && G.district.get && G.district.get()) || "",
+      json: (p) => { const h = fresh[p]; if (h && Date.now() - h.t < 18e4) return h.p; const q = G.json(p); fresh[p] = { t: Date.now(), p: q }; q.catch(() => delete fresh[p]); return q; } })); }));
+  async function own(q) { try { const e = await load(); if (!e) return null; const r = await e.ask(q); return r && r.answers.length ? r : null; } catch (x) { return null; } }
+  const shareText = (el) => { const h = el.querySelector(".aqhl"), pts = [...el.querySelectorAll(".aqpts li")].map((l) => { const c = l.cloneNode(true); c.querySelectorAll(".aqscs,summary span").forEach((x) => x.remove()); c.querySelectorAll("summary").forEach((x) => (x.textContent = x.textContent.trim() + ": ")); return "• " + c.textContent.trim(); }), srcs = [...el.querySelectorAll(".aqsrcs a[href^=http]")].map((a) => a.href);
+    return [h ? h.textContent : "", ...pts, srcs.length ? T("स्रोत: ", "Sources: ") + [...new Set(srcs)].join(" ") : "", (el.querySelector(".aqaim") ? T("गति: AI ले आधिकारिक स्रोतबाट लेखेको उत्तर", "Gati: AI answer from official sources") : T("गति:", "Gati:")) + " " + G.country.site + "ask/"].filter(Boolean).join("\n"); };
   let inflight = null;
   async function claude(q) {
     const cf = await J("data/ask-config.json"); if (!cf || !cf.worker) return { off: true };
@@ -197,19 +228,30 @@
   const ERR = { offline: ["हजुर अफलाइन हुनुहुन्छ।", "You are offline."], busy: ["धेरै प्रश्न आए, केही बेरपछि फेरि सोध्नुहोस्।", "Too many questions right now, try again shortly."], slow: ["जवाफ आउन धेरै समय लाग्यो।", "The answer took too long."], down: ["प्रत्यक्ष जवाफ अहिले उपलब्ध छैन।", "Live answers are unavailable right now."], cancel: ["हजुरले रोक्नुभयो।", "You stopped this answer."] };
   const note = (e, q) => `<p class="aqnote" role="note">${T(ERR[e][0] + " गतिमा सुरक्षित जानकारी देखाउँदै।", ERR[e][1] + " Showing Gati's saved information.")}${q && e !== "offline" ? ` <button type="button" class="aqbtn aqretry" data-retry="${esc(q)}">↻ ${T("फेरि प्रयास गर्नुहोस्", "Try again")}</button>` : ""}</p>`;
   const STAGE = [[0, "आधिकारिक स्रोत हेर्दै…", "Checking official sources…"], [3, "नेपाल प्रहरी, मौसम विभाग र NDRRMA का सूचना पढ्दै…", "Reading Nepal Police, weather department and NDRRMA items…"], [9, "उत्तर लेख्दै, स्रोत जोड्दै…", "Writing the answer and attaching sources…"], [18, "अझै काम गर्दै; ३० सेकेन्डसम्म लाग्न सक्छ।", "Still working; this can take up to 30 seconds."]];
+  const LOOK = () => `<span class="aqdots" aria-hidden="true"><i></i><i></i><i></i></span><span>${T("गतिको विवरणमा हेर्दै…", "Looking in Gati's data…")}</span>`;
   const WAIT = (ai) => `<span class="aqdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="aqwt">${T(STAGE[0][1], STAGE[0][2])}</span>${ai ? `<span class="aqprog" aria-hidden="true"><i></i></span><button type="button" class="aqbtn aqstop" data-cancel>${T("रोक्नुहोस्", "Stop")}</button>` : ""}`;
+  /* An answer from Gati's own data comes first and is normally the only one. The hosted AI model is a second step for a
+     question that data cannot answer, and only when data/ask-config.json says "ai": true. It is off. */
   async function ask(k, q, chip) {
-    log.insertAdjacentHTML("beforeend", `<div class="aqmsg me">${esc(q)}</div><div class="aqmsg bot aqwait" aria-busy="true">${WAIT(!chip)}</div>`);
+    log.insertAdjacentHTML("beforeend", `<div class="aqmsg me">${esc(q)}</div><div class="aqmsg bot aqwait" aria-busy="true">${LOOK()}</div>`);
     const w = log.lastElementChild; log.scrollTop = log.scrollHeight;
-    const t0 = Date.now(), tick = setInterval(() => { const sec = (Date.now() - t0) / 1000, st = STAGE.filter((x) => sec >= x[0]).pop(), el = w.querySelector(".aqwt"), pb = w.querySelector(".aqprog i");
-      if (el && el.dataset.s !== String(st[0])) { el.dataset.s = st[0]; el.textContent = T(st[1], st[2]); } if (pb) pb.style.width = Math.min(95, (sec / 30) * 100) + "%"; }, 500);
     const f = panel.querySelector(".aqform button"); if (f) f.disabled = true;
-    const ai = !chip ? await claude(q) : null;
-    clearInterval(tick);
-    w.innerHTML = ai && ai.html ? ai.html : (ai && ai.err ? note(ai.err, q) : "") + (k ? await answer(k) : soon() + `<div class="aqchips">${chips()}</div>`); w.classList.remove("aqwait"); w.removeAttribute("aria-busy");
+    let html = "";
+    try {
+      const r = chip && k === "numbers" ? null : await own(q), cf = chip ? null : await J("data/ask-config.json"), miss = !r || r.answers.every((A) => A.topic === "none");
+      if (r) html = ownHtml(r);
+      if (miss && cf && cf.ai === true && cf.worker) { const x = await hosted(w, q); if (x && x.html) html = x.html; else if (x && x.err) html = note(x.err, q) + html; }
+      if (!r) html += k ? await answer(k) : html ? "" : soon() + `<div class="aqchips">${chips()}</div>`;
+    } catch (e) { html = soon() + `<div class="aqchips">${chips()}</div>`; }
+    w.innerHTML = html; w.classList.remove("aqwait"); w.removeAttribute("aria-busy");
     w.querySelectorAll(".aqchip[data-k]").forEach((c) => (c.onclick = () => ask(c.dataset.k, c.textContent, true)));
     if (f) f.disabled = false;
-    if (FULL) log.scrollTop = w.offsetTop - log.offsetTop - 8; else w.scrollIntoView({ block: "nearest" });
+    if (FULL) log.scrollTop = w.offsetTop - log.offsetTop - 8; else w.scrollIntoView({ block: w.offsetHeight > 260 ? "start" : "nearest" });
+  }
+  async function hosted(w, q) {
+    w.innerHTML = WAIT(true); const t0 = Date.now(), tick = setInterval(() => { const sec = (Date.now() - t0) / 1000, st = STAGE.filter((x) => sec >= x[0]).pop(), el = w.querySelector(".aqwt"), pb = w.querySelector(".aqprog i");
+      if (el && el.dataset.s !== String(st[0])) { el.dataset.s = st[0]; el.textContent = T(st[1], st[2]); } if (pb) pb.style.width = Math.min(95, (sec / 30) * 100) + "%"; }, 500);
+    try { return await claude(q); } finally { clearInterval(tick); }
   }
   /* Phone keyboard: keep the input dock just above the on-screen keyboard (visualViewport), hide the tab bar while typing */
   if (window.visualViewport) { const vv = visualViewport, fit = () => { const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop); document.documentElement.style.setProperty("--kb", kb + "px"); document.documentElement.classList.toggle("kb-open", kb > 120); }; vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }

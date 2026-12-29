@@ -2,7 +2,7 @@
 
 [नेपालीमा](PRIVACY.ne.md) · On the site: https://gatialerts.com/privacy/
 
-Last updated: 2026-12-22. If the English and Nepali texts differ, the English text is the reference. This describes the live site at https://gatialerts.com/ and the code
+Last updated: 2026-12-29. If the English and Nepali texts differ, the English text is the reference. This describes the live site at https://gatialerts.com/ and the code
 in this repository. A fork run by someone else must publish its own policy.
 
 ## In short
@@ -59,7 +59,6 @@ Your browser contacts these services directly, so they see your IP address as an
 | OpenStreetMap tile servers | Pages with a map | The map tiles for the area you view. |
 | Open-Meteo | Weather, air quality and "Am I affected" | Coordinates of a place (see Location). |
 | GDACS, EMSC, Open-Meteo Flood API, IFRC GO | Only when you open "Meanwhile, from global sources" (Sources, Rivers) or the Sources page | A standard web request for fixed places in Nepal. Nothing about you or your location. |
-| Ask Gati Worker (Cloudflare) | Only when you send a question in Ask Gati | Your question text and language. |
 | Report Worker (Cloudflare) | Only if you press "Send without an account" | The report you wrote, and a photo if you added one. |
 | Gati Worker, live reports (Cloudflare) | Pages that show live reports, when that option is switched on, and when you send or answer one | A request for the public reports. For a report, its kind and your position. For an answer, your choice. |
 | Gati Worker, page totals (Cloudflare) | Every page, unless your browser asks not to be tracked | The page's address on Gati. No identifier. |
@@ -70,11 +69,7 @@ Fonts and the map library are served from Gati itself, not from a third party.
 
 ## Ask Gati
 
-When you send a question, it goes to a small Cloudflare Worker that passes it, together with Gati's public alert
-data, to Anthropic's API to write an answer with citations. The Worker does not store questions. It keeps short
-counters keyed by IP address to limit abuse; they expire within about a day. Cloudflare and Anthropic process the
-request under their own terms. Do not put personal details in a question. If the Worker is not configured, Ask
-Gati answers from local data and nothing is sent.
+Your question is answered on your own phone or computer, from Gati's own data. What you type is not sent anywhere, and Gati does not keep it.
 
 ## Citizen reports
 
