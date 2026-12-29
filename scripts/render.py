@@ -421,7 +421,7 @@ DISC_NE = ("गतिले जिम्मेवार सरकारी न�
            "आपत्कालमा १००, १०१, १०२ वा १२३४ मा फोन गर्नुहोस्।")
 DISC_EN = ("Gati relays and verifies notices from the mandated government agencies, always with the source. "
            "In an emergency call 100, 101, 102 or 1234.")
-RW = {"open": ("खुला", "Open"), "oneway": ("एकतर्फी", "One-way"), "night": ("राति बन्द", "Closed at night"), "closed": ("बन्द", "Blocked"), "none": ("स्थिति पुष्टि भएन", "Not confirmed")}
+RW = {"open": ("खुला", "Open"), "oneway": ("एकतर्फी", "One-way"), "night": ("राति बन्द", "Closed at night"), "blocked": ("बन्द", "Closed"), "closed": ("बन्द", "Closed"), "none": ("स्थिति पुष्टि भएन", "Not confirmed")}
 
 
 # The five-day bulletin's map colour words, said in plain words (the site's G.wxWords in assets/js/common.js; keep the
