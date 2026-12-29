@@ -8,8 +8,7 @@ By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## The one rule that cannot bend
 
-**Gati never issues warnings of its own.** Every alert must come from a mandated agency, keep that agency as the
-CAP `<sender>`, and carry the original link and source time. Nothing is invented, estimated or summed across
+**Every alert must come from a mandated agency**, keep that agency as the CAP `<sender>`, and carry the original link and source time. Nothing is invented, estimated or summed across
 agencies. A pull request that breaks this will not be merged. See [docs/CAP.md](docs/CAP.md) and
 [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
@@ -59,4 +58,4 @@ licensed under [CC BY 4.0](LICENSE-CONTENT.md). Only contribute work you have th
 
 Forks are welcome; that is the point of an open licence. Please use your own name and logo, list your own
 country's mandated agencies in `data/sources.json`, publish your own privacy policy, and keep the rule above:
-relay official sources, never originate warnings. See [docs/DPG.md](docs/DPG.md).
+relay official sources, never originate alerts. See [docs/DPG.md](docs/DPG.md).
