@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>np.gati.dhm-5day-bulletin-2026-12-30-0800</identifier>
+  <sender>hydrology.gov.np</sender>
+  <sent>2026-12-30T09:22:36+05:45</sent>
+  <status>Actual</status>
+  <msgType>Update</msgType>
+  <source>Department of Hydrology and Meteorology (DHM), Meteorological Forecasting Division</source>
+  <scope>Public</scope>
+  <note>Relayed by Gati (गति), an independent citizen verification project. Gati does not issue official warnings (Disaster Risk Reduction and Management Act 2074). Original: DHM Meteorological Forecasting Division (dhm.gov.np/mfd), 5-day weather warnings issued 2083 Poush 15 at 8:00 AM. Source: https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12559</note>
+  <references>hydrology.gov.np,np.gati.dhm-5day-bulletin-2026-12-29-0800,2026-12-29T09:21:47+05:45</references>
+  <info>
+    <language>ne-NP</language>
+    <category>Met</category>
+    <event>मौसम पूर्वानुमान बुलेटिन (५ दिने)</event>
+    <responseType>Monitor</responseType>
+    <urgency>Future</urgency>
+    <severity>Minor</severity>
+    <certainty>Likely</certainty>
+    <effective>2026-12-30T08:00:00+05:45</effective>
+    <onset>2026-12-30T08:00:00+05:45</onset>
+    <expires>2027-01-03T23:59:00+05:45</expires>
+    <senderName>जल तथा मौसम विज्ञान विभाग, मौसम पूर्वानुमान महाशाखा · गति मार्फत प्रसारित</senderName>
+    <headline>DHM: पुस १५ मा ११ तराई जिल्ला र पुस १६ र १७ मा २१ तराई जिल्ला पहेँलो (अद्यावधिक हुने; हुस्सु/कुहिरो)</headline>
+    <description>अद्यावधिक, आधिकारिक (जल तथा मौसम विज्ञान विभाग, मौसम पूर्वानुमान महाशाखाको 'आगामी पाँच दिनका लागि मौसम चेतावनी', जारी २०८३ पुस १५ बिहान ८:०० बजे, dhm.gov.np/mfd पृष्ठ १२५५९; पुस १४ को बुलेटिनको ठाउँमा): पुस १५: ११ तराई जिल्ला पहेँलो (अद्यावधिक हुने; हुस्सु/कुहिरो): बारा, धनुषा, झापा, महोत्तरी, मोरङ, पर्सा, रौतहट, सप्तरी, सर्लाही, सिराहा र सुनसरी; बाँकी हरियो। पुस १६: २१ तराई जिल्ला पहेँलो (अद्यावधिक हुने; हुस्सु/कुहिरो): बाँके, बारा, बर्दिया, चितवन, दाङ, धनुषा, झापा, कैलाली, कञ्चनपुर, कपिलवस्तु, महोत्तरी, मोरङ, नवलपरासी पूर्व, नवलपरासी पश्चिम, पर्सा, रौतहट, रुपन्देही, सप्तरी, सर्लाही, सिराहा र सुनसरी; बाँकी हरियो। पुस १७: २१ तराई जिल्ला पहेँलो (अद्यावधिक हुने; हुस्सु/कुहिरो): बाँके, बारा, बर्दिया, चितवन, दाङ, धनुषा, झापा, कैलाली, कञ्चनपुर, कपिलवस्तु, महोत्तरी, मोरङ, नवलपरासी पूर्व, नवलपरासी पश्चिम, पर्सा, रौतहट, रुपन्देही, सप्तरी, सर्लाही, सिराहा र सुनसरी; बाँकी हरियो। पुस १८: देशभर सबै जिल्ला हरियो (चेतावनी छैन)। पुस १९: देशभर सबै जिल्ला हरियो (चेतावनी छैन)। पुस १४ को बुलेटिनको तुलनामा पुस १५ अब ११ तराई जिल्लामा पहेँलो (हुस्सु/कुहिरो) छ; त्यो बुलेटिनले त्यस दिन सबै जिल्ला हरियो देखाएको थियो। पुस १६ अब २१ तराई जिल्लामा पहेँलो (हुस्सु/कुहिरो) छ; पुस १४ को बुलेटिनले त्यस दिन १३ हिमाली तथा पहाडी जिल्ला पहेँलो देखाएको थियो। पुस १७ अब २१ तराई जिल्लामा पहेँलो (हुस्सु/कुहिरो) छ; पुस १४ को बुलेटिनले त्यस दिन सबै जिल्ला हरियो देखाएको थियो। पुस १८ अब देशभर हरियो छ; पुस १४ को बुलेटिनले त्यस दिन १६ तराई जिल्ला पहेँलो (हुस्सु/कुहिरो) देखाएको थियो। पुस १९ देशभर हरियो छ। सुन्तला वा रातो चेतावनी छैन।</description>
+    <instruction>पुस १५ देखि १७ (३० डिसेम्बर देखि १ जनवरी) को बिहान हुस्सु/कुहिरोमा बिस्तारै सवारी चलाउनुहोस् र पछिल्लो मौसमी सूचना हेर्नुहोस् (फोन ११५५)।</instruction>
+    <web>https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12559</web>
+    <contact>Meteorological Forecasting Division, Babarmahal, Kathmandu · phone 1155</contact>
+    <parameter><valueName>gati:trustLevel</valueName><value>Official</value></parameter>
+    <parameter><valueName>gati:sourceUrl</valueName><value>https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12559</value></parameter>
+    <parameter><valueName>gati:sourceTime</valueName><value>2026-12-30T08:00:00+05:45</value></parameter>
+    <parameter><valueName>gati:hazard</valueName><value>weather</value></parameter>
+    <parameter><valueName>gati:bulletinFile</valueName><value>https://dhm.gov.np/mfd/api/image/weather-map/2026/12/30/warning-map-day-1-1798597386486.png</value></parameter>
+    <parameter><valueName>gati:summary160</valueName><value>DHM: पुस १५ मा ११ तराई जिल्ला र पुस १६ र १७ मा २१ तराई जिल्ला पहेँलो (अद्यावधिक हुने; हुस्सु/कुहिरो)</value></parameter>
+    <area>
+      <areaDesc>नेपाल; पुस १५ मा ११ तराई जिल्ला र पुस १६ र १७ मा २१ तराई जिल्ला पहेँलो (अद्यावधिक हुने; हुस्सु/कुहिरो)</areaDesc>
+      <geocode><valueName>ISO3166-1</valueName><value>NP</value></geocode>
+    </area>
+  </info>
+  <info>
+    <language>en</language>
+    <category>Met</category>
+    <event>Weather forecast bulletin (5 days)</event>
+    <responseType>Monitor</responseType>
+    <urgency>Future</urgency>
+    <severity>Minor</severity>
+    <certainty>Likely</certainty>
+    <effective>2026-12-30T08:00:00+05:45</effective>
+    <onset>2026-12-30T08:00:00+05:45</onset>
+    <expires>2027-01-03T23:59:00+05:45</expires>
+    <senderName>Department of Hydrology and Meteorology (DHM), Meteorological Forecasting Division · relayed by Gati</senderName>
+    <headline>DHM: yellow (be updated; fog) for 11 Terai districts on Poush 15 (30 Dec) and 21 Terai districts on Poush 16 and 17</headline>
+    <description>Update, official (DHM Meteorological Forecasting Division 'Five days weather warnings', issued 2083 Poush 15 at 8:00 AM, dhm.gov.np/mfd page 12559; replaces the Poush 14 bulletin): Poush 15 (30 Dec): 11 Terai districts yellow (be updated; fog): Bara, Dhanusha, Jhapa, Mahottari, Morang, Parsa, Rautahat, Saptari, Sarlahi, Siraha and Sunsari; green elsewhere. Poush 16 (31 Dec): 21 Terai districts yellow (be updated; fog): Banke, Bara, Bardiya, Chitwan, Dang, Dhanusha, Jhapa, Kailali, Kanchanpur, Kapilbastu, Mahottari, Morang, Nawalparasi East, Nawalparasi West, Parsa, Rautahat, Rupandehi, Saptari, Sarlahi, Siraha and Sunsari; green elsewhere. Poush 17 (1 Jan): 21 Terai districts yellow (be updated; fog): Banke, Bara, Bardiya, Chitwan, Dang, Dhanusha, Jhapa, Kailali, Kanchanpur, Kapilbastu, Mahottari, Morang, Nawalparasi East, Nawalparasi West, Parsa, Rautahat, Rupandehi, Saptari, Sarlahi, Siraha and Sunsari; green elsewhere. Poush 18 (2 Jan): Every district green nationwide (no warning). Poush 19 (3 Jan): Every district green nationwide (no warning). Compared with the Poush 14 bulletin, Poush 15 is now yellow for 11 Terai districts (fog), where that bulletin had shown every district green. Poush 16 is now yellow for 21 Terai districts (fog); the Poush 14 bulletin had shown 13 mountain and hill districts yellow that day. Poush 17 is now yellow for 21 Terai districts (fog), where the Poush 14 bulletin had shown every district green. Poush 18 is now green nationwide; the Poush 14 bulletin had shown 16 Terai districts yellow (fog) that day. Poush 19 is green nationwide. No orange or red warning.</description>
+    <instruction>In morning fog on Poush 15 to 17 (30 Dec to 1 Jan), drive slowly and check the latest DHM information (phone 1155).</instruction>
+    <web>https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12559</web>
+    <contact>Meteorological Forecasting Division, Babarmahal, Kathmandu · phone 1155</contact>
+    <parameter><valueName>gati:trustLevel</valueName><value>Official</value></parameter>
+    <parameter><valueName>gati:sourceUrl</valueName><value>https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12559</value></parameter>
+    <parameter><valueName>gati:sourceTime</valueName><value>2026-12-30T08:00:00+05:45</value></parameter>
+    <parameter><valueName>gati:hazard</valueName><value>weather</value></parameter>
+    <parameter><valueName>gati:bulletinFile</valueName><value>https://dhm.gov.np/mfd/api/image/weather-map/2026/12/30/warning-map-day-1-1798597386486.png</value></parameter>
+    <parameter><valueName>gati:summary160</valueName><value>DHM: yellow (be updated; fog) for 11 Terai districts on Poush 15 (30 Dec) and 21 Terai districts on Poush 16 and 17</value></parameter>
+    <area>
+      <areaDesc>Nepal; yellow (be updated; fog) for 11 Terai districts on Poush 15 (30 Dec) and 21 Terai districts on Poush 16 and 17</areaDesc>
+      <geocode><valueName>ISO3166-1</valueName><value>NP</value></geocode>
+    </area>
+  </info>
+</alert>
