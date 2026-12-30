@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-30",
- "as_of_ne": "डिसेम्बर ३०, बिहान ११:३० देखि दिउँसो १२:०० NPT बीचको पठन",
- "as_of_en": "30 Dec, readings 11:30 AM to 12:00 PM NPT",
+ "as_of": "2026-12-28",
+ "as_of_ne": "डिसेम्बर २८, बिहान ८:४० देखि बिहान ९:१० NPT बीचको पठन",
+ "as_of_en": "28 Dec, readings 8:40 AM to 9:10 AM NPT",
  "source_ne": "जल तथा मौसम विज्ञान विभाग, नदी निगरानी, dhm.gov.np/hydrology/river-watch",
  "source_en": "Dept. of Hydrology and Meteorology, river watch, dhm.gov.np/hydrology/river-watch",
  "url": "https://dhm.gov.np/hydrology/river-watch",
@@ -82,6 +82,7 @@
    "trend": "steady"
   }
  ],
- "as_of_iso": "2026-12-30T12:00+05:45",
- "checked": "2026-12-30T12:07:52+05:45"
+ "as_of_iso": "2026-12-28T09:10+05:45",
+ "checked": "2026-12-28T09:15:36+05:45",
+ "error": "URLError: <urlopen error [Errno 111] Connection refused>"
 }
