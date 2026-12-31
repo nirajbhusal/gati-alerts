@@ -2,63 +2,63 @@
  "sources": {
   "dhm-hydrology": {
    "lastSuccess": "2026-12-03T03:30:18Z",
-   "lastChecked": "2026-12-03T03:30:18Z",
-   "lastResult": "HTTP 200",
-   "status": "ok"
+   "lastChecked": "2026-12-31T12:09:38Z",
+   "lastResult": "HTTPError: Internal Server Error",
+   "status": "stale"
   },
   "dhm-mfd": {
-   "lastSuccess": "2026-12-03T03:30:25Z",
-   "lastChecked": "2026-12-03T03:30:25Z",
+   "lastSuccess": "2026-12-31T12:09:40Z",
+   "lastChecked": "2026-12-31T12:09:40Z",
    "lastResult": "HTTP 200",
    "status": "ok"
   },
   "neoc": {
-   "lastSuccess": null,
-   "lastChecked": "2026-11-27T03:29:01+00:00",
-   "lastResult": "HTTPError: Internal Server Error",
-   "status": "down"
+   "lastSuccess": "2026-12-31T12:09:41Z",
+   "lastChecked": "2026-12-31T12:09:41Z",
+   "lastResult": "HTTP 200",
+   "status": "ok"
   },
   "ndrrma": {
-   "lastSuccess": "2026-11-27T03:29:01+00:00",
-   "lastChecked": "2026-11-27T03:29:01+00:00",
+   "lastSuccess": "2026-12-31T12:09:45Z",
+   "lastChecked": "2026-12-31T12:09:45Z",
    "lastResult": "HTTP 200",
-   "status": "stale"
+   "status": "ok"
   },
   "nepal-police": {
-   "lastSuccess": "2026-11-27T03:29:03+00:00",
-   "lastChecked": "2026-11-27T03:29:03+00:00",
+   "lastSuccess": "2026-12-31T12:09:46Z",
+   "lastChecked": "2026-12-31T12:09:46Z",
    "lastResult": "HTTP 200",
-   "status": "stale"
+   "status": "ok"
   },
   "bipad": {
-   "lastSuccess": "2026-11-27T03:29:06+00:00",
-   "lastChecked": "2026-11-27T03:29:06+00:00",
+   "lastSuccess": "2026-12-31T12:09:50Z",
+   "lastChecked": "2026-12-31T12:09:50Z",
    "lastResult": "HTTP 200",
-   "status": "stale"
+   "status": "ok"
   },
   "nsc": {
-   "lastSuccess": "2026-11-27T03:29:08+00:00",
-   "lastChecked": "2026-11-27T03:29:08+00:00",
+   "lastSuccess": "2026-12-31T12:09:52Z",
+   "lastChecked": "2026-12-31T12:09:52Z",
    "lastResult": "HTTP 200",
-   "status": "stale"
+   "status": "ok"
   },
   "usgs": {
-   "lastSuccess": "2026-11-27T03:29:11+00:00",
-   "lastChecked": "2026-11-27T03:29:11+00:00",
+   "lastSuccess": "2026-12-31T12:09:56Z",
+   "lastChecked": "2026-12-31T12:09:56Z",
    "lastResult": "HTTP 200",
-   "status": "stale"
+   "status": "ok"
   },
   "doe-air": {
-   "lastSuccess": null,
-   "lastChecked": "2026-11-27T03:29:11+00:00",
-   "lastResult": "URLError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)",
-   "status": "down"
+   "lastSuccess": "2026-12-31T12:09:56Z",
+   "lastChecked": "2026-12-31T12:09:56Z",
+   "lastResult": "HTTP 200",
+   "status": "ok"
   },
   "edcd": {
-   "lastSuccess": "2026-11-27T03:29:19+00:00",
-   "lastChecked": "2026-11-27T03:29:19+00:00",
+   "lastSuccess": "2026-12-31T12:09:57Z",
+   "lastChecked": "2026-12-31T12:09:57Z",
    "lastResult": "HTTP 200",
-   "status": "stale"
+   "status": "ok"
   },
   "lightning": {
    "lastSuccess": null,
@@ -181,7 +181,7 @@
    "status": "live"
   }
  },
- "checkedAt": "2026-12-03T03:30:26Z",
+ "checkedAt": "2026-12-31T12:09:59Z",
  "note": "Checked by GitHub Actions runners (outside Nepal). Some .gov.np sites block or time out for such servers even when they are up for people in Nepal.",
- "writtenAt": "2026-12-03T03:30:26Z"
+ "writtenAt": "2026-12-31T12:09:59Z"
 }
