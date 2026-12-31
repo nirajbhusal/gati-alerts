@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T03:37:47+00:00",
+ "generated": "2026-12-31T03:35:28+00:00",
  "count": 176,
  "alerts": [
   {
@@ -1948,7 +1948,7 @@
    "severity": "Moderate",
    "expires": "2026-12-30T23:59:00+05:45",
    "districts": [],
-   "expired": false,
+   "expired": true,
    "areas": [
     {
      "code": null,
