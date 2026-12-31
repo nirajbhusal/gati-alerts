@@ -1,14 +1,14 @@
 {
  "sources": {
   "dhm-hydrology": {
-   "lastSuccess": "2026-12-03T03:30:18Z",
-   "lastChecked": "2026-12-31T12:09:38Z",
-   "lastResult": "HTTPError: Internal Server Error",
-   "status": "stale"
+   "lastSuccess": "2026-12-31T20:53:27Z",
+   "lastChecked": "2026-12-31T20:53:27Z",
+   "lastResult": "HTTP 200",
+   "status": "ok"
   },
   "dhm-mfd": {
-   "lastSuccess": "2026-12-31T12:09:40Z",
-   "lastChecked": "2026-12-31T12:09:40Z",
+   "lastSuccess": "2026-12-31T20:53:32Z",
+   "lastChecked": "2026-12-31T20:53:32Z",
    "lastResult": "HTTP 200",
    "status": "ok"
   },
@@ -16,49 +16,49 @@
    "lastSuccess": "2026-12-31T12:09:41Z",
    "lastChecked": "2026-12-31T12:09:41Z",
    "lastResult": "HTTP 200",
-   "status": "ok"
+   "status": "stale"
   },
   "ndrrma": {
    "lastSuccess": "2026-12-31T12:09:45Z",
    "lastChecked": "2026-12-31T12:09:45Z",
    "lastResult": "HTTP 200",
-   "status": "ok"
+   "status": "stale"
   },
   "nepal-police": {
    "lastSuccess": "2026-12-31T12:09:46Z",
    "lastChecked": "2026-12-31T12:09:46Z",
    "lastResult": "HTTP 200",
-   "status": "ok"
+   "status": "stale"
   },
   "bipad": {
    "lastSuccess": "2026-12-31T12:09:50Z",
    "lastChecked": "2026-12-31T12:09:50Z",
    "lastResult": "HTTP 200",
-   "status": "ok"
+   "status": "stale"
   },
   "nsc": {
    "lastSuccess": "2026-12-31T12:09:52Z",
    "lastChecked": "2026-12-31T12:09:52Z",
    "lastResult": "HTTP 200",
-   "status": "ok"
+   "status": "stale"
   },
   "usgs": {
    "lastSuccess": "2026-12-31T12:09:56Z",
    "lastChecked": "2026-12-31T12:09:56Z",
    "lastResult": "HTTP 200",
-   "status": "ok"
+   "status": "stale"
   },
   "doe-air": {
    "lastSuccess": "2026-12-31T12:09:56Z",
    "lastChecked": "2026-12-31T12:09:56Z",
    "lastResult": "HTTP 200",
-   "status": "ok"
+   "status": "stale"
   },
   "edcd": {
    "lastSuccess": "2026-12-31T12:09:57Z",
    "lastChecked": "2026-12-31T12:09:57Z",
    "lastResult": "HTTP 200",
-   "status": "ok"
+   "status": "stale"
   },
   "lightning": {
    "lastSuccess": null,
@@ -181,7 +181,7 @@
    "status": "live"
   }
  },
- "checkedAt": "2026-12-31T12:09:59Z",
+ "checkedAt": "2026-12-31T20:53:33Z",
  "note": "Checked by GitHub Actions runners (outside Nepal). Some .gov.np sites block or time out for such servers even when they are up for people in Nepal.",
- "writtenAt": "2026-12-31T12:09:59Z"
+ "writtenAt": "2026-12-31T20:53:33Z"
 }
