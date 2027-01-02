@@ -36,8 +36,8 @@
       const flag = (s) => /मेघगर्जन|चट्याङ|असिना|हिमपात|thunder|lightning|hail|snow/i.test(s || "");
       const kd = k ? T(k.day_ne, k.day_en) : "", kn = k ? T(k.night_ne, k.night_en) : "", cd = c ? T(c.day_ne, c.day_en) : "";
       const mark = flag(kd) || flag(kn) ? `<span class="tdflag" aria-hidden="true">⚡</span> ` : "";
-      const city = k ? `<span class="tdtxt td24"><b>${E(T(k.name_ne, k.name_en))}</b> · ${T("दिउँसो", "Day")}: ${mark}${E(kd)}${k.day_rain_pct != null ? ` (${T("वर्षा", "rain")} ${N(k.day_rain_pct)}%)` : ""} · ${T("राति", "Night")}: ${E(kn)}</span>` : "";
-      const land = cd ? `<span class="tdtxt td24c">${T("देशभर", "Country")}: ${E(cd)}</span>` : "";
+      const city = k ? `<span class="tdtxt td24"><b>${E(T(k.name_ne, k.name_en))}</b> · ${((() => { const h = new Date(Date.parse(k.issued) + 20700000).getUTCHours(); return !(h >= 6 && h < 18); })() ? T("आज राति", "Tonight") : T("दिउँसो", "Day"))}: ${mark}${E(kd)}${k.day_rain_pct != null ? ` (${T("वर्षा", "rain")} ${N(k.day_rain_pct)}%)` : ""} · ${((() => { const h = new Date(Date.parse(k.issued) + 20700000).getUTCHours(); return !(h >= 6 && h < 18); })() ? T("भोलि दिउँसो", "Tomorrow") : T("राति", "Night"))}: ${E(kn)}</span>` : "";
+      const land = cd ? `<span class="tdtxt td24c">${T("देशभर", "Country")}${((() => { const h = new Date(Date.parse(c.issued) + 20700000).getUTCHours(); return !(h >= 6 && h < 18); })() ? T(" · आज राति", " · Tonight") : "")}: ${E(cd)}</span>` : "";
       rows.push(row("f24" + (flag(kd) || flag(kn) ? " tdwarn" : ""), "weather/", T("आजको पूर्वानुमान", "Today's forecast"), city + land,
         `${st24 ? LC() : ""}${G.npt(iss)} ${G.trustChip("Official")} <span class="tdsep">${T("यो आधिकारिक पूर्वानुमान हो, सतर्कता सूचना होइन।", "This is the official forecast, not an alert.")}</span>`, st24)); }
     if (nowc) { const w = WTXT(nowc.code), big = WRANK(nowc.code) >= 7;

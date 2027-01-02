@@ -3,12 +3,25 @@
   <id>https://gatialerts.com/atom.xml</id>
   <title>गति (Gati) — relayed CAP 1.2 alerts</title>
   <subtitle>सही सूचना, सही समयमा । / The right alert, right on time. Gati relays and verifies official notices.</subtitle>
-  <updated>2026-12-31T03:35:28+00:00</updated>
+  <updated>2027-01-02T15:21:06+00:00</updated>
   <link href="https://gatialerts.com/atom.xml" rel="self"/>
   <link href="https://gatialerts.com/" rel="alternate"/>
   <author>
     <name>Gati (Niraj Bhusal, maintainer)</name>
   </author>
+  <entry>
+    <id>np.gati.dhm-5day-bulletin-2027-01-02-1800</id>
+    <title>DHM: no alert on Poush 18; fog alerts in the Terai on Poush 19 to 21; snow and rain alert for 9 districts on Poush 22</title>
+    <updated>2027-01-02T21:03:14+05:45</updated>
+    <published>2027-01-02T21:03:14+05:45</published>
+    <summary>[Official] Minor · Department of Hydrology and Meteorology (DHM), Meteorological Forecasting Division · relayed by Gati · expires 2027-01-06T23:59:00+05:45</summary>
+    <link href="https://gatialerts.com/cap/np.gati.dhm-5day-bulletin-2027-01-02-1800.xml" rel="alternate" type="application/cap+xml"/>
+    <link href="https://gatialerts.com/alerts/np.gati.dhm-5day-bulletin-2027-01-02-1800/" rel="related" type="text/html"/>
+    <link href="https://dhm.gov.np/mfd/#/weather/pages/weather-warning/12571" rel="via"/>
+    <author>
+      <name>hydrology.gov.np</name>
+    </author>
+  </entry>
   <entry>
     <id>np.gati.dhm-5day-bulletin-2026-12-30-0800</id>
     <title>DHM: yellow (be updated; fog) for 11 Terai districts on Poush 15 (30 Dec) and 21 Terai districts on Poush 16 and 17</title>

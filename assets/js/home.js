@@ -462,8 +462,8 @@
     const deg = (a, b) => (a == null) ? "" : b == null ? ` ${G.num(a)}°C` : ` ${G.num(a)}-${G.num(b)}°C`;
     const rain = k.day_rain_pct == null ? "" : ` · ${T("वर्षाको सम्भावना", "Rain chance")} ${G.num(k.day_rain_pct)}%`;
     return `<p class="hisum"><span class="ne-only">आधिकारिक पूर्वानुमान, सतर्कता सूचना होइन</span><span class="en-only">Official forecast, not an alert</span></p>
-      <p class="hin">${G.esc(T(k.name_ne, k.name_en))}: ${G.esc(T(k.day_ne, k.day_en))}${deg(k.day_from_c, k.day_to_c)}${rain}</p>
-      <p class="hin">${T("आज राति", "Tonight")}: ${G.esc(T(k.night_ne, k.night_en))}${deg(k.night_from_c, k.night_to_c)}</p>
+      <p class="hin">${G.esc(T(k.name_ne, k.name_en))}${((() => { const h = new Date(Date.parse(k.issued) + 20700000).getUTCHours(); return !(h >= 6 && h < 18); })() ? T(" · आज राति", " · Tonight") : "")}: ${G.esc(T(k.day_ne, k.day_en))}${deg(k.day_from_c, k.day_to_c)}${rain}</p>
+      <p class="hin">${((() => { const h = new Date(Date.parse(k.issued) + 20700000).getUTCHours(); return !(h >= 6 && h < 18); })() ? T("भोलि दिउँसो", "Tomorrow") : T("आज राति", "Tonight"))}: ${G.esc(T(k.night_ne, k.night_en))}${deg(k.night_from_c, k.night_to_c)}</p>
       ${G.stormFlag(blob)}
       <p class="meta"><a class="wxsrc" href="${G.esc(k.url)}" target="_blank" rel="noopener">${T("स्रोत", "Source")} ↗</a> · ${T("जारी", "Issued")} ${G.npt(c.issued)}</p>`;
   }
