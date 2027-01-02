@@ -1,6 +1,6 @@
 {
- "checked": "2027-01-02T05:47:03+05:45",
- "reachable": true,
+ "checked": "2027-01-02T11:37:24+05:45",
+ "reachable": false,
  "source_en": "Airport weather report (METAR), via NOAA Aviation Weather Center",
  "source_ne": "विमानस्थलको मौसम प्रतिवेदन (METAR), NOAA Aviation Weather Center मार्फत",
  "asked": [
@@ -42,5 +42,6 @@
    "qnh": 1021,
    "cavok": false
   }
- }
+ },
+ "error": "HTTP Error 504: Gateway Time-out"
 }
