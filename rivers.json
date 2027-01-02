@@ -84,5 +84,5 @@
  ],
  "as_of_iso": "2026-12-28T09:10+05:45",
  "checked": "2026-12-28T09:15:36+05:45",
- "error": "HTTPError: HTTP Error 500: Internal Server Error"
+ "error": "HTTPError: HTTP Error 404: Not Found"
 }
