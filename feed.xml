@@ -4,12 +4,25 @@
   <id>https://gatialerts.com/atom.xml</id>
   <title>गति (Gati) — relayed CAP 1.2 alerts</title>
   <subtitle>सही सूचना, सही समयमा । / The right alert, right on time. Gati relays and verifies official notices.</subtitle>
-  <updated>2026-12-31T03:35:28+00:00</updated>
+  <updated>2027-01-02T15:12:39+00:00</updated>
   <link href="https://gatialerts.com/atom.xml" rel="self"/>
   <link href="https://gatialerts.com/" rel="alternate"/>
   <author>
     <name>Gati (Niraj Bhusal, maintainer)</name>
   </author>
+  <entry>
+    <id>np.gati.mofa-west-asia-advisory-2027-01-02</id>
+    <title>Urgent notice for all concerned on the latest situation in West Asia</title>
+    <updated>2027-01-02T17:37:44+05:45</updated>
+    <published>2027-01-02T17:37:44+05:45</published>
+    <summary>[Official] Moderate · Ministry of Foreign Affairs · relayed by Gati · expires 2027-01-09T20:00:00+05:45</summary>
+    <link href="https://gatialerts.com/cap/np.gati.mofa-west-asia-advisory-2027-01-02.xml" rel="alternate" type="application/cap+xml"/>
+    <link href="https://gatialerts.com/alerts/np.gati.mofa-west-asia-advisory-2027-01-02/" rel="related" type="text/html"/>
+    <link href="https://mofa.gov.np/content/1963/important-information-for-west-asia/" rel="via"/>
+    <author>
+      <name>mofa.gov.np</name>
+    </author>
+  </entry>
   <entry>
     <id>np.gati.dhm-5day-bulletin-2026-12-30-0800</id>
     <title>DHM: yellow (be updated; fog) for 11 Terai districts on Poush 15 (30 Dec) and 21 Terai districts on Poush 16 and 17</title>
