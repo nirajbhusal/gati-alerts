@@ -728,6 +728,11 @@ header.top .tsize button{background:transparent!important;border-color:var(--lin
 
 @media(max-width:720px){header.top .tsize{display:none}}
 /* Breaking banner */
+.contactimg{margin:12px 0}.contactimg a{display:block;min-height:44px}.contactimg img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.siteban{display:flex;align-items:stretch;gap:0;background:#0B1424;color:#fff;border-bottom:3px solid #F28C1E}
+.sitebanl{flex:1;display:flex;align-items:center;min-height:44px;padding:8px 12px;color:#fff;text-decoration:underline;font-size:var(--fs-5);line-height:1.35}
+.sitebanl:focus-visible,.sitebanx:focus-visible{outline:3px solid #F2C94C;outline-offset:-3px}
+.sitebanx{flex:0 0 44px;width:44px;min-height:44px;border:0;background:transparent;color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
 .breaking[hidden]{display:none}.breaking{background:var(--surface);border-bottom:1px solid var(--line)}
 .breaking ul{list-style:none;margin:0 auto;padding:0}
 .breaking li,.brklist li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 0 8px 12px;border-left:4px solid var(--sc);font-size:var(--fs-5)}

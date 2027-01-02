@@ -380,6 +380,13 @@ def permalink(a, by, now):
     areas_ne = " · ".join(x["ne"] for x in a["areas"]) or " · ".join(x["desc"] for x in ne["areas"])
     areas_en = " · ".join(x["en"] for x in a["areas"]) or " · ".join(x["desc"] for x in en["areas"])
     src2 = ne["params"].get("gati:sourceUrl2")
+    contact_img = ne["params"].get("gati:contactImage")
+    contact_fig = ""
+    if contact_img:
+        alt_ne = ne["params"].get("gati:contactImageAlt") or "आधिकारिक सम्पर्क सूची"
+        alt_en = en["params"].get("gati:contactImageAlt") or "Official contact list"
+        contact_fig = (f'<figure class="contactimg"><a href="../../{e(contact_img)}"><img src="../../{e(contact_img)}" alt="{e(alt_ne)}" width="848" height="1200"></a>'
+                       f'<figcaption class="meta">{b(e(alt_ne), e(alt_en))} · {b("पूरा तस्बिर खोल्नुहोस्", "Open the full image")}</figcaption></figure>')
     summ = ne["params"].get("gati:summary160") or ne["headline"]
     desc = f'{summ} · स्रोत: {agency(ne)} · {npt(src_time(a, ne), "ne")}'
     page = f'''<!doctype html><html lang="ne"><head><meta charset="utf-8"><script>/* first paint: theme before CSS applies */try{{var t=localStorage.getItem("gati-theme-pref")||localStorage.getItem("gati-theme")||"paper";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(["paper","light","dark"].indexOf(t)<0)t="light";document.documentElement.dataset.theme=t}}catch(e){{}}try{{document.documentElement.lang=localStorage.getItem("gati-lang")==="en"?"en":"ne"}}catch(e){{document.documentElement.lang="ne"}}</script><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -405,7 +412,7 @@ def permalink(a, by, now):
 <p class="meta">🕒 {b("स्रोतको समय", "Source time")}: {b(npt(src_time(a, ne), "ne"), npt(src_time(a, en), "en"))} · {b("म्याद", "Expires")}: {b(npt(a["expires"], "ne"), npt(a["expires"], "en"))}</p>
 {corr}{chain}{instr}
 <p>{b(e(ne["description"]), e(en["description"]))}</p>
-<p class="meta src">{b("स्रोत", "Source")}: <strong>{b(e(agency(ne)), e(agency(en)))}</strong> · <a href="{e(ne["web"])}" rel="noopener" target="_blank">{b("मूल सूचना", "Original notice")} ↗</a>{f' · <a href="{e(src2)}" rel="noopener" target="_blank">{b("दोस्रो स्रोत", "Second source")} ↗</a>' if src2 else ""}</p>
+{contact_fig + chr(10) if contact_fig else ""}<p class="meta src">{b("स्रोत", "Source")}: <strong>{b(e(agency(ne)), e(agency(en)))}</strong> · <a href="{e(ne["web"])}" rel="noopener" target="_blank">{b("मूल सूचना", "Original notice")} ↗</a>{f' · <a href="{e(src2)}" rel="noopener" target="_blank">{b("दोस्रो स्रोत", "Second source")} ↗</a>' if src2 else ""}</p>
 <p class="meta">{b("सम्पर्क", "Contact")}: {e(ne.get("contact") or "")} · <a href="../../cap/{e(ident)}.xml">CAP 1.2 XML</a></p>
 </article>
 <h2 style="font-size:1.1rem">{b("सेयर गर्नुहोस्", "Share")}</h2>
@@ -493,10 +500,15 @@ def lite(alerts, now):
                        f'({"सतर्कता" if ne else "alert"} {wn.translate(DEV) if ne else wn})</li>')
         out.append("</ul>")
         return "".join(out)
+    ban = ""
+    if now < dt.datetime.fromisoformat("2027-01-09T20:00:00+05:45"):
+        ban = ('<p class="ban"><a href="../alerts/np.gati.mofa-west-asia-advisory-2027-01-02/">परराष्ट्र मन्त्रालय: पश्चिम एसियामा रहेका नेपाली उच्च सतर्कतामा रहनुहोस्, आवतजावत सीमित गर्नुहोस्, यात्रा स्थगित गर्नुहोस्। थप →</a></p>'
+               '<p class="ban"><a href="../alerts/np.gati.mofa-west-asia-advisory-2027-01-02/">MoFA: Nepalis in West Asia, take maximum caution, limit movement, postpone travel. More →</a></p>')
     page = f'''<!doctype html><html lang="ne"><head><meta charset="utf-8"><script>/* first paint: theme before CSS applies */try{{var t=localStorage.getItem("gati-theme-pref")||localStorage.getItem("gati-theme")||"paper";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(["paper","light","dark"].indexOf(t)<0)t="light";document.documentElement.dataset.theme=t}}catch(e){{}}try{{document.documentElement.lang=localStorage.getItem("gati-lang")==="en"?"en":"ne"}}catch(e){{document.documentElement.lang="ne"}}</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>गति Lite: पाठ मात्र</title><link rel="icon" href="data:,"><meta name="description" content="Gati text-only page for slow connections.">
-<style>body{{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:10px;color:#14202B}}a{{color:#0F7C86}}h1{{font-size:1.3em;color:#0B1424}}h2{{font-size:1.1em;color:#0B1424;margin:1.2em 0 .3em}}ul{{padding-left:1.1em}}li{{margin:.3em 0}}.d{{background:#e8f3f4;padding:8px;font-size:.9em}}hr{{border:0;border-top:1px solid #ccd}}.rl{{display:inline-block;padding:13px 0}}</style>
+<style>body{{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:10px;color:#14202B}}a{{color:#0F7C86}}h1{{font-size:1.3em;color:#0B1424}}h2{{font-size:1.1em;color:#0B1424;margin:1.2em 0 .3em}}ul{{padding-left:1.1em}}li{{margin:.3em 0}}.d{{background:#e8f3f4;padding:8px;font-size:.9em}}hr{{border:0;border-top:1px solid #ccd}}.rl{{display:inline-block;padding:13px 0}}.ban{{background:#0B1424;margin:0 -10px;padding:10px}}.ban a{{color:#fff;display:inline-block;min-height:44px}}</style>
 </head><body>
+{ban}
 <h1>गति Lite · सही सूचना, सही समयमा ।</h1>
 <p><small><a class="rl" href="../about/">गतिले आधिकारिक स्रोत मात्र प्रसारण गर्छ</a></small></p>
 <p><small>बनाइएको: {npt(now.isoformat(), "ne")} · <a href="#en">English</a> · <a href="../">पूरा साइट</a></small></p>
