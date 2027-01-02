@@ -59,7 +59,7 @@
     const kt = wx && wx.forecast24 && wx.forecast24.kathmandu, ob = wx && wx.station_obs;
     if (kt && isToday(kt.issued)) { const wet = ob && isToday(ob.issued) && ob.stations ? ob.stations.filter((x) => x.rain_mm > 0).sort((x, y) => y.rain_mm - x.rain_mm)[0] : null;
       const sub = [kt.day_rain_pct != null ? T(`वर्षाको सम्भावना ${N(kt.day_rain_pct)}%`, `Chance of rain ${kt.day_rain_pct}%`) : "", wet ? T(`नापिएको सबैभन्दा बढी: ${E(wet.ne)} ${N(wet.rain_mm)} मि.मि.`, `Most measured: ${E(wet.en)} ${wet.rain_mm} mm`) : ""].filter(Boolean).join(" · ");
-      tiles.push(tile("info", RAIN, "weather/", T(`आज वर्षा · ${E(kt.name_ne)}`, `Rain today · ${E(kt.name_en)}`), E(T(kt.day_ne, kt.day_en)), sub, T(`आधिकारिक पूर्वानुमान · ${when(kt.issued)}`, `Official forecast · ${when(kt.issued)}`), "")); }
+      tiles.push(tile("info", RAIN, "weather/", ((() => { const h = new Date(Date.parse(kt.issued) + 20700000).getUTCHours(); return !(h >= 6 && h < 18); })() ? T(`आज राति वर्षा · ${E(kt.name_ne)}`, `Rain tonight · ${E(kt.name_en)}`) : T(`आज वर्षा · ${E(kt.name_ne)}`, `Rain today · ${E(kt.name_en)}`)), E(T(kt.day_ne, kt.day_en)), sub, T(`आधिकारिक पूर्वानुमान · ${when(kt.issued)}`, `Official forecast · ${when(kt.issued)}`), "")); }
     /* highways: the road list, with the day it was checked */
     if (rd && rd.as_of) { const st = old(rd.as_of), nm = (r) => E(String(T(r.name_ne, r.name_en) || "").split(":")[0]), hit = routes.filter((r) => r.status === (blocked ? "blocked" : "oneway"));
       tiles.push(tile(blocked ? "bad" : oneway ? "warn" : st ? "mute" : "ok", ic("roads"), "roads/", T("राजमार्ग", "Highways"),

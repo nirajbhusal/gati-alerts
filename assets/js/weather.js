@@ -21,14 +21,14 @@
         const blob = [c.day_ne, c.day_en, c.night_ne, c.night_en, k.day_ne, k.day_en, k.night_ne, k.night_en].join("\n");
         cast.innerHTML = `<h2><span class="ne-only">आधिकारिक पूर्वानुमान, सतर्कता सूचना होइन</span><span class="en-only">Official forecast, not an alert</span></h2>
           <p class="hisum">${esc(T(k.name_ne, k.name_en))}</p>
-          <p class="hin"><b>${T("आज दिउँसो", "This afternoon")}. </b>${esc(T(k.day_ne, k.day_en))}${deg(k.day_from_c, k.day_to_c)}${rain}</p>
-          <p class="hin"><b>${T("आज राति", "Tonight")}. </b>${esc(T(k.night_ne, k.night_en))}${deg(k.night_from_c, k.night_to_c)}</p>
+          <p class="hin"><b>${((() => { const h = new Date(Date.parse(k.issued) + 20700000).getUTCHours(); return !(h >= 6 && h < 18); })() ? T("आज राति", "Tonight") : T("आज दिउँसो", "This afternoon"))}. </b>${esc(T(k.day_ne, k.day_en))}${deg(k.day_from_c, k.day_to_c)}${rain}</p>
+          <p class="hin"><b>${((() => { const h = new Date(Date.parse(k.issued) + 20700000).getUTCHours(); return !(h >= 6 && h < 18); })() ? T("भोलि दिउँसो", "Tomorrow") : T("आज राति", "Tonight"))}. </b>${esc(T(k.night_ne, k.night_en))}${deg(k.night_from_c, k.night_to_c)}</p>
           ${G.stormFlag(blob)}
           <details class="wxmore">
             <summary><span class="ne-only">थप हेर्नुहोस्</span><span class="en-only">See more</span></summary>
             <p class="hisum">${T("देशको २४ घण्टा", "Country, 24 hours")}</p>
-            <p class="hin"><b>${T("आज दिउँसो", "This afternoon")}. </b>${esc(T(c.day_ne, c.day_en))}</p>
-            <p class="hin"><b>${T("आज राति", "Tonight")}. </b>${esc(T(c.night_ne, c.night_en))}</p>
+            <p class="hin"><b>${((() => { const h = new Date(Date.parse(c.issued) + 20700000).getUTCHours(); return !(h >= 6 && h < 18); })() ? T("आज राति", "Tonight") : T("आज दिउँसो", "This afternoon"))}. </b>${esc(T(c.day_ne, c.day_en))}</p>
+            <p class="hin"><b>${((() => { const h = new Date(Date.parse(c.issued) + 20700000).getUTCHours(); return !(h >= 6 && h < 18); })() ? T("भोलि दिउँसो", "Tomorrow") : T("आज राति", "Tonight"))}. </b>${esc(T(c.night_ne, c.night_en))}</p>
             ${c.en_note_en ? `<p class="meta wxenote">${esc(T(c.en_note_ne, c.en_note_en))}</p>${G.lang !== "ne" && c.dhm_day_en ? `<details class="wxmore"><summary>The department's own English text</summary><p class="hin"><b>1. </b>${esc(c.dhm_day_en)}</p><p class="hin"><b>2. </b>${esc(c.dhm_night_en || "")}</p></details>` : ""}` : ""}
             <p class="meta"><a class="wxsrc" href="${esc(c.url)}" target="_blank" rel="noopener">${T("देशको पूर्वानुमान", "Country forecast")} ↗</a></p>
           </details>
