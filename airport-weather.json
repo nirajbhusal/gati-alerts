@@ -1,6 +1,6 @@
 {
- "checked": "2027-01-02T11:37:24+05:45",
- "reachable": false,
+ "checked": "2027-01-02T19:13:52+05:45",
+ "reachable": true,
  "source_en": "Airport weather report (METAR), via NOAA Aviation Weather Center",
  "source_ne": "विमानस्थलको मौसम प्रतिवेदन (METAR), NOAA Aviation Weather Center मार्फत",
  "asked": [
@@ -22,12 +22,12 @@
  ],
  "stations": {
   "VNKT": {
-   "raw": "METAR VNKT 020000Z 07003KT 6000 FEW015 05/05 Q1021 NOSIG",
-   "time": "2027-01-02T05:45+05:45",
+   "raw": "METAR VNKT 021300Z 19005KT 7000 FEW015 12/08 Q1023 NOSIG",
+   "time": "2027-01-02T18:45+05:45",
    "url": "https://aviationweather.gov/data/metar/?ids=VNKT",
-   "vis_m": 6000,
-   "wind_dir": 70,
-   "wind_kt": 3,
+   "vis_m": 7000,
+   "wind_dir": 190,
+   "wind_kt": 5,
    "gust_kt": null,
    "wx": [],
    "clouds": [
@@ -38,10 +38,9 @@
     }
    ],
    "ceiling_ft": null,
-   "temp_c": 5,
-   "qnh": 1021,
+   "temp_c": 12,
+   "qnh": 1023,
    "cavok": false
   }
- },
- "error": "HTTP Error 504: Gateway Time-out"
+ }
 }
