@@ -296,6 +296,20 @@
   askb.innerHTML = `<span class="gatabi">${MIC("ask", 24)}</span><span class="gatabl">${b(ASKNE, "Ask")}</span>`;
   document.body.append(askb);
   document.body.prepend(header); document.body.classList.add("ghdr");
+  /* Site banner for the MoFA West Asia notice. Text and expiry match data/banner.json. Shown on every page until the item expires, and dismissible. */
+  (() => {
+    const BAN = { id: "np.gati.mofa-west-asia-advisory-2027-01-02", href: "alerts/np.gati.mofa-west-asia-advisory-2027-01-02/", expires: "2027-01-09T20:00:00+05:45",
+      ne: "परराष्ट्र मन्त्रालय: पश्चिम एसियामा रहेका नेपाली उच्च सतर्कतामा रहनुहोस्, आवतजावत सीमित गर्नुहोस्, यात्रा स्थगित गर्नुहोस्। थप",
+      en: "MoFA: Nepalis in West Asia, take maximum caution, limit movement, postpone travel. More" };
+    if (PAGE === "embed" || Date.now() >= Date.parse(BAN.expires)) return;
+    try { if (localStorage.getItem("gati-banner-" + BAN.id) === "1") return; } catch (e) {}
+    const bar = document.createElement("div");
+    bar.className = "siteban"; bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", G.lang === "ne" ? "परराष्ट्र मन्त्रालयको सूचना" : "Ministry of Foreign Affairs notice");
+    bar.innerHTML = `<a class="sitebanl" href="${ROOT}${BAN.href}"><span class="ne-only">${BAN.ne} →</span><span class="en-only">${BAN.en} →</span></a><button type="button" class="sitebanx" aria-label="${G.lang === "ne" ? "यो सूचना लुकाउनुहोस्" : "Dismiss this notice"}">×</button>`;
+    bar.querySelector(".sitebanx").addEventListener("click", () => { try { localStorage.setItem("gati-banner-" + BAN.id, "1"); } catch (e) {} bar.remove(); });
+    document.body.prepend(bar);
+  })();
   /* Date block: below the pinned bar, scrolls away with the page so it never covers content */
   if (document.body.dataset.page !== "embed") { const gd = document.createElement("div"); gd.className = "gdatebar"; gd.innerHTML = `<p class="gdate" id="gdate" aria-live="off"><span class="gbs">&nbsp;</span><span class="gsub">&nbsp;</span></p>`; header.after(gd); }
   /* Clean address bar: drop a trailing index.html and leftover ?home or empty query */
@@ -323,7 +337,7 @@
     const UFN = /until (further|another) notice|until another notice is published/i;
     const standing = (a) => !!brkWin(a) && !a.supersededBy && UFN.test(((a.info.en || {}).headline || "") + " " + ((a.info.en || {}).description || "")) && now - Date.parse(a.sent) < 7 * 864e5;
     const live = (a) => !a.expired && Date.parse(a.expires) > now;
-    return d.alerts.filter((a) => a.trust === "Official" && !a.supersededBy && SV.includes(a.severity) && ((live(a) && ((now - Date.parse(a.sent) < 864e5 && (now - began(a) < 864e5 || raised(a))) || !!brkWin(a))) || standing(a)))
+    return d.alerts.filter((a) => a.identifier !== "np.gati.mofa-west-asia-advisory-2027-01-02" && a.trust === "Official" && !a.supersededBy && SV.includes(a.severity) && ((live(a) && ((now - Date.parse(a.sent) < 864e5 && (now - began(a) < 864e5 || raised(a))) || !!brkWin(a))) || standing(a)))
       .map((a) => { a._held = !live(a); return a; })
       .map((a) => { a._ongoing = !(now - Date.parse(a.sent) < 864e5 && (now - began(a) < 864e5 || raised(a))); return a; })
       .sort((a, b) => SV.indexOf(b.severity) - SV.indexOf(a.severity) || b.sent.localeCompare(a.sent)); });
